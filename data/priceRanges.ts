@@ -32,7 +32,7 @@ export const priceRanges: PriceRange[] = [
     note: "小型・短納期。販促や仮設用に最適。",
     img: "/images/price-ranges/budget-small.jpg",
     alt: "5万円以内で作れる店頭幕とスタンド看板の例",
-    href: "#",
+    href: "/price#budget-small",
   },
   {
     slug: "budget-medium",
@@ -42,7 +42,7 @@ export const priceRanges: PriceRange[] = [
     note: "店舗デビューの定番ゾーン。素材選択肢が広く、初めての出店に最も選ばれています。",
     img: "/images/price-ranges/budget-medium.jpg",
     alt: "10万円前後のプレート看板とアクリル看板の例",
-    href: "#",
+    href: "/price#budget-medium",
     recommended: true,
   },
   {
@@ -53,7 +53,7 @@ export const priceRanges: PriceRange[] = [
     note: "高級感や視認性アップを狙う中規模店舗向け。",
     img: "/images/price-ranges/budget-large.jpg",
     alt: "20万円前後のステンレス切文字と突き出し看板の例",
-    href: "#",
+    href: "/price#budget-large",
   },
   {
     slug: "budget-premium",
@@ -63,6 +63,6 @@ export const priceRanges: PriceRange[] = [
     note: "ブランディング重視・ロードサイド・夜間集客に。",
     img: "/images/price-ranges/budget-premium.jpg",
     alt: "30万円以上のチャンネル文字と大型ファサード看板の例",
-    href: "#",
+    href: "/price#budget-premium",
   },
 ]

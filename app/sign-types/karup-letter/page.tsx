@@ -1,3 +1,7 @@
+import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
+import { ROUTES, signTypePath } from "@/lib/routes"
+import { JsonLd, breadcrumbLd, serviceLd } from "@/components/seo/json-ld"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { Hero } from "@/components/sign-type-lp/karup/hero"
@@ -15,16 +19,34 @@ import { RelatedLinksSection } from "@/components/sign-type-lp/karup/related-lin
 import { FinalCtaKarup } from "@/components/sign-type-lp/karup/final-cta-karup"
 import { ContactChannels } from "@/components/site/contact-channels"
 
-export const metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "カルプ文字（立体文字）｜デザイン・製作・全国施工｜店舗看板ナビ",
   description:
     "カルプ文字（立体文字）のデザイン・製作・全国施工まで対応。軽量でコスパが良く、店舗ファサード・オフィス受付・内装サインに人気。文字高・厚み・仕上げを選ぶだけで概算がわかる料金シミュレーター付き。製作のみ・施工込みどちらもご相談可能。",
-}
+  path: signTypePath("karup-letter"),
+  image: "/images/sign-types/karup-letter.jpg",
+  imageAlt: "カルプ文字（立体文字）の施工例",
+})
 
 export default function KarupLetterPage() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
+      <JsonLd
+        data={[
+          serviceLd({
+            name: "カルプ文字（立体文字）の製作・全国施工",
+            description: "カルプ文字（立体文字）のデザイン・製作・全国施工。製作のみのご依頼も歓迎。",
+            path: signTypePath("karup-letter"),
+            image: "/images/sign-types/karup-letter.jpg",
+          }),
+          breadcrumbLd([
+            { label: "ホーム", href: ROUTES.home },
+            { label: "看板の種類", href: ROUTES.signTypes },
+            { label: "カルプ文字", href: signTypePath("karup-letter") },
+          ]),
+        ]}
+      />
       <main>
         <Hero />
         <WhatIsSection />

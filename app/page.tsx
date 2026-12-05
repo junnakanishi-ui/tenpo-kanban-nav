@@ -13,13 +13,12 @@ import { Faq } from "@/components/site/faq"
 import { FinalCta } from "@/components/site/final-cta"
 import { ContactChannels } from "@/components/site/contact-channels"
 import { SiteFooter } from "@/components/site/site-footer"
-import { MobileStickyCta } from "@/components/site/mobile-sticky-cta"
 
 export default function Page() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
-      <main className="pb-24 md:pb-0">
+      <main>
         <Hero />
         <ShowcaseMarquee />
         <StartHere />
@@ -35,7 +34,6 @@ export default function Page() {
         <ContactChannels />
       </main>
       <SiteFooter />
-      <MobileStickyCta />
     </div>
   )
 }

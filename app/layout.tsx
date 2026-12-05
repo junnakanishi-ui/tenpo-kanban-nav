@@ -1,28 +1,53 @@
-import type { Metadata } from 'next'
-import { Noto_Sans_JP } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import './globals.css'
+import type { Metadata } from "next"
+import { Noto_Sans_JP } from "next/font/google"
+import Script from "next/script"
+import { Analytics } from "@vercel/analytics/next"
+import { JsonLd, ORGANIZATION_LD, WEBSITE_LD } from "@/components/seo/json-ld"
+import { MobileStickyCta } from "@/components/site/mobile-sticky-cta"
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo"
+import "./globals.css"
 
 const notoSansJP = Noto_Sans_JP({
-  subsets: ['latin'],
-  weight: ['400', '500', '700', '900'],
-  variable: '--font-noto-sans-jp',
-  display: 'swap',
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "900"],
+  variable: "--font-noto-sans-jp",
+  display: "swap",
 })
 
+const DEFAULT_TITLE = `${SITE_NAME} | ${SITE_TAGLINE}`
+const DEFAULT_DESCRIPTION =
+  "プレート看板、アクリル看板、カルプ文字、チャンネル文字、突き出し看板、店頭幕、ウィンドウサインまで。看板選びに迷ったら、まずは30秒診断と概算見積もりから。製作のみも全国施工込みも対応。"
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tenpo-kanban-navi.com'),
-  title: '店舗看板ナビ | 店舗看板の種類・価格・設置方法がはじめてでもわかる',
-  description:
-    'プレート看板、アクリル看板、カルプ文字、店頭幕、ウィンドウサインまで。看板選びに迷ったら、まずは診断と概算見積もりから。製作のみも全国施工込みも対応。',
-  generator: 'v0.app',
+  metadataBase: new URL(SITE_URL),
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  alternates: { canonical: SITE_URL },
+  openGraph: {
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    type: "website",
+    locale: "ja_JP",
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
+  robots: { index: true, follow: true },
 }
 
 export const viewport = {
-  themeColor: '#0F2742',
-  width: 'device-width',
+  themeColor: "#0F2742",
+  width: "device-width",
   initialScale: 1,
 }
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
 export default function RootLayout({
   children,
@@ -31,9 +56,22 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" className={`${notoSansJP.variable} bg-background`}>
-      <body className="font-sans antialiased text-foreground">
+      <body className="font-sans antialiased text-foreground pb-20 md:pb-0">
+        <JsonLd data={[ORGANIZATION_LD, WEBSITE_LD]} />
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <MobileStickyCta />
+        {process.env.NODE_ENV === "production" && <Analytics />}
+        {GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   )

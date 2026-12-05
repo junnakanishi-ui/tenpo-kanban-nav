@@ -27,7 +27,7 @@ export const industries: Industry[] = [
     desc: "通行人に業態と雰囲気を伝えやすく、ランチ・テイクアウト訴求にも向いています。",
     img: "/images/industries/restaurant.jpg",
     alt: "飲食店のファサード看板と店頭幕",
-    href: "#",
+    href: "/industries/restaurant",
   },
   {
     slug: "beauty-salon",
@@ -36,7 +36,7 @@ export const industries: Industry[] = [
     desc: "おしゃれさ・清潔感・入りやすさをバランスよく伝えられます。",
     img: "/images/industries/beauty-salon.jpg",
     alt: "美容室のカルプ文字とウィンドウサイン",
-    href: "#",
+    href: "/industries/beauty-salon",
   },
   {
     slug: "osteopathic-clinic",
@@ -45,7 +45,7 @@ export const industries: Industry[] = [
     desc: "診療内容や営業時間をわかりやすく伝え、初めての方にも安心感を出せます。",
     img: "/images/industries/osteopathic-clinic.jpg",
     alt: "整体院のプレート看板",
-    href: "#",
+    href: "/industries/osteopathic-clinic",
   },
   {
     slug: "medical-clinic",
@@ -54,7 +54,7 @@ export const industries: Industry[] = [
     desc: "清潔感と信頼感を重視。診療科目と入口の分かりやすさを設計します。",
     img: "/images/industries/medical-clinic.jpg",
     alt: "クリニックのアクリル看板とステンレス切文字",
-    href: "#",
+    href: "/industries/medical-clinic",
   },
   {
     slug: "real-estate",
@@ -63,7 +63,7 @@ export const industries: Industry[] = [
     desc: "情報量と視認性を両立。通行人が立ち止まりやすいガラス面の使い方が鍵です。",
     img: "/images/industries/real-estate.jpg",
     alt: "不動産店舗のウィンドウサインと情報パネル",
-    href: "#",
+    href: "/industries/real-estate",
   },
   {
     slug: "cram-school",
@@ -72,7 +72,7 @@ export const industries: Industry[] = [
     desc: "保護者と子どもの両方に届くトーンに。安心感と親しみやすさを演出します。",
     img: "/images/industries/cram-school.jpg",
     alt: "学習塾のファサード看板",
-    href: "#",
+    href: "/industries/cram-school",
   },
   {
     slug: "office",
@@ -81,7 +81,7 @@ export const industries: Industry[] = [
     desc: "コーポレートカラーと素材感で、信頼できる企業の第一印象をつくります。",
     img: "/images/industries/office.jpg",
     alt: "オフィスエントランスのステンレス切文字",
-    href: "#",
+    href: "/industries/office",
   },
   {
     slug: "factory-warehouse",
@@ -90,6 +90,6 @@ export const industries: Industry[] = [
     desc: "視認性と耐久性を重視。配送業者や来訪者にも分かりやすい誘導設計を。",
     img: "/images/industries/factory-warehouse.jpg",
     alt: "工場の大型プレート看板",
-    href: "#",
+    href: "/industries/factory-warehouse",
   },
 ]

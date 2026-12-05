@@ -19,7 +19,7 @@ export function SignTypes() {
             </p>
           </div>
           <a
-            href="#"
+            href="/sign-types"
             className="inline-flex items-center gap-1 self-start text-sm font-bold text-primary hover:underline md:self-auto"
           >
             すべての看板種類を見る

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import Link from "next/link"
 import { ArrowRight, ChevronDown, Phone } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
@@ -31,7 +32,7 @@ const FAQ_ITEMS = [
   {
     question: "価格はどうやって分かる？",
     answer:
-      "プレート看板・アクリル看板・カルプ文字は、各ページの価格シミュレーターでサイズと仕様を選ぶだけ概算がわかります。その他の看板種類は、お問い合わせフォームや電話でご希望をお伝えいただければお見積もりいたします。",
+      "各看板のページにある価格シミュレーターで、サイズや仕様を選ぶだけで概算がわかります（プレート看板・アクリル看板・カルプ文字・ステンレス切文字・チャンネル文字・突き出し看板・スタンド看板・店頭幕・ウィンドウサイン・のぼり旗・自立看板の全11種に対応）。正式なお見積もりは、設置場所の写真を送っていただければ翌営業日までにご案内します。",
   },
   {
     question: "製作だけ・施工込みどちらも頼める？",
@@ -98,21 +99,12 @@ const FAQ_SCHEMA = {
   })),
 }
 
-export const metadata: Metadata = {
-  title: "看板の種類一覧｜店舗看板11種を用途・価格で比較 | 店舗看板ナビ",
+export const metadata: Metadata = pageMetadata({
+  title: "看板の種類一覧｜店舗看板11種を用途・価格で比較｜店舗看板ナビ",
   description:
-    "店舗看板11種類を用途・価格帯で比較できる一覧ページ。プレート看板・アクリル看板・カルプ文字ほか、看板の種類選びに役立つ比較表・FAQも掲載。詳細ページでは価格シミュレーションも可能。",
-  alternates: {
-    canonical: "https://tenpo-kanban-navi.com/sign-types",
-  },
-  openGraph: {
-    title: "看板の種類一覧｜店舗看板11種を用途・価格で比較 | 店舗看板ナビ",
-    description:
-      "店舗看板11種類を用途・価格帯で比較できる一覧ページ。プレート看板・アクリル看板・カルプ文字ほか、看板の種類選びに役立つ比較表・FAQも掲載。詳細ページでは価格シミュレーションも可能。",
-    url: "https://tenpo-kanban-navi.com/sign-types",
-    type: "website",
-  },
-}
+    "プレート看板・アクリル看板・カルプ文字・ステンレス切文字・チャンネル文字・突き出し看板・スタンド看板・店頭幕・ウィンドウサイン・のぼり旗・自立看板。店舗看板11種の特徴と価格目安を用途・価格帯で比較。各ページの価格シミュレーターで概算がすぐわかります。製作のみOK・全国施工対応。",
+  path: "/sign-types",
+})
 
 export default function SignTypesHubPage() {
   return (

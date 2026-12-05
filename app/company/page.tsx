@@ -20,6 +20,7 @@ import {
   RELATED_SITES,
 } from "@/data/company"
 import { SITE_CONTACT } from "@/data/site-contact"
+import { pageMetadata } from "@/lib/seo"
 
 const STRENGTHS = [
   {
@@ -49,7 +50,7 @@ const ORGANIZATION_SCHEMA = {
   "@type": "Organization",
   name: "株式会社トレード",
   foundingDate: "1990-07",
-  url: "https://tenpo-kanban-navi.com/company",
+  url: "https://www.tenpo-kanban-navi.com/company",
   parentOrganization: {
     "@type": "Organization",
     name: "グリーンクロス",
@@ -91,21 +92,12 @@ function ExternalSiteCard({ name, url, desc }: { name: string; url: string; desc
   )
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "運営会社｜株式会社トレード（サインシティ）｜店舗看板ナビ",
   description:
     "店舗看板ナビは1990年設立・看板通販サインシティを運営する株式会社トレード（東証上場グリーンクロスグループ／全国50拠点以上）が運営。看板のデザイン・製作・全国施工まで対応。",
-  alternates: {
-    canonical: "https://tenpo-kanban-navi.com/company",
-  },
-  openGraph: {
-    title: "運営会社｜株式会社トレード（サインシティ）｜店舗看板ナビ",
-    description:
-      "店舗看板ナビは1990年設立・看板通販サインシティを運営する株式会社トレード（東証上場グリーンクロスグループ／全国50拠点以上）が運営。看板のデザイン・製作・全国施工まで対応。",
-    url: "https://tenpo-kanban-navi.com/company",
-    type: "website",
-  },
-}
+  path: "/company",
+})
 
 export default function CompanyPage() {
   return (

@@ -1,57 +1,84 @@
 import Link from "next/link"
-import { Phone, MessageCircle, Mail } from "lucide-react"
+import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react"
 import { SITE_CONTACT } from "@/data/site-contact"
+import { signTypes } from "@/data/signTypes"
+import { industries } from "@/data/industries"
+import { ROUTES, industryPath } from "@/lib/routes"
+
+type FooterLink = { label: string; href: string; ready?: boolean; external?: boolean }
+
+const SERVICE_LINKS: FooterLink[] = [
+  { label: "料金の目安", href: ROUTES.price },
+  { label: "30秒 看板診断", href: ROUTES.diagnosis },
+  { label: "写真を送って相談", href: ROUTES.photoConsult },
+  { label: "全国施工", href: ROUTES.installation },
+  { label: "製作のみのご依頼", href: ROUTES.productionOnly },
+  { label: "ご依頼の流れ", href: ROUTES.flow },
+  { label: "よくある質問", href: ROUTES.faq },
+]
+
+const COMPANY_LINKS: FooterLink[] = [
+  { label: "運営会社", href: ROUTES.company },
+  { label: "お問い合わせ", href: ROUTES.contact },
+  { label: "プライバシーポリシー", href: ROUTES.privacy },
+]
+
+const GROUP_LINKS: FooterLink[] = [
+  { label: "看板通販サインシティ", href: "https://www.trade-sign.com/", external: true },
+  { label: "看板施工 CUVIC CITY", href: "https://cuvic.com/", external: true },
+  { label: "キュービック東京", href: "https://cuvic-sign.com/", external: true },
+  { label: "キュービック大阪", href: "https://cuvic-osaka.com/", external: true },
+]
+
+function FooterList({ title, links }: { title: string; links: FooterLink[] }) {
+  return (
+    <div>
+      <h3 className="text-sm font-bold text-primary">{title}</h3>
+      <ul className="mt-4 space-y-2.5">
+        {links.map((l) => (
+          <li key={l.label}>
+            {l.ready === false ? (
+              <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground/50" aria-disabled="true">
+                {l.label}
+                <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-bold text-muted-foreground/70">準備中</span>
+              </span>
+            ) : l.external ? (
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-sm text-foreground/70 transition-colors hover:text-primary"
+              >
+                {l.label}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ) : (
+              <Link href={l.href} className="text-sm text-foreground/70 transition-colors hover:text-primary">
+                {l.label}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 export function SiteFooter() {
-  const cols = [
-    {
-      title: "看板の種類",
-      links: [
-        { label: "プレート看板", href: "/sign-types/plate-sign", ready: true },
-        { label: "アクリル看板", href: "/sign-types/acrylic-sign", ready: true },
-        { label: "カルプ文字", href: "/sign-types/karup-letter", ready: true },
-        { label: "ステンレス切文字", href: "#", ready: false },
-        { label: "チャンネル文字", href: "#", ready: false },
-        { label: "すべて見る", href: "/sign-types", ready: true },
-      ],
-    },
-    {
-      title: "業種別",
-      links: [
-        { label: "飲食店", href: "#", ready: false },
-        { label: "美容室・サロン", href: "#", ready: false },
-        { label: "整体院・整骨院", href: "#", ready: false },
-        { label: "クリニック", href: "#", ready: false },
-        { label: "会社・オフィス", href: "#", ready: false },
-      ],
-    },
-    {
-      title: "サービス",
-      links: [
-        { label: "看板診断", href: "#", ready: false },
-        { label: "価格シミュレーター", href: "/sign-types/plate-sign", ready: true },
-        { label: "写真相談", href: "#", ready: false },
-        { label: "全国施工", href: "#", ready: false },
-        { label: "製作のみ依頼", href: "#", ready: false },
-      ],
-    },
-    {
-      title: "会社情報",
-      links: [
-        { label: "運営会社", href: "/company", ready: true },
-        { label: "お問い合わせ", href: "/contact", ready: true },
-        { label: "プライバシーポリシー", href: "#", ready: false },
-        { label: "利用規約", href: "#", ready: false },
-        { label: "特定商取引法", href: "#", ready: false },
-      ],
-    },
+  const signLinks: FooterLink[] = [
+    ...signTypes.map((s) => ({ label: s.name, href: s.href, ready: s.ready })),
+    { label: "すべての看板を見る", href: ROUTES.signTypes },
+  ]
+  const industryLinks: FooterLink[] = [
+    ...industries.map((i) => ({ label: i.name, href: industryPath(i.slug) })),
+    { label: "業種一覧", href: ROUTES.industries },
   ]
 
   return (
     <footer className="border-t border-border bg-card">
       <div className="mx-auto max-w-content px-4 py-12 md:px-6 md:py-16">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
             <Link href="/" className="flex items-center gap-2" aria-label="店舗看板ナビ トップへ">
               <span
                 aria-hidden="true"
@@ -64,7 +91,7 @@ export function SiteFooter() {
             <p className="mt-4 text-sm leading-relaxed text-foreground/70">
               店舗看板の種類・価格・設置方法が、はじめてでもわかる看板選びナビ。
               <br />
-              tenpo-kanban-nav.com
+              看板製作のみも大歓迎、施工は全国47都道府県に対応します。
             </p>
             <div className="mt-5 space-y-2.5">
               <a
@@ -92,38 +119,23 @@ export function SiteFooter() {
               </Link>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">電話受付：{SITE_CONTACT.hours.tel}</p>
+            <p className="text-xs text-muted-foreground">LINE・フォーム：{SITE_CONTACT.hours.lineForm}</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 md:col-span-8 md:grid-cols-4">
-            {cols.map((col) => (
-              <div key={col.title}>
-                <h3 className="text-sm font-bold text-primary">{col.title}</h3>
-                <ul className="mt-4 space-y-2.5">
-                  {col.links.map((l) => (
-                    <li key={l.label}>
-                      {l.ready ? (
-                        <Link href={l.href} className="text-sm text-foreground/70 transition-colors hover:text-primary">
-                          {l.label}
-                        </Link>
-                      ) : (
-                        <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground/50" aria-disabled="true">
-                          {l.label}
-                          <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-bold text-muted-foreground/70">
-                            準備中
-                          </span>
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="grid grid-cols-2 gap-8 lg:col-span-8 lg:grid-cols-4">
+            <FooterList title="看板の種類" links={signLinks} />
+            <FooterList title="業種から選ぶ" links={industryLinks} />
+            <FooterList title="サービス" links={SERVICE_LINKS} />
+            <div className="space-y-8">
+              <FooterList title="会社情報" links={COMPANY_LINKS} />
+              <FooterList title="運営サイト" links={GROUP_LINKS} />
+            </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 md:flex-row md:items-center">
-          <p className="text-xs text-muted-foreground">© 2026 店舗看板ナビ. All rights reserved.</p>
-          <p className="text-xs text-muted-foreground">tenpo-kanban-nav.com</p>
+        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} 株式会社トレード（看板通販サインシティ運営）</p>
+          <p>東証上場グリーンクロスグループ ／ 名古屋・東京・千葉・大阪・福岡・札幌</p>
         </div>
       </div>
     </footer>

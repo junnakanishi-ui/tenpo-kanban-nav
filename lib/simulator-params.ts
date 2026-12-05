@@ -204,3 +204,51 @@ export function decodeStainlessParams(
     estimatedPrice: toNum(get('price')),
   }
 }
+
+// ===== 汎用シミュレーター（新LP用） =====
+export type GenericSimulatorInput = {
+  signType: string
+  options?: string
+  qty?: number
+  estimatedPrice?: number
+  choice?: string
+}
+
+/** 汎用シミュレーターの選択内容を URLSearchParams 文字列に変換 */
+export function encodeGenericParams(data: GenericSimulatorInput): string {
+  const params = new URLSearchParams()
+  params.set('st', data.signType)
+  if (data.options) params.set('opts', data.options)
+  if (typeof data.qty === 'number') params.set('qty', String(data.qty))
+  if (typeof data.estimatedPrice === 'number') params.set('price', String(data.estimatedPrice))
+  if (data.choice) params.set('choice', data.choice)
+  return params.toString()
+}
+
+/**
+ * searchParams から汎用シミュレーターの内容を復元。
+ * `st`（看板種類）さえあれば復元する（LPの各CTAから種類だけ渡すケースにも対応）
+ */
+export function decodeGenericParams(
+  searchParams: Record<string, string | string[] | undefined>
+): SimulatorData | undefined {
+  const get = (key: string): string | undefined => {
+    const v = searchParams[key]
+    return Array.isArray(v) ? v[0] : v
+  }
+  const st = get('st')
+  if (!st) return undefined
+  const toNum = (v: string | undefined): number | undefined => {
+    if (v === undefined) return undefined
+    const n = Number(v)
+    return Number.isFinite(n) ? n : undefined
+  }
+  const opts = get('opts')
+  return {
+    signType: st,
+    options: opts ? opts.slice(0, 500) : undefined,
+    qty: toNum(get('qty')),
+    estimatedPrice: toNum(get('price')),
+    choice: get('choice'),
+  }
+}

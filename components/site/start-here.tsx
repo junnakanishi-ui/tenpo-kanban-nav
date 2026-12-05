@@ -7,7 +7,7 @@ const items = [
     title: "30秒で看板診断",
     desc: "業種・設置場所・予算を選ぶだけ。あなたのお店に合う看板の種類を提案します。",
     cta: "診断をはじめる",
-    href: "#",
+    href: "/diagnosis",
     tone: "primary" as const,
   },
   {
@@ -16,7 +16,7 @@ const items = [
     title: "概算価格シミュレーター",
     desc: "サイズ・素材・施工有無から、見積もり前に相場感をチェックできます。",
     cta: "価格をシミュレートする",
-    href: "#price-ranges",
+    href: "/price",
     tone: "accent" as const,
   },
   {
@@ -25,7 +25,7 @@ const items = [
     title: "写真を送って相談",
     desc: "店舗外観の写真を1枚送るだけで、最適な看板の種類とサイズをご提案します。",
     cta: "写真で相談する",
-    href: "#photo-guide",
+    href: "/service/photo-consult",
     tone: "outline" as const,
   },
 ]

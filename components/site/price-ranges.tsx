@@ -17,7 +17,7 @@ export function PriceRanges() {
             </p>
           </div>
           <a
-            href="#"
+            href="/price"
             className="inline-flex items-center gap-1 self-start rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-transform hover:scale-[1.02] md:self-auto"
           >
             概算シミュレーターを使う

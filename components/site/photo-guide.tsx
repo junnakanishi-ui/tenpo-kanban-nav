@@ -32,7 +32,7 @@ export function PhotoGuide() {
             </div>
 
             <a
-              href="#"
+              href="/service/photo-consult"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-accent-foreground shadow-md transition-transform hover:scale-[1.02] md:text-base"
             >
               写真を送って相談する

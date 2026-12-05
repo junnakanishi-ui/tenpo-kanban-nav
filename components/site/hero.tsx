@@ -52,21 +52,21 @@ export function Hero() {
             {/* CTAs */}
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
-                href="#start-here"
+                href="/diagnosis"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:scale-[1.02] hover:bg-primary/95 md:text-base"
               >
                 30秒で看板診断する
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="#price-ranges"
+                href="/price"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-accent-foreground shadow-md transition-all hover:scale-[1.02] hover:brightness-105 md:text-base"
               >
                 <Calculator className="h-4 w-4" aria-hidden="true" />
                 概算価格を確認する
               </a>
               <a
-                href="#photo-guide"
+                href="/service/photo-consult"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/80 px-6 py-3.5 text-sm font-bold text-primary backdrop-blur transition-colors hover:bg-card md:text-base"
               >
                 <Camera className="h-4 w-4" aria-hidden="true" />
@@ -168,7 +168,7 @@ export function Hero() {
                   </p>
                 </div>
                 <a
-                  href="#photo-guide"
+                  href="/service/photo-consult"
                   className="hidden shrink-0 items-center gap-1 rounded-full bg-accent px-3.5 py-2 text-xs font-bold text-accent-foreground md:inline-flex"
                 >
                   詳しく

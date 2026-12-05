@@ -29,21 +29,21 @@ export function FinalCta() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
-                href="#"
+                href="/diagnosis"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-accent-foreground shadow-lg transition-transform hover:scale-[1.02] md:text-base"
               >
                 30秒で看板診断する
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="#price-ranges"
+                href="/price"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-background/10 px-6 py-3.5 text-sm font-bold text-primary-foreground backdrop-blur-sm ring-1 ring-primary-foreground/30 hover:bg-background/20 md:text-base"
               >
                 <Calculator className="h-4 w-4" aria-hidden="true" />
                 概算価格を確認する
               </a>
               <a
-                href="#photo-guide"
+                href="/service/photo-consult"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-background px-6 py-3.5 text-sm font-bold text-primary hover:scale-[1.02] md:text-base"
               >
                 <Camera className="h-4 w-4" aria-hidden="true" />
