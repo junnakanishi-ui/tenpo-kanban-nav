@@ -1,15 +1,25 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { Camera, Clock3 } from 'lucide-react'
 import { TextField } from './form-fields/text-field'
 import { TextareaField } from './form-fields/textarea-field'
 import { RadioGroupField } from './form-fields/radio-group-field'
+import { SelectField } from './form-fields/select-field'
 import { AddressFields } from './form-fields/address-fields'
+import { LineButton } from '@/components/site/line-button'
 import { contactFormSchema } from '@/lib/contact/schema'
-import { INQUIRY_TYPE_LABELS } from '@/types/contact'
+import {
+  INQUIRY_TYPE_LABELS,
+  PREFERRED_CONTACT_LABELS,
+  TIMELINE_LABELS,
+} from '@/types/contact'
 import type { ContactFormValues, ContactApiResponse } from '@/types/contact'
+import { signTypes } from '@/data/signTypes'
+import { trackEvent } from '@/lib/analytics'
 
 type SubmitState =
   | { status: 'idle' }
@@ -21,27 +31,71 @@ type Props = {
   defaultValues?: Partial<ContactFormValues>
 }
 
-const INQUIRY_OPTIONS = (Object.keys(INQUIRY_TYPE_LABELS) as Array<keyof typeof INQUIRY_TYPE_LABELS>).map(
-  (key) => ({
-    value: key,
-    label: INQUIRY_TYPE_LABELS[key],
-  })
-)
+const INQUIRY_OPTIONS: { value: ContactFormValues['inquiryType']; label: string; description: string }[] = [
+  {
+    value: 'production_only',
+    label: '製作のみ',
+    description: '取付は自分で／別業者で。取付金具・説明書付きでお届け',
+  },
+  {
+    value: 'production_with_installation',
+    label: '製作＋施工',
+    description: '全国の協力職人が取付まで対応',
+  },
+  {
+    value: 'other',
+    label: 'まだ決めていない',
+    description: 'どちらが良いかも含めて相談したい',
+  },
+]
+
+const TIMELINE_OPTIONS = (Object.keys(TIMELINE_LABELS) as Array<keyof typeof TIMELINE_LABELS>).map((key) => ({
+  value: key,
+  label: TIMELINE_LABELS[key],
+}))
+
+const PREFERRED_OPTIONS = (
+  Object.keys(PREFERRED_CONTACT_LABELS) as Array<keyof typeof PREFERRED_CONTACT_LABELS>
+).map((key) => ({
+  value: key,
+  label: PREFERRED_CONTACT_LABELS[key],
+  description: key === 'email' ? 'メールで見積書・ご提案をお送りします' : '平日 9:00〜18:00 にお電話します',
+}))
+
+const SIGN_TYPE_BASE_OPTIONS = [
+  ...signTypes.map((s) => s.name),
+  '複数の看板をまとめて相談',
+  'わからない・相談して決めたい',
+]
+
+/** 内容欄にワンタップで追記できるテンプレート */
+const MESSAGE_CHIPS: { label: string; text: string }[] = [
+  { label: '＋ サイズ', text: '希望サイズ：横　　cm × 縦　　cm くらい（おおよそでOK）' },
+  { label: '＋ 設置場所', text: '設置場所：壁面／ガラス面／店頭／駐車場（当てはまるものを残してください）' },
+  { label: '＋ 新規開業', text: '新規開業です。オープン予定：　月　日ごろ' },
+  { label: '＋ 看板の交換', text: '今ある看板の交換・リニューアルを希望しています。' },
+  { label: '＋ デザインも依頼', text: 'デザインもお願いしたい（ロゴデータ：あり／なし）' },
+  { label: '＋ 予算', text: 'ご予算の目安：　　万円くらい' },
+]
 
 export function ContactForm({ defaultValues }: Props) {
+  const router = useRouter()
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
+      signType: '',
+      inquiryType: 'production_only',
+      timeline: '',
+      message: '',
       name: '',
       email: '',
       phone: '',
       companyName: '',
-      inquiryType: 'production_only',
+      preferredContact: 'email',
       postalCode: '',
       prefecture: '',
       city: '',
       addressLine: '',
-      message: '',
       gigafileUrl: '',
       ...defaultValues,
     },
@@ -52,10 +106,27 @@ export function ContactForm({ defaultValues }: Props) {
     handleSubmit,
     watch,
     setValue,
+    getValues,
     formState: { errors },
   } = form
 
   const [submitState, setSubmitState] = useState<SubmitState>({ status: 'idle' })
+
+  // シミュレーターや業種ページから渡された看板名が選択肢に無ければ先頭に追加する
+  const signTypeOptions = useMemo(() => {
+    const preset = defaultValues?.signType
+    const list = preset && !SIGN_TYPE_BASE_OPTIONS.includes(preset) ? [preset, ...SIGN_TYPE_BASE_OPTIONS] : SIGN_TYPE_BASE_OPTIONS
+    return list.map((v) => ({ value: v, label: v }))
+  }, [defaultValues?.signType])
+
+  const appendToMessage = (text: string) => {
+    const current = getValues('message') ?? ''
+    if (current.includes(text)) return
+    setValue('message', current.trim() ? `${current.replace(/\s+$/, '')}\n${text}` : text, {
+      shouldDirty: true,
+      shouldValidate: false,
+    })
+  }
 
   const onSubmit = async (values: ContactFormValues) => {
     setSubmitState({ status: 'submitting' })
@@ -70,12 +141,14 @@ export function ContactForm({ defaultValues }: Props) {
       const data = (await res.json()) as ContactApiResponse
 
       if (data.ok) {
+        trackEvent('contact_submit', {
+          inquiryType: values.inquiryType,
+          signType: values.signType ?? '',
+          hasSimulator: Boolean(values.simulatorData),
+        })
         setSubmitState({ status: 'success' })
         form.reset()
-        // 完了表示までスクロール
-        if (typeof window !== 'undefined') {
-          window.scrollTo({ top: 0, behavior: 'smooth' })
-        }
+        router.push('/contact/thanks')
       } else {
         setSubmitState({ status: 'error', message: data.error })
       }
@@ -105,9 +178,9 @@ export function ContactForm({ defaultValues }: Props) {
         <p className="mt-4 leading-relaxed text-muted-foreground">
           お問い合わせありがとうございます。
           <br />
-          内容を確認の上、担当者より2営業日以内にご連絡いたします。
+          内容を確認の上、担当者より翌営業日までにご連絡いたします。
           <br />
-          自動返信メールは送信されませんので、ご了承ください。
+          ご入力のメールアドレス宛に自動返信メールをお送りしています。
         </p>
         <button
           type="button"
@@ -120,104 +193,152 @@ export function ContactForm({ defaultValues }: Props) {
     )
   }
 
+  const sim = defaultValues?.simulatorData
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
+      {/* LINEショートカット */}
+      <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 ring-1 ring-border sm:flex-row sm:items-center sm:justify-between md:px-7">
+        <div className="flex items-start gap-3">
+          <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#06C755]/15 text-[#06C755]">
+            <Camera className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-sm font-black text-primary">写真を送るだけならLINEが早いです</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+              設置したい場所の写真と「こんな看板にしたい」の一言でOK。営業時間内なら当日中に概算をお返しします。
+              もちろん下のフォームからでも同じ内容を承ります。
+            </p>
+          </div>
+        </div>
+        <LineButton label="LINEで写真を送る" location="contact-form-top" className="shrink-0 px-5 py-3 text-xs" />
+      </div>
+
       {/* シミュレーター結果カード */}
-      {defaultValues?.simulatorData && (
+      {sim && (
         <div className="rounded-2xl bg-secondary p-5 ring-1 ring-primary/15 md:p-7">
-          <p className="text-sm font-bold tracking-widest text-accent">
-            SIMULATOR RESULT
-          </p>
-          <h3 className="mt-2 text-lg font-black text-primary">
-            シミュレーターでお選びいただいた内容
-          </h3>
+          <p className="text-sm font-bold tracking-widest text-accent">SIMULATOR RESULT</p>
+          <h3 className="mt-2 text-lg font-black text-primary">シミュレーターでお選びいただいた内容</h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            この内容でお見積もりのご依頼を承ります。修正がある場合は下記フォームの内容欄にご記入ください。
+            この内容でお見積もりのご依頼を承ります。修正がある場合は下記の内容欄にご記入ください。
           </p>
           <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
-            {defaultValues.simulatorData.signType && (
-              <SimRow label="看板タイプ" value={defaultValues.simulatorData.signType} />
-            )}
-            {defaultValues.simulatorData.width &&
-              defaultValues.simulatorData.height && (
-                <SimRow
-                  label="サイズ"
-                  value={`${defaultValues.simulatorData.width}×${defaultValues.simulatorData.height}mm`}
-                />
-              )}
-            {defaultValues.simulatorData.qty && (
-              <SimRow label="枚数" value={`${defaultValues.simulatorData.qty}枚`} />
-            )}
-            {defaultValues.simulatorData.design && (
-              <SimRow label="データ" value={defaultValues.simulatorData.design} />
-            )}
-            {defaultValues.simulatorData.material && (
-              <SimRow
-                label={defaultValues.simulatorData.charHeight ? "色" : "タイプ"}
-                value={defaultValues.simulatorData.material}
-              />
-            )}
-            {defaultValues.simulatorData.charHeight && (
-              <SimRow
-                label="文字高"
-                value={`${defaultValues.simulatorData.charHeight}mm`}
-              />
-            )}
-            {defaultValues.simulatorData.charCount && (
-              <SimRow
-                label="文字数"
-                value={`${defaultValues.simulatorData.charCount}文字`}
-              />
-            )}
-            {defaultValues.simulatorData.thickness && (
-              <SimRow label="厚み" value={defaultValues.simulatorData.thickness} />
-            )}
-            {defaultValues.simulatorData.mounting && (
-              <SimRow label="加工" value={defaultValues.simulatorData.mounting} />
-            )}
-            {defaultValues.simulatorData.size && (
-              <SimRow label="文字サイズ" value={defaultValues.simulatorData.size} />
-            )}
-            {defaultValues.simulatorData.spacer && (
-              <SimRow label="スペーサー" value={defaultValues.simulatorData.spacer} />
-            )}
-            {defaultValues.simulatorData.bevel && (
-              <SimRow label="面取り" value={defaultValues.simulatorData.bevel} />
-            )}
-            {defaultValues.simulatorData.mount && (
-              <SimRow label="取付金具" value={defaultValues.simulatorData.mount} />
-            )}
-            {defaultValues.simulatorData.finish && (
-              <SimRow label="仕上げ" value={defaultValues.simulatorData.finish} />
-            )}
-            {defaultValues.simulatorData.light && (
-              <SimRow label="照明" value={defaultValues.simulatorData.light} />
-            )}
-            {defaultValues.simulatorData.choice && (
-              <SimRow label="ご希望" value={defaultValues.simulatorData.choice} />
-            )}
-            {defaultValues.simulatorData.estimatedPrice && (
-              <SimRow
-                label="概算金額"
-                value={`¥${defaultValues.simulatorData.estimatedPrice.toLocaleString()}（税込）`}
-              />
+            {sim.signType && <SimRow label="看板タイプ" value={sim.signType} />}
+            {sim.width && sim.height && <SimRow label="サイズ" value={`${sim.width}×${sim.height}mm`} />}
+            {sim.qty && <SimRow label="枚数" value={`${sim.qty}枚`} />}
+            {sim.design && <SimRow label="データ" value={sim.design} />}
+            {sim.material && <SimRow label={sim.charHeight ? '色' : 'タイプ'} value={sim.material} />}
+            {sim.charHeight && <SimRow label="文字高" value={`${sim.charHeight}mm`} />}
+            {sim.charCount && <SimRow label="文字数" value={`${sim.charCount}文字`} />}
+            {sim.thickness && <SimRow label="厚み" value={sim.thickness} />}
+            {sim.mounting && <SimRow label="加工" value={sim.mounting} />}
+            {sim.size && <SimRow label="文字サイズ" value={sim.size} />}
+            {sim.spacer && <SimRow label="スペーサー" value={sim.spacer} />}
+            {sim.bevel && <SimRow label="面取り" value={sim.bevel} />}
+            {sim.mount && <SimRow label="取付金具" value={sim.mount} />}
+            {sim.finish && <SimRow label="仕上げ" value={sim.finish} />}
+            {sim.light && <SimRow label="照明" value={sim.light} />}
+            {sim.options && <SimRow label="選択内容" value={sim.options} />}
+            {sim.choice && <SimRow label="ご希望" value={sim.choice} />}
+            {sim.estimatedPrice && (
+              <SimRow label="概算金額" value={`¥${sim.estimatedPrice.toLocaleString()}（税込）`} />
             )}
           </dl>
         </div>
       )}
 
-      {/* 基本情報 */}
+      {/* STEP1 ご相談内容 */}
       <div className="rounded-2xl bg-card p-5 ring-1 ring-border md:p-7">
-        <h3 className="mb-5 text-lg font-black text-primary">お客様情報</h3>
-        <div className="space-y-4">
-          <TextField
-            label="お名前"
-            required
-            placeholder="山田 太郎"
-            autoComplete="name"
-            error={errors.name?.message}
-            {...register('name')}
+        <StepHeading step={1} title="ご相談内容" note="わかる範囲でOK。空欄があっても送信できます" />
+        <div className="space-y-5">
+          <SelectField
+            label="看板の種類"
+            placeholder="選択してください（未定でもOK）"
+            options={signTypeOptions}
+            error={errors.signType?.message}
+            {...register('signType')}
           />
+          <RadioGroupField
+            label="ご希望"
+            name="inquiryType"
+            options={INQUIRY_OPTIONS}
+            value={watch('inquiryType')}
+            onChange={(v) =>
+              setValue('inquiryType', v as ContactFormValues['inquiryType'], {
+                shouldValidate: true,
+              })
+            }
+            required
+            error={errors.inquiryType?.message}
+          />
+          <RadioGroupField
+            label="希望時期"
+            name="timeline"
+            options={TIMELINE_OPTIONS}
+            columns={4}
+            value={watch('timeline') ?? ''}
+            onChange={(v) =>
+              setValue('timeline', v as ContactFormValues['timeline'], {
+                shouldValidate: true,
+              })
+            }
+            error={errors.timeline?.message}
+          />
+          <div className="space-y-2">
+            <TextareaField
+              label="ご相談内容"
+              rows={6}
+              placeholder={
+                '例）美容室の正面に横2mくらいの看板をつけたい。来月オープン予定。写真は後でLINEで送ります。\n一言でも大丈夫です。足りない点はこちらからお聞きします。'
+              }
+              error={errors.message?.message}
+              {...register('message')}
+            />
+            <div className="flex flex-wrap gap-2" aria-label="内容のテンプレート">
+              {MESSAGE_CHIPS.map((chip) => (
+                <button
+                  key={chip.label}
+                  type="button"
+                  onClick={() => appendToMessage(chip.text)}
+                  className="rounded-full bg-muted px-3 py-1.5 text-xs font-bold text-primary ring-1 ring-border transition hover:bg-secondary hover:ring-primary/30"
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <TextField
+            label="ギガファイル便URL（写真・ロゴデータ）"
+            type="url"
+            placeholder="https://xx.gigafile.nu/xxxxx-xxxxxxxx"
+            error={errors.gigafileUrl?.message}
+            hint="設置場所の写真や入稿データは、ギガファイル便（gigafile.nu）にアップロードしてURLを貼り付けてください。LINEで送っていただいても構いません。"
+            {...register('gigafileUrl')}
+          />
+        </div>
+      </div>
+
+      {/* STEP2 お客様情報 */}
+      <div className="rounded-2xl bg-card p-5 ring-1 ring-border md:p-7">
+        <StepHeading step={2} title="お客様情報" note="ご連絡に必要な最小限だけお聞きします" />
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <TextField
+              label="お名前"
+              required
+              placeholder="山田 太郎"
+              autoComplete="name"
+              error={errors.name?.message}
+              {...register('name')}
+            />
+            <TextField
+              label="法人名 / 店舗名"
+              placeholder="株式会社○○ / ○○店（開業予定でもOK）"
+              autoComplete="organization"
+              error={errors.companyName?.message}
+              {...register('companyName')}
+            />
+          </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <TextField
               label="メールアドレス"
@@ -230,66 +351,34 @@ export function ContactForm({ defaultValues }: Props) {
             />
             <TextField
               label="電話番号"
-              required
               type="tel"
-              placeholder="052-265-7603"
+              placeholder="090-0000-0000"
               autoComplete="tel"
               error={errors.phone?.message}
+              hint="お電話でのご連絡をご希望の場合のみ"
               {...register('phone')}
             />
           </div>
-          <TextField
-            label="法人名 / 店舗名"
-            placeholder="株式会社○○ / ○○店"
-            autoComplete="organization"
-            error={errors.companyName?.message}
-            {...register('companyName')}
-          />
-        </div>
-      </div>
-
-      {/* 住所 */}
-      <div className="rounded-2xl bg-card p-5 ring-1 ring-border md:p-7">
-        <h3 className="mb-5 text-lg font-black text-primary">ご住所</h3>
-        <AddressFields form={form} />
-      </div>
-
-      {/* 問い合わせ内容 */}
-      <div className="rounded-2xl bg-card p-5 ring-1 ring-border md:p-7">
-        <h3 className="mb-5 text-lg font-black text-primary">お問い合わせ内容</h3>
-        <div className="space-y-5">
           <RadioGroupField
-            label="お問い合わせの種別"
-            name="inquiryType"
-            options={INQUIRY_OPTIONS}
-            value={watch('inquiryType')}
+            label="ご希望の連絡方法"
+            name="preferredContact"
+            options={PREFERRED_OPTIONS}
+            columns={2}
+            value={watch('preferredContact') ?? 'email'}
             onChange={(v) =>
-              setValue('inquiryType', v as ContactFormValues['inquiryType'], {
+              setValue('preferredContact', v as ContactFormValues['preferredContact'], {
                 shouldValidate: true,
               })
             }
-            required
-            error={errors.inquiryType?.message}
-          />
-          <TextareaField
-            label="お問い合わせ内容"
-            required
-            rows={8}
-            placeholder="看板のサイズ、ご希望の納期、設置場所などをお書きください。"
-            error={errors.message?.message}
-            {...register('message')}
-          />
-          <TextField
-            label="ギガファイル便URL"
-            type="url"
-            placeholder="https://xx.gigafile.nu/xxxxx-xxxxxxxx"
-            error={errors.gigafileUrl?.message}
-            hint={
-              '入稿データや参考画像がある場合は、ギガファイル便(https://gigafile.nu/)にアップロードしてURLを貼り付けてください。'
-            }
-            {...register('gigafileUrl')}
+            error={errors.preferredContact?.message}
           />
         </div>
+      </div>
+
+      {/* STEP3 設置場所 */}
+      <div className="rounded-2xl bg-card p-5 ring-1 ring-border md:p-7">
+        <StepHeading step={3} title="設置場所" note="都道府県だけで送信できます。施工・送料の確認に使います" />
+        <AddressFields form={form} />
       </div>
 
       {/* 送信エラー */}
@@ -306,13 +395,35 @@ export function ContactForm({ defaultValues }: Props) {
           disabled={submitState.status === 'submitting'}
           className="w-full max-w-md rounded-full bg-accent px-7 py-4 text-base font-black text-accent-foreground shadow-md shadow-accent/30 transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 md:text-lg"
         >
-          {submitState.status === 'submitting' ? '送信中...' : 'この内容で送信する'}
+          {submitState.status === 'submitting' ? '送信中...' : '無料で見積もり・相談を送る'}
         </button>
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
+          送信後、翌営業日までに担当者よりご連絡します。しつこい営業電話はしません。
+        </p>
         <p className="text-xs text-muted-foreground">
-          ※ 送信後、2営業日以内に担当者よりご連絡いたします
+          ご入力いただいた情報は
+          <a href="/privacy" className="underline hover:text-primary">
+            プライバシーポリシー
+          </a>
+          に基づき、お見積もり・ご連絡の目的のみに利用します。
         </p>
       </div>
     </form>
+  )
+}
+
+function StepHeading({ step, title, note }: { step: number; title: string; note?: string }) {
+  return (
+    <div className="mb-5 flex items-start gap-3">
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-black text-primary-foreground">
+        {step}
+      </span>
+      <div>
+        <h3 className="text-lg font-black text-primary">{title}</h3>
+        {note && <p className="mt-0.5 text-xs text-muted-foreground">{note}</p>}
+      </div>
+    </div>
   )
 }
 

@@ -1,6 +1,21 @@
 import { z } from 'zod'
 
+const optionalText = (max: number, msg?: string) =>
+  z.string().max(max, msg ?? `${max}文字以内で入力してください`).optional().or(z.literal(''))
+
 export const contactFormSchema = z.object({
+  // ご相談内容
+  signType: optionalText(100),
+
+  inquiryType: z.enum(['production_only', 'production_with_installation', 'other'], {
+    message: 'ご希望を選択してください',
+  }),
+
+  timeline: z.enum(['asap', 'within_1m', 'within_3m', 'undecided']).optional().or(z.literal('')),
+
+  message: optionalText(3000, 'ご相談内容は3000文字以内で入力してください'),
+
+  // 基本情報
   name: z
     .string()
     .min(1, 'お名前を入力してください')
@@ -13,33 +28,27 @@ export const contactFormSchema = z.object({
 
   phone: z
     .string()
-    .min(1, '電話番号を入力してください')
-    .regex(/^[\d\-+()\s]+$/, '電話番号の形式が正しくありません'),
+    .regex(/^[\d\-+()\s]*$/, '電話番号の形式が正しくありません')
+    .max(20)
+    .optional()
+    .or(z.literal('')),
 
-  companyName: z.string().max(100).optional().or(z.literal('')),
+  companyName: optionalText(100),
 
-  inquiryType: z.enum(['production_only', 'production_with_installation', 'other'], {
-    message: '問い合わせ種別を選択してください',
-  }),
+  preferredContact: z.enum(['email', 'phone']).optional(),
 
+  // 設置場所
   postalCode: z
     .string()
-    .min(1, '郵便番号を入力してください')
-    .regex(/^\d{3}-?\d{4}$/, '郵便番号は7桁の数字で入力してください(例: 460-0008)'),
+    .regex(/^(\d{3}-?\d{4})?$/, '郵便番号は7桁の数字で入力してください(例: 460-0008)')
+    .optional()
+    .or(z.literal('')),
 
-  prefecture: z.string().min(1, '都道府県を入力してください'),
+  prefecture: z.string().min(1, '都道府県を選択してください'),
 
-  city: z.string().min(1, '市区町村を入力してください'),
+  city: optionalText(100),
 
-  addressLine: z
-    .string()
-    .min(1, '番地・建物名を入力してください')
-    .max(200, '住所は200文字以内で入力してください'),
-
-  message: z
-    .string()
-    .min(10, 'お問い合わせ内容は10文字以上で入力してください')
-    .max(3000, 'お問い合わせ内容は3000文字以内で入力してください'),
+  addressLine: optionalText(200, '住所は200文字以内で入力してください'),
 
   gigafileUrl: z
     .string()
@@ -69,6 +78,7 @@ export const contactFormSchema = z.object({
       mounting: z.string().optional(),
       size: z.string().optional(),
       spacer: z.string().optional(),
+      options: z.string().max(500).optional(),
     })
     .optional(),
 })
