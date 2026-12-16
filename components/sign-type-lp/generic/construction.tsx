@@ -50,7 +50,7 @@ export function LpConstruction({ lp }: { lp: SignTypeLP }) {
 
         <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
           <ChecklistCard data={diyOk} badge="DIY OK" badgeClassName="bg-accent text-accent-foreground" />
-          <ChecklistCard data={proRecommend} badge="プロ施工" badgeClassName="bg-primary/90 text-primary-foreground backdrop-blur" />
+          <ChecklistCard data={proRecommend} badge="プロに相談" badgeClassName="bg-primary/90 text-primary-foreground backdrop-blur" />
         </div>
 
         <div className="mt-8 rounded-2xl bg-muted/60 p-5 ring-1 ring-border md:p-6">

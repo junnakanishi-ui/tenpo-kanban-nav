@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
 import { signTypes, type SignType } from "@/data/signTypes"
+import { visualOr } from "@/lib/visual"
 
 export function SignTypes() {
   const [featured, ...rest] = signTypes
@@ -45,6 +46,7 @@ export function SignTypes() {
 }
 
 function SignCard({ sign, large = false }: { sign: SignType; large?: boolean }) {
+  const img = visualOr(`hero-${sign.slug}`, { src: sign.img, alt: sign.alt })
   return (
     <a
       href={sign.href}
@@ -53,8 +55,8 @@ function SignCard({ sign, large = false }: { sign: SignType; large?: boolean }) 
       <div className="relative w-full overflow-hidden bg-gradient-to-br from-secondary to-muted">
         <div className={`relative w-full ${large ? "aspect-[16/9]" : "aspect-[16/10]"}`}>
           <Image
-            src={sign.img || "/placeholder.svg"}
-            alt={sign.alt}
+            src={img.src || "/placeholder.svg"}
+            alt={img.alt}
             fill
             sizes={
               large

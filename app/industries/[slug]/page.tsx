@@ -15,6 +15,13 @@ import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { INDUSTRY_LP_SLUGS, INDUSTRY_LPS, getIndustryLp } from "@/data/industries-lp"
 import { signTypes } from "@/data/signTypes"
 import { pageMetadata } from "@/lib/seo"
+import { visualOr } from "@/lib/visual"
+import type { IndustryLP } from "@/data/industries-lp"
+
+/** 生成画像（public/images/visual/industry-<slug>.jpg）があればヒーロー画像を差し替える */
+function withVisualHero(lp: IndustryLP): IndustryLP {
+  return { ...lp, hero: { ...lp.hero, image: visualOr(`industry-${lp.slug}`, lp.hero.image) } }
+}
 import { ROUTES, industryPath, signTypePath } from "@/lib/routes"
 
 export const dynamicParams = false
@@ -25,8 +32,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const lp = getIndustryLp(slug)
-  if (!lp) return {}
+  const found = getIndustryLp(slug)
+  if (!found) return {}
+  const lp = withVisualHero(found)
   return pageMetadata({
     title: lp.meta.title,
     description: lp.meta.description,
@@ -38,10 +46,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const lp = getIndustryLp(slug)
-  if (!lp) notFound()
+  const found = getIndustryLp(slug)
+  if (!found) notFound()
+  const lp = withVisualHero(found)
   const typeBySlug = Object.fromEntries(signTypes.map((s) => [s.slug, s]))
-  const related = lp.related.map((r) => INDUSTRY_LPS.find((i) => i.slug === r)).filter(Boolean)
+  const related = lp.related
+    .map((r) => INDUSTRY_LPS.find((i) => i.slug === r))
+    .filter((r): r is IndustryLP => Boolean(r))
+    .map(withVisualHero)
 
   return (
     <div className="min-h-screen bg-background">
@@ -214,14 +226,14 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               <SectionHeading id="related-heading" eyebrow="OTHER INDUSTRIES" title="ほかの業種も見る" />
               <ul className="mt-8 grid gap-4 sm:grid-cols-3">
                 {related.map((r) => (
-                  <li key={r!.slug}>
-                    <Link href={industryPath(r!.slug)} className="group flex items-center gap-4 rounded-2xl bg-card p-3 ring-1 ring-border transition-shadow hover:shadow-lg">
+                  <li key={r.slug}>
+                    <Link href={industryPath(r.slug)} className="group flex items-center gap-4 rounded-2xl bg-card p-3 ring-1 ring-border transition-shadow hover:shadow-lg">
                       <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-muted">
-                        <Image src={r!.hero.image.src} alt={r!.hero.image.alt} fill sizes="112px" className="object-cover" />
+                        <Image src={r.hero.image.src} alt={r.hero.image.alt} fill sizes="112px" className="object-cover" />
                       </div>
                       <div>
-                        <p className="font-black text-primary">{r!.name}</p>
-                        <p className="mt-1 text-xs text-muted-foreground">{r!.hero.title.split("\n")[0]}</p>
+                        <p className="font-black text-primary">{r.name}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">{r.hero.title.split("\n")[0]}</p>
                       </div>
                     </Link>
                   </li>
