@@ -1,8 +1,18 @@
-import { Wrench, HardHat, PackageCheck, Check } from "lucide-react"
+import Image from "next/image"
+import { Check } from "lucide-react"
+import { visual, type VisualSlotId } from "@/lib/visual"
 
-const plans = [
+const plans: {
+  img: VisualSlotId
+  title: string
+  subtitle: string
+  desc: string
+  points: string[]
+  tone: "card" | "primary"
+  recommended?: boolean
+}[] = [
   {
-    icon: PackageCheck,
+    img: "home-service-production",
     title: "製作のみ",
     subtitle: "Manufacturing Only",
     desc: "看板本体のみを製作・配送。取付業者がすでに決まっている方や、自社設備で取り付ける法人向け。",
@@ -10,7 +20,7 @@ const plans = [
     tone: "card",
   },
   {
-    icon: Wrench,
+    img: "home-service-diy",
     title: "自分で取付",
     subtitle: "DIY Install",
     desc: "両面テープやビス止めで取り付けられるサインに対応。取付方法のサポート資料もお渡しします。",
@@ -18,7 +28,7 @@ const plans = [
     tone: "card",
   },
   {
-    icon: HardHat,
+    img: "home-service-full",
     title: "施工込み",
     subtitle: "Full Service",
     desc: "現地調査・製作・取付・既存看板の撤去まで、看板まわりをまるごとお任せできます。",
@@ -44,56 +54,46 @@ export function ServiceTypes() {
 
         <ul className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
           {plans.map((p) => {
-            const Icon = p.icon
+            const img = visual(p.img)
             const isPrimary = p.tone === "primary"
             return (
               <li
                 key={p.title}
-                className={`relative flex flex-col rounded-3xl p-6 md:p-8 ${
+                className={`relative flex flex-col overflow-hidden rounded-3xl ${
                   isPrimary
-                    ? "bg-primary text-primary-foreground shadow-xl shadow-primary/20"
+                    ? "bg-primary text-primary-foreground shadow-xl shadow-primary/20 ring-2 ring-accent"
                     : "bg-card text-foreground ring-1 ring-border"
                 }`}
               >
-                {p.recommended && (
-                  <span className="absolute -top-3 left-6 inline-flex items-center rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground shadow-sm">
-                    おすすめ
-                  </span>
-                )}
-                <div className="flex items-center gap-3">
-                  <span
-                    aria-hidden="true"
-                    className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
-                      isPrimary ? "bg-accent text-accent-foreground" : "bg-secondary text-primary"
-                    }`}
-                  >
-                    <Icon className="h-6 w-6" />
-                  </span>
-                  <div>
-                    <p
-                      className={`text-[11px] font-bold tracking-widest ${
-                        isPrimary ? "text-accent" : "text-accent"
-                      }`}
-                    >
-                      {p.subtitle}
-                    </p>
-                    <h3 className="text-xl font-bold leading-tight md:text-2xl">{p.title}</h3>
-                  </div>
+                <div className="relative aspect-[3/2] overflow-hidden bg-muted">
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-cover"
+                  />
+                  {p.recommended && (
+                    <span className="absolute left-4 top-4 inline-flex items-center rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground shadow-sm">
+                      おすすめ
+                    </span>
+                  )}
                 </div>
-                <p className={`mt-5 text-sm leading-relaxed md:text-base ${isPrimary ? "opacity-90" : "text-foreground/75"}`}>
-                  {p.desc}
-                </p>
-                <ul className="mt-5 space-y-2.5">
-                  {p.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2 text-sm">
-                      <Check
-                        className={`mt-0.5 h-4 w-4 shrink-0 ${isPrimary ? "text-accent" : "text-accent"}`}
-                        aria-hidden="true"
-                      />
-                      <span className={isPrimary ? "opacity-90" : "text-foreground/80"}>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="flex flex-1 flex-col p-6 md:p-8">
+                  <p className="text-[11px] font-bold tracking-widest text-accent">{p.subtitle}</p>
+                  <h3 className="mt-1 text-xl font-bold leading-tight md:text-2xl">{p.title}</h3>
+                  <p className={`mt-4 text-sm leading-relaxed md:text-base ${isPrimary ? "opacity-90" : "text-foreground/75"}`}>
+                    {p.desc}
+                  </p>
+                  <ul className="mt-5 space-y-2.5">
+                    {p.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2 text-sm">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                        <span className={isPrimary ? "opacity-90" : "text-foreground/80"}>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
             )
           })}

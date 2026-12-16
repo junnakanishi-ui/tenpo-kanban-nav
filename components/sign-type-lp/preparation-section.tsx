@@ -1,11 +1,5 @@
 import Image from "next/image";
-import {
-  Camera,
-  MessageCircle,
-  Calculator,
-  Info,
-  Lightbulb,
-} from "lucide-react";
+import { MessageCircle, Calculator } from "lucide-react";
 
 type PreparationItem = {
   number: number;
@@ -91,11 +85,8 @@ export default function PreparationSection() {
           </p>
         </div>
 
-        <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-3 rounded-2xl bg-accent/10 px-5 py-5 md:flex-row md:gap-4 md:px-6">
-          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-card">
-            <Camera className="h-5 w-5 text-accent" strokeWidth={2.2} />
-          </div>
-          <p className="text-center text-sm leading-relaxed text-primary md:text-left">
+        <div className="mx-auto mt-8 max-w-3xl rounded-2xl bg-accent/10 px-5 py-5 md:px-6">
+          <p className="text-center text-sm leading-relaxed text-primary">
             スマホでぱっと撮ったお写真と、おおよそのサイズが分かれば
             <span className="font-bold">すぐに概算をご案内</span>
             できます。「正確じゃないと…」と気にせず、お気軽にどうぞ。
@@ -131,11 +122,7 @@ export default function PreparationSection() {
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
-                <div className="mt-3 flex items-start gap-2 rounded-lg bg-secondary px-3 py-2.5">
-                  <Lightbulb
-                    className="mt-0.5 h-4 w-4 flex-shrink-0 text-accent"
-                    strokeWidth={2.2}
-                  />
+                <div className="mt-3 rounded-lg border-l-[3px] border-accent bg-secondary px-3 py-2.5">
                   <p className="text-xs leading-relaxed text-primary">
                     <span className="font-bold">ポイント:</span> {item.tip}
                   </p>
@@ -146,8 +133,7 @@ export default function PreparationSection() {
         </div>
 
         <div className="mx-auto mt-10 max-w-3xl rounded-2xl bg-secondary px-6 py-6 text-center">
-          <Info className="mx-auto h-6 w-6 text-primary" strokeWidth={2} />
-          <p className="mt-2 text-sm leading-relaxed text-primary md:text-[15px]">
+          <p className="text-sm leading-relaxed text-primary md:text-[15px]">
             <span className="font-bold">もちろん、お写真がなくてもご相談OK!</span>
             <br className="hidden md:block" />
             必要に応じて<span className="font-bold">現地調査(無料)</span>

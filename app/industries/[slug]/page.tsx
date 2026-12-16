@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowRight, CheckCircle2, Lightbulb, AlertCircle } from "lucide-react"
+import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
@@ -15,6 +15,13 @@ import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { INDUSTRY_LP_SLUGS, INDUSTRY_LPS, getIndustryLp } from "@/data/industries-lp"
 import { signTypes } from "@/data/signTypes"
 import { pageMetadata } from "@/lib/seo"
+import { visualOr } from "@/lib/visual"
+import type { IndustryLP } from "@/data/industries-lp"
+
+/** 生成画像（public/images/visual/industry-<slug>.jpg）があればヒーロー画像を差し替える */
+function withVisualHero(lp: IndustryLP): IndustryLP {
+  return { ...lp, hero: { ...lp.hero, image: visualOr(`industry-${lp.slug}`, lp.hero.image) } }
+}
 import { ROUTES, industryPath, signTypePath } from "@/lib/routes"
 
 export const dynamicParams = false
@@ -25,8 +32,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const lp = getIndustryLp(slug)
-  if (!lp) return {}
+  const found = getIndustryLp(slug)
+  if (!found) return {}
+  const lp = withVisualHero(found)
   return pageMetadata({
     title: lp.meta.title,
     description: lp.meta.description,
@@ -38,10 +46,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const lp = getIndustryLp(slug)
-  if (!lp) notFound()
+  const found = getIndustryLp(slug)
+  if (!found) notFound()
+  const lp = withVisualHero(found)
   const typeBySlug = Object.fromEntries(signTypes.map((s) => [s.slug, s]))
-  const related = lp.related.map((r) => INDUSTRY_LPS.find((i) => i.slug === r)).filter(Boolean)
+  const related = lp.related
+    .map((r) => INDUSTRY_LPS.find((i) => i.slug === r))
+    .filter((r): r is IndustryLP => Boolean(r))
+    .map(withVisualHero)
 
   return (
     <div className="min-h-screen bg-background">
@@ -71,10 +83,10 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="pains-heading" eyebrow="COMMON ISSUES" title={`${lp.name}の看板で、よくあるお悩み`} />
             <div className="mt-10 grid gap-5 md:grid-cols-3 md:mt-12">
-              {lp.pains.map((p) => (
+              {lp.pains.map((p, i) => (
                 <div key={p.title} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <AlertCircle className="h-6 w-6 text-accent" aria-hidden="true" />
-                  <h3 className="mt-3 font-black text-primary">{p.title}</h3>
+                  <p className="text-xs font-black tracking-widest text-accent">お悩み {String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-2 font-black text-primary">{p.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                 </div>
               ))}
@@ -175,10 +187,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             <div className="mt-10 grid gap-5 md:grid-cols-3 md:mt-12">
               {lp.copy.map((c) => (
                 <div key={c.title} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <p className="flex items-center gap-2 font-bold text-primary">
-                    <Lightbulb className="h-4 w-4 text-accent" aria-hidden="true" />
-                    {c.title}
-                  </p>
+                  <p className="border-l-4 border-accent pl-3 font-bold leading-snug text-primary">{c.title}</p>
                   <ul className="mt-3 space-y-2">
                     {c.lines.map((l) => (
                       <li key={l} className="rounded-xl bg-secondary px-3 py-2 text-sm font-bold text-primary">「{l}」</li>
@@ -217,14 +226,14 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               <SectionHeading id="related-heading" eyebrow="OTHER INDUSTRIES" title="ほかの業種も見る" />
               <ul className="mt-8 grid gap-4 sm:grid-cols-3">
                 {related.map((r) => (
-                  <li key={r!.slug}>
-                    <Link href={industryPath(r!.slug)} className="group flex items-center gap-4 rounded-2xl bg-card p-3 ring-1 ring-border transition-shadow hover:shadow-lg">
+                  <li key={r.slug}>
+                    <Link href={industryPath(r.slug)} className="group flex items-center gap-4 rounded-2xl bg-card p-3 ring-1 ring-border transition-shadow hover:shadow-lg">
                       <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-muted">
-                        <Image src={r!.hero.image.src} alt={r!.hero.image.alt} fill sizes="112px" className="object-cover" />
+                        <Image src={r.hero.image.src} alt={r.hero.image.alt} fill sizes="112px" className="object-cover" />
                       </div>
                       <div>
-                        <p className="font-black text-primary">{r!.name}</p>
-                        <p className="mt-1 text-xs text-muted-foreground">{r!.hero.title.split("\n")[0]}</p>
+                        <p className="font-black text-primary">{r.name}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">{r.hero.title.split("\n")[0]}</p>
                       </div>
                     </Link>
                   </li>

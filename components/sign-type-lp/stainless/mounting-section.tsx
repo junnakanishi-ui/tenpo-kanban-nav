@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { Check, CircleAlert } from "lucide-react"
+import { Check } from "lucide-react"
 import { STAINLESS_MOUNTINGS, type StainlessMounting } from "@/data/simulators/stainless-letter"
 
 const MOUNTING_IMAGES: Record<StainlessMounting, { src: string; alt: string }> = {
@@ -67,10 +67,9 @@ export function MountingSection() {
                   <ul className="mt-3 space-y-1.5">
                     {mounting.cons.map((con) => (
                       <li key={con} className="flex gap-2 text-sm text-muted-foreground">
-                        <CircleAlert
-                          className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
-                          aria-hidden="true"
-                        />
+                        <span className="flex h-5 w-4 shrink-0 items-center justify-center" aria-hidden="true">
+                          <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/50" />
+                        </span>
                         <span>{con}</span>
                       </li>
                     ))}

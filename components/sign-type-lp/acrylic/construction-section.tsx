@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Check, CheckCircle2, Wrench } from "lucide-react"
+import { ArrowRight, Check } from "lucide-react"
 import { ACRYLIC_CONSTRUCTION } from "@/data/sign-types/acrylic-sign"
 
 function ChecklistCard({
@@ -8,15 +8,16 @@ function ChecklistCard({
   items,
   imagePath,
   imageAlt,
-  titleIcon: TitleIcon,
-  iconClassName,
+  badge,
+  badgeClassName,
 }: {
   title: string
   items: string[]
   imagePath: string
   imageAlt: string
-  titleIcon: typeof CheckCircle2
-  iconClassName: string
+  /** 写真の左上に載せるラベル */
+  badge: string
+  badgeClassName: string
 }) {
   return (
     <div className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
@@ -28,12 +29,12 @@ function ChecklistCard({
           className="object-cover"
           sizes="(min-width: 768px) 50vw, 100vw"
         />
+        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-black tracking-wider ${badgeClassName}`}>
+          {badge}
+        </span>
       </div>
       <div className="p-5 md:p-6">
-        <h3 className="flex items-center gap-2 text-lg font-bold text-primary">
-          <TitleIcon className={`h-5 w-5 shrink-0 ${iconClassName}`} aria-hidden="true" />
-          {title}
-        </h3>
+        <h3 className="text-lg font-bold text-primary">{title}</h3>
         <ul className="mt-4 space-y-2">
           {items.map((item) => (
             <li key={item} className="flex gap-2 text-sm text-muted-foreground">
@@ -70,16 +71,16 @@ export function ConstructionSection() {
             items={diyOk.items}
             imagePath={diyOk.imagePath}
             imageAlt={diyOk.imageAlt}
-            titleIcon={CheckCircle2}
-            iconClassName="text-accent"
+            badge="DIY OK"
+            badgeClassName="bg-accent text-accent-foreground"
           />
           <ChecklistCard
             title={proRecommend.title}
             items={proRecommend.items}
             imagePath={proRecommend.imagePath}
             imageAlt={proRecommend.imageAlt}
-            titleIcon={Wrench}
-            iconClassName="text-primary"
+            badge="プロ施工"
+            badgeClassName="bg-primary/90 text-primary-foreground backdrop-blur"
           />
         </div>
 

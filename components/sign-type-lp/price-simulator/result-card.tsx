@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Package, Wrench, BadgeCheck, ArrowRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { encodeSimulatorParams } from "@/lib/simulator-params"
 import { cn } from "@/lib/utils"
 import type { SimulatorState, PriceChoice } from "./types"
@@ -62,7 +62,6 @@ export function ResultCard({ state, result, onChoiceChange }: ResultCardProps) {
       <SummaryRow label="照明" value={state.light.value} />
 
       <PriceBlock
-        icon={<Package className="h-4 w-4" />}
         label="製作のみ（自分で取付）"
         amount={result.onlyTotalInTax}
         showTilde={showTildeOnly}
@@ -72,7 +71,6 @@ export function ResultCard({ state, result, onChoiceChange }: ResultCardProps) {
       />
 
       <PriceBlock
-        icon={<Wrench className="h-4 w-4" />}
         label="製作＋施工（プロが取付）"
         amount={result.installTotalInTax}
         showTilde
@@ -86,7 +84,6 @@ export function ResultCard({ state, result, onChoiceChange }: ResultCardProps) {
       </div>
 
       <div className="mt-3.5 rounded-md border border-emerald-200 bg-emerald-50 p-3.5 text-center">
-        <BadgeCheck className="mx-auto mb-1 h-5 w-5 text-emerald-700" />
         <div className="text-[13px] leading-relaxed text-emerald-800">
           <div className="text-sm font-medium">比較見積もりも大歓迎です！</div>
           <div>（施工全国ご対応可能です！）</div>
@@ -119,7 +116,6 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
 }
 
 type PriceBlockProps = {
-  icon: React.ReactNode
   label: string
   amount: number
   showTilde: boolean
@@ -129,7 +125,6 @@ type PriceBlockProps = {
 }
 
 function PriceBlock({
-  icon,
   label,
   amount,
   showTilde,
@@ -150,11 +145,10 @@ function PriceBlock({
     >
       <div
         className={cn(
-          "mb-1.5 flex items-center gap-1.5 text-[13px] font-medium",
+          "mb-1.5 text-[13px] font-medium",
           active ? "text-[#0F2742]" : "text-slate-600"
         )}
       >
-        {icon}
         <span>{label}</span>
       </div>
       <div className="text-[26px] font-medium leading-none text-[#0F2742]">

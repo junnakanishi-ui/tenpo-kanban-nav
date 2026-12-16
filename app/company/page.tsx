@@ -1,14 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Building2,
-  Palette,
-  Phone,
-  ShieldCheck,
-  Truck,
-} from "lucide-react"
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
@@ -21,29 +13,31 @@ import {
 } from "@/data/company"
 import { SITE_CONTACT } from "@/data/site-contact"
 import { pageMetadata } from "@/lib/seo"
+import { visual } from "@/lib/visual"
+import { PhotoCard } from "@/components/site/photo-card"
 
 const STRENGTHS = [
   {
-    icon: Building2,
+    img: visual("company-about-history"),
     title: "30年以上の看板専門実績",
     desc: "1990年の設立以来、サイン業界に特化。看板通販サインシティでは数百種類の看板を取り扱い、累計実績を重ねてきました。",
   },
   {
-    icon: Palette,
+    img: visual("company-about-onestop"),
     title: "デザイン〜製作〜施工までワンストップ",
     desc: "看板の企画・デザイン・製作・販売・施工まで一貫対応。オリジナル商品開発や看板材料販売も自社で行っています。",
   },
   {
-    icon: Truck,
+    img: visual("company-about-network"),
     title: "全国50拠点以上の施工ネットワーク",
     desc: "グリーンクロスグループのネットワークを活かし、名古屋本社を中心に東京・千葉・大阪・福岡・札幌から全国対応。",
   },
   {
-    icon: ShieldCheck,
+    img: visual("company-about-trust"),
     title: "上場グループの信頼性",
     desc: "2015年より東証上場「グリーンクロス」グループの一員。確かな経営基盤のもと、安心してお任せいただけます。",
   },
-] as const
+]
 
 const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
@@ -162,24 +156,13 @@ export default function CompanyPage() {
             </div>
 
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-5">
-              {STRENGTHS.map((s) => {
-                const Icon = s.icon
-                return (
-                  <li
-                    key={s.title}
-                    className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-7"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground"
-                    >
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <h3 className="mt-4 font-bold text-primary">{s.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                  </li>
-                )
-              })}
+              {STRENGTHS.map((s) => (
+                <li key={s.title} className="flex">
+                  <PhotoCard image={s.img} title={s.title} className="w-full">
+                    {s.desc}
+                  </PhotoCard>
+                </li>
+              ))}
             </ul>
           </div>
         </section>

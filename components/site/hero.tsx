@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowRight, Camera, Calculator, Sparkles, Check } from "lucide-react"
+import { ArrowRight, Camera, Calculator, Check } from "lucide-react"
 
 const badges = [
   "製作のみOK",
@@ -30,7 +30,6 @@ export function Hero() {
           {/* Left: Copy (55%) */}
           <div className="fade-up lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3 py-1.5 text-xs font-medium text-primary backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               全国対応・製作のみ／施工込みの両方OK
             </div>
 
@@ -155,13 +154,7 @@ export function Hero() {
 
               {/* Info card */}
               <div className="col-span-6 flex items-center gap-4 rounded-2xl bg-primary p-4 text-primary-foreground md:p-5">
-                <div
-                  aria-hidden="true"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground"
-                >
-                  <Camera className="h-5 w-5" />
-                </div>
-                <div className="flex-1">
+                <div className="flex-1 border-l-4 border-accent pl-3">
                   <p className="text-sm font-bold md:text-base">写真1枚から相談OK</p>
                   <p className="mt-1 text-xs leading-relaxed text-primary-foreground/80 md:text-sm">
                     店舗外観を送るだけで、看板候補を整理できます。

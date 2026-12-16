@@ -27,8 +27,8 @@ const STEPS = [
     time: "所要 3分",
     desc: "設置場所の写真と、作りたい看板のイメージ（種類・文言・予算感）をLINEかフォームでお送りください。何を作ればいいかわからない段階でも大丈夫です。",
     points: ["LINE・フォームは24時間受付", "サイズ未計測でもOK", "各看板ページの概算シミュレーションの結果もそのまま送れます"],
-    img: "/images/sign-types/storefront-banner/consult.jpg",
-    alt: "スマートフォンで看板の相談をする様子",
+    img: "/images/sign-types/plate-sign/preparation/scene-03-design-memo.jpg",
+    alt: "参考にしたい看板の写真と、作りたい看板のイメージを書いたメモ",
   },
   {
     n: "02",
@@ -36,8 +36,8 @@ const STEPS = [
     time: "翌営業日まで",
     desc: "写真をもとに、おすすめの看板の種類・サイズ・取付方法と、製作費・施工費の概算をご案内します。高所作業車や申請の要否もこの段階でお伝えします。",
     points: ["製作のみ／施工込みの両方の金額", "追加費用の有無を事前に明示", "ご質問・仕様変更は何度でも無料"],
-    img: "/images/sign-types/window-sign/flow-consult.jpg",
-    alt: "図面を見ながら看板の見積もりを検討する様子",
+    img: "/images/sign-types/plate-sign/flow/flow-02-estimate.jpg",
+    alt: "ノートパソコンで看板の提案と見積書を確認する様子",
   },
   {
     n: "03",
@@ -45,8 +45,8 @@ const STEPS = [
     time: "初回案 2〜3営業日",
     desc: "文言・ロゴ・ご希望のテイストをもとにデザイン案を作成。設置場所の写真に看板を合成した完成イメージでご確認いただき、修正を重ねて仕上げます。",
     points: ["デザイン費 5,500円〜（入稿データありなら不要）", "合成イメージで仕上がりを確認", "ご納得いただくまで修正"],
-    img: "/images/sign-types/channel-letter/flow-design.jpg",
-    alt: "店舗写真に看板を合成したデザイン案",
+    img: "/images/sign-types/plate-sign/flow/flow-04-design.jpg",
+    alt: "デザイナーがモニターで看板のデザイン案を作成する様子",
   },
   {
     n: "04",
@@ -54,8 +54,8 @@ const STEPS = [
     time: "デザイン確定後",
     desc: "デザインと金額にご納得いただけたら正式なご注文です。お支払いは銀行振込・クレジットカードに対応。法人様の請求書払いもご相談ください。",
     points: ["銀行振込・クレジットカード", "法人様は請求書払いの相談OK", "ご注文後に製作を開始します"],
-    img: "/images/sign-types/storefront-banner/flow-check.jpg",
-    alt: "注文内容を確認する様子",
+    img: "/images/sign-types/plate-sign/flow/flow-03-payment.jpg",
+    alt: "スマートフォンで注文と支払いを完了した画面",
   },
   {
     n: "05",
@@ -63,8 +63,8 @@ const STEPS = [
     time: "5営業日〜5週間（種類による）",
     desc: "看板の種類に応じて製作します。製作中の進捗や、仕上がりの写真をお送りすることも可能です。",
     points: ["幕・のぼり・プレート看板：5〜10営業日", "立体文字・アクリル：10〜14営業日", "チャンネル文字・自立看板：3〜6週間"],
-    img: "/images/sign-types/channel-letter/make-install-letters.jpg",
-    alt: "製作したチャンネル文字を検品する様子",
+    img: "/images/sign-types/plate-sign/flow/flow-05-production.jpg",
+    alt: "工場のUVプリンターで看板を製作する様子",
   },
   {
     n: "06",
@@ -72,8 +72,8 @@ const STEPS = [
     time: "製作完了後",
     desc: "製作のみの場合は取付金具・説明書を同梱して全国へ発送。施工込みの場合は地域の協力職人が伺い、取り付け後に完了写真をお送りします。",
     points: ["送料 全国一律1,870円〜", "施工は47都道府県対応", "施工後の不具合は無償で手直し"],
-    img: "/images/sign-types/freestanding-sign/after-shop.jpg",
-    alt: "看板の取り付けが完了した店舗",
+    img: "/images/sign-types/plate-sign/flow/flow-06-installation.jpg",
+    alt: "取り付けが完了した店舗の看板を見上げて確認する職人",
   },
 ]
 

@@ -1,0 +1,132 @@
+{
+  "hero-inspection": {
+    "page": "/service/inspection",
+    "section": "ページ上部（ヒーロー）・SNS共有画像",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "高所作業車から突き出し看板の取付金具を点検する職人",
+    "fallback": "/images/sign-types/channel-letter/install-anchor.jpg",
+    "fallbackAlt": "壁面にアンカーで固定された看板の取付部",
+    "prompt": "Japanese sign technician in a navy work uniform and white helmet on an aerial work platform, checking the steel bracket of a round internally lit projecting sign reading \"整骨院\" with a flashlight while holding a tablet checklist. Daytime shopping street, safety harness visible, a colleague on the sidewalk below."
+  },
+  "hero-removal": {
+    "page": "/service/removal",
+    "section": "ページ上部（ヒーロー）・SNS共有画像",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "古い看板を高所作業車で取り外す職人",
+    "fallback": "/images/sign-types/channel-letter/install-highwork.jpg",
+    "fallbackAlt": "高所作業車で壁面看板を作業する職人",
+    "prompt": "Two Japanese workers removing an old faded fascia sign reading \"らーめん 大将\" from above a shop entrance using an aerial work platform, one unscrewing the bracket, the other guiding the panel down with gloved hands. Protective sheet and traffic cones on the sidewalk. Daytime, wide shot."
+  },
+  "hero-repair": {
+    "page": "/service/repair",
+    "section": "ページ上部（ヒーロー）・SNS共有画像",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "電飾看板の内部でLEDモジュールを交換する職人の手元",
+    "fallback": "/images/sign-types/channel-letter/make-wiring.jpg",
+    "fallbackAlt": "立体文字にLEDモジュールを配線する職人",
+    "prompt": "Close-up of a Japanese technician's gloved hands replacing an LED module strip inside an opened internally lit sign box mounted on a shop wall, the acrylic face panel reading \"CAFE LUCO\" leaning beside the ladder. Shallow depth of field, early evening light, the new LEDs glowing bright white."
+  },
+  "hero-design": {
+    "page": "/service/design",
+    "section": "ページ上部（ヒーロー）・SNS共有画像",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "店舗写真に看板を合成したデザイン案を確認するデザイナー",
+    "fallback": "/images/sign-types/channel-letter/flow-design.jpg",
+    "fallbackAlt": "モニターで立体文字のロゴを設計するデザイナー",
+    "prompt": "Over-the-shoulder view of a Japanese designer at a desk comparing a printed photo of a small cafe facade with a tablet showing the same facade with a new navy fascia sign reading \"KANADE COFFEE\" composited on it; color swatches and a font sample sheet on the wooden desk. Soft daylight."
+  },
+  "hero-area": {
+    "page": "/area/[都道府県]（47ページ共通）",
+    "section": "ページ上部（ヒーロー）・SNS共有画像",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "郊外の店舗で看板を取り付ける看板会社の職人と高所作業車",
+    "fallback": "/images/sign-types/channel-letter/install-highwork.jpg",
+    "fallbackAlt": "高所作業車で壁面看板を作業する職人",
+    "prompt": "A white Japanese sign-company truck with an aerial work platform parked in front of a small suburban shop, two workers installing a fascia sign reading \"炭火焼鳥 とり勝\". Clear sky, typical Japanese roadside street with low buildings and power lines."
+  },
+  "industry-cafe": {
+    "page": "/industries/cafe（一覧カード・ヒーロー）",
+    "section": "業種の代表写真",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "黒い外壁に白い立体文字の看板とA型黒板を置いたカフェの外観",
+    "fallback": "/images/sign-types/channel-letter/gallery-orvena-lit.jpg",
+    "fallbackAlt": "黒壁に白く光るカフェのチャンネル文字",
+    "prompt": "Small Japanese specialty coffee shop facade with a black fascia and white dimensional letters \"KANADE COFFEE\", a chalkboard A-frame sign reading \"本日のコーヒー 500円\", potted plants and a wooden door. Daytime, a customer walking in."
+  },
+  "industry-izakaya": {
+    "page": "/industries/izakaya（一覧カード・ヒーロー）",
+    "section": "業種の代表写真",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "赤提灯と光る突き出し看板の居酒屋の入口（夕方）",
+    "fallback": "/images/sign-types/projecting-sign/gallery-izakaya-kyutaro.jpg",
+    "fallbackAlt": "居酒屋の突き出し看板",
+    "prompt": "Japanese izakaya entrance at dusk: a red paper lantern, indigo noren curtain, a glowing round projecting sign reading \"炉端 まる八\", and a chalkboard stand reading \"本日のおすすめ\". Warm light spilling onto the street."
+  },
+  "industry-ramen": {
+    "page": "/industries/ramen（一覧カード・ヒーロー）",
+    "section": "業種の代表写真",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "赤く光る看板と縦型の幕を掲げたラーメン店の夜の外観",
+    "fallback": "/images/sign-types/channel-letter/gallery-ramen-red.jpg",
+    "fallbackAlt": "赤く光るラーメン店のチャンネル文字",
+    "prompt": "Ramen shop facade at night with a bold red backlit fascia sign reading \"らーめん 一心\", a vertical black fabric banner reading \"濃厚豚骨\", steam drifting from the door, a few customers waiting in line."
+  },
+  "industry-bakery": {
+    "page": "/industries/bakery（一覧カード・ヒーロー）",
+    "section": "業種の代表写真",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "木製の看板とパンが並ぶショーウィンドウのベーカリー外観",
+    "fallback": "/images/sign-types/channel-letter/gallery-patisserie.jpg",
+    "fallbackAlt": "パティスリーの筆記体のチャンネル文字",
+    "prompt": "Cream-colored Japanese bakery facade with a warm wooden fascia sign reading \"パン工房 こむぎ\", a display window full of breads, and a small fabric flag reading \"焼きたて\". Morning light, a customer with a paper bag."
+  },
+  "industry-bar-snack": {
+    "page": "/industries/bar-snack（一覧カード・ヒーロー）",
+    "section": "業種の代表写真",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "階数ごとに店名を表示した雑居ビルのバー・スナックの袖看板（夜）",
+    "fallback": "/images/sign-types/projecting-sign/gallery-bar-night.jpg",
+    "fallbackAlt": "夜に光るバーの突き出し看板",
+    "prompt": "Narrow Japanese bar building at night with a vertical stack of illuminated floor signs reading \"2F BAR LUNA\" and \"3F スナック さくら\", soft warm lighting, and a small glowing stand sign with an arrow at the stairway entrance."
+  },
+  "industry-dental": {
+    "page": "/industries/dental（一覧カード・ヒーロー）",
+    "section": "業種の代表写真",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "白い外壁に青い切文字の院名とすりガラスの診療時間表示がある歯科医院",
+    "fallback": "/images/sign-types/channel-letter/gallery-yuimaru-dental.jpg",
+    "fallbackAlt": "カラフルなロゴの歯科医院のチャンネル文字",
+    "prompt": "Clean modern Japanese dental clinic entrance with white walls and blue stainless dimensional letters \"さくら歯科クリニック\", frosted window film showing \"診療時間 9:00-18:00\", and a small parking sign \"P\". Bright daytime."
+  },
+  "industry-music-school": {
+    "page": "/industries/music-school（一覧カード・ヒーロー）",
+    "section": "業種の代表写真",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "住宅の門に掲げた上品な木製のピアノ教室の看板",
+    "fallback": "/images/sign-types/projecting-sign/product-steel-studio.jpg",
+    "fallbackAlt": "音楽教室のスチール製突き出し看板",
+    "prompt": "Quiet residential street in Japan: the gate of a house with an elegant small wooden plate sign reading \"ひまわり ピアノ教室\" and a soft green flag reading \"生徒募集中\", flowers by the gate. Daytime, gentle light."
+  },
+  "hero-led-sign": {
+    "page": "/sign-types/led-sign",
+    "section": "ページ上部（ヒーロー）・一覧カード",
+    "aspect": "16:9",
+    "priority": "A",
+    "alt": "夜の居酒屋で赤く光る内照式の壁面看板とLED突き出し看板",
+    "fallback": "/images/sign-types/channel-letter/hero.jpg",
+    "fallbackAlt": "夕暮れの街で、カフェの外壁に付けたLEDの店名サインが白く光っている店舗ファサード",
+    "prompt": "Japanese izakaya facade at night with a glowing internally lit fascia sign reading \"炉端 まる八\" in white letters on a deep red backlit panel, plus a round LED projecting sign reading \"生ビール\". Wet street reflections, warm interior light through indigo noren curtains, a couple about to walk in."
+  }
+}

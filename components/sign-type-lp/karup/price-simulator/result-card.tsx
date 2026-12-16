@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, Package, Wrench } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { DESIGN_FEE } from "@/data/pricing-rules"
 import {
   KARUP_COLORS,
@@ -60,7 +60,6 @@ export function ResultCard({ state, result, onChoiceChange }: Props) {
       />
 
       <PriceBlock
-        icon={<Package className="h-4 w-4" />}
         label="製作のみ（自分で取付）"
         amount={result.onlyTotalInTax}
         active={state.choice === "only"}
@@ -69,7 +68,6 @@ export function ResultCard({ state, result, onChoiceChange }: Props) {
         onClick={() => onChoiceChange("only")}
       />
       <PriceBlock
-        icon={<Wrench className="h-4 w-4" />}
         label="製作＋施工（職人1名）"
         amount={result.installTotalInTax}
         active={state.choice === "install"}
@@ -120,7 +118,6 @@ function SummaryRow({
 }
 
 function PriceBlock({
-  icon,
   label,
   amount,
   showTilde,
@@ -128,7 +125,6 @@ function PriceBlock({
   active,
   onClick,
 }: {
-  icon: React.ReactNode
   label: string
   amount: number
   showTilde: boolean
@@ -149,11 +145,10 @@ function PriceBlock({
     >
       <div
         className={cn(
-          "mb-1.5 flex items-center gap-1.5 text-[13px] font-medium",
+          "mb-1.5 text-[13px] font-medium",
           active ? "text-[#0F2742]" : "text-slate-600"
         )}
       >
-        {icon}
         <span>{label}</span>
       </div>
       <div className="text-[26px] font-medium leading-none text-[#0F2742]">

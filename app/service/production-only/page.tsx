@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Boxes, Building2, Hammer, Package, Store } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
@@ -12,6 +12,8 @@ import { SectionHeading } from "@/components/sign-type-lp/generic/section-headin
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, signTypePath } from "@/lib/routes"
+import { visual } from "@/lib/visual"
+import { PhotoCard } from "@/components/site/photo-card"
 
 export const metadata: Metadata = pageMetadata({
   title: "看板の製作のみ大歓迎｜取付金具・テンプレート・説明書付きで全国発送｜店舗看板ナビ",
@@ -23,17 +25,17 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const WHO = [
-  { icon: Store, title: "ご自身で取り付けたい店舗オーナー様", desc: "プレート看板やカルプ文字は、ビスと両面テープで取り付けられます。原寸テンプレートと説明書付きなので、初めてでも位置決めに迷いません。" },
-  { icon: Hammer, title: "内装工事と一緒に工務店へ頼みたい方", desc: "店舗の内装工事をする工務店・内装業者さんに取り付けてもらう場合、看板だけ当社で製作して現場へ直送。施工図面と取付指示書をお渡しします。" },
-  { icon: Building2, title: "看板業者・デザイン会社・施工店様", desc: "カルプ文字・ステンレス切文字・チャンネル文字・突き出し看板などの製作外注（OEM）に対応。入稿データからの製作で、御社の施工日に合わせて納品します。" },
-  { icon: Package, title: "遠方・離島など施工が難しい地域の方", desc: "施工費や交通費を抑えたい場合は、製作のみ＋地元の業者さんでの取り付けがおすすめ。全国どこへでも発送します。" },
+  { img: visual("prodonly-who-diy"), title: "ご自身で取り付けたい店舗オーナー様", desc: "プレート看板やカルプ文字は、ビスと両面テープで取り付けられます。原寸テンプレートと説明書付きなので、初めてでも位置決めに迷いません。" },
+  { img: visual("prodonly-who-contractor"), title: "内装工事と一緒に工務店へ頼みたい方", desc: "店舗の内装工事をする工務店・内装業者さんに取り付けてもらう場合、看板だけ当社で製作して現場へ直送。施工図面と取付指示書をお渡しします。" },
+  { img: visual("prodonly-who-trade"), title: "看板業者・デザイン会社・施工店様", desc: "カルプ文字・ステンレス切文字・チャンネル文字・突き出し看板などの製作外注（OEM）に対応。入稿データからの製作で、御社の施工日に合わせて納品します。" },
+  { img: visual("prodonly-who-remote"), title: "遠方・離島など施工が難しい地域の方", desc: "施工費や交通費を抑えたい場合は、製作のみ＋地元の業者さんでの取り付けがおすすめ。全国どこへでも発送します。" },
 ]
 
 const INCLUDED = [
-  { title: "取付用の金具・ビス・両面テープ", desc: "壁の素材に合わせたビス・アンカー・屋外用両面テープを同梱。" },
-  { title: "原寸テンプレート（立体文字）", desc: "カルプ文字・切文字・チャンネル文字は、壁に貼って穴あけ位置を出せる原寸の型紙付き。" },
-  { title: "施工説明書・取付図面", desc: "写真付きの手順書と、必要に応じて取付図面・配線図・基礎図面をお渡しします。" },
-  { title: "水貼りキット（ウィンドウサイン）", desc: "スプレーボトル・スキージー・貼り方説明書を同梱。気泡なくきれいに貼れます。" },
+  { title: "取付用の金具・ビス・両面テープ", desc: "壁の素材に合わせたビス・アンカー・屋外用両面テープを同梱。", tag: "金具・両面テープ", img: visual("prodonly-included-hardware") },
+  { title: "原寸テンプレート（立体文字）", desc: "カルプ文字・切文字・チャンネル文字は、壁に貼って穴あけ位置を出せる原寸の型紙付き。", tag: "原寸テンプレート", img: { src: "/images/sign-types/channel-letter/install-template.jpg", alt: "原寸テンプレートを壁に貼り、立体文字の位置を合わせる手元" } },
+  { title: "施工説明書・取付図面", desc: "写真付きの手順書と、必要に応じて取付図面・配線図・基礎図面をお渡しします。", tag: "説明書・図面", img: visual("prodonly-included-manual") },
+  { title: "水貼りキット（ウィンドウサイン）", desc: "スプレーボトル・スキージー・貼り方説明書を同梱。気泡なくきれいに貼れます。", tag: "水貼りキット", img: { src: "/images/sign-types/window-sign/whatis-tools.jpg", alt: "ウィンドウサインの水貼りに使うスプレー・スキージー・メジャー" } },
 ]
 
 const DIFFICULTY = [
@@ -51,18 +53,14 @@ const EXAMPLES = [
   { name: "カルプ文字 英字6文字（H200mm・白）", price: "39,160円〜", note: "原寸テンプレート・両面テープ・ビス付き", slug: "karup-letter", img: "/images/sign-types/channel-letter/var-karup.jpg" },
   { name: "ステンレス切文字 英字6文字（H200mm・HL）", price: "46,860円〜", note: "原寸テンプレート・スタッドボルト付き", slug: "stainless-letter", img: "/images/sign-types/channel-letter/var-stainless.jpg" },
   { name: "突き出し看板 φ600 LED（印刷込み）", price: "59,950円〜", note: "取付ブラケット・アンカー付き", slug: "projecting-sign", img: "/images/sign-types/projecting-sign/product-led-cafe.jpg" },
-  { name: "店頭幕 W900×H1800（印刷込み）", price: "10,010円〜", note: "ハトメ・ロープ付き", slug: "storefront-banner", img: "/images/sign-types/storefront-banner/whatis-unbox.jpg" },
+  { name: "店頭幕 W900×H1800（印刷込み）", price: "10,010円〜", note: "ハトメ・ロープ付き", slug: "storefront-banner", img: "/images/price-ranges/budget-small.jpg" },
 ]
 
 const GALLERY = [
-  { src: "/images/sign-types/channel-letter/make-letters.jpg", alt: "工場でチャンネル文字の側面を組み立てる作業", tag: "チャンネル文字の製作" },
   { src: "/images/sign-types/channel-letter/make-wiring.jpg", alt: "チャンネル文字にLEDモジュールを配線する作業", tag: "LED配線" },
-  { src: "/images/sign-types/freestanding-sign/make-welding.jpg", alt: "自立看板の鋼材フレームを溶接する作業", tag: "フレーム溶接" },
-  { src: "/images/sign-types/window-sign/whatis-cutting.jpg", alt: "カッティングプロッタでシート文字を切り出す作業", tag: "シートカット" },
   { src: "/images/sign-types/storefront-banner/whatis-print.jpg", alt: "大型プリンターでターポリン幕を印刷する様子", tag: "幕の印刷" },
-  { src: "/images/sign-types/channel-letter/install-template.jpg", alt: "原寸テンプレートを壁に貼って位置を出す", tag: "原寸テンプレート" },
-  { src: "/images/sign-types/channel-letter/install-tape.jpg", alt: "両面テープとビスで立体文字を固定する", tag: "両面テープ取付" },
-  { src: "/images/sign-types/window-sign/whatis-tools.jpg", alt: "ウィンドウシート施工用のスプレーとスキージー", tag: "水貼りキット" },
+  { src: "/images/sign-types/freestanding-sign/make-welding.jpg", alt: "自立看板の鋼材フレームを溶接する作業", tag: "フレーム溶接" },
+  { src: "/images/sign-types/window-sign/whatis-cutting.jpg", alt: "カッティングシートで切り出した営業時間の文字", tag: "シートカット" },
 ]
 
 const FAQS: FaqItem[] = [
@@ -143,17 +141,11 @@ export default function ProductionOnlyPage() {
         <section aria-labelledby="who-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="who-heading" eyebrow="FOR WHOM" title="こんなご依頼が増えています" lead="施工費を抑えたい方から、プロの製作外注まで。" />
-            <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
               {WHO.map((w) => (
-                <div key={w.title} className="flex gap-4 rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary">
-                    <w.icon className="h-6 w-6 text-primary" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-primary">{w.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{w.desc}</p>
-                  </div>
-                </div>
+                <PhotoCard key={w.title} image={w.img} title={w.title}>
+                  {w.desc}
+                </PhotoCard>
               ))}
             </div>
           </div>
@@ -170,9 +162,9 @@ export default function ProductionOnlyPage() {
                   製作のみのご依頼でも、取り付けに必要なものは一式同梱してお届けします。ご注文時に壁の素材をお知らせいただければ、それに合った金具を選びます。
                 </p>
                 <ul className="mt-6 space-y-3">
-                  {INCLUDED.map((i) => (
+                  {INCLUDED.map((i, n) => (
                     <li key={i.title} className="flex gap-3 rounded-2xl bg-card p-4 ring-1 ring-border">
-                      <Boxes className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                      <span className="w-7 shrink-0 text-lg font-black leading-6 text-accent">{String(n + 1).padStart(2, "0")}</span>
                       <div>
                         <p className="font-bold text-primary">{i.title}</p>
                         <p className="mt-0.5 text-sm text-muted-foreground">{i.desc}</p>
@@ -182,10 +174,12 @@ export default function ProductionOnlyPage() {
                 </ul>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                {GALLERY.slice(4, 8).map((g) => (
-                  <div key={g.src} className="relative aspect-square overflow-hidden rounded-2xl bg-muted">
-                    <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1024px) 280px, 50vw" className="object-cover" />
-                    <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[11px] font-bold text-primary-foreground">{g.tag}</span>
+                {INCLUDED.map((i, n) => (
+                  <div key={i.title} className="relative aspect-square overflow-hidden rounded-2xl bg-muted">
+                    <Image src={i.img.src} alt={i.img.alt} fill sizes="(min-width: 1024px) 280px, 50vw" className="object-cover" />
+                    <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[11px] font-bold text-primary-foreground">
+                      {String(n + 1).padStart(2, "0")} {i.tag}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -270,7 +264,7 @@ export default function ProductionOnlyPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="factory-heading" eyebrow="MAKING" title="製作の現場から" lead="立体文字の組み立てからLED配線、幕の印刷、フレームの溶接まで。" />
             <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-4 md:gap-4">
-              {GALLERY.slice(0, 4).map((g) => (
+              {GALLERY.map((g) => (
                 <li key={g.src} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                   <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 300px, 50vw" className="object-cover" />
                   <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[11px] font-bold text-primary-foreground">{g.tag}</span>

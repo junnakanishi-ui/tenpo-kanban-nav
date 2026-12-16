@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { visualOr } from "@/lib/visual"
 import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
@@ -41,11 +42,12 @@ export default function IndustriesHubPage() {
             <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
               {industries.map((i) => {
                 const lp = INDUSTRY_LPS.find((l) => l.slug === i.slug)
+                const img = visualOr(`industry-${i.slug}`, { src: i.img, alt: i.alt })
                 return (
                   <li key={i.slug}>
                     <Link href={industryPath(i.slug)} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow hover:shadow-lg">
                       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                        <Image src={i.img} alt={i.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                        <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                       </div>
                       <div className="flex flex-1 flex-col p-5">
                         <p className="text-lg font-black text-primary">{i.name}</p>

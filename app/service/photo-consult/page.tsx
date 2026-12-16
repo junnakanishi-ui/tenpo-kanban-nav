@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Camera, MessageCircle, Send, Sparkles, Mail } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
@@ -15,6 +15,8 @@ import { photoGuideTips } from "@/data/photoGuideTips"
 import { SITE_CONTACT } from "@/data/site-contact"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES } from "@/lib/routes"
+import { visual } from "@/lib/visual"
+import { PhotoCard } from "@/components/site/photo-card"
 
 export const metadata: Metadata = pageMetadata({
   title: "写真を送るだけで看板の提案と概算が届く｜無料・翌営業日まで・LINEでOK｜店舗看板ナビ",
@@ -26,9 +28,9 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const STEPS = [
-  { icon: Camera, n: "01", title: "スマホで撮る", desc: "店舗の正面・設置したい場所・通りの様子を3枚。サイズは測らなくてもOKです。" },
-  { icon: Send, n: "02", title: "LINEかフォームで送る", desc: "写真と「こんな看板にしたい」の一言を添えて送信。文言やロゴがあれば一緒に。" },
-  { icon: Sparkles, n: "03", title: "提案と概算が届く", desc: "翌営業日までに、おすすめの看板・サイズ・デザインの方向性と概算金額をお返しします。" },
+  { n: "01", title: "スマホで撮る", desc: "店舗の正面・設置したい場所・通りの様子を3枚。サイズは測らなくてもOKです。", img: { src: "/images/sign-types/plate-sign/preparation/scene-01-photo-place.jpg", alt: "スマートフォンで店舗の外観を撮影する手元" } },
+  { n: "02", title: "LINEかフォームで送る", desc: "写真と「こんな看板にしたい」の一言を添えて送信。文言やロゴがあれば一緒に。", img: { src: "/images/sign-types/plate-sign/preparation/scene-03-design-memo.jpg", alt: "参考にしたい看板の写真と、「こんな看板にしたい」を書いたメモ" } },
+  { n: "03", title: "提案と概算が届く", desc: "翌営業日までに、おすすめの看板・サイズ・デザインの方向性と概算金額をお返しします。", img: visual("photoconsult-step-proposal") },
 ]
 
 const YOU_GET = [
@@ -113,15 +115,10 @@ export default function PhotoConsultPage() {
             <SectionHeading id="steps-heading" eyebrow="3 STEPS" title="相談は3ステップ、所要時間は3分" />
             <ol className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
               {STEPS.map((s) => (
-                <li key={s.n} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary">
-                      <s.icon className="h-6 w-6 text-primary" aria-hidden="true" />
-                    </div>
-                    <span className="text-3xl font-black text-accent">{s.n}</span>
-                  </div>
-                  <h3 className="mt-4 text-lg font-bold text-primary">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                <li key={s.n} className="flex">
+                  <PhotoCard image={s.img} title={s.title} badge={`STEP ${s.n}`} sizes="(min-width: 768px) 33vw, 100vw" className="w-full">
+                    {s.desc}
+                  </PhotoCard>
                 </li>
               ))}
             </ol>
@@ -171,16 +168,16 @@ export default function PhotoConsultPage() {
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
               <div className="grid grid-cols-2 gap-3">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                  <Image src="/images/sign-types/channel-letter/flow-design.jpg" alt="店舗写真に看板を合成したデザイン案" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
+                  <Image src="/images/sign-types/channel-letter/flow-design.jpg" alt="モニターで看板のデザイン案を作成する様子" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                  <Image src="/images/sign-types/channel-letter/flow-ar.jpg" alt="スマートフォンで看板の完成イメージを確認する様子" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
+                  <Image src="/images/sign-types/channel-letter/flow-ar.jpg" alt="タブレットで店舗に看板を合成した完成イメージを確認する様子" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                  <Image src="/images/sign-types/storefront-banner/consult.jpg" alt="看板の相談をする担当者" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
+                  <Image src="/images/sign-types/storefront-banner/flow-design.jpg" alt="手描きのラフとモニターに表示した店頭幕のデザイン案" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
                 </div>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                  <Image src="/images/sign-types/window-sign/flow-consult.jpg" alt="図面を見ながら看板のサイズを検討する様子" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
+                  <Image src="/images/sign-types/window-sign/flow-consult.jpg" alt="タブレットを見ながら看板のサイズを検討する店舗スタッフ" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
                 </div>
               </div>
               <div>
@@ -205,12 +202,7 @@ export default function PhotoConsultPage() {
             <SectionHeading id="send-heading" eyebrow="SEND" title="写真を送る方法を選んでください" lead="どちらも同じ担当者が対応します。24時間受付。" dark />
             <div className="mx-auto mt-10 grid max-w-4xl gap-5 md:mt-12 md:grid-cols-2">
               <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#06C755]/10">
-                    <MessageCircle className="h-6 w-6 text-[#06C755]" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-lg font-black text-primary">LINEで送る（おすすめ）</h3>
-                </div>
+                <h3 className="text-lg font-black text-primary">LINEで送る（おすすめ）</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   友だち追加して、写真と一言を送るだけ。スマホの写真をそのまま送れるので一番手軽です。やりとりもLINEで完結します。
                 </p>
@@ -220,12 +212,7 @@ export default function PhotoConsultPage() {
                 <p className="mt-2 text-center text-xs text-muted-foreground">{SITE_CONTACT.hours.lineForm}</p>
               </div>
               <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-secondary">
-                    <Mail className="h-6 w-6 text-primary" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-lg font-black text-primary">フォームで送る</h3>
-                </div>
+                <h3 className="text-lg font-black text-primary">フォームで送る</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   詳しい内容を書いて送りたい方に。写真やロゴデータはギガファイル便のURLを貼り付けて添付できます。メールでお返事します。
                 </p>

@@ -1,23 +1,24 @@
-import { Sparkles, MapPin, Layers, MessageSquareHeart } from "lucide-react"
+import Image from "next/image"
+import { visual, type VisualSlotId } from "@/lib/visual"
 
-const reasons = [
+const reasons: { img: VisualSlotId; title: string; desc: string }[] = [
   {
-    icon: Layers,
+    img: "home-why-compare",
     title: "11種類の看板を中立に比較",
     desc: "特定の素材を売りたいわけではないから、業種・立地に合った看板を中立的に提案できます。",
   },
   {
-    icon: MapPin,
+    img: "home-why-national",
     title: "全国対応・47都道府県",
     desc: "全国の協力施工店ネットワークで、北海道から沖縄まで施工込みのご相談が可能です。",
   },
   {
-    icon: MessageSquareHeart,
+    img: "home-why-beginner",
     title: "看板はじめての方に最適化",
     desc: "専門用語ゼロの説明と、写真1枚から始まる相談フロー。やり取りはチャット・メール・電話どれでもOK。",
   },
   {
-    icon: Sparkles,
+    img: "home-why-estimate",
     title: "見積もり前に概算がわかる",
     desc: "サイト上のシミュレーターと診断で、相見積もり前に相場を掴めます。",
   },
@@ -39,19 +40,22 @@ export function WhyUs() {
 
         <ul className="mt-10 grid gap-4 md:grid-cols-2 md:gap-5">
           {reasons.map((r, i) => {
-            const Icon = r.icon
+            const img = visual(r.img)
             return (
               <li
                 key={r.title}
-                className="flex items-start gap-5 rounded-3xl bg-card p-6 ring-1 ring-border md:p-8"
+                className="grid overflow-hidden rounded-3xl bg-card ring-1 ring-border sm:grid-cols-5"
               >
-                <span
-                  aria-hidden="true"
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground"
-                >
-                  <Icon className="h-6 w-6" />
-                </span>
-                <div className="flex-1">
+                <div className="relative aspect-[4/3] overflow-hidden bg-muted sm:col-span-2 sm:aspect-auto sm:min-h-[240px]">
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes="(min-width: 768px) 20vw, (min-width: 640px) 40vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="flex flex-col justify-center p-6 sm:col-span-3 md:p-7 lg:p-8">
                   <p className="text-xs font-bold tracking-widest text-accent">REASON 0{i + 1}</p>
                   <h3 className="mt-1 text-lg font-bold text-primary md:text-xl">{r.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-foreground/75 md:text-base">{r.desc}</p>

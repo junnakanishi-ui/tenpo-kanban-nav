@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useMemo } from "react"
-import { ArrowRight, Package, Wrench } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import {
   calcStainless,
   STAINLESS_FINISHES,
@@ -75,7 +75,6 @@ export function ResultCard({ state, result, onChoiceChange }: Props) {
       <SummaryRow label="スペーサー" value={state.spacer ? "必要" : "不要"} />
 
       <PriceBlock
-        icon={<Package className="h-4 w-4" />}
         label="製作のみ（自分で取付）"
         amount={onlyTotal}
         active={state.choice === "only"}
@@ -85,7 +84,6 @@ export function ResultCard({ state, result, onChoiceChange }: Props) {
         onClick={() => onChoiceChange("only")}
       />
       <PriceBlock
-        icon={<Wrench className="h-4 w-4" />}
         label="製作＋施工（職人1名）"
         amount={installTotal}
         active={state.choice === "install"}
@@ -142,7 +140,6 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
 }
 
 function PriceBlock({
-  icon,
   label,
   amount,
   showTilde,
@@ -151,7 +148,6 @@ function PriceBlock({
   disabled,
   onClick,
 }: {
-  icon: React.ReactNode
   label: string
   amount: number
   showTilde: boolean
@@ -177,11 +173,10 @@ function PriceBlock({
     >
       <div
         className={cn(
-          "mb-1.5 flex items-center gap-1.5 text-[13px] font-medium",
+          "mb-1.5 text-[13px] font-medium",
           active ? "text-primary" : "text-muted-foreground"
         )}
       >
-        {icon}
         <span>{label}</span>
       </div>
       <div className="text-[26px] font-medium leading-none text-primary">

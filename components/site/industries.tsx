@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
 import { industries, type Industry } from "@/data/industries"
+import { visualOr } from "@/lib/visual"
 
 export function Industries() {
   return (
@@ -17,7 +18,9 @@ export function Industries() {
         </div>
 
         <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-4">
-          {industries.map((item: Industry) => (
+          {industries.map((item: Industry) => {
+            const img = visualOr(`industry-${item.slug}`, { src: item.img, alt: item.alt })
+            return (
             <li key={item.slug}>
               <a
                 href={item.href}
@@ -25,8 +28,8 @@ export function Industries() {
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-secondary to-muted">
                   <Image
-                    src={item.img || "/placeholder.svg"}
-                    alt={item.alt}
+                    src={img.src || "/placeholder.svg"}
+                    alt={img.alt}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
@@ -53,7 +56,8 @@ export function Industries() {
                 </div>
               </a>
             </li>
-          ))}
+            )
+          })}
         </ul>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { photoGuideTips, type PhotoGuideTip } from "@/data/photoGuideTips"
 
 export function PhotoGuide() {
@@ -21,10 +21,7 @@ export function PhotoGuide() {
             </p>
 
             <div className="mt-7 rounded-3xl bg-primary p-6 text-primary-foreground md:p-7">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-accent" aria-hidden="true" />
-                <p className="text-xs font-bold tracking-widest text-accent">TIP</p>
-              </div>
+              <p className="text-xs font-bold tracking-widest text-accent">TIP</p>
               <p className="mt-2 text-base leading-relaxed md:text-lg">
                 看板サイズの希望や、入れたい文字・ロゴデータがあれば、
                 <span className="font-bold">納期もぐっと短くなります。</span>

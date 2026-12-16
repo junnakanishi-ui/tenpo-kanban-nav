@@ -15,6 +15,7 @@ import { InlineCta } from "@/components/guide/inline-cta"
 import { EcLinkBox } from "@/components/guide/ec-link-box"
 import { AuthorBox } from "@/components/guide/author-box"
 import { RelatedSection } from "@/components/guide/related-section"
+import { CaseGallery, pickCases } from "@/components/guide/case-gallery"
 import { formatDate } from "@/components/guide/guide-card"
 import { LineButton } from "@/components/site/line-button"
 import { contactHref } from "@/components/site/page-cta"
@@ -22,6 +23,8 @@ import { GUIDE_SLUGS, getGuide, getGuideCategory, getRelatedGuides } from "@/dat
 import { extractHeadings, readingMinutes, renderMarkdown } from "@/lib/markdown"
 import { pageMetadata, SITE_NAME } from "@/lib/seo"
 import { ROUTES, guideCategoryPath, guidePath } from "@/lib/routes"
+import { signTypes } from "@/data/signTypes"
+import { visual } from "@/lib/visual"
 
 export const dynamicParams = false
 
@@ -61,6 +64,20 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
   const location = `guide-${a.slug}`
   const hasEcMarker = a.body.includes("[[ec]]")
   const hasCtaMarker = a.body.includes("[[cta]]")
+
+  // 関連する看板の種類の事例写真（記事のヒーロー・「関連する看板の種類」のカード写真とは重ねない）
+  const relatedTypeImgs = (a.related?.signTypes ?? []).map((s) => signTypes.find((t) => t.slug === s)?.img).filter((x): x is string => Boolean(x))
+  const cases = pickCases({ signTypeSlugs: a.related?.signTypes, category: a.category, avoid: [a.hero.src, ...relatedTypeImgs] })
+  // 「関連するサービス」の写真は、このページで使っている写真と重ねない
+  const usedImages = [
+    a.hero.src,
+    ...cases.map((c) => c.src),
+    visual("guide-inline-cta-photo").src,
+    visual("guide-ec-materials").src,
+    visual("guide-author-consult").src,
+    visual("guide-author-factory").src,
+    visual("guide-author-install").src,
+  ]
 
   const body = renderMarkdown(a.body, {
     location,
@@ -147,6 +164,8 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
 
                 <div className="mt-8 text-[15px] md:text-base">{body}</div>
 
+                <CaseGallery items={cases} />
+
                 {!hasCtaMarker && <InlineCta location={location} st={a.cta?.st} />}
                 {a.ec && !hasEcMarker && <EcLinkBox links={a.ec} location={location} />}
 
@@ -164,7 +183,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
 
                 <AuthorBox />
 
-                {a.related && <RelatedSection related={a.related} relatedArticles={relatedArticles} />}
+                {a.related && <RelatedSection related={a.related} relatedArticles={relatedArticles} avoidImages={usedImages} />}
               </article>
 
               <aside className="hidden lg:col-span-4 lg:block">

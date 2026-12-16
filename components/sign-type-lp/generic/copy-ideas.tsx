@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, Lightbulb } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { LineButton } from "@/components/site/line-button"
 import { ROUTES } from "@/lib/routes"
@@ -15,12 +15,10 @@ export function LpCopyIdeas({ lp }: { lp: SignTypeLP }) {
         <SectionHeading id="copy-ideas-heading" eyebrow="COPY IDEAS" title={title} lead={lead} />
 
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
-          {groups.map((g) => (
+          {groups.map((g, i) => (
             <li key={g.industry} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-              <h3 className="flex items-center gap-2 text-base font-black text-primary">
-                <Lightbulb className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                {g.industry}
-              </h3>
+              <p className="text-[11px] font-black tracking-widest text-accent">IDEA {String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-1 text-base font-black text-primary">{g.industry}</h3>
               <ul className="mt-3 space-y-2">
                 {g.lines.map((line) => (
                   <li key={line} className="rounded-lg bg-secondary px-3 py-2 text-sm font-bold leading-snug text-primary">

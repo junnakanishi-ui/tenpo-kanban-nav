@@ -1,10 +1,10 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Camera, Clock3 } from 'lucide-react'
 import { TextField } from './form-fields/text-field'
 import { TextareaField } from './form-fields/textarea-field'
 import { RadioGroupField } from './form-fields/radio-group-field'
@@ -199,10 +199,16 @@ export function ContactForm({ defaultValues }: Props) {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
       {/* LINEショートカット */}
       <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 ring-1 ring-border sm:flex-row sm:items-center sm:justify-between md:px-7">
-        <div className="flex items-start gap-3">
-          <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#06C755]/15 text-[#06C755]">
-            <Camera className="h-4 w-4" aria-hidden="true" />
-          </span>
+        <div className="flex items-start gap-4">
+          <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-xl ring-1 ring-border sm:w-28">
+            <Image
+              src="/images/sign-types/plate-sign/flow/flow-01-inquiry.jpg"
+              alt="スマホのチャットで看板について問い合わせる手元"
+              fill
+              sizes="112px"
+              className="object-cover"
+            />
+          </div>
           <div>
             <p className="text-sm font-black text-primary">写真を送るだけならLINEが早いです</p>
             <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
@@ -397,8 +403,7 @@ export function ContactForm({ defaultValues }: Props) {
         >
           {submitState.status === 'submitting' ? '送信中...' : '無料で見積もり・相談を送る'}
         </button>
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
+        <p className="text-center text-xs text-muted-foreground">
           送信後、翌営業日までに担当者よりご連絡します。しつこい営業電話はしません。
         </p>
         <p className="text-xs text-muted-foreground">

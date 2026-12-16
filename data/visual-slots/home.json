@@ -1,0 +1,252 @@
+{
+  "home-start-diagnosis": {
+    "page": "/",
+    "section": "まずはここから。3つの入り口：30秒で看板診断",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "開店準備中の店の前で、スマホの看板診断に答える店主",
+    "fallback": "/images/sign-types/storefront-banner/before.jpg",
+    "fallbackAlt": "看板のない店舗の前で、タブレットを持って看板を考える店主",
+    "prompt": "A Japanese cafe owner in a canvas apron stands on the sidewalk in front of her soon-to-open shop, whose fascia above the wooden door is still bare with no sign yet, tapping answers on a simple multiple-choice quiz on her smartphone. Over-the-shoulder shot so the empty sign space above the entrance is visible. Soft morning light on a quiet neighborhood street."
+  },
+  "home-start-simulator": {
+    "page": "/",
+    "section": "まずはここから。3つの入り口：概算価格シミュレーター",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "ノートPCで看板のサイズと素材を選び、概算金額を確かめる店主",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-02-estimate.jpg",
+    "fallbackAlt": "ノートPCで看板の見積書を確認する男性",
+    "prompt": "Over-the-shoulder view of a Japanese restaurant owner at a wooden counter after closing time, comparing sign sizes and materials on a laptop price calculator that shows a sign mockup and a yen total. A tape measure, a printed photo of the shop front and a cup of green tea sit beside the laptop. Warm indoor light."
+  },
+  "home-start-photo": {
+    "page": "/",
+    "section": "まずはここから。3つの入り口：写真を送って相談",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "看板の相談用に、スマホで自分の店の外観を撮影する店主の手元",
+    "fallback": "/images/sign-types/plate-sign/preparation/scene-01-photo-place.jpg",
+    "fallbackAlt": "スマホで店舗の外観を撮影する手元",
+    "prompt": "Hands holding a smartphone up to photograph the front of a small Japanese ramen shop across the street; the phone screen clearly shows the facade with a dark wooden fascia and an indigo noren curtain reading \"麺屋 しずく\". Daytime, the real street softly blurred behind the phone."
+  },
+  "home-service-production": {
+    "page": "/",
+    "section": "製作のみ・自分で取付・施工込みの違い：製作のみ",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "工場から届いた梱包済みの看板を受け取る店主",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-product-05-delivery.jpg",
+    "fallbackAlt": "配送スタッフが梱包した看板を店主に手渡す様子",
+    "prompt": "A delivery driver in a navy uniform hands a large flat package wrapped in cardboard and bubble wrap to a smiling Japanese bakery owner at the shop entrance; through an open corner of the package a black aluminum composite sign with gold letters \"PAIN MUGI\" is visible. Delivery van in the background, bright daylight."
+  },
+  "home-service-diy": {
+    "page": "/",
+    "section": "製作のみ・自分で取付・施工込みの違い：自分で取付",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "型紙を使って、自分で壁に切り文字の看板を貼り付ける店主",
+    "fallback": "/images/sign-types/karup-letter/construction/construction-diy.jpg",
+    "fallbackAlt": "型紙を当てて、壁に立体文字を貼り付ける女性",
+    "prompt": "A Japanese hair salon owner on a low step stool presses light oak dimensional letters \"hair yui\" onto a pale gray interior wall, using a paper positioning template and double-sided tape, with a spirit level resting on top of the template. Bright natural light, salon chairs and plants softly blurred behind."
+  },
+  "home-service-full": {
+    "page": "/",
+    "section": "製作のみ・自分で取付・施工込みの違い：施工込み",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "高所作業車で店舗の電飾看板を取り付ける施工スタッフ",
+    "fallback": "/images/sign-types/plate-sign/construction/scene-04-high-pro.jpg",
+    "fallbackAlt": "夕方、高所作業車で店舗の電飾看板を取り付ける職人",
+    "prompt": "Two Japanese sign installers in navy work uniforms and white helmets stand in the bucket of a compact aerial work platform, mounting an illuminated channel-letter sign \"TSUBAKI DINING\" on the second-floor facade of a modern restaurant at dusk, while a third worker guides from the sidewalk beside orange traffic cones. Warm interior lights glow below."
+  },
+  "home-more-design": {
+    "page": "/",
+    "section": "デザインから点検・修理・撤去まで：看板デザイン制作",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "店舗の写真に看板デザインを合成して仕上がりを確認するデザイナー",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-04-design.jpg",
+    "fallbackAlt": "デュアルモニターで看板のデザインデータを作成するデザイナー",
+    "prompt": "A Japanese sign designer at a desk with two monitors: the left screen shows a flat logo layout for \"ひだまり珈琲\", the right screen shows the same sign composited onto a photo of the actual small cafe front. Color swatches, a pen tablet and printed shop photos lie on the desk. Soft daylight in a tidy studio."
+  },
+  "home-more-inspection": {
+    "page": "/",
+    "section": "デザインから点検・修理・撤去まで：看板の点検",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "はしごに上り、突き出し看板の取付金具を点検する職人",
+    "fallback": "/images/sign-types/projecting-sign/install-scaffold.jpg",
+    "fallbackAlt": "足場を組んで店舗の看板を点検・作業する様子",
+    "prompt": "A Japanese sign inspector in a navy uniform and white helmet on a ladder checks the mounting bracket bolts of a projecting sign \"喫茶 こもれび\" on a three-story building in a shopping street, a torque wrench in one hand and an inspection checklist clipped to his belt. Overcast daylight, shopping street softly blurred behind."
+  },
+  "home-more-repair": {
+    "page": "/",
+    "section": "デザインから点検・修理・撤去まで：修理・LED交換",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "立体文字看板の中のLEDを交換する職人の手元",
+    "fallback": "/images/sign-types/channel-letter/make-wiring.jpg",
+    "fallbackAlt": "壁面の立体文字看板のLED配線を作業する職人",
+    "prompt": "Close-up of a Japanese technician's gloved hands replacing an LED module inside an opened illuminated channel letter on a storefront wall, holding a new LED strip and a small screwdriver, while the neighboring letters of \"BISTRO\" glow warm white. Early evening, a white helmet visible at the edge of the frame."
+  },
+  "home-more-removal": {
+    "page": "/",
+    "section": "デザインから点検・修理・撤去まで：看板の撤去",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "高所作業車で閉店した店舗の古い看板を取り外す職人",
+    "fallback": "/images/sign-types/projecting-sign/install-highwork.jpg",
+    "fallbackAlt": "高所作業車で壁面の突き出し看板を取り外す作業",
+    "prompt": "Two Japanese installers in navy uniforms and white helmets lower a sun-faded old fascia sign reading \"喫茶 ポプラ\" from the second-floor wall of a closed shop onto a small crane truck, with orange cones and a yellow-black safety bar on the sidewalk. Overcast daylight, wide shot from across the street."
+  },
+  "home-mistake-size": {
+    "page": "/",
+    "section": "よくある失敗と解決策：サイズが小さすぎて遠くから見えない",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "車から50m手前でも店名が読める大きさ・高さで設置された自立看板",
+    "fallback": "/images/sign-types/freestanding-sign/gallery-dental-road.jpg",
+    "fallbackAlt": "道路沿いに立つ、歯科クリニックの縦長の自立看板",
+    "prompt": "View through a car windshield approaching a suburban Japanese clinic: a tall roadside pole sign in deep green with large white letters \"みどり歯科\" is clearly readable from about 50 meters away at the parking lot entrance. Clear afternoon, the road and lane markings in the foreground."
+  },
+  "home-mistake-design": {
+    "page": "/",
+    "section": "よくある失敗と解決策：業種に合わないデザインで集客できない",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "パン屋らしい温かみのある立体文字の看板と、店先で足を止める親子",
+    "fallback": "/images/sign-types/channel-letter/gallery-muginoho.jpg",
+    "fallbackAlt": "レンガの壁にパンのロゴと「むぎのほ パン工房」の立体文字を付けたパン屋の看板",
+    "prompt": "A Japanese neighborhood bakery whose sign clearly matches its customers: a warm wooden fascia with cream-colored rounded dimensional letters \"麦の音 ベーカリー\" and a small wheat motif, gooseneck lamps above, a chalkboard stand by the door. A mother and child stop to look at the bread in the window. Soft morning light."
+  },
+  "home-mistake-material": {
+    "page": "/",
+    "section": "よくある失敗と解決策：屋外用でない素材を使い1〜2年で色あせ",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "看板工場で屋外用の耐候素材に看板を出力し、ラミネート加工するスタッフ",
+    "fallback": "/images/sign-types/storefront-banner/whatis-print.jpg",
+    "fallbackAlt": "工場の大判プリンターで店頭幕を印刷している様子",
+    "prompt": "In a Japanese sign factory, a worker in a navy uniform feeds a freshly printed, vivid red-and-yellow outdoor banner reading \"からあげ\" through a laminating machine; rolls of weatherproof sign material and sample swatches line the shelf behind. Bright, clean industrial lighting."
+  },
+  "home-mistake-cost": {
+    "page": "/",
+    "section": "よくある失敗と解決策：施工後に追加費用が発生してしまう",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "施工前に店舗の前で取付位置を測り、見積もりを説明するスタッフと店主",
+    "fallback": "/images/sign-types/storefront-banner/flow-check.jpg",
+    "fallbackAlt": "スタッフと店主が店舗の前で看板の取付位置を確認する様子",
+    "prompt": "A Japanese sign company staff member in a navy jacket and a small izakaya owner stand in front of the shop, the staff member measuring the wall above the entrance with a laser distance meter while showing a written quote on a tablet to the owner. Daylight, quiet street with a red lantern by the door."
+  },
+  "home-mistake-night": {
+    "page": "/",
+    "section": "よくある失敗と解決策：夜間の集客を考えず昼間しか見えない看板に",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "夜の通りで明るく光り、遠くからでも目に入る焼鳥店の電飾看板",
+    "fallback": "/images/sign-types/projecting-sign/gallery-yakitori-night.jpg",
+    "fallbackAlt": "夜の飲み屋街で光る、焼鳥店の丸い突き出し看板",
+    "prompt": "Night on a Japanese neighborhood street: a small yakitori restaurant stands out with a glowing internally lit projecting sign \"炭火焼鳥 てっぺい\" and a warmly lit entrance, while the neighboring closed shops are dark. A couple pauses to look. Rain-glossed pavement reflects the lights."
+  },
+  "home-mistake-rules": {
+    "page": "/",
+    "section": "よくある失敗と解決策：管理規約・条例違反で再設置に",
+    "aspect": "3:2",
+    "priority": "B",
+    "alt": "条例と建物の規約に合わせ、高さと出幅をそろえて設置された商店街の突き出し看板",
+    "fallback": "/images/sign-types/projecting-sign/whatis-street.jpg",
+    "fallbackAlt": "夕暮れの商店街に並ぶ突き出し看板",
+    "prompt": "A tidy Japanese shopping street where projecting signs of different shops are neatly mounted at the same height and projection from the walls; in the foreground a sign planner in a navy jacket holds a tablet showing a facade drawing with dimension lines while talking with a shop owner. Late afternoon light."
+  },
+  "home-why-compare": {
+    "page": "/",
+    "section": "店舗看板ナビが選ばれる理由：11種類の看板を中立に比較",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "プレート・アクリル・立体文字など、素材の違う看板サンプルを見比べる店主",
+    "fallback": "/images/sign-types/plate-sign/related/related-04-all.jpg",
+    "fallbackAlt": "プレート看板・アクリル看板・チャンネル文字・電飾看板・自立看板・突き出し看板の事例",
+    "prompt": "A bright Japanese sign showroom wall displaying many different sign samples side by side: a brass plate, a frosted acrylic panel, white dimensional letters, a small lit box sign, stainless cut letters and a fabric banner, each with a small card underneath. A staff member in a navy jacket explains them to two shop owners. Clean daylight."
+  },
+  "home-why-national": {
+    "page": "/",
+    "section": "店舗看板ナビが選ばれる理由：全国対応・47都道府県",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "地方の町で、協力施工店の職人が新しい店頭幕を取り付ける様子",
+    "fallback": "/images/sign-types/storefront-banner/whatis-install.jpg",
+    "fallbackAlt": "脚立に乗った職人2人が食堂の店頭幕を取り付ける様子",
+    "prompt": "Two Japanese installers in navy uniforms and white helmets on step ladders hang a new indigo fabric fascia banner \"そば処 やまびこ\" on a traditional wooden noodle shop in a small regional town, with green mountains visible at the end of the street and a small work truck parked beside orange cones. Clear daylight."
+  },
+  "home-why-beginner": {
+    "page": "/",
+    "section": "店舗看板ナビが選ばれる理由：看板はじめての方に最適化",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "完成イメージを見せながら、はじめての店主に看板をわかりやすく説明するスタッフ",
+    "fallback": "/images/sign-types/channel-letter/flow-ar.jpg",
+    "fallbackAlt": "タブレットで、店舗に看板を付けた完成イメージを確認する様子",
+    "prompt": "A friendly Japanese sign company staff member in a navy jacket sits with a first-time shop owner at a cafe table, showing a tablet with a mockup of the owner's storefront wearing its new sign; printed sample photos and a small acrylic sign sample lie on the table. Both are smiling. Warm natural window light."
+  },
+  "home-why-estimate": {
+    "page": "/",
+    "section": "店舗看板ナビが選ばれる理由：見積もり前に概算がわかる",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "相見積もりの前に、スマホで看板の相場を確かめる店主",
+    "fallback": "/images/sign-types/window-sign/flow-consult.jpg",
+    "fallbackAlt": "店内の窓際で、タブレットを見ながら看板のサイズと費用を検討する2人",
+    "prompt": "A Japanese shop owner couple stand inside their not-yet-open store by the large front window, checking a sign price range in yen on a smartphone screen that shows a small sign illustration; a printed quote from another company is in the other hand. The bare glass storefront waits for a sign. Daylight."
+  },
+  "home-final-cta": {
+    "page": "/",
+    "section": "まずは30秒の看板診断から、はじめませんか？（最後のCTA）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "新しい看板が灯った店の前で、完成を喜ぶ店主と施工スタッフ",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-06-installation.jpg",
+    "fallbackAlt": "取付が完了した店舗の看板を見上げる職人2人",
+    "prompt": "Dusk in front of a newly opened small Japanese bistro: the owner couple stands on the sidewalk looking up proudly at their freshly installed backlit dimensional sign \"Bistro AKARI\" glowing warm white on a dark navy facade, while an installer in a navy uniform holding a white helmet smiles beside them. Warm interior light spills onto the pavement."
+  },
+  "common-contact-tel": {
+    "page": "全ページ共通（ContactChannels）",
+    "section": "電話・LINE・フォームの相談窓口：電話で相談",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "店のカウンターで、電話で看板の相談をする店主",
+    "fallback": "/images/sign-types/storefront-banner/consult.jpg",
+    "fallbackAlt": "デザイン案のプリントを見ながら、スタッフと看板の打ち合わせをする店主",
+    "prompt": "A Japanese restaurant owner in a dark apron stands behind the counter of his small shop during a quiet afternoon, talking on a smartphone with a relaxed smile while holding a printed photo of his storefront in the other hand. Warm interior light, kitchen softly blurred behind."
+  },
+  "common-contact-line": {
+    "page": "全ページ共通（ContactChannels）",
+    "section": "電話・LINE・フォームの相談窓口：LINEで相談",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "スマホのチャットで店の写真を送り、看板の提案を受け取る店主の手元",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-01-inquiry.jpg",
+    "fallbackAlt": "スマホのチャットで看板について問い合わせる手元",
+    "prompt": "Close-up of a shop owner's hands holding a smartphone in a generic chat app with green accents and no logos: they have just sent a photo of their storefront and received a reply containing a mockup of the shop with a new sign. Blurred cafe counter in the background, soft daylight."
+  },
+  "common-contact-form": {
+    "page": "全ページ共通（ContactChannels）",
+    "section": "電話・LINE・フォームの相談窓口：フォームで相談",
+    "aspect": "3:2",
+    "priority": "A",
+    "alt": "ノートPCの問い合わせフォームに、看板の希望サイズや設置場所を入力する店主",
+    "fallback": "/images/hero/hero-photo-consult.jpg",
+    "fallbackAlt": "ノートPCと店舗写真のプリントを並べて、看板を相談する手元",
+    "prompt": "A Japanese hair salon owner types on a laptop at a wooden table in the evening, filling in an inquiry form with fields for sign size and location; a printed price simulation and a photo of her salon facade lie beside the keyboard. Warm desk lamp light."
+  },
+  "common-photo-band": {
+    "page": "サービスページなど（PhotoCtaBand）",
+    "section": "写真を送るだけで相談できます（中ほどのCTA帯）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "看板の相談用に、スマホで店の入口まわりを撮影する手元",
+    "fallback": "/images/sign-types/plate-sign/preparation/scene-01-photo-place.jpg",
+    "fallbackAlt": "スマホで店舗の外観を撮影する手元",
+    "prompt": "Hands holding a smartphone to photograph the entrance of a small Japanese hair salon with a bare wall beside the glass door where a sign will go; the phone screen shows the same scene. Daylight, the street softly blurred."
+  }
+}

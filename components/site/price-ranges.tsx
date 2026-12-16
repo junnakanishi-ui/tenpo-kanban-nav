@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowRight, Star } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { priceRanges, type PriceRange } from "@/data/priceRanges"
 
 export function PriceRanges() {
@@ -31,8 +31,7 @@ export function PriceRanges() {
             return (
               <li key={plan.slug} className="relative">
                 {isRec && (
-                  <span className="absolute -top-3 left-6 z-10 inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground shadow-md">
-                    <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                  <span className="absolute -top-3 left-6 z-10 inline-flex items-center rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground shadow-md">
                     人気の価格帯
                   </span>
                 )}

@@ -1,10 +1,13 @@
+import Image from "next/image"
 import { Phone, MessageCircle, Mail } from "lucide-react"
 import { SITE_CONTACT } from "@/data/site-contact"
+import { visual } from "@/lib/visual"
 
 const CHANNELS = [
   {
     id: "tel",
     icon: Phone,
+    img: "common-contact-tel",
     title: "電話で相談",
     description:
       "その場でサクッと聞きたい方向け。サイズや業種を教えていただければ、すぐに概算をお伝えできます。",
@@ -17,6 +20,7 @@ const CHANNELS = [
   {
     id: "line",
     icon: MessageCircle,
+    img: "common-contact-line",
     title: "LINEで相談",
     description:
       "写真をそのまま送れて便利。「こんな看板にしたい」「この場所に付けたい」を画像で共有できます。",
@@ -29,6 +33,7 @@ const CHANNELS = [
   {
     id: "form",
     icon: Mail,
+    img: "common-contact-form",
     title: "フォームで相談",
     description:
       "詳しく書いて送りたい方向け。シミュレーションの結果と合わせて送ると、よりスムーズにご対応できます。",
@@ -82,34 +87,38 @@ export function ContactChannels() {
         <ul className="mt-10 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-5">
           {CHANNELS.map((ch) => {
             const Icon = ch.icon
+            const img = visual(ch.img)
+            const buttonClass = `mt-5 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-colors ${getButtonStyle(ch.tone)}`
             return (
               <li
                 key={ch.id}
-                className="flex flex-col rounded-3xl bg-primary-foreground/[0.06] p-6 text-center ring-1 ring-primary-foreground/10 transition-all hover:-translate-y-0.5 hover:bg-primary-foreground/10 md:p-8"
+                className="group flex flex-col overflow-hidden rounded-3xl bg-primary-foreground/[0.06] text-center ring-1 ring-primary-foreground/10 transition-all hover:-translate-y-0.5 hover:bg-primary-foreground/10"
               >
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/10">
-                  <Icon className="h-7 w-7 text-accent" aria-hidden="true" />
+                <div className="relative aspect-[16/9] overflow-hidden bg-primary-foreground/10 md:aspect-[3/2]">
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                  />
                 </div>
-                <h3 className="mt-4 text-xl font-bold text-primary-foreground">{ch.title}</h3>
-                <p className="mt-3 min-h-[72px] text-sm leading-relaxed text-primary-foreground/65">{ch.description}</p>
-                <p className="mt-4 text-base font-bold text-primary-foreground md:text-lg">{ch.action}</p>
-                {ch.isExternal ? (
-                  <a
-                    href={ch.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`mt-5 inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold transition-colors ${getButtonStyle(ch.tone)}`}
-                  >
-                    {ch.buttonLabel}
-                  </a>
-                ) : (
-                  <a
-                    href={ch.href}
-                    className={`mt-5 inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold transition-colors ${getButtonStyle(ch.tone)}`}
-                  >
-                    {ch.buttonLabel}
-                  </a>
-                )}
+                <div className="flex flex-1 flex-col p-6 md:p-7">
+                  <h3 className="text-xl font-bold text-primary-foreground">{ch.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-primary-foreground/65 md:min-h-[72px]">{ch.description}</p>
+                  <p className="mt-auto pt-4 text-base font-bold text-primary-foreground md:text-lg">{ch.action}</p>
+                  {ch.isExternal ? (
+                    <a href={ch.href} target="_blank" rel="noopener noreferrer" className={buttonClass}>
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      {ch.buttonLabel}
+                    </a>
+                  ) : (
+                    <a href={ch.href} className={buttonClass}>
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      {ch.buttonLabel}
+                    </a>
+                  )}
+                </div>
               </li>
             )
           })}
