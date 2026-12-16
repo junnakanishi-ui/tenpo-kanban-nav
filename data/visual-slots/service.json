@@ -1,0 +1,62 @@
+{
+  "removal-case-closing": {
+    "page": "/service/removal",
+    "section": "こんなときに、ご相談ください：閉店・移転で看板を外したい",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "閉店した店舗の突き出し看板を高所作業車で取り外す職人",
+    "fallback": "/images/sign-types/projecting-sign/install-highwork.jpg",
+    "fallbackAlt": "高所作業車で突き出し看板を取り外す作業",
+    "prompt": "Two Japanese sign installers in navy work uniforms and white helmets carefully removing a round illuminated projecting sign from the second floor of a small closed restaurant, standing in the bucket of a compact aerial work platform truck parked on a narrow Japanese shopping street. The ground-floor metal shutter is down. Orange traffic cones and a yellow-black safety bar on the sidewalk. Overcast daylight, wide shot from across the street."
+  },
+  "removal-case-restore": {
+    "page": "/service/removal",
+    "section": "こんなときに、ご相談ください：テナント退去の原状回復",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "看板を外した壁のビス穴をパテで埋めて原状回復する職人の手元",
+    "fallback": "/images/photo-guide/install-surface-close.jpg",
+    "fallbackAlt": "看板のない店舗入口の壁面",
+    "prompt": "Close-up of a clean light-beige exterior wall beside the glass door of a vacant ground-floor tenant space in Japan, just after a fascia sign was removed. A worker's gloved hand smooths white filler into small anchor holes with a putty knife; a faint rectangular outline shows where the old sign hung. A cordless drill and caulking gun rest on a short step ladder. Soft daylight."
+  },
+  "removal-case-renewal": {
+    "page": "/service/removal",
+    "section": "こんなときに、ご相談ください：リニューアルで新しい看板に替えたい",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "古い看板を外して新しい看板を取り付ける店舗リニューアルの施工",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-06-installation.jpg",
+    "fallbackAlt": "取付が完了した店舗の看板を見上げて確認する職人",
+    "prompt": "Sign renewal at a small Japanese cafe: two installers in navy uniforms on a ladder and a low aerial platform mounting a brand-new dark charcoal fascia sign with warm brass dimensional letters \"KOMORE CAFE\" above the entrance. The old faded, sun-bleached sign panel leans against the work truck on the sidewalk below. Bright afternoon light, plants by the wooden door."
+  },
+  "removal-case-danger": {
+    "page": "/service/removal",
+    "section": "こんなときに、ご相談ください：古い看板が危険・使っていない",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "サビと割れが進んだ古い突き出し看板を点検する職人",
+    "fallback": "/images/sign-types/projecting-sign/install-scaffold.jpg",
+    "fallbackAlt": "足場を組んで突き出し看板の取付部を確認する様子",
+    "prompt": "Close-up of an old weathered projecting sign on an aging Japanese mixed-use building: rusted steel bracket with orange corrosion streaks running down the tiled wall, cracked and yellowed acrylic face with faded Japanese text \"喫茶\", one loose bolt. A sign technician in a white helmet inspects the bracket with a flashlight from a ladder. Overcast sky, realistic texture."
+  },
+  "removal-renewal-before": {
+    "page": "/service/removal",
+    "section": "撤去と新しい看板の取り付けを、同じ日に（BEFORE）",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "看板を付け替える前の店舗外観（夕方）",
+    "fallback": "/images/sign-types/storefront-banner/var-tate-night.jpg",
+    "fallbackAlt": "看板のない居酒屋の外観（夕方）",
+    "prompt": "Dusk view of a small two-story Japanese izakaya building on a quiet street, with a plain dark awning and NO sign at all, wooden lattice door, potted plant, bench. Exactly the same camera position as the AFTER image. (Generate BEFORE and AFTER as a pair with the same composition.)"
+  },
+  "removal-renewal-after": {
+    "page": "/service/removal",
+    "section": "撤去と新しい看板の取り付けを、同じ日に（AFTER）",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "新しい看板と提灯を付けて人が立ち止まる店舗外観（夕方）",
+    "fallback": "/images/sign-types/storefront-banner/var-yoko.jpg",
+    "fallbackAlt": "店頭幕と提灯を付けた居酒屋の外観。通行人が立ち止まっている",
+    "prompt": "Dusk view of the same small two-story Japanese izakaya as the BEFORE image, now with a black fabric fascia banner reading \"炭火焼鳥 とりまる\" in white brush letters lit by three small spotlights, a red paper lantern reading \"やきとり\", and a vertical banner \"生ビール\". A passer-by with a backpack has stopped to look. Same camera position as BEFORE."
+  }
+}

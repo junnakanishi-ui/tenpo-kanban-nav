@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Building2, CheckCircle2, DoorOpen, PackageOpen, Recycle, RefreshCw, ShieldAlert } from "lucide-react"
+import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
@@ -13,6 +13,8 @@ import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { REMOVAL_FEES } from "@/data/service-fees"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
+import { visual } from "@/lib/visual"
+import { BeforeAfter, PhotoCard } from "@/components/site/photo-card"
 
 const HERO_IMG = "/images/sign-types/channel-letter/install-highwork.jpg"
 const ST = "/images/sign-types"
@@ -27,10 +29,10 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const CASES = [
-  { icon: DoorOpen, title: "閉店・移転で看板を外したい", desc: "テナントの退去日までに撤去と壁の補修を完了。管理会社への報告用に撤去前後の写真をお渡しします。" },
-  { icon: Building2, title: "テナント退去の原状回復", desc: "「看板は借主が撤去」が契約の原則。突き出し看板のブラケットや配線まで撤去し、ビス穴を埋めて引き渡せる状態に。" },
-  { icon: RefreshCw, title: "リニューアルで新しい看板に替えたい", desc: "撤去と新設を同じ日に施工すれば、高所作業車も職人の出張も1回分。看板のない期間もありません。" },
-  { icon: ShieldAlert, title: "古い看板が危険・使っていない", desc: "サビ・ぐらつき・面板の割れがある看板は落下事故の原因。使っていない看板は早めの撤去が安全で、維持費もかかりません。" },
+  { img: visual("removal-case-closing"), title: "閉店・移転で看板を外したい", desc: "テナントの退去日までに撤去と壁の補修を完了。管理会社への報告用に撤去前後の写真をお渡しします。" },
+  { img: visual("removal-case-restore"), title: "テナント退去の原状回復", desc: "「看板は借主が撤去」が契約の原則。突き出し看板のブラケットや配線まで撤去し、ビス穴を埋めて引き渡せる状態に。" },
+  { img: visual("removal-case-renewal"), title: "リニューアルで新しい看板に替えたい", desc: "撤去と新設を同じ日に施工すれば、高所作業車も職人の出張も1回分。看板のない期間もありません。" },
+  { img: visual("removal-case-danger"), title: "古い看板が危険・使っていない", desc: "サビ・ぐらつき・面板の割れがある看板は落下事故の原因。使っていない看板は早めの撤去が安全で、維持費もかかりません。" },
 ]
 
 const FEE_BY_TYPE = [
@@ -144,14 +146,10 @@ export default function RemovalPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="cases-heading" eyebrow="CASES" title="こんなときに、ご相談ください" />
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
-              {CASES.map((c) => (
-                <div key={c.title} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary">
-                    <c.icon className="h-6 w-6 text-primary" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 font-black text-primary">{c.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.desc}</p>
-                </div>
+              {CASES.map((c, i) => (
+                <PhotoCard key={c.title} image={c.img} title={c.title} badge={`CASE ${String(i + 1).padStart(2, "0")}`}>
+                  {c.desc}
+                </PhotoCard>
               ))}
             </div>
           </div>
@@ -221,10 +219,7 @@ export default function RemovalPage() {
                   ))}
                 </ul>
                 <div className="mt-6 rounded-2xl bg-secondary p-5">
-                  <p className="flex items-center gap-2 text-sm font-bold text-primary">
-                    <Recycle className="h-4 w-4 text-accent" aria-hidden="true" />
-                    処分について
-                  </p>
+                  <p className="text-sm font-bold text-primary">処分について</p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                     撤去した看板はアルミ・鉄・アクリル・LEDなどに分別し、産業廃棄物として適正に処理します。マニフェスト（処分証明）が必要な場合はお申し付けください。
                   </p>
@@ -259,7 +254,7 @@ export default function RemovalPage() {
 
         <section aria-labelledby="renewal-heading" className="bg-secondary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
               <div>
                 <p className="text-sm font-bold tracking-widest text-accent">RENEWAL</p>
                 <h2 id="renewal-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl">撤去と新しい看板の取り付けを、同じ日に。</h2>
@@ -275,8 +270,9 @@ export default function RemovalPage() {
                   </Link>
                 </div>
               </div>
-              <div className="hidden h-40 w-40 items-center justify-center rounded-full bg-card ring-1 ring-border lg:flex">
-                <PackageOpen className="h-16 w-16 text-accent" aria-hidden="true" />
+              <div>
+                <BeforeAfter before={visual("removal-renewal-before")} after={visual("removal-renewal-after")} beforeLabel="看板なし" afterLabel="看板を新設" />
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">同じ建物でも、看板と照明があるだけで「何の店か」「営業中か」が伝わり、通る人が足を止めます。</p>
               </div>
             </div>
           </div>
