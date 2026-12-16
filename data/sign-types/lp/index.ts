@@ -1,6 +1,7 @@
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { PROJECTING_SIGN_LP } from "./projecting-sign"
 import { CHANNEL_LETTER_LP } from "./channel-letter"
+import { LED_SIGN_LP } from "./led-sign"
 import { STOREFRONT_BANNER_LP } from "./storefront-banner"
 import { WINDOW_SIGN_LP } from "./window-sign"
 import { STAND_SIGN_LP } from "./stand-sign"
@@ -9,6 +10,7 @@ import { ORIGINAL_NOBORI_LP } from "./original-nobori"
 
 const LPS: SignTypeLP[] = [
   CHANNEL_LETTER_LP,
+  LED_SIGN_LP,
   PROJECTING_SIGN_LP,
   STOREFRONT_BANNER_LP,
   WINDOW_SIGN_LP,

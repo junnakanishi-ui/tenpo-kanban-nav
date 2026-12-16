@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta } from "@/components/site/page-cta"
+import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { FaqAccordion } from "@/components/site/faq-list"
 import { JsonLd, faqLd } from "@/components/seo/json-ld"
 import { ALL_FAQS, FAQ_GROUPS } from "@/data/faq"
@@ -76,6 +77,7 @@ export default function FaqPage() {
           </div>
         </section>
 
+        <LpRelatedGuides slugs={["types-of-signs", "sign-cost", "outdoor-advertisement-ordinance"]} title="よくある質問の背景を、記事でくわしく" className="bg-muted/50" />
         <PageCta
           title="答えが見つからなければ、そのまま聞いてください。"
           subtitle="LINE・フォームは24時間受付。写真を添えていただければ、より具体的にお答えできます。"

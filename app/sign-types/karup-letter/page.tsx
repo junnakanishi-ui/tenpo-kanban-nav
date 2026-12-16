@@ -4,6 +4,7 @@ import { ROUTES, signTypePath } from "@/lib/routes"
 import { JsonLd, breadcrumbLd, serviceLd } from "@/components/seo/json-ld"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
+import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { Hero } from "@/components/sign-type-lp/karup/hero"
 import { WhatIsSection } from "@/components/sign-type-lp/karup/what-is-section"
 import { MaterialFinishSection } from "@/components/sign-type-lp/karup/material-finish-section"
@@ -79,6 +80,7 @@ export default function KarupLetterPage() {
         <FaqSection />
         <RelatedLinksSection />
         <FinalCtaKarup />
+        <LpRelatedGuides signType="karup-letter" className="bg-muted/50" />
         <ContactChannels />
       </main>
       <SiteFooter />

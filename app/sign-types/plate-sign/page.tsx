@@ -4,6 +4,7 @@ import { ROUTES, signTypePath } from "@/lib/routes"
 import { JsonLd, breadcrumbLd, serviceLd } from "@/components/seo/json-ld"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
+import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { Hero } from "@/components/sign-type-lp/hero"
 import { WhatIsSection } from "@/components/sign-type-lp/what-is-section"
 import { WorksGallery } from "@/components/sign-type-lp/works-gallery"
@@ -85,6 +86,7 @@ export default function PlateSignPage() {
         <FlowSection />
         <FaqSection />
         <RelatedLinksSection />
+        <LpRelatedGuides signType="plate-sign" className="bg-muted/50" />
         <FinalCtaSection />
       </main>
       <SiteFooter />

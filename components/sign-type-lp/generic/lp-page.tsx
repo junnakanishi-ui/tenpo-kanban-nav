@@ -22,6 +22,7 @@ import { LpFaq } from "./faq"
 import { LpEcLinks } from "./ec-links"
 import { LpRelated } from "./related"
 import { LpFinalCta } from "./final-cta"
+import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 
 export function SignTypeLpPage({ lp }: { lp: SignTypeLP }) {
   return (
@@ -53,6 +54,7 @@ export function SignTypeLpPage({ lp }: { lp: SignTypeLP }) {
         <LpFaq lp={lp} />
         <LpEcLinks lp={lp} />
         <LpRelated lp={lp} />
+        <LpRelatedGuides signType={lp.slug} />
         <LpFinalCta lp={lp} />
         <ContactChannels />
       </main>

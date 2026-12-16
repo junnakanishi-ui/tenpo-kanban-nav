@@ -8,6 +8,7 @@ import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
+import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
 import { BUDGET_GROUPS, PRICE_ROWS, SET_PLANS, SAVING_TIPS } from "@/data/price-guide"
 import { INSTALLATION_FEES, DESIGN_FEES } from "@/data/installation-fees"
@@ -233,6 +234,7 @@ export default function PricePage() {
           </div>
         </section>
 
+        <LpRelatedGuides slugs={["sign-cost", "sign-estimate-guide", "useful-life-and-depreciation"]} title="看板の費用について、もっと詳しく" className="bg-muted/50" />
         <FaqSection items={FAQS} lead="料金についてよく寄せられる質問にお答えします" />
 
         <PageCta

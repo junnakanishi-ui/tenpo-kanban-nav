@@ -55,6 +55,35 @@ export function serviceLd(input: { name: string; description: string; path: stri
   }
 }
 
+/** 記事（ガイド）ページの構造化データ */
+export function articleLd(input: {
+  title: string
+  description: string
+  path: string
+  image: string
+  datePublished: string
+  dateModified?: string
+}): LdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.title,
+    description: input.description,
+    image: [absUrl(input.image)],
+    datePublished: input.datePublished,
+    dateModified: input.dateModified ?? input.datePublished,
+    inLanguage: "ja",
+    mainEntityOfPage: { "@type": "WebPage", "@id": absUrl(input.path) },
+    author: { "@type": "Organization", name: `${SITE_NAME}編集部`, url: SITE_URL },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: COMPANY_NAME,
+      logo: { "@type": "ImageObject", url: absUrl("/apple-icon.png") },
+    },
+  }
+}
+
 const HQ = COMPANY_LOCATIONS[0]
 
 export const ORGANIZATION_LD: LdObject = {

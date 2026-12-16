@@ -11,8 +11,9 @@ import { FaqSection, type FaqItem } from "@/components/site/faq-list"
 import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { INSTALLATION_FEES } from "@/data/installation-fees"
+import { AREAS, REGIONS } from "@/data/areas"
 import { pageMetadata } from "@/lib/seo"
-import { ROUTES, signTypePath } from "@/lib/routes"
+import { ROUTES, areaPath, signTypePath } from "@/lib/routes"
 
 export const metadata: Metadata = pageMetadata({
   title: "看板の施工は全国どこでも対応｜施工費33,000円〜・現地調査無料・高所作業車・申請代行｜店舗看板ナビ",
@@ -68,15 +69,6 @@ const GALLERY = [
   { src: "/images/sign-types/projecting-sign/install-scaffold.jpg", alt: "足場を組んで突き出し看板を取り付ける様子", tag: "突き出し看板" },
   { src: "/images/sign-types/window-sign/install-luce.jpg", alt: "大判のウィンドウシートを貼る職人", tag: "ウィンドウサイン" },
   { src: "/images/sign-types/channel-letter/install-anchor.jpg", alt: "壁面にアンカーを打って看板を固定する作業", tag: "アンカー固定" },
-]
-
-const AREAS = [
-  { region: "北海道・東北", prefs: "北海道・青森・岩手・宮城・秋田・山形・福島" },
-  { region: "関東", prefs: "東京・神奈川・千葉・埼玉・茨城・栃木・群馬" },
-  { region: "中部・北陸", prefs: "愛知・岐阜・三重・静岡・長野・山梨・新潟・富山・石川・福井" },
-  { region: "関西", prefs: "大阪・京都・兵庫・奈良・滋賀・和歌山" },
-  { region: "中国・四国", prefs: "広島・岡山・山口・鳥取・島根・香川・愛媛・徳島・高知" },
-  { region: "九州・沖縄", prefs: "福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄" },
 ]
 
 const FAQS: FaqItem[] = [
@@ -286,14 +278,20 @@ export default function InstallationPage() {
                   名古屋本社・東京・千葉・大阪・福岡・札幌の拠点と、グループ全国50拠点以上のネットワークで対応します。
                 </p>
                 <dl className="mt-6 space-y-3">
-                  {AREAS.map((a) => (
-                    <div key={a.region} className="rounded-2xl bg-card p-4 ring-1 ring-border">
-                      <dt className="text-sm font-bold text-primary">{a.region}</dt>
-                      <dd className="mt-1 text-sm text-muted-foreground">{a.prefs}</dd>
+                  {REGIONS.map((r) => (
+                    <div key={r} className="rounded-2xl bg-card p-4 ring-1 ring-border">
+                      <dt className="text-sm font-bold text-primary">{r}</dt>
+                      <dd className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                        {AREAS.filter((a) => a.region === r).map((a) => (
+                          <Link key={a.slug} href={areaPath(a.slug)} className="text-muted-foreground underline-offset-4 hover:text-primary hover:underline">
+                            {a.short}
+                          </Link>
+                        ))}
+                      </dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-3 text-xs text-muted-foreground">※離島・一部山間部は交通費・運搬費が別途かかる場合があります。</p>
+                <p className="mt-3 text-xs text-muted-foreground">※離島・一部山間部は交通費・運搬費が別途かかる場合があります。都道府県名をクリックすると、地域ごとの対応内容をご覧いただけます。</p>
               </div>
               <div>
                 <p className="text-sm font-bold tracking-widest text-accent">OPTIONS</p>

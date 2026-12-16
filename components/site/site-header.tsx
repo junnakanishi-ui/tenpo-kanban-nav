@@ -15,8 +15,20 @@ const NAV_ITEMS = [
   { label: "業種から選ぶ", href: ROUTES.industries },
   { label: "料金の目安", href: ROUTES.price },
   { label: "全国施工", href: ROUTES.installation },
+  { label: "看板の知識", href: ROUTES.guide },
   { label: "ご依頼の流れ", href: ROUTES.flow },
   { label: "よくある質問", href: ROUTES.faq },
+] as const
+
+const SERVICE_ITEMS = [
+  { label: "製作のみのご依頼", href: ROUTES.productionOnly },
+  { label: "写真を送って相談", href: ROUTES.photoConsult },
+  { label: "看板デザイン制作", href: ROUTES.design },
+  { label: "看板の点検", href: ROUTES.inspection },
+  { label: "看板の撤去", href: ROUTES.removal },
+  { label: "修理・LED交換", href: ROUTES.repair },
+  { label: "30秒 看板診断", href: ROUTES.diagnosis },
+  { label: "対応エリア（全国）", href: ROUTES.area },
 ] as const
 
 export function SiteHeader() {
@@ -54,7 +66,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="メインナビゲーション" className="hidden xl:block">
-          <ul className="flex items-center gap-6">
+          <ul className="flex items-center gap-5">
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
               return (
@@ -157,6 +169,20 @@ export function SiteHeader() {
                   >
                     {item.label}
                     <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-6 text-xs font-bold tracking-widest text-accent">サービス</p>
+            <ul className="mt-2 grid grid-cols-2 gap-2">
+              {SERVICE_ITEMS.map((s) => (
+                <li key={s.href}>
+                  <Link
+                    href={s.href}
+                    className="block rounded-xl bg-card px-3 py-2.5 text-sm font-medium text-primary ring-1 ring-border"
+                  >
+                    {s.label}
                   </Link>
                 </li>
               ))}

@@ -3,7 +3,8 @@ import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react"
 import { SITE_CONTACT } from "@/data/site-contact"
 import { signTypes } from "@/data/signTypes"
 import { industries } from "@/data/industries"
-import { ROUTES, industryPath } from "@/lib/routes"
+import { GUIDE_CATEGORIES } from "@/data/guides/categories"
+import { ROUTES, guideCategoryPath, industryPath } from "@/lib/routes"
 
 type FooterLink = { label: string; href: string; ready?: boolean; external?: boolean }
 
@@ -11,10 +12,20 @@ const SERVICE_LINKS: FooterLink[] = [
   { label: "料金の目安", href: ROUTES.price },
   { label: "30秒 看板診断", href: ROUTES.diagnosis },
   { label: "写真を送って相談", href: ROUTES.photoConsult },
+  { label: "看板デザイン制作", href: ROUTES.design },
   { label: "全国施工", href: ROUTES.installation },
   { label: "製作のみのご依頼", href: ROUTES.productionOnly },
+  { label: "看板の点検", href: ROUTES.inspection },
+  { label: "看板の撤去", href: ROUTES.removal },
+  { label: "看板の修理・LED交換", href: ROUTES.repair },
+  { label: "対応エリア（全国47都道府県）", href: ROUTES.area },
   { label: "ご依頼の流れ", href: ROUTES.flow },
   { label: "よくある質問", href: ROUTES.faq },
+]
+
+const GUIDE_LINKS: FooterLink[] = [
+  ...GUIDE_CATEGORIES.map((c) => ({ label: c.name, href: guideCategoryPath(c.slug) })),
+  { label: "すべての記事を見る", href: ROUTES.guide },
 ]
 
 const COMPANY_LINKS: FooterLink[] = [
@@ -127,6 +138,7 @@ export function SiteFooter() {
             <FooterList title="業種から選ぶ" links={industryLinks} />
             <FooterList title="サービス" links={SERVICE_LINKS} />
             <div className="space-y-8">
+              <FooterList title="看板の知識・ガイド" links={GUIDE_LINKS} />
               <FooterList title="会社情報" links={COMPANY_LINKS} />
               <FooterList title="運営サイト" links={GROUP_LINKS} />
             </div>

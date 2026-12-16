@@ -1,0 +1,337 @@
+import type { ReactNode } from "react"
+import Image from "next/image"
+import Link from "next/link"
+import { EcLink } from "@/components/guide/ec-link"
+
+/**
+ * 記事本文用の小さな Markdown レンダラー。
+ * 依存を増やさず、記事で使う構文だけを扱う（見出し・段落・箇条書き・表・引用・画像・太字・リンク）。
+ */
+
+export type Heading = { id: string; text: string; level: 2 | 3 }
+
+type Block =
+  | { type: "h2"; id: string; text: string }
+  | { type: "h3"; id: string; text: string }
+  | { type: "p"; lines: string[] }
+  | { type: "ul"; items: string[] }
+  | { type: "ol"; items: string[] }
+  | { type: "table"; header: string[]; rows: string[][] }
+  | { type: "quote"; lines: string[] }
+  | { type: "img"; alt: string; src: string; caption?: string }
+  | { type: "cta" }
+  | { type: "ec" }
+  | { type: "hr" }
+
+const IMG_RE = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/
+
+export function parseMarkdown(body: string): Block[] {
+  const lines = body.replace(/\r\n/g, "\n").split("\n")
+  const blocks: Block[] = []
+  let h2 = 0
+  let h3 = 0
+  let para: string[] = []
+  let list: { type: "ul" | "ol"; items: string[] } | null = null
+  let table: { header: string[]; rows: string[][] } | null = null
+  let quote: string[] = []
+
+  const flushPara = () => {
+    if (para.length) blocks.push({ type: "p", lines: para })
+    para = []
+  }
+  const flushList = () => {
+    if (list) blocks.push({ type: list.type, items: list.items })
+    list = null
+  }
+  const flushTable = () => {
+    if (table) blocks.push({ type: "table", header: table.header, rows: table.rows })
+    table = null
+  }
+  const flushQuote = () => {
+    if (quote.length) blocks.push({ type: "quote", lines: quote })
+    quote = []
+  }
+  const flushAll = () => {
+    flushPara()
+    flushList()
+    flushTable()
+    flushQuote()
+  }
+  const splitRow = (line: string) =>
+    line
+      .trim()
+      .replace(/^\|/, "")
+      .replace(/\|$/, "")
+      .split("|")
+      .map((c) => c.trim())
+
+  for (const raw of lines) {
+    const line = raw.trimEnd()
+    if (line.trim() === "") {
+      flushAll()
+      continue
+    }
+    if (line.startsWith("## ")) {
+      flushAll()
+      h2 += 1
+      h3 = 0
+      blocks.push({ type: "h2", id: `sec-${h2}`, text: line.slice(3).trim() })
+      continue
+    }
+    if (line.startsWith("### ")) {
+      flushAll()
+      h3 += 1
+      blocks.push({ type: "h3", id: `sec-${h2}-${h3}`, text: line.slice(4).trim() })
+      continue
+    }
+    if (line.trim() === "[[cta]]") {
+      flushAll()
+      blocks.push({ type: "cta" })
+      continue
+    }
+    if (line.trim() === "[[ec]]") {
+      flushAll()
+      blocks.push({ type: "ec" })
+      continue
+    }
+    if (/^---+$/.test(line.trim())) {
+      flushAll()
+      blocks.push({ type: "hr" })
+      continue
+    }
+    const img = line.match(IMG_RE)
+    if (img) {
+      flushAll()
+      blocks.push({ type: "img", alt: img[1], src: img[2], caption: img[3] })
+      continue
+    }
+    if (/^\s*[-*]\s+/.test(line)) {
+      flushPara()
+      flushTable()
+      flushQuote()
+      if (!list || list.type !== "ul") {
+        flushList()
+        list = { type: "ul", items: [] }
+      }
+      list.items.push(line.replace(/^\s*[-*]\s+/, ""))
+      continue
+    }
+    if (/^\s*\d+[.)]\s+/.test(line)) {
+      flushPara()
+      flushTable()
+      flushQuote()
+      if (!list || list.type !== "ol") {
+        flushList()
+        list = { type: "ol", items: [] }
+      }
+      list.items.push(line.replace(/^\s*\d+[.)]\s+/, ""))
+      continue
+    }
+    if (line.trim().startsWith("|")) {
+      flushPara()
+      flushList()
+      flushQuote()
+      if (/^\|?\s*:?-{2,}/.test(line.trim())) continue // 区切り行
+      const cells = splitRow(line)
+      if (!table) table = { header: cells, rows: [] }
+      else table.rows.push(cells)
+      continue
+    }
+    if (line.startsWith("> ") || line === ">") {
+      flushPara()
+      flushList()
+      flushTable()
+      quote.push(line.replace(/^>\s?/, ""))
+      continue
+    }
+    // 通常の段落行
+    flushList()
+    flushTable()
+    flushQuote()
+    para.push(line)
+  }
+  flushAll()
+  return blocks
+}
+
+export function extractHeadings(body: string): Heading[] {
+  const out: Heading[] = []
+  for (const b of parseMarkdown(body)) {
+    if (b.type === "h2") out.push({ id: b.id, text: b.text, level: 2 })
+    else if (b.type === "h3") out.push({ id: b.id, text: b.text, level: 3 })
+  }
+  return out
+}
+
+const INLINE_RE = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\)|`[^`]+`)/g
+const LINK_RE = /^\[([^\]]+)\]\(([^)]+)\)$/
+
+export function renderInline(text: string, location = "article"): ReactNode[] {
+  const parts = text.split(INLINE_RE).filter((p) => p !== "")
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={i} className="font-bold text-primary">
+          {part.slice(2, -2)}
+        </strong>
+      )
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <span key={i} className="rounded bg-muted px-1.5 py-0.5 text-[0.95em] font-bold text-primary">
+          {part.slice(1, -1)}
+        </span>
+      )
+    }
+    const link = part.match(LINK_RE)
+    if (link) {
+      const [, label, href] = link
+      const cls = "font-bold text-primary underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+      if (href.startsWith("/") || href.startsWith("#")) {
+        return (
+          <Link key={i} href={href} className={cls}>
+            {label}
+          </Link>
+        )
+      }
+      if (href.includes("trade-sign.com")) {
+        return (
+          <EcLink key={i} href={href} location={`inline:${location}`} className={cls}>
+            {label}
+          </EcLink>
+        )
+      }
+      return (
+        <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+          {label}
+        </a>
+      )
+    }
+    return <span key={i}>{part}</span>
+  })
+}
+
+type RenderOptions = {
+  location?: string
+  renderCta?: () => ReactNode
+  renderEc?: () => ReactNode
+}
+
+export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNode[] {
+  const location = opts.location ?? "article"
+  return parseMarkdown(body).map((b, i) => {
+    switch (b.type) {
+      case "h2":
+        return (
+          <h2
+            key={i}
+            id={b.id}
+            className="mt-14 scroll-mt-28 border-l-4 border-accent pl-4 text-xl font-black leading-snug text-primary first:mt-0 md:text-2xl"
+          >
+            {renderInline(b.text, location)}
+          </h2>
+        )
+      case "h3":
+        return (
+          <h3 key={i} id={b.id} className="mt-10 scroll-mt-28 text-lg font-black leading-snug text-primary md:text-xl">
+            {renderInline(b.text, location)}
+          </h3>
+        )
+      case "p":
+        return (
+          <p key={i} className="mt-5 text-pretty leading-[1.9] text-foreground/85">
+            {b.lines.map((l, j) => (
+              <span key={j}>
+                {renderInline(l, location)}
+                {j < b.lines.length - 1 && <br />}
+              </span>
+            ))}
+          </p>
+        )
+      case "ul":
+        return (
+          <ul key={i} className="mt-5 space-y-2 pl-1">
+            {b.items.map((it, j) => (
+              <li key={j} className="flex gap-3 leading-[1.85] text-foreground/85">
+                <span className="mt-[0.7em] h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                <span>{renderInline(it, location)}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      case "ol":
+        return (
+          <ol key={i} className="mt-5 space-y-2.5">
+            {b.items.map((it, j) => (
+              <li key={j} className="flex gap-3 leading-[1.85] text-foreground/85">
+                <span className="mt-[0.25em] flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-black text-primary-foreground">
+                  {j + 1}
+                </span>
+                <span>{renderInline(it, location)}</span>
+              </li>
+            ))}
+          </ol>
+        )
+      case "table":
+        return (
+          <div key={i} className="mt-6 overflow-x-auto rounded-2xl ring-1 ring-border">
+            <table className="w-full min-w-[520px] border-collapse text-sm">
+              <thead>
+                <tr className="bg-primary text-left text-primary-foreground">
+                  {b.header.map((h, j) => (
+                    <th key={j} className="px-4 py-3 font-bold">
+                      {renderInline(h, location)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {b.rows.map((row, r) => (
+                  <tr key={r} className={r % 2 === 0 ? "bg-card" : "bg-muted/50"}>
+                    {row.map((c, j) => (
+                      <td key={j} className={`px-4 py-3 align-top leading-relaxed ${j === 0 ? "font-bold text-primary" : "text-foreground/85"}`}>
+                        {renderInline(c, location)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      case "quote":
+        return (
+          <div key={i} className="mt-6 rounded-2xl border-l-4 border-accent bg-secondary p-5 leading-[1.85] text-primary md:p-6">
+            {b.lines.map((l, j) => (
+              <p key={j} className={j > 0 ? "mt-2" : ""}>
+                {renderInline(l, location)}
+              </p>
+            ))}
+          </div>
+        )
+      case "img":
+        return (
+          <figure key={i} className="mt-8">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-muted">
+              <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 760px, 100vw" className="object-cover" />
+            </div>
+            {b.caption && <figcaption className="mt-2 text-center text-xs text-muted-foreground">{b.caption}</figcaption>}
+          </figure>
+        )
+      case "hr":
+        return <hr key={i} className="my-10 border-border" />
+      case "cta":
+        return <div key={i}>{opts.renderCta?.()}</div>
+      case "ec":
+        return <div key={i}>{opts.renderEc?.()}</div>
+      default:
+        return null
+    }
+  })
+}
+
+/** 読了目安（日本語は 500 文字/分 で概算） */
+export function readingMinutes(body: string): number {
+  const chars = body.replace(/\s+/g, "").length
+  return Math.max(1, Math.round(chars / 500))
+}

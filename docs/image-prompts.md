@@ -139,3 +139,31 @@ GUIなら https://squoosh.app/ （MozJPEG 品質80・リサイズ指定）でも
 - 「the sign text must read exactly "ラーメン"」のように **exactly** を付けて再生成。
 - 英語表記にできるものは英語の方が崩れにくい（CAFE / OPEN / SALE / LUNCH）。
 - どうしても崩れる場合は、看板面だけ単色＋大きな文字の構図にし、Canva で文字を載せ直す。
+
+---
+
+## 6. フェーズ2で追加したページ用の画像（任意・差し替え推奨）
+
+現状は既存の施工写真を流用しています。生成できたら同名で上書きしてください（共通ルール・サフィックス・ネガティブプロンプトは冒頭と同じ）。
+
+| 用途 | 保存先（新規・上書き） | 比率 | プロンプト |
+| --- | --- | --- | --- |
+| 看板点検ページ ヒーロー | `public/images/service/inspection-hero.jpg`（新規。保存後 `app/service/inspection/page.tsx` の `HERO_IMG` を差し替え） | 4:3 | Japanese sign technician in a navy work uniform and white helmet on an aerial work platform, checking the steel bracket of a round projecting sign reading "整骨院" with a flashlight and a tablet checklist. Daytime, shop street, safety harness visible. |
+| 看板撤去ページ ヒーロー | `public/images/service/removal-hero.jpg`（新規。`app/service/removal/page.tsx` の `HERO_IMG`） | 4:3 | Two Japanese workers removing an old faded fascia sign reading "らーめん 大将" from above a shop entrance with an aerial work platform, one unscrewing the bracket, the other guiding the panel down. Protective sheets on the sidewalk, cones. Daytime. |
+| 看板修理ページ ヒーロー | `public/images/service/repair-hero.jpg`（新規。`app/service/repair/page.tsx` の `HERO_IMG`） | 4:3 | Close-up of a Japanese technician's gloved hands replacing an LED module strip inside an opened illuminated sign box, the acrylic face panel leaning beside it reading "CAFE LUCO". Shallow depth of field, evening light. |
+| 看板デザインページ ヒーロー | `public/images/service/design-hero.jpg`（新規。`app/service/design/page.tsx` の `HERO_IMG`） | 4:3 | Over-the-shoulder view of a Japanese designer at a desk comparing a printed photo of a small cafe facade with a tablet showing the same facade with a new navy sign reading "KANADE COFFEE" composited on it, color swatches and a font sample sheet on the desk. |
+| 対応エリアページ ヒーロー | `public/images/service/area-hero.jpg`（新規。`app/area/[slug]/page.tsx` の `HERO_IMG`） | 4:3 | A white Japanese sign-company van with an aerial work platform parked in front of a small suburban shop, two workers installing a fascia sign reading "炭火焼鳥 とり勝". Clear sky, typical Japanese roadside street with a convenience store in the background. |
+| 電飾看板LP ヒーロー | `public/images/sign-types/led-sign.jpg`（上書き） | 16:9 | Japanese izakaya facade at night with a glowing internally lit fascia sign reading "炉端 まる八" in white letters on a deep red backlit panel, plus a round LED projecting sign reading "生ビール". Wet street reflections, warm interior light through noren curtains. |
+| 記事カテゴリ「費用・相場」 | `public/images/guide/cost.jpg`（新規・記事 hero の差し替え用） | 16:10 | Flat lay on a wooden desk: a printed Japanese sign estimate sheet titled "お見積書", a calculator, a tape measure, and a small sample of aluminum composite panel with a cutting-sheet logo "HANA". Soft daylight. |
+| 記事カテゴリ「デザイン」 | `public/images/guide/design.jpg`（新規） | 16:10 | Three design variations of the same Japanese cafe sign pinned on a corkboard: navy with white "KANADE", cream with brown "KANADE", black with gold "KANADE", with color chips and a marker beside them. |
+| 記事カテゴリ「ルール・法律」 | `public/images/guide/rules.jpg`（新規） | 16:10 | A Japanese shop owner and a sign company staff member reviewing a printed sign-permit application form on a counter, with a smartphone photo of the shop facade and a city map. No readable body text on the form, only the heading "屋外広告物 許可申請". |
+| 記事カテゴリ「自作・資材」 | `public/images/guide/diy.jpg`（新規） | 16:10 | A person applying a white cut-vinyl letter sheet "OPEN" to a white aluminum composite panel on a workbench using a felt squeegee, transfer tape half peeled, a spray bottle and craft knife nearby. Bright workshop. |
+| 記事カテゴリ「開業」 | `public/images/guide/opening.jpg`（新規） | 16:10 | A young Japanese couple standing proudly in front of their newly opened small bakery with a fresh wooden fascia sign reading "パン工房 こむぎ", a banner flag reading "OPEN" and an A-frame sign at the door. Morning light. |
+| 記事カテゴリ「点検・修理・撤去」 | `public/images/guide/maintenance.jpg`（新規） | 16:10 | Close-up of a rusted steel bracket and loose anchor bolt holding an old projecting sign on a concrete wall, with a technician's hand pointing at the rust. Daytime, slightly overcast. |
+| 新業種：カフェ | `public/images/industries/cafe.jpg`（新規。`data/industries.ts` と `industries-lp.ts` の img を差し替え） | 4:3 | Small Japanese specialty coffee shop facade with a black fascia and white dimensional letters "KANADE COFFEE", a chalkboard A-frame reading "本日のコーヒー 500円", plants, daytime. |
+| 新業種：居酒屋 | `public/images/industries/izakaya.jpg`（新規） | 4:3 | Japanese izakaya entrance at dusk: red lantern, noren curtain, a glowing projecting sign reading "炉端 まる八", a chalkboard reading "本日のおすすめ". |
+| 新業種：ラーメン店 | `public/images/industries/ramen.jpg`（新規） | 4:3 | Ramen shop facade at night with a bold red backlit fascia sign reading "らーめん 一心", a vertical fabric banner reading "濃厚豚骨", steam from the door. |
+| 新業種：パン屋・ケーキ店 | `public/images/industries/bakery.jpg`（新規） | 4:3 | Cream-colored bakery facade with a warm wooden fascia sign reading "パン工房 こむぎ", display window with breads, a small flag reading "焼きたて". Morning light. |
+| 新業種：バー・スナック | `public/images/industries/bar-snack.jpg`（新規） | 4:3 | Narrow Japanese bar building at night with stacked floor signs: "2F BAR LUNA", "3F スナック さくら", soft warm illumination, a tiny glowing projecting sign at street level. |
+| 新業種：歯科医院 | `public/images/industries/dental.jpg`（新規） | 4:3 | Clean modern Japanese dental clinic entrance with white walls, blue stainless letters "さくら歯科クリニック", frosted glass with "診療時間 9:00-18:00", a small parking sign "P". Daytime. |
+| 新業種：ピアノ・音楽教室 | `public/images/industries/music-school.jpg`（新規） | 4:3 | Quiet residential-street house entrance in Japan with an elegant small wooden plate sign reading "ひまわり ピアノ教室" and a gentle green flag reading "生徒募集中", flowers by the gate. Daytime. |

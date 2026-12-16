@@ -6,6 +6,8 @@ import { SignTypes } from "@/components/site/sign-types"
 import { Industries } from "@/components/site/industries"
 import { PriceRanges } from "@/components/site/price-ranges"
 import { ServiceTypes } from "@/components/site/service-types"
+import { MaintenanceTeaser } from "@/components/site/maintenance-teaser"
+import { GuideTeaser } from "@/components/site/guide-teaser"
 import { PhotoGuide } from "@/components/site/photo-guide"
 import { CommonMistakes } from "@/components/site/common-mistakes"
 import { WhyUs } from "@/components/site/why-us"
@@ -26,8 +28,10 @@ export default function Page() {
         <Industries />
         <PriceRanges />
         <ServiceTypes />
+        <MaintenanceTeaser />
         <PhotoGuide />
         <CommonMistakes />
+        <GuideTeaser />
         <WhyUs />
         <Faq />
         <FinalCta />

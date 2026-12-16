@@ -8,6 +8,7 @@ import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
+import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, signTypePath } from "@/lib/routes"
@@ -248,6 +249,7 @@ export default function FlowPage() {
         </section>
 
         <FaqSection items={FAQS} lead="ご依頼の流れについてよく寄せられる質問にお答えします" />
+        <LpRelatedGuides slugs={["sign-estimate-guide", "print-data-guide", "how-to-choose-sign-company"]} title="ご依頼の前に読んでおきたい記事" className="bg-muted/50" />
 
         <PageCta
           title="最初の一歩は、写真を1枚送るだけ。"

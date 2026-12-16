@@ -4,6 +4,7 @@ import { ROUTES, signTypePath } from "@/lib/routes"
 import { JsonLd, breadcrumbLd, serviceLd } from "@/components/seo/json-ld"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
+import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { Hero } from "@/components/sign-type-lp/stainless/hero"
 import { WhatIsSection } from "@/components/sign-type-lp/stainless/what-is-section"
 import { FinishSection } from "@/components/sign-type-lp/stainless/finish-section"
@@ -73,6 +74,7 @@ export default function StainlessLetterPage() {
         <CaseSection />
         <FaqSection />
         <FinalCtaStainless />
+        <LpRelatedGuides signType="stainless-letter" className="bg-muted/50" />
         <ContactChannels />
       </main>
       <SiteFooter />

@@ -11,6 +11,7 @@ import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection } from "@/components/site/faq-list"
 import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
+import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { INDUSTRY_LP_SLUGS, INDUSTRY_LPS, getIndustryLp } from "@/data/industries-lp"
 import { signTypes } from "@/data/signTypes"
 import { pageMetadata } from "@/lib/seo"
@@ -206,6 +207,8 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </section>
 
         <FaqSection items={lp.faqs} lead={`${lp.name}の看板についてよく寄せられる質問にお答えします`} />
+
+        <LpRelatedGuides industry={lp.slug} title={`${lp.name}のオーナー様に読んでほしい記事`} className="bg-muted/50" />
 
         {/* 関連業種 */}
         {related.length > 0 && (
