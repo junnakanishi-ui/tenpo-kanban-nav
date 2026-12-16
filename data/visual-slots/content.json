@@ -1,1 +1,272 @@
-{}
+{
+  "guide-cat-basics": {
+    "page": "/guide, /guide/category/basics",
+    "section": "知りたいことから探す：看板の基礎知識（カテゴリページのヒーローにも使用）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "壁面の立体文字・丸型の突き出し看板・A型スタンド・ウィンドウサインなど、種類の違う看板をそろえたカフェの外観",
+    "fallback": "/images/sign-types/plate-sign/related/related-04-all.jpg",
+    "fallbackAlt": "プレート看板・アクリル看板・チャンネル文字・電飾看板・自立看板・突き出し看板の6種類の看板事例",
+    "prompt": "A small corner cafe on a Japanese shopping street that shows several sign types at once: a dark wooden fascia with brass dimensional letters \"KOMORE CAFE\", a round illuminated projecting sign with a coffee-cup logo, a wooden A-frame menu stand by the door and frosted window lettering with opening hours. Neighboring shops show a navy fabric banner and a vertical nobori flag. Late afternoon, eye-level view from across the narrow street."
+  },
+  "guide-cat-cost": {
+    "page": "/guide, /guide/category/cost",
+    "section": "知りたいことから探す：費用・相場（カテゴリページのヒーローにも使用）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "看板の見積書と店舗の写真を並べて、製作費と施工費の内訳を確認する店主と担当者の手元",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-02-estimate.jpg",
+    "fallbackAlt": "ノートパソコンで看板の見積書を確認する男性",
+    "prompt": "Close-up over a wooden table in a small Japanese cafe before opening: a printed sign quotation with itemized lines for production, installation and design and a total in yen, a calculator, a printed photo of the shop front and a color swatch fan. The owner's hand in an apron sleeve points at the total while a sign company staff member in a navy polo holds a pen. Warm natural window light."
+  },
+  "guide-cat-design": {
+    "page": "/guide, /guide/category/design",
+    "section": "知りたいことから探す：デザイン・集客（カテゴリページのヒーローにも使用）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "ラーメン店の店頭幕の配色と書体を3案並べて比べるデザイナー",
+    "fallback": "/images/sign-types/channel-letter/flow-design.jpg",
+    "fallbackAlt": "モニターで店名ロゴの立体文字看板をデザインし、ペンタブレットで調整するデザイナー",
+    "prompt": "Over-the-shoulder view of a Japanese sign designer at a wide monitor comparing three layout options for a ramen shop fascia banner reading \"麺処 はやて\" in different brush fonts and color schemes (black and white, red and white, indigo and white). Printed color proofs and a swatch fan lie on the desk beside a pen tablet. Soft daylight studio."
+  },
+  "guide-cat-rules": {
+    "page": "/guide, /guide/category/rules",
+    "section": "知りたいことから探す：ルール・法律（カテゴリページのヒーローにも使用）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "商店街の歩道で、突き出し看板の高さと出幅をメジャーで確認する看板会社のスタッフ",
+    "fallback": "/images/sign-types/storefront-banner/flow-check.jpg",
+    "fallbackAlt": "看板会社のスタッフと店主が店舗の前で看板の取り付け位置を確認している様子",
+    "prompt": "On a Japanese shopping street sidewalk, a sign company staff member in a navy work jacket and white helmet measures the clearance under a round projecting sign with a long tape measure, while a colleague holds a clipboard with a permit application form. A row of projecting signs from neighboring shops recedes down the street. Overcast daylight, documentary style."
+  },
+  "guide-cat-diy-materials": {
+    "page": "/guide, /guide/category/diy-materials",
+    "section": "知りたいことから探す：自作・看板資材（カテゴリページのヒーローにも使用）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "アルミ複合板にカッティングシートの文字をスキージーで貼って看板を自作する手元",
+    "fallback": "/images/sign-types/karup-letter/construction/construction-diy.jpg",
+    "fallbackAlt": "女性が原寸テンプレートを使って壁に立体文字を貼り付けている様子",
+    "prompt": "Top-down view of a workbench where a shop owner makes a DIY sign: white cutting-vinyl letters \"HANA BAKERY\" being pressed onto a dark navy aluminum composite panel with a yellow squeegee, transfer tape half peeled. A roll of vinyl, a craft knife, a steel ruler, masking tape and a tape measure lie around. Hands in view, bright natural light."
+  },
+  "guide-cat-opening": {
+    "page": "/guide, /guide/category/opening",
+    "section": "知りたいことから探す：開業・店舗運営（カテゴリページのヒーローにも使用）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "オープン初日、新しい看板とのぼり・お祝いの花を並べたパン屋の店先で最初のお客様を迎える店主",
+    "fallback": "/images/sign-types/storefront-banner/gallery-grand-open.jpg",
+    "fallbackAlt": "「祝グランドオープン」の横断幕とお祝いの花を飾った雑貨店の店先",
+    "prompt": "Opening day of a small Japanese bakery: a new warm-wood fascia sign with carved letters \"麦の音 BAKERY\", two congratulatory flower stands at the entrance, a red \"OPEN\" nobori flag and an A-frame menu board. The young owner in an apron welcomes the first customers at the door. Morning sunlight, slightly low angle."
+  },
+  "guide-cat-maintenance": {
+    "page": "/guide, /guide/category/maintenance",
+    "section": "知りたいことから探す：点検・修理・撤去（カテゴリページのヒーローにも使用）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "高所作業車の上で、電飾看板の取付金具と内部のLEDを点検する職人",
+    "fallback": "/images/sign-types/plate-sign/construction/scene-04-high-pro.jpg",
+    "fallbackAlt": "夕方、高所作業車に乗った職人が店舗の電飾看板を取り付けている様子",
+    "prompt": "A Japanese sign technician in a navy uniform and white helmet, standing in the bucket of an aerial work platform, inspects the mounting bracket of an illuminated box sign reading \"居酒屋 ほたる\" on the second floor with a flashlight; the face panel is open, showing LED modules inside. Dusk, the sign partly lit, orange cones on the sidewalk below."
+  },
+  "guide-author-consult": {
+    "page": "/guide/[slug]（全記事）",
+    "section": "記事末尾の著者ボックス：相談・提案（編集部）",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "お客様から届いた店舗写真をもとに、看板の提案をまとめる編集部スタッフ",
+    "fallback": "/images/sign-types/window-sign/flow-consult.jpg",
+    "fallbackAlt": "エプロン姿の店主とスタッフがタブレットで看板のサイズを検討している様子",
+    "prompt": "In a bright Japanese sign company office, two staff members in navy polo shirts review a customer's storefront photo on a large monitor, with printed sign mockups pinned to a corkboard behind them. One takes notes on a printed estimate. Natural daylight, side view, faces partly turned away."
+  },
+  "guide-author-factory": {
+    "page": "/guide/[slug]（全記事）",
+    "section": "記事末尾の著者ボックス：自社工場",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "自社工場でアルミ複合板の看板を出力し、色を確認する職人",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-05-production.jpg",
+    "fallbackAlt": "看板工場でUVプリンターを使ってプレート看板を出力するスタッフ",
+    "prompt": "Inside a clean Japanese sign factory: a large UV flatbed printer prints a colorful cafe sign onto an aluminum composite panel while a craftsman in a navy work uniform checks the color against a printed proof. Stacks of panels and vinyl rolls in the background. Bright factory lighting."
+  },
+  "guide-author-install": {
+    "page": "/guide/[slug]（全記事）",
+    "section": "記事末尾の著者ボックス：施工職人",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "取り付けた看板を店主と一緒に見上げて仕上がりを確認する施工職人",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-06-installation.jpg",
+    "fallbackAlt": "取り付けが完了した店舗の看板を見上げて確認する2人の職人",
+    "prompt": "Two Japanese sign installers in navy uniforms and white helmets stand on the sidewalk with a smiling shop owner, all looking up at a newly installed black fascia sign with gold letters \"蕎麦 結\" above a wooden entrance. A stepladder and a toolbox at their feet. Late afternoon light, seen from behind at a slight angle."
+  },
+  "guide-inline-cta-photo": {
+    "page": "/guide/[slug]（全記事）",
+    "section": "本文中の相談CTA「写真を送るだけで相談できます」",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "スマートフォンで店舗の正面を撮影し、看板の相談用に写真を送ろうとしている店主",
+    "fallback": "/images/sign-types/plate-sign/preparation/scene-01-photo-place.jpg",
+    "fallbackAlt": "スマートフォンで店舗の外観を撮影する手元",
+    "prompt": "Over-the-shoulder view of a Japanese shop owner holding up a smartphone to photograph the front of her small florist shop; the phone screen shows the whole facade with an empty fascia where a new sign will go. Buckets of flowers on the sidewalk, soft morning light."
+  },
+  "guide-ec-materials": {
+    "page": "/guide/[slug]（EC送客のある記事）",
+    "section": "資材・既製品だけ欲しい方は、看板通販サインシティで",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "通販で届いた看板資材（のぼり・ポール・カッティングシート・アルミ複合板）を開封する様子",
+    "fallback": "/images/sign-types/storefront-banner/whatis-unbox.jpg",
+    "fallbackAlt": "届いた段ボールから店頭幕を取り出す手元",
+    "prompt": "An opened cardboard delivery box on a shop counter, neatly packed with sign supplies: a printed green nobori flag, a folded nobori pole, rolls of colored cutting vinyl, a yellow squeegee and a small printed aluminum composite panel. A shop owner's hands lift the flag out. Bright, clean, slightly top-down angle."
+  },
+  "area-hub-hero": {
+    "page": "/area",
+    "section": "ページ上部（全国47都道府県に対応しています）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "地方都市のロードサイド店舗で、クレーン車を使って大型の看板を取り付ける施工チーム",
+    "fallback": "/images/sign-types/freestanding-sign/const-crane-shop.jpg",
+    "fallbackAlt": "店舗の前でクレーン車を使って看板を吊り込み、職人が誘導している施工現場",
+    "prompt": "A sign installation crew in navy uniforms and white helmets mounts a large illuminated fascia sign \"ドラッグ さくら\" onto a roadside store in a regional Japanese town using a small crane truck; one worker guides with hand signals, cones around the truck. Low mountains faintly visible behind, clear blue sky, wide shot."
+  },
+  "area-region-hokkaido-tohoku": {
+    "page": "/area, /area/[北海道・東北の各県]",
+    "section": "地方ブロック：北海道・東北（気候と看板づくりの注意点）",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "雪の残る北国の商店街で、亜鉛メッキの金具で突き出し看板を取り付ける職人",
+    "fallback": "/images/sign-types/freestanding-sign/const-crane.jpg",
+    "fallbackAlt": "高所作業車の職人がポール看板のフレームを建て込んでいる様子",
+    "prompt": "Winter in a snowy Hokkaido town: a sign installer in a navy insulated jacket and white helmet on a ladder fixes a galvanized steel bracket for a projecting sign \"ラーメン 雪花\" on a small ramen shop, snow piled along the sidewalk and icicles on the eaves, breath visible. Bright overcast winter light."
+  },
+  "area-region-kanto": {
+    "page": "/area, /area/[関東の各都県]",
+    "section": "地方ブロック：関東（気候と看板づくりの注意点）",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "都心の雑居ビルで、高所作業車を使って縦長の突き出し看板を取り付ける職人",
+    "fallback": "/images/sign-types/projecting-sign/install-highwork.jpg",
+    "fallbackAlt": "歩道に高所作業車を停めて、ビル壁面の突き出し看板を作業する様子",
+    "prompt": "A busy Tokyo side street lined with narrow multi-tenant buildings: an aerial work platform truck at the curb with cones and a yellow-black safety bar, two installers in navy uniforms and white helmets mounting a tall vertical projecting sign \"BAR 灯\" on the fourth floor. Pedestrians walking below, late afternoon."
+  },
+  "area-region-chubu-hokuriku": {
+    "page": "/area, /area/[中部・北陸の各県]",
+    "section": "地方ブロック：中部・北陸（気候と看板づくりの注意点）",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "名古屋の看板工場で、自立看板の鉄骨フレームを溶接する職人",
+    "fallback": "/images/sign-types/freestanding-sign/make-welding.jpg",
+    "fallbackAlt": "看板工場で自立看板の鋼材を溶接する職人",
+    "prompt": "Inside a sign factory in Nagoya: a craftsman in a navy work uniform and welding mask welds a steel frame for a pole sign, sparks flying, with finished colorful aluminum sign faces leaning against the wall. Warm industrial light."
+  },
+  "area-region-kansai": {
+    "page": "/area, /area/[関西の各府県]",
+    "section": "地方ブロック：関西（気候と看板づくりの注意点）",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "夕暮れの大阪の商店街に、突き出し看板や店頭幕が並ぶ通り",
+    "fallback": "/images/sign-types/projecting-sign/whatis-street.jpg",
+    "fallbackAlt": "夕方の商店街に突き出し看板が並ぶ様子",
+    "prompt": "Evening in an Osaka shopping street: a row of colorful projecting signs and fabric banners for an okonomiyaki shop \"お好み焼 まる\", a takoyaki stand and a retro kissaten, warm lights coming on and shoppers walking by. Lively but tidy, eye-level view."
+  },
+  "area-region-chugoku-shikoku": {
+    "page": "/area, /area/[中国・四国の各県]",
+    "section": "地方ブロック：中国・四国（気候と看板づくりの注意点）",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "瀬戸内の海沿いのカフェで、塩害に強いステンレス金具で看板を固定する職人の手元",
+    "fallback": "/images/sign-types/channel-letter/install-anchor.jpg",
+    "fallbackAlt": "手袋をした職人がステンレスの立体文字をアンカーで壁に固定している手元",
+    "prompt": "Close-up of a sign installer's gloved hands tightening stainless steel bolts on a sign bracket at a seaside cafe in Setouchi, brushed stainless letters \"UMI CAFE\" partly visible on the white wall, the calm blue Seto Inland Sea and small islands behind. Bright sunny day."
+  },
+  "area-region-kyushu-okinawa": {
+    "page": "/area, /area/[九州・沖縄の各県]",
+    "section": "地方ブロック：九州・沖縄（気候と看板づくりの注意点）",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "南国の強い日差しの下、台風に備えて基礎を強くした自立看板を建てる職人",
+    "fallback": "/images/sign-types/freestanding-sign/const-foundation.jpg",
+    "fallbackAlt": "職人が自立看板の基礎の鉄筋と型枠を組んでいる様子",
+    "prompt": "Under strong southern sun in Okinawa, sign installers in navy uniforms and white helmets bolt a sturdy pole sign \"そば処 ちゅら\" onto a reinforced concrete foundation in front of a roadside restaurant, palm trees and a clear blue sky. Wide shot."
+  },
+  "area-service-production-only": {
+    "page": "/area/[slug]（47都道府県共通）",
+    "section": "〇〇で承っていること：製作のみ（全国発送）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "取付金具・原寸テンプレート・説明書と一緒に看板を梱包して発送する様子",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-product-05-delivery.jpg",
+    "fallbackAlt": "配達員が梱包した看板を店主に手渡している様子",
+    "prompt": "In a Japanese sign workshop's shipping area, a staff member in a navy uniform packs a finished dark-green plate sign \"花の家\" into a padded cardboard box together with mounting brackets, a paper installation template and an instruction sheet. Shipping labels and packing tape on the table. Bright light."
+  },
+  "area-service-installation": {
+    "page": "/area/[slug]（47都道府県共通）",
+    "section": "〇〇で承っていること：製作＋施工",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "地域の協力職人が、食堂の入口の上に新しい看板を取り付けている様子",
+    "fallback": "/images/sign-types/storefront-banner/whatis-install.jpg",
+    "fallbackAlt": "脚立に乗った2人の職人が食堂の店頭幕を取り付けている様子",
+    "prompt": "Two Japanese sign installers in navy uniforms and white helmets on stepladders mount a warm-wood fascia sign with black letters \"食堂 こはる\" above a small diner entrance, cones on the sidewalk, the owner watching from the doorway. Bright afternoon."
+  },
+  "area-service-inspection": {
+    "page": "/area/[slug]（47都道府県共通）",
+    "section": "〇〇で承っていること：看板の点検",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "突き出し看板の取付金具のサビやボルトの緩みを確かめ、タブレットで記録する職人",
+    "fallback": "/images/sign-types/projecting-sign/install-scaffold.jpg",
+    "fallbackAlt": "足場を組んで店舗の看板の取付部を確認している様子",
+    "prompt": "A sign inspector in a navy uniform and white helmet on a ladder photographs the mounting bracket of a weathered projecting sign with a tablet, checking a slightly rusted bolt with a gloved hand; an inspection checklist clipped to his belt. Overcast daylight on a city side street."
+  },
+  "area-service-removal": {
+    "page": "/area/[slug]（47都道府県共通）",
+    "section": "〇〇で承っていること：看板の撤去・修理",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "閉店した店舗の古い看板を高所作業車で取り外す撤去作業",
+    "fallback": "/images/sign-types/channel-letter/install-crane.jpg",
+    "fallbackAlt": "オフィスビルの前でクレーン付き高所作業車を使って看板を作業している様子",
+    "prompt": "Two installers in the bucket of an aerial work platform lower an old, sun-faded fascia sign from a closed shop with its shutter down; cones and a safety bar on the sidewalk, the truck bed ready to receive the panel. Overcast daylight, wide shot from across the street."
+  },
+  "price-tip-data": {
+    "page": "/price",
+    "section": "看板を安く、効果的に作るコツ：デザインデータを入稿する",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "お店のロゴのデータを看板の入稿用に確認する店主の手元",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-04-design.jpg",
+    "fallbackAlt": "デザイナーがデュアルモニターで看板のデータを作成している様子",
+    "prompt": "A laptop on a cafe counter shows a vector logo \"MORI DELI\" open in an illustration app with anchor points visible, next to a printed shop card and menu with the same logo. The owner's hand rests on the trackpad. Soft daylight."
+  },
+  "price-tip-diy": {
+    "page": "/price",
+    "section": "看板を安く、効果的に作るコツ：製作のみで頼み、自分で付ける",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "届いたプレート看板を、店主が付属のテンプレートを使って自分で壁に取り付けている様子",
+    "fallback": "/images/sign-types/channel-letter/install-tape.jpg",
+    "fallbackAlt": "木製の立体文字を両面テープで壁に貼り付けている手元",
+    "prompt": "A young Japanese shop owner in an apron fixes a wood-grain plate sign \"atelier mimi\" to the wall beside her shop door with a cordless screwdriver, a paper template and a small level taped to the wall. Plants and a bench nearby, bright morning light."
+  },
+  "price-tip-bundle": {
+    "page": "/price",
+    "section": "看板を安く、効果的に作るコツ：複数の看板をまとめて施工する",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "1回の出張で、壁面看板と突き出し看板をまとめて取り付ける職人",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-06-installation.jpg",
+    "fallbackAlt": "取り付けが完了した店舗の看板を見上げて確認する2人の職人",
+    "prompt": "On one visit, two Japanese installers in navy uniforms and white helmets work side by side on a small cafe: one on a ladder mounting a round projecting sign, the other fixing a fascia sign \"KOMORE CAFE\" above the door, with an A-frame stand sign already placed by the entrance. One work van parked nearby, sunny afternoon."
+  },
+  "price-tip-ec": {
+    "page": "/price",
+    "section": "看板を安く、効果的に作るコツ：既製品で済むものは通販で",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "通販で届いた既製品ののぼりとポスタースタンドを店先で開封する店主",
+    "fallback": "/images/sign-types/storefront-banner/whatis-unbox.jpg",
+    "fallbackAlt": "届いた段ボールから店頭幕を取り出す手元",
+    "prompt": "In front of a small Japanese shop, the owner unpacks ready-made items from a delivery box on the sidewalk: a standard red \"営業中\" nobori flag on its pole with a water-filled base, a black poster stand frame and a small chalkboard easel. Morning light."
+  }
+}

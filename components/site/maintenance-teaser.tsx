@@ -1,12 +1,13 @@
 import Link from "next/link"
-import { ArrowRight, Palette, ShieldCheck, Trash2, Wrench } from "lucide-react"
+import { PhotoCard } from "@/components/site/photo-card"
 import { ROUTES } from "@/lib/routes"
+import { visual, type VisualSlotId } from "@/lib/visual"
 
-const ITEMS = [
-  { icon: Palette, title: "看板デザイン制作", desc: "デザイン費5,500円〜。設置写真への合成イメージで確認。", href: ROUTES.design },
-  { icon: ShieldCheck, title: "看板の点検", desc: "落下事故と条例違反を防ぐ安全点検。報告書作成も。", href: ROUTES.inspection },
-  { icon: Wrench, title: "修理・LED交換", desc: "点かない・色あせ・剥がれ。他社製の看板もOK。", href: ROUTES.repair },
-  { icon: Trash2, title: "看板の撤去", desc: "閉店・移転・原状回復。処分と補修まで一式で。", href: ROUTES.removal },
+const ITEMS: { img: VisualSlotId; title: string; desc: string; href: string }[] = [
+  { img: "home-more-design", title: "看板デザイン制作", desc: "デザイン費5,500円〜。設置写真への合成イメージで確認。", href: ROUTES.design },
+  { img: "home-more-inspection", title: "看板の点検", desc: "落下事故と条例違反を防ぐ安全点検。報告書作成も。", href: ROUTES.inspection },
+  { img: "home-more-repair", title: "修理・LED交換", desc: "点かない・色あせ・剥がれ。他社製の看板もOK。", href: ROUTES.repair },
+  { img: "home-more-removal", title: "看板の撤去", desc: "閉店・移転・原状回復。処分と補修まで一式で。", href: ROUTES.removal },
 ]
 
 /** トップページ：新設以外のサービス（デザイン・点検・修理・撤去）への導線 */
@@ -25,17 +26,16 @@ export function MaintenanceTeaser() {
         </div>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {ITEMS.map((it) => (
-            <li key={it.href}>
-              <Link href={it.href} className="flex h-full flex-col rounded-2xl bg-card p-6 ring-1 ring-border transition-colors hover:bg-secondary">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary">
-                  <it.icon className="h-6 w-6 text-primary" aria-hidden="true" />
-                </div>
-                <h3 className="mt-4 text-lg font-black text-primary">{it.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{it.desc}</p>
-                <p className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary">
-                  詳しく見る <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </p>
-              </Link>
+            <li key={it.href} className="flex">
+              <PhotoCard
+                image={visual(it.img)}
+                title={it.title}
+                href={it.href}
+                className="w-full"
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              >
+                {it.desc}
+              </PhotoCard>
             </li>
           ))}
         </ul>

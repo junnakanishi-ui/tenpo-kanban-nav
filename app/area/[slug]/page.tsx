@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowRight, CloudSun, MapPin, Package, ShieldCheck, Trash2, Wrench } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
@@ -10,6 +9,7 @@ import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
 import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { PhotoCard } from "@/components/site/photo-card"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { AREAS, AREA_SLUGS, REGION_NOTES, getArea } from "@/data/areas"
 import { INSTALLATION_FEES } from "@/data/installation-fees"
@@ -18,6 +18,8 @@ import { signTypes } from "@/data/signTypes"
 import { industries } from "@/data/industries"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, areaPath, industryPath, signTypePath } from "@/lib/routes"
+import { REGION_VISUAL_SLOTS } from "@/data/area-region-visuals"
+import { visual, type VisualSlotId } from "@/lib/visual"
 
 export const dynamicParams = false
 
@@ -40,11 +42,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   })
 }
 
-const SERVICES = [
-  { icon: Package, title: "製作のみ（全国発送）", desc: "取付金具・原寸テンプレート・説明書を同梱して発送。ご自身や地元の工務店での取り付けに。", href: ROUTES.productionOnly },
-  { icon: Wrench, title: "製作＋施工", desc: "地域の協力職人が取り付けに伺います。高所作業車・申請代行・電気工事まで一式で。", href: ROUTES.installation },
-  { icon: ShieldCheck, title: "看板の点検", desc: "落下事故と条例違反を防ぐ安全点検。写真付き報告書と自治体提出書類の作成。", href: ROUTES.inspection },
-  { icon: Trash2, title: "看板の撤去・修理", desc: "閉店・移転の撤去と原状回復、LED交換や面板の張り替え。他社製の看板もOK。", href: ROUTES.removal },
+const SERVICES: { slot: VisualSlotId; title: string; desc: string; href: string }[] = [
+  { slot: "area-service-production-only", title: "製作のみ（全国発送）", desc: "取付金具・原寸テンプレート・説明書を同梱して発送。ご自身や地元の工務店での取り付けに。", href: ROUTES.productionOnly },
+  { slot: "area-service-installation", title: "製作＋施工", desc: "地域の協力職人が取り付けに伺います。高所作業車・申請代行・電気工事まで一式で。", href: ROUTES.installation },
+  { slot: "area-service-inspection", title: "看板の点検", desc: "落下事故と条例違反を防ぐ安全点検。写真付き報告書と自治体提出書類の作成。", href: ROUTES.inspection },
+  { slot: "area-service-removal", title: "看板の撤去・修理", desc: "閉店・移転の撤去と原状回復、LED交換や面板の張り替え。他社製の看板もOK。", href: ROUTES.removal },
 ]
 
 export default async function AreaPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -52,6 +54,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
   const a = getArea(slug)
   if (!a) notFound()
   const region = REGION_NOTES[a.region]
+  const regionPhoto = visual(REGION_VISUAL_SLOTS[a.region])
   const neighbors = AREAS.filter((x) => x.region === a.region && x.slug !== a.slug)
   const popular = PRICE_ROWS.filter((r) => ["plate-sign", "projecting-sign", "stand-sign", "channel-letter", "window-sign", "freestanding-sign"].includes(r.slug))
   const typeBySlug = Object.fromEntries(signTypes.map((s) => [s.slug, s]))
@@ -98,10 +101,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="grid gap-8 lg:grid-cols-2">
               <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <p className="flex items-center gap-2 text-sm font-bold tracking-widest text-accent">
-                  <MapPin className="h-4 w-4" aria-hidden="true" />
-                  {a.name.toUpperCase()}
-                </p>
+                <p className="text-sm font-bold tracking-widest text-accent">{a.name.toUpperCase()}</p>
                 <h2 id="local-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl">
                   {a.name}での対応について
                 </h2>
@@ -110,14 +110,16 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
                   主な対応エリア：{a.cities.join("、")} ほか{a.name}全域
                 </p>
               </div>
-              <div className="rounded-3xl bg-secondary p-6 md:p-8">
-                <p className="flex items-center gap-2 text-sm font-bold tracking-widest text-accent">
-                  <CloudSun className="h-4 w-4" aria-hidden="true" />
-                  CLIMATE
-                </p>
-                <h3 className="mt-3 text-xl font-black text-primary">{a.region}の気候と看板づくりの注意点</h3>
-                <p className="mt-2 text-sm font-bold text-primary">{region.climate}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{region.advice}</p>
+              <div className="overflow-hidden rounded-3xl bg-secondary sm:grid sm:grid-cols-5">
+                <div className="relative aspect-[16/9] bg-muted sm:col-span-2 sm:aspect-auto sm:min-h-full">
+                  <Image src={regionPhoto.src} alt={regionPhoto.alt} fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 40vw, 100vw" className="object-cover" />
+                </div>
+                <div className="p-6 sm:col-span-3 md:p-8">
+                  <p className="text-sm font-bold tracking-widest text-accent">CLIMATE</p>
+                  <h3 className="mt-3 text-xl font-black text-primary">{a.region}の気候と看板づくりの注意点</h3>
+                  <p className="mt-2 text-sm font-bold text-primary">{region.climate}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{region.advice}</p>
+                </div>
               </div>
             </div>
           </div>
@@ -130,16 +132,9 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
             <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
               {SERVICES.map((s) => (
                 <li key={s.title}>
-                  <Link href={s.href} className="flex h-full flex-col rounded-2xl bg-card p-6 ring-1 ring-border transition-colors hover:bg-secondary">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary">
-                      <s.icon className="h-6 w-6 text-primary" aria-hidden="true" />
-                    </div>
-                    <h3 className="mt-4 font-black text-primary">{s.title}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                    <p className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary">
-                      詳しく見る <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </p>
-                  </Link>
+                  <PhotoCard image={visual(s.slot)} title={s.title} href={s.href} className="h-full">
+                    {s.desc}
+                  </PhotoCard>
                 </li>
               ))}
             </ul>

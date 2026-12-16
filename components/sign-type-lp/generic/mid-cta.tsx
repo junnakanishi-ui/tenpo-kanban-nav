@@ -1,17 +1,20 @@
+import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Camera } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { LineButton } from "@/components/site/line-button"
 import { ROUTES } from "@/lib/routes"
+import { visual } from "@/lib/visual"
 
 export function LpMidCta({ lp }: { lp: SignTypeLP }) {
+  const photo = visual("lp-midcta-photo")
   return (
     <section aria-label="写真で相談" className="bg-primary">
       <div className="mx-auto max-w-content px-4 py-10 md:px-6 md:py-14">
         <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
-          <div className="flex items-start gap-4">
-            <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 sm:flex">
-              <Camera className="h-6 w-6 text-accent" aria-hidden="true" />
+          <div className="flex items-center gap-5">
+            <div className="relative hidden aspect-[4/3] w-36 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/20 sm:block lg:w-44">
+              <Image src={photo.src} alt={photo.alt} fill sizes="176px" className="object-cover" />
             </div>
             <div>
               <p className="text-balance text-xl font-black text-primary-foreground md:text-2xl">

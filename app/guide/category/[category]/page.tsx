@@ -10,6 +10,7 @@ import { GuideCard } from "@/components/guide/guide-card"
 import { GUIDE_CATEGORIES, GUIDE_CATEGORY_SLUGS, getGuideCategory, getGuidesByCategory, type GuideCategorySlug } from "@/data/guides"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guideCategoryPath } from "@/lib/routes"
+import { visual, type VisualSlotId } from "@/lib/visual"
 
 export const dynamicParams = false
 
@@ -21,7 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category } = await params
   const cat = getGuideCategory(category)
   if (!cat) return {}
-  return pageMetadata({ title: cat.meta.title, description: cat.meta.description, path: guideCategoryPath(cat.slug) })
+  const img = visual(`guide-cat-${cat.slug}` as VisualSlotId)
+  return pageMetadata({ title: cat.meta.title, description: cat.meta.description, path: guideCategoryPath(cat.slug), image: img.src, imageAlt: img.alt })
 }
 
 export default async function GuideCategoryPage({ params }: { params: Promise<{ category: string }> }) {
@@ -29,6 +31,7 @@ export default async function GuideCategoryPage({ params }: { params: Promise<{ 
   const cat = getGuideCategory(category)
   if (!cat) notFound()
   const articles = getGuidesByCategory(cat.slug as GuideCategorySlug)
+  const heroImage = visual(`guide-cat-${cat.slug}` as VisualSlotId)
 
   return (
     <div className="min-h-screen bg-background">
@@ -39,6 +42,7 @@ export default async function GuideCategoryPage({ params }: { params: Promise<{ 
           title={cat.name}
           lead={cat.desc}
           breadcrumbs={[{ label: "看板の知識・ガイド", href: ROUTES.guide }, { label: cat.name }]}
+          image={heroImage}
           badges={["相談・見積もり無料", "製作のみOK", "全国施工・撤去対応"]}
           primary={{ label: "写真を送って相談する", href: ROUTES.contact }}
           tertiary={{ label: "看板の種類と価格を見る", href: ROUTES.signTypes }}

@@ -53,11 +53,11 @@ const INCLUDED = [
 ]
 
 const FLOW = [
-  { n: "01", title: "写真と住所を送る", desc: "看板の全体と取付部、設置場所の写真。退去日やリニューアルの希望日があればあわせて。" },
-  { n: "02", title: "撤去費・処分費のお見積もり", desc: "翌営業日までに概算をご案内。高所作業車・電気工事・補修の要否もこの時点で確定します。" },
-  { n: "03", title: "日程の調整", desc: "退去日・定休日・早朝など、ご都合に合わせて調整。道路使用許可が必要な場合は当社で申請します。" },
-  { n: "04", title: "撤去・処分・補修", desc: "地域の協力職人が伺い、撤去から配線処理、ビス穴の補修、清掃まで。多くは半日で完了します。" },
-  { n: "05", title: "完了報告", desc: "撤去後の写真をお送りします。新しい看板を付ける場合は、撤去と同日に施工することもできます。" },
+  { n: "01", title: "写真と住所を送る", desc: "看板の全体と取付部、設置場所の写真。退去日やリニューアルの希望日があればあわせて。", img: { src: "/images/photo-guide/storefront-wide.jpg", alt: "看板の全体が写るように正面から撮った店舗の写真" } },
+  { n: "02", title: "撤去費・処分費のお見積もり", desc: "翌営業日までに概算をご案内。高所作業車・電気工事・補修の要否もこの時点で確定します。", img: { src: `${ST}/plate-sign/flow/flow-02-estimate.jpg`, alt: "ノートパソコンで撤去費・処分費の見積書を確認する様子" } },
+  { n: "03", title: "日程の調整", desc: "退去日・定休日・早朝など、ご都合に合わせて調整。道路使用許可が必要な場合は当社で申請します。", img: { src: `${ST}/storefront-banner/flow-check.jpg`, alt: "店舗の前で作業内容と段取りを確認するスタッフと店主" } },
+  { n: "04", title: "撤去・処分・補修", desc: "地域の協力職人が伺い、撤去から配線処理、ビス穴の補修、清掃まで。多くは半日で完了します。", img: visual("inspect-after-removal") },
+  { n: "05", title: "完了報告", desc: "撤去後の写真をお送りします。新しい看板を付ける場合は、撤去と同日に施工することもできます。", img: { src: `${ST}/window-sign/flow-consult.jpg`, alt: "タブレットで撤去後の写真報告を確認する店舗スタッフ" } },
 ]
 
 const GALLERY = [
@@ -240,12 +240,17 @@ export default function RemovalPage() {
         <section aria-labelledby="flow-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="flow-heading" eyebrow="FLOW" title="撤去までの流れ" lead="ご相談から撤去完了まで、通常1〜2週間。退去日が迫っている場合はご相談ください。" />
-            <ol className="mt-10 grid gap-4 md:mt-12 md:grid-cols-5">
+            <ol className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 md:grid-cols-3 lg:grid-cols-5">
               {FLOW.map((s) => (
-                <li key={s.n} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <p className="text-2xl font-black text-accent">{s.n}</p>
-                  <h3 className="mt-2 font-bold text-primary">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                <li key={s.n} className="flex gap-4 rounded-2xl bg-card p-3 ring-1 ring-border sm:flex-col sm:gap-0 sm:overflow-hidden sm:p-0">
+                  <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-full sm:rounded-none">
+                    <Image src={s.img.src} alt={s.img.alt} fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 112px" className="object-cover" />
+                  </div>
+                  <div className="min-w-0 flex-1 sm:p-5">
+                    <p className="text-xl font-black leading-none text-accent sm:text-2xl">{s.n}</p>
+                    <h3 className="mt-1.5 font-bold text-primary sm:mt-2">{s.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:mt-2">{s.desc}</p>
+                  </div>
                 </li>
               ))}
             </ol>

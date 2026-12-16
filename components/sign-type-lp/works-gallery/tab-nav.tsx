@@ -1,15 +1,6 @@
 "use client"
 
 import {
-  LayoutGrid,
-  UtensilsCrossed,
-  Scissors,
-  Stethoscope,
-  Building2,
-  Briefcase,
-  type LucideIcon,
-} from "lucide-react"
-import {
   WORK_CATEGORIES,
   type WorkCategory,
 } from "@/data/sign-types/plate-sign"
@@ -18,15 +9,6 @@ type TabNavProps = {
   activeCategory: WorkCategory | "all"
   onCategoryChange: (category: WorkCategory | "all") => void
   countByCategory: Record<WorkCategory | "all", number>
-}
-
-const ICON_MAP: Record<string, LucideIcon> = {
-  apps: LayoutGrid,
-  kitchen: UtensilsCrossed,
-  scissors: Scissors,
-  stethoscope: Stethoscope,
-  building: Building2,
-  briefcase: Briefcase,
 }
 
 export function TabNav({
@@ -41,7 +23,6 @@ export function TabNav({
       aria-label="施工事例カテゴリ"
     >
       {WORK_CATEGORIES.map((category) => {
-        const Icon = ICON_MAP[category.icon]
         const isActive = activeCategory === category.id
         const count = countByCategory[category.id] ?? 0
         return (
@@ -57,7 +38,6 @@ export function TabNav({
                 : "border-border bg-card text-muted-foreground hover:border-primary hover:text-primary"
             }`}
           >
-            <Icon className="h-4 w-4" aria-hidden="true" />
             <span>{category.label}</span>
             <span
               className={`text-xs ${

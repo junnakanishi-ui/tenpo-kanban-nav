@@ -12,16 +12,29 @@ export function Tooltip({ label }: TooltipProps) {
 
   return (
     <span className="relative inline-flex">
-      <button
-        type="button"
+      {/* 選択肢の <button> の中に置かれるため、button の入れ子にならないよう span で実装する */}
+      <span
+        role="button"
+        tabIndex={0}
         aria-label="補足説明"
-        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-primary"
+        aria-expanded={open}
+        className="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-primary"
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
-        onClick={() => setOpen((v) => !v)}
+        onClick={(e) => {
+          e.stopPropagation()
+          setOpen((v) => !v)
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault()
+            e.stopPropagation()
+            setOpen((v) => !v)
+          }
+        }}
       >
         <HelpCircle className="h-4 w-4" />
-      </button>
+      </span>
       {open && (
         <span
           role="tooltip"

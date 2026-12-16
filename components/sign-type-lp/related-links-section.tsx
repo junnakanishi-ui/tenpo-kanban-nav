@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Info } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 type RelatedLink = {
   id: string
@@ -167,11 +167,7 @@ export default function RelatedLinksSection() {
           ))}
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-3xl items-start gap-3 rounded-2xl bg-secondary px-5 py-4 md:px-6">
-          <Info
-            className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary"
-            strokeWidth={2.2}
-          />
+        <div className="mx-auto mt-10 max-w-3xl rounded-2xl bg-secondary px-5 py-4 md:px-6">
           <p className="text-sm leading-relaxed text-primary">
             <span className="font-bold">業種別の看板事例ページも準備中。</span>
             飲食店・サロン・クリニック・不動産など、業種ごとの実例を見比べられるコンテンツも順次公開予定です。

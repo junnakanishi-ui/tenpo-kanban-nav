@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { AlertTriangle, ArrowRight, ClipboardCheck, FileCheck2, Scale, ShieldCheck, Wrench, Zap } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
@@ -13,6 +12,8 @@ import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { INSPECTION_FEES } from "@/data/service-fees"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
+import { visual } from "@/lib/visual"
+import { PhotoCard } from "@/components/site/photo-card"
 
 const HERO_IMG = "/images/sign-types/channel-letter/install-anchor.jpg"
 const ST = "/images/sign-types"
@@ -28,17 +29,17 @@ export const metadata: Metadata = pageMetadata({
 
 const WHY = [
   {
-    icon: AlertTriangle,
+    img: visual("inspect-why-fall"),
     title: "落下事故は“ある日突然”起きる",
     desc: "突き出し看板のブラケットのサビ、電飾看板の面板の割れ、アンカーの緩み。外から見えない劣化が10年前後で限界を迎え、強風の日に落下します。被害者が出れば所有者の責任です。",
   },
   {
-    icon: Scale,
+    img: visual("inspect-why-law"),
     title: "多くの自治体で点検が義務に",
     desc: "2015年の札幌の看板落下事故以降、一定規模以上の屋外広告物に有資格者による定期点検と報告を義務づける自治体が増えています。許可更新時に点検報告書を求められるケースも一般的です。",
   },
   {
-    icon: ShieldCheck,
+    img: visual("inspect-why-cost"),
     title: "点検は修理より圧倒的に安い",
     desc: "早期に見つかった緩みやLEDの劣化は数万円で直せます。落下してから作り直せば十数万円〜、事故が起きれば損害賠償。年1回の目視点検と3年に1回の専門点検が目安です。",
   },
@@ -59,11 +60,17 @@ const TARGETS = [
 ]
 
 const FLOW = [
-  { n: "01", title: "写真と住所を送る", desc: "看板の全体写真と取付部のアップ、設置住所をLINEかフォームで。複数店舗もまとめてどうぞ。" },
-  { n: "02", title: "点検内容と費用をご案内", desc: "看板の種類・高さから、目視点検か詳細点検か、高所作業車の要否を判断して翌営業日までにお見積もり。" },
-  { n: "03", title: "現地で点検", desc: "地域の協力職人が伺い、取付部・本体・電気系統を確認。営業に支障が出ない時間帯で調整します。" },
-  { n: "04", title: "写真付き報告書をお渡し", desc: "劣化箇所の写真と所見、緊急度（すぐ対応／1年以内／経過観察）を明記。自治体提出用の書類も作成できます。" },
-  { n: "05", title: "必要なら修理・撤去へ", desc: "点検費用を差し引いて修理・LED交換・撤去をご案内。問題がなければ「異常なし」の報告だけで終了です。" },
+  { n: "01", title: "写真と住所を送る", desc: "看板の全体写真と取付部のアップ、設置住所をLINEかフォームで。複数店舗もまとめてどうぞ。", img: { src: "/images/photo-guide/storefront-wide.jpg", alt: "看板の全体が写るように正面から撮った店舗の写真" } },
+  { n: "02", title: "点検内容と費用をご案内", desc: "看板の種類・高さから、目視点検か詳細点検か、高所作業車の要否を判断して翌営業日までにお見積もり。", img: { src: `${ST}/window-sign/flow-consult.jpg`, alt: "タブレットで点検内容と費用の案内を確認する店舗スタッフ" } },
+  { n: "03", title: "現地で点検", desc: "地域の協力職人が伺い、取付部・本体・電気系統を確認。営業に支障が出ない時間帯で調整します。", img: { src: `${ST}/projecting-sign/install-scaffold.jpg`, alt: "足場を組んで店舗の看板と取付部を確認する職人" } },
+  { n: "04", title: "写真付き報告書をお渡し", desc: "劣化箇所の写真と所見、緊急度（すぐ対応／1年以内／経過観察）を明記。自治体提出用の書類も作成できます。", img: visual("inspect-flow-report") },
+  { n: "05", title: "必要なら修理・撤去へ", desc: "点検費用を差し引いて修理・LED交換・撤去をご案内。問題がなければ「異常なし」の報告だけで終了です。", img: { src: `${ST}/plate-sign/flow/flow-06-installation.jpg`, alt: "作業を終えた看板を見上げて状態を確認する職人" } },
+]
+
+const AFTER = [
+  { img: visual("repair-menu-led"), title: "修理・LED交換", desc: "緩みの増し締め、ブラケット交換、不点灯のLED・電源交換、面板の張り替え。", href: ROUTES.repair, label: "修理・リニューアルを見る" },
+  { img: visual("inspect-after-removal"), title: "撤去・処分", desc: "危険な看板、使っていない看板は撤去・処分。壁の補修まで対応します。", href: ROUTES.removal, label: "看板撤去を見る" },
+  { img: { src: `${ST}/channel-letter/gallery-orvena-lit.jpg`, alt: "LEDで店名が明るく光る、作り替えた店舗の看板（夜）" }, title: "作り替え・新設", desc: "寿命を迎えた看板は、最新のLED仕様で作り替え。製作から施工まで一式で。", href: ROUTES.signTypes, label: "看板の種類と価格を見る" },
 ]
 
 const FAQS: FaqItem[] = [
@@ -139,14 +146,10 @@ export default function InspectionPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="why-heading" eyebrow="WHY" title="看板の点検が必要な3つの理由" lead="看板は設置して終わりではありません。所有者には安全に保つ責任があり、多くの自治体が定期点検を求めています。" />
             <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
-              {WHY.map((w) => (
-                <div key={w.title} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary">
-                    <w.icon className="h-6 w-6 text-primary" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 text-lg font-bold text-primary">{w.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{w.desc}</p>
-                </div>
+              {WHY.map((w, i) => (
+                <PhotoCard key={w.title} image={w.img} title={w.title} badge={`REASON ${String(i + 1).padStart(2, "0")}`} sizes="(min-width: 768px) 33vw, 100vw">
+                  {w.desc}
+                </PhotoCard>
               ))}
             </div>
             <p className="mt-6 text-center text-sm text-muted-foreground">
@@ -163,10 +166,10 @@ export default function InspectionPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="check-heading" eyebrow="CHECKLIST" title="点検で確認すること" lead="外からの見た目だけでなく、取付部・電気系統・法令面まで確認して報告書にまとめます。" />
             <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
-              {CHECKLIST.map((c) => (
+              {CHECKLIST.map((c, i) => (
                 <div key={c.area} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <h3 className="flex items-center gap-2 font-black text-primary">
-                    <ClipboardCheck className="h-5 w-5 text-accent" aria-hidden="true" />
+                  <h3 className="flex items-baseline gap-2 font-black text-primary">
+                    <span className="text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
                     {c.area}
                   </h3>
                   <ul className="mt-4 space-y-2">
@@ -227,12 +230,17 @@ export default function InspectionPage() {
         <section aria-labelledby="flow-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="flow-heading" eyebrow="FLOW" title="点検の流れ" lead="ご相談から報告書のお渡しまで、通常1〜2週間です。" />
-            <ol className="mt-10 grid gap-4 md:mt-12 md:grid-cols-5">
+            <ol className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 md:grid-cols-3 lg:grid-cols-5">
               {FLOW.map((s) => (
-                <li key={s.n} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <p className="text-2xl font-black text-accent">{s.n}</p>
-                  <h3 className="mt-2 font-bold text-primary">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                <li key={s.n} className="flex gap-4 rounded-2xl bg-card p-3 ring-1 ring-border sm:flex-col sm:gap-0 sm:overflow-hidden sm:p-0">
+                  <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-full sm:rounded-none">
+                    <Image src={s.img.src} alt={s.img.alt} fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 112px" className="object-cover" />
+                  </div>
+                  <div className="min-w-0 flex-1 sm:p-5">
+                    <p className="text-xl font-black leading-none text-accent sm:text-2xl">{s.n}</p>
+                    <h3 className="mt-1.5 font-bold text-primary sm:mt-2">{s.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:mt-2">{s.desc}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -243,20 +251,11 @@ export default function InspectionPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="after-heading" eyebrow="AFTER INSPECTION" title="点検のあとも、ワンストップで" lead="修理・LED交換・撤去・作り替えまで、同じ窓口でそのまま進められます。" />
             <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
-              {[
-                { icon: Wrench, title: "修理・LED交換", desc: "緩みの増し締め、ブラケット交換、不点灯のLED・電源交換、面板の張り替え。", href: ROUTES.repair, label: "修理・リニューアルを見る" },
-                { icon: Zap, title: "撤去・処分", desc: "危険な看板、使っていない看板は撤去・処分。壁の補修まで対応します。", href: ROUTES.removal, label: "看板撤去を見る" },
-                { icon: FileCheck2, title: "作り替え・新設", desc: "寿命を迎えた看板は、最新のLED仕様で作り替え。製作から施工まで一式で。", href: ROUTES.signTypes, label: "看板の種類と価格を見る" },
-              ].map((o) => (
-                <li key={o.title} className="flex flex-col rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary">
-                    <o.icon className="h-5 w-5 text-primary" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 font-black text-primary">{o.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{o.desc}</p>
-                  <Link href={o.href} className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline">
-                    {o.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
+              {AFTER.map((o) => (
+                <li key={o.title} className="flex">
+                  <PhotoCard image={o.img} title={o.title} href={o.href} linkLabel={o.label} sizes="(min-width: 768px) 33vw, 100vw" className="w-full">
+                    {o.desc}
+                  </PhotoCard>
                 </li>
               ))}
             </ul>

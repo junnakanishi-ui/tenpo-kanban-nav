@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, CheckCircle2, FileType2, Palette, PenTool, Smartphone, Type } from "lucide-react"
+import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
@@ -13,6 +13,8 @@ import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { DESIGN_FEES } from "@/data/installation-fees"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
+import { visual } from "@/lib/visual"
+import { PhotoCard } from "@/components/site/photo-card"
 
 const HERO_IMG = "/images/sign-types/channel-letter/flow-design.jpg"
 const ST = "/images/sign-types"
@@ -38,18 +40,18 @@ const PLANS = DESIGN_FEES.map((f, i) => ({
 }))
 
 const DECIDE = [
-  { icon: Palette, title: "配色", desc: "背景と文字の明度差で視認性を確保。業種のイメージ（和食＝黒×金、クリニック＝白×青、カフェ＝木目×白）に合わせます。" },
-  { icon: Type, title: "フォント", desc: "遠くから読める太めのゴシックを基本に、和食は筆文字、サロンはセリフ体など、お店の雰囲気で選びます。" },
-  { icon: PenTool, title: "文言と情報の優先順位", desc: "業態名→店名→営業時間→電話番号の順に大きく。「何の店か」が3秒で伝わる構成にします。" },
-  { icon: Smartphone, title: "サイズと視認距離", desc: "文字高1cmで約4〜5m読める目安から、通りの幅と見る距離に合わせて文字サイズを決めます。" },
+  { img: visual("design-decide-color"), title: "配色", desc: "背景と文字の明度差で視認性を確保。業種のイメージ（和食＝黒×金、クリニック＝白×青、カフェ＝木目×白）に合わせます。" },
+  { img: visual("design-decide-font"), title: "フォント", desc: "遠くから読める太めのゴシックを基本に、和食は筆文字、サロンはセリフ体など、お店の雰囲気で選びます。" },
+  { img: visual("design-decide-copy"), title: "文言と情報の優先順位", desc: "業態名→店名→営業時間→電話番号の順に大きく。「何の店か」が3秒で伝わる構成にします。" },
+  { img: visual("design-decide-size"), title: "サイズと視認距離", desc: "文字高1cmで約4〜5m読める目安から、通りの幅と見る距離に合わせて文字サイズを決めます。" },
 ]
 
 const FLOW = [
-  { n: "01", title: "ヒアリング", desc: "店舗の写真、業種、載せたい文言、好きな雰囲気の写真をLINEかフォームで。ロゴがあればデータを。" },
-  { n: "02", title: "看板の種類・サイズのご提案", desc: "建物と通りに合わせて、看板の種類・サイズ・設置位置と概算をご提案。" },
-  { n: "03", title: "デザイン案と合成イメージ", desc: "設置場所の写真に看板を合成した完成イメージでデザインを確認。昼と夜の見え方も。" },
-  { n: "04", title: "修正・決定", desc: "色・文言・レイアウトの修正に対応。ご納得いただいてから製作データを確定します。" },
-  { n: "05", title: "製作・施工", desc: "確定データで製作。製作のみの発送も、全国施工も対応します。" },
+  { n: "01", title: "ヒアリング", desc: "店舗の写真、業種、載せたい文言、好きな雰囲気の写真をLINEかフォームで。ロゴがあればデータを。", img: { src: `${ST}/plate-sign/preparation/scene-03-design-memo.jpg`, alt: "参考にしたい看板の写真と、要望を書き込んだデザインメモ" } },
+  { n: "02", title: "看板の種類・サイズのご提案", desc: "建物と通りに合わせて、看板の種類・サイズ・設置位置と概算をご提案。", img: { src: `${ST}/window-sign/flow-consult.jpg`, alt: "タブレットで看板の種類とサイズの提案を確認する店舗スタッフ" } },
+  { n: "03", title: "デザイン案と合成イメージ", desc: "設置場所の写真に看板を合成した完成イメージでデザインを確認。昼と夜の見え方も。", img: { src: `${ST}/channel-letter/flow-ar.jpg`, alt: "タブレットで店舗に看板を合成した完成イメージを確認する様子" } },
+  { n: "04", title: "修正・決定", desc: "色・文言・レイアウトの修正に対応。ご納得いただいてから製作データを確定します。", img: { src: `${ST}/plate-sign/flow/flow-04-design.jpg`, alt: "デザイナーがモニターで看板のデザインデータを仕上げる様子" } },
+  { n: "05", title: "製作・施工", desc: "確定データで製作。製作のみの発送も、全国施工も対応します。", img: { src: `${ST}/plate-sign/flow/flow-05-production.jpg`, alt: "確定したデータで看板を出力する工場のプリンター" } },
 ]
 
 const GALLERY = [
@@ -130,14 +132,10 @@ export default function DesignPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="decide-heading" eyebrow="WHAT WE DESIGN" title="看板デザインで決めること" lead="おしゃれさよりも先に、通りを歩く人に「何の店か」「入っていいか」が伝わること。4つの要素を集客目線で設計します。" />
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
-              {DECIDE.map((d) => (
-                <div key={d.title} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary">
-                    <d.icon className="h-6 w-6 text-primary" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 font-black text-primary">{d.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d.desc}</p>
-                </div>
+              {DECIDE.map((d, i) => (
+                <PhotoCard key={d.title} image={d.img} title={d.title} badge={String(i + 1).padStart(2, "0")}>
+                  {d.desc}
+                </PhotoCard>
               ))}
             </div>
             <p className="mt-6 text-center text-sm text-muted-foreground">
@@ -182,12 +180,17 @@ export default function DesignPage() {
         <section aria-labelledby="flow-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="flow-heading" eyebrow="FLOW" title="デザインから設置までの流れ" />
-            <ol className="mt-10 grid gap-4 md:mt-12 md:grid-cols-5">
+            <ol className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 md:grid-cols-3 lg:grid-cols-5">
               {FLOW.map((s) => (
-                <li key={s.n} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <p className="text-2xl font-black text-accent">{s.n}</p>
-                  <h3 className="mt-2 font-bold text-primary">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                <li key={s.n} className="flex gap-4 rounded-2xl bg-card p-3 ring-1 ring-border sm:flex-col sm:gap-0 sm:overflow-hidden sm:p-0">
+                  <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-full sm:rounded-none">
+                    <Image src={s.img.src} alt={s.img.alt} fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 112px" className="object-cover" />
+                  </div>
+                  <div className="min-w-0 flex-1 sm:p-5">
+                    <p className="text-xl font-black leading-none text-accent sm:text-2xl">{s.n}</p>
+                    <h3 className="mt-1.5 font-bold text-primary sm:mt-2">{s.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:mt-2">{s.desc}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -214,8 +217,7 @@ export default function DesignPage() {
                 </ul>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link href={guidePath("print-data-guide")} className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-bold text-primary ring-1 ring-border hover:bg-secondary">
-                    <FileType2 className="h-4 w-4 text-accent" aria-hidden="true" />
-                    入稿ガイドを読む
+                    入稿ガイドを読む <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link href={ROUTES.productionOnly} className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-bold text-primary ring-1 ring-border hover:bg-secondary">
                     製作のみのご依頼 <ArrowRight className="h-4 w-4" aria-hidden="true" />

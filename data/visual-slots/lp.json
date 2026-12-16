@@ -1,1 +1,142 @@
-{}
+{
+  "lp-flow-consult": {
+    "page": "/sign-types/channel-letter ほか汎用LP全種類",
+    "section": "ご依頼の流れ：STEP 1 ご相談",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "店舗の写真をスマートフォンのチャットで送って看板を相談する店主の手元",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-01-inquiry.jpg",
+    "fallbackAlt": "スマートフォンのチャットで看板について問い合わせをしている手元",
+    "prompt": "Over-the-shoulder close-up of a Japanese bakery owner in a beige linen apron sitting at her wooden shop counter, sending a photo of her storefront in a generic chat app on a smartphone; the screen shows the shop facade photo and a few short message bubbles (no app logos). A tape measure and a coffee cup on the counter, soft morning light from the shop window."
+  },
+  "lp-flow-estimate": {
+    "page": "/sign-types/channel-letter ほか汎用LP全種類",
+    "section": "ご依頼の流れ：STEP 2 お見積もり・ご提案",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "店舗写真に看板のイメージを重ねてサイズと見積もりを作成する看板会社のスタッフ",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-02-estimate.jpg",
+    "fallbackAlt": "ノートパソコンで看板の見積書を確認する担当者",
+    "prompt": "A Japanese sign company staff member in a navy work jacket at a tidy office desk preparing a quote: the laptop screen shows a customer's storefront photo with a sign mockup overlaid and dimension lines, next to a printed estimate sheet, a steel tape measure and small material samples of aluminum composite and acrylic. Side view, natural window light."
+  },
+  "lp-flow-design": {
+    "page": "/sign-types/channel-letter ほか汎用LP全種類",
+    "section": "ご依頼の流れ：STEP 3 デザイン確認",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "デュアルモニターで店舗看板のデザイン案を仕上げるデザイナー",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-04-design.jpg",
+    "fallbackAlt": "デュアルモニターで看板のデザインデータを作成するデザイナー",
+    "prompt": "A Japanese graphic designer seen from behind at a desk with two monitors, refining a storefront sign design for a ramen shop: one screen shows a black fascia sign with bold white brush lettering \"麺処 はやて\", the other shows three color variations side by side. Printed color swatches and a pen tablet on the desk, warm studio lighting."
+  },
+  "lp-flow-make-install": {
+    "page": "/sign-types/channel-letter ほか汎用LP全種類",
+    "section": "ご依頼の流れ：STEP 4 製作・お届け／施工",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "完成した看板を店舗の入口上に取り付ける職人と、見守る店主",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-06-installation.jpg",
+    "fallbackAlt": "取付が完了した店舗の看板を見上げて確認する職人",
+    "prompt": "Two Japanese sign installers in navy uniforms and white helmets mounting a new dark green fascia sign with cream dimensional letters \"KOMORE CAFE\" above the entrance of a small wooden-front cafe, one on a stepladder leveling it, the other steadying it from below; the smiling owner in an apron watches from the doorway. A white work van parked nearby, bright afternoon light."
+  },
+  "lp-midcta-photo": {
+    "page": "/sign-types/channel-letter ほか汎用LP全種類",
+    "section": "中間CTA：設置場所の写真を送るだけで概算をお出しします",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "看板を付けたい店舗の正面をスマートフォンで撮影する店主",
+    "fallback": "/images/sign-types/plate-sign/preparation/scene-01-photo-place.jpg",
+    "fallbackAlt": "スマートフォンで店舗の外観を撮影している様子",
+    "prompt": "A Japanese shop owner standing on the sidewalk across from her small hair salon, holding up a smartphone to photograph the empty fascia area above the glass entrance; the phone screen clearly shows the storefront. Potted olive tree by the door, clear daytime light, shot from behind her shoulder."
+  },
+  "lp-plate-drill-hole": {
+    "page": "/sign-types/plate-sign",
+    "section": "取付がもっとラクになる「穴あけ加工」",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "四隅に穴あけ加工したプレート看板を電動ドリルでビス留めする手元",
+    "fallback": "/images/sign-types/acrylic-sign/spec/spec-flat.jpg",
+    "fallbackAlt": "四隅をビスで留めて壁に取り付けたプレートの銘板",
+    "prompt": "Close-up of a gloved hand driving a stainless screw with a compact cordless drill through a pre-drilled corner hole of a navy aluminum composite plate sign reading \"AOBA 整骨院\" in white, held level against a light gray exterior wall beside a shop entrance. The other three corner holes are visible, a small spirit level rests on top. Daylight, shallow depth of field."
+  },
+  "lp-plate-fullsupport": {
+    "page": "/sign-types/plate-sign",
+    "section": "難しそうなら、施工までお任せください（FULL SUPPORT）",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "高所作業車で2階の大型プレート看板を取り付ける職人",
+    "fallback": "/images/sign-types/channel-letter/install-crane.jpg",
+    "fallbackAlt": "オフィスビルの前でカラーコーンを置き、高所作業車で看板を取り付ける職人",
+    "prompt": "Two Japanese sign installers in navy uniforms and white helmets in the bucket of a compact aerial work platform truck, fixing a large full-color plate sign reading \"とんかつ 光福\" across the second floor of a small restaurant building. Orange traffic cones and a yellow-black safety bar on the sidewalk, a coworker guiding from below. Clear blue sky, wide shot from across the street."
+  },
+  "lp-plate-diy-outdoor-pair": {
+    "page": "/sign-types/plate-sign",
+    "section": "こんな状況なら、自分で取付けOK：2人で取付、屋外、低所(〜2m)",
+    "aspect": "3:2",
+    "priority": "B",
+    "alt": "店主とスタッフの2人で入口横の壁にプレート看板をビス留めする様子",
+    "fallback": "/images/sign-types/plate-sign/construction/scene-02-outdoor-pair.jpg",
+    "fallbackAlt": "店舗入口で2人が中型の看板を電動ドリルで取り付けている様子",
+    "prompt": "A Japanese izakaya owner and his staff member, both in casual work clothes, mounting a mid-size black plate sign with white brush lettering \"炭火焼鳥 とりまる\" on the wall next to the entrance at eye level: one holds it level, the other drives a screw with a cordless drill. Noren curtain, wooden lattice door, late afternoon light."
+  },
+  "lp-plate-diy-large-team": {
+    "page": "/sign-types/plate-sign",
+    "section": "こんな状況なら、自分で取付けOK：3人以上で取付、サブロク版まで",
+    "aspect": "3:2",
+    "priority": "B",
+    "alt": "スタッフ3人で大型のプレート看板を店舗正面に取り付ける様子",
+    "fallback": "/images/sign-types/plate-sign/construction/scene-03-large-team.jpg",
+    "fallbackAlt": "スタッフ3人で大型看板を抱えて取り付けている様子",
+    "prompt": "Three staff members of a small Japanese auto repair shop in gray work uniforms installing a large yellow and navy plate sign reading \"AUTO SERVICE タナカ\" above the garage opening: two hold the sign on short stepladders while the third drives screws with a cordless drill. Corrugated metal facade, bright daylight."
+  },
+  "lp-plate-compare-plate": {
+    "page": "/sign-types/plate-sign",
+    "section": "他の看板種類との違い：プレート看板（コスパ重視・デザイン自由度）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "料理写真入りのフルカラーデザインのプレート看板を掲げた飲食店",
+    "fallback": "/images/photo-guide/storefront-wide.jpg",
+    "fallbackAlt": "整骨院の正面に掲げた青いプレート看板と窓のシート（ミナミ整骨院）",
+    "prompt": "Front view of a small Japanese curry restaurant with a wide full-color plate sign above the entrance: warm orange background, large black lettering \"カレー食堂 ひなた\" and a photo of a curry plate printed on the right side. Wooden sliding door, menu board on the sidewalk, bright daylight."
+  },
+  "lp-stainless-whatis-premium": {
+    "page": "/sign-types/stainless-letter",
+    "section": "ステンレス切文字とは？：圧倒的な高級感・重厚感",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "ダークグレーの外壁に浮かせて取り付けた鏡面ステンレス切文字のファサード",
+    "fallback": "/images/sign-types/channel-letter/var-stainless.jpg",
+    "fallbackAlt": "ダークグレーの外壁に取り付けたステンレスの切文字（ORVENA）",
+    "prompt": "Evening view of an upscale Japanese hair salon facade clad in dark charcoal stone, with polished mirror-finish stainless steel cut letters \"LUMINA\" mounted slightly off the wall, reflecting warm light from two small downlights; large glass door glowing from the interior. Elegant, high-end atmosphere."
+  },
+  "lp-stainless-whatis-weather": {
+    "page": "/sign-types/stainless-letter",
+    "section": "ステンレス切文字とは？：屋外でもさびにくく長寿命",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "雨上がりの外壁で水滴をはじくヘアライン仕上げのステンレス切文字",
+    "fallback": "/images/sign-types/plate-sign/related/related-03-stainless.jpg",
+    "fallbackAlt": "ビルの外壁に取り付けたステンレス切文字（SOLACE BUILDING）",
+    "prompt": "Low-angle view of brushed hairline-finish stainless steel cut letters \"ASAHI BLDG\" on the beige tiled exterior of a Japanese office building just after rain; small water droplets bead on the letters, which remain clean and rust-free, wet sidewalk and a passing umbrella softly blurred below. Overcast light breaking through."
+  },
+  "lp-stainless-whatis-maintenance": {
+    "page": "/sign-types/stainless-letter",
+    "section": "ステンレス切文字とは？：汚れに強くメンテが簡単",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "ステンレス切文字をクロスで拭き上げる手元",
+    "fallback": "/images/sign-types/channel-letter/var-stainless-close.jpg",
+    "fallbackAlt": "壁から浮かせて取り付けたヘアライン仕上げのステンレス切文字のアップ",
+    "prompt": "Close-up of a hand in a light gray microfiber cloth wiping a brushed stainless steel cut letter \"K\" of a dental clinic name sign \"KOYAMA DENTAL\" mounted on a white wall at an entrance; the wiped area shines clearly. Clean, bright daylight, shallow depth of field."
+  },
+  "lp-stainless-whatis-versatile": {
+    "page": "/sign-types/stainless-letter",
+    "section": "ステンレス切文字とは？：屋外サインにも内装ロゴにも",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "オフィスの受付壁に取り付けたステンレス切文字の社名ロゴ",
+    "fallback": "/images/sign-types/stainless-letter.jpg",
+    "fallbackAlt": "オフィスビル入口の外壁に取り付けたステンレス切文字（SORA OFFICE）",
+    "prompt": "Bright Japanese office reception area with a light oak reception counter and a white wall behind it, where brushed stainless steel cut letters \"NEXT FIELD\" and a small Japanese subtitle \"株式会社ネクストフィールド\" are mounted with a subtle shadow; a potted plant on the side, soft ceiling downlights."
+  }
+}

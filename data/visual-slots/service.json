@@ -58,5 +58,275 @@
     "fallback": "/images/sign-types/storefront-banner/var-yoko.jpg",
     "fallbackAlt": "店頭幕と提灯を付けた居酒屋の外観。通行人が立ち止まっている",
     "prompt": "Dusk view of the same small two-story Japanese izakaya as the BEFORE image, now with a black fabric fascia banner reading \"炭火焼鳥 とりまる\" in white brush letters lit by three small spotlights, a red paper lantern reading \"やきとり\", and a vertical banner \"生ビール\". A passer-by with a backpack has stopped to look. Same camera position as BEFORE."
+  },
+  "install-reason-network": {
+    "page": "/service/installation",
+    "section": "全国施工ができる理由：全国の協力職人ネットワーク",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "地方の町で、地域の協力職人が店舗の看板を取り付ける様子",
+    "fallback": "/images/sign-types/storefront-banner/whatis-install.jpg",
+    "fallbackAlt": "脚立に上った2人の職人が食堂の店頭幕を取り付ける様子",
+    "prompt": "Two local Japanese sign installers in navy work uniforms and white helmets, seen from behind on stepladders, mounting a new dark-wood fascia sign with cream letters \"うどん 松乃屋\" above a small family-run udon shop on a quiet regional town street with low green mountains in the distance. A white kei work truck with ladders on its roof is parked at the curb. Clear morning light."
+  },
+  "install-reason-onestop": {
+    "page": "/service/installation",
+    "section": "全国施工ができる理由：製作と施工をまとめて1社で",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "自社工場で仕上げた看板を、施工チームが作業車に積み込む様子",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-05-production.jpg",
+    "fallbackAlt": "工場のUVプリンターで看板を出力する職人",
+    "prompt": "Loading dock of a clean Japanese sign factory: two workers in navy uniforms, in profile, carefully slide a finished, partly bubble-wrapped illuminated box sign with the lettering \"HARU BAKERY\" onto a white flatbed work truck, while a coordinator in a navy jacket checks the installation schedule on a tablet. Bright daylight through the open shutter, factory equipment softly blurred behind."
+  },
+  "install-reason-photo": {
+    "page": "/service/installation",
+    "section": "全国施工ができる理由：写真で現地調査、費用は事前に確定",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "店主がスマートフォンで店舗の正面を撮影し、設置場所の写真を送る様子",
+    "fallback": "/images/sign-types/storefront-banner/before.jpg",
+    "fallbackAlt": "工事中の店舗の前でタブレットを手に、看板の設置場所を確認する店主",
+    "prompt": "Over-the-shoulder view of a Japanese cafe owner in a canvas apron photographing her small shopfront with a smartphone from across a quiet street; the phone screen frames the whole facade and the empty wall area above the wooden door where the new sign will go. Soft morning light, a potted olive tree by the entrance."
+  },
+  "install-option-highwork": {
+    "page": "/service/installation",
+    "section": "高所・申請・撤去もまとめて：高所作業車・足場",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "高所作業車で2階の突き出し看板を取り付ける職人",
+    "fallback": "/images/sign-types/plate-sign/construction/scene-04-high-pro.jpg",
+    "fallbackAlt": "夕方、高所作業車に乗った職人が2階の電飾看板を作業する様子",
+    "prompt": "A sign installer in a white helmet and navy uniform, seen in profile in the bucket of a compact aerial work platform truck, fixing a round LED projecting sign reading \"珈琲 ひだまり\" to the second floor of a narrow Japanese commercial building; orange cones and a safety bar on the sidewalk below. Late afternoon light."
+  },
+  "install-option-permit": {
+    "page": "/service/installation",
+    "section": "高所・申請・撤去もまとめて：各種申請の代行",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "道路使用許可・屋外広告物許可の申請書類と看板の取付図面",
+    "fallback": "/images/sign-types/projecting-sign/install-highwork.jpg",
+    "fallbackAlt": "歩道に高所作業車を停めて、ビル壁面の看板を作業する様子",
+    "prompt": "Top-down view of a tidy desk in a Japanese sign company office: printed permit application forms with red seal stamps, an elevation drawing of a storefront sign with dimension lines, a printed site photo of the shop facade, a pen and a calculator. Soft daylight, organized and trustworthy mood."
+  },
+  "install-option-electric": {
+    "page": "/service/installation",
+    "section": "高所・申請・撤去もまとめて：既存看板の撤去・電源工事",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "古い看板を外したあと、新しいLED看板の電源を配線する電気工事士",
+    "fallback": "/images/sign-types/channel-letter/make-wiring.jpg",
+    "fallbackAlt": "壁面の立体文字にLEDの配線を接続する職人",
+    "prompt": "A Japanese electrician in navy uniform and white helmet, seen from the side on a stepladder, connecting the power cable of a new LED channel-letter sign to a weatherproof junction box on a shop facade; the old, faded sign panel that was just removed leans against the wall below next to a cable reel and toolbox. Daylight."
+  },
+  "prodonly-who-diy": {
+    "page": "/service/production-only",
+    "section": "こんなご依頼が増えています：ご自身で取り付けたい店舗オーナー様",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "店主が原寸テンプレートを使って、自分で店舗の壁に立体文字を取り付ける様子",
+    "fallback": "/images/sign-types/karup-letter/construction/construction-diy.jpg",
+    "fallbackAlt": "女性が原寸テンプレートを使って壁に立体文字を貼る様子",
+    "prompt": "A Japanese bakery owner in a linen apron, seen from behind, pressing thick warm-wood-tone dimensional letters spelling \"KOMUGI\" onto the light plaster wall beside her shop entrance, following a full-size paper template taped to the wall, a small bubble level in her other hand. An opened cardboard box with the remaining letters and an illustrated instruction sheet sits on a stool. Soft morning light."
+  },
+  "prodonly-who-contractor": {
+    "page": "/service/production-only",
+    "section": "こんなご依頼が増えています：内装工事と一緒に工務店へ頼みたい方",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "内装工事中の店舗で、梱包された看板を工務店の職人が受け取る様子",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-product-05-delivery.jpg",
+    "fallbackAlt": "梱包された看板を配達員が店主に手渡す様子",
+    "prompt": "Inside a small Japanese restaurant under interior renovation (bare plywood walls, floor protection sheets, stepladders), a delivery driver hands a large flat cardboard-packed sign with a \"取扱注意\" sticker to a carpenter in a beige work uniform and cap, seen in profile, who holds a printed installation drawing. Daylight from the open storefront."
+  },
+  "prodonly-who-trade": {
+    "page": "/service/production-only",
+    "section": "こんなご依頼が増えています：看板業者・デザイン会社・施工店様",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "看板工場で、同業者から受注したステンレス切文字を検品する職人",
+    "fallback": "/images/sign-types/freestanding-sign/make-led.jpg",
+    "fallbackAlt": "工場でLEDモジュールを組み込んだ内照看板の箱",
+    "prompt": "In a Japanese sign factory, a craftsman in navy work clothes, only his hands and torso in frame, inspects a row of freshly fabricated brushed-stainless channel letters spelling \"LUMINA\" on a large worktable with a steel square; neatly labeled shipping boxes addressed to other sign companies are stacked behind. Clean industrial lighting."
+  },
+  "prodonly-who-remote": {
+    "page": "/service/production-only",
+    "section": "こんなご依頼が増えています：遠方・離島など施工が難しい地域の方",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "離島の店舗に届いた看板を、店主が段ボールから取り出す様子",
+    "fallback": "/images/sign-types/storefront-banner/whatis-unbox.jpg",
+    "fallbackAlt": "届いた段ボールから店頭幕を取り出す手元",
+    "prompt": "On the wooden deck of a small seaside cafe on a Japanese island, the owner's hands lift a round projecting sign reading \"SHIOSAI CAFE\" out of a delivered cardboard box, with a mounting bracket, bagged screws and an instruction booklet visible inside. Blue sea and a small fishing harbor in the background, bright sunny day."
+  },
+  "prodonly-included-hardware": {
+    "page": "/service/production-only",
+    "section": "箱を開けたら、取り付けられる：取付用の金具・ビス・両面テープ",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "看板に同梱する取付金具・ビス・アンカー・屋外用両面テープ",
+    "fallback": "/images/sign-types/channel-letter/install-tape.jpg",
+    "fallbackAlt": "木製の立体文字の裏に両面テープを貼る手元",
+    "prompt": "Flat lay on a light wooden table of a sign mounting kit as shipped: stainless screws, wall anchors, standoff caps and a roll of outdoor double-sided foam tape sorted into small resealable bags, beside the corner of a navy acrylic plate sign with its protective film half peeled. Soft daylight, clean product-photo style."
+  },
+  "prodonly-included-manual": {
+    "page": "/service/production-only",
+    "section": "箱を開けたら、取り付けられる：施工説明書・取付図面",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "看板に同梱する写真付きの施工説明書と取付図面",
+    "fallback": "/images/sign-types/plate-sign/preparation/scene-03-design-memo.jpg",
+    "fallbackAlt": "寸法を書き込んだ看板のデザインメモとスマートフォン",
+    "prompt": "Close-up of an open printed installation guide for a shop sign, showing step-by-step photos of marking, drilling and mounting, laid next to an A3 mounting drawing with dimension lines and anchor positions, a tape measure and a pencil on a workbench. Soft daylight."
+  },
+  "photoconsult-step-proposal": {
+    "page": "/service/photo-consult",
+    "section": "相談は3ステップ、所要時間は3分：03 提案と概算が届く",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "スマートフォンに届いた看板の提案。店舗写真に看板を合成した完成イメージと概算金額",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-02-estimate.jpg",
+    "fallbackAlt": "ノートパソコンで看板の見積書を確認する男性",
+    "prompt": "Close-up of a Japanese shop owner's hands holding a smartphone at a cafe counter; the chat screen shows a reply with a photo of her own storefront where a new dark green sign \"MIDORI CAFE\" has been composited above the door, followed by a short message listing the estimated price in yen. Warm natural light, shallow depth of field."
+  },
+  "inspect-why-fall": {
+    "page": "/service/inspection",
+    "section": "看板の点検が必要な3つの理由：落下事故は“ある日突然”起きる",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "サビたブラケットと割れた面板。通行人の頭上にある、落下の危険がある古い突き出し看板",
+    "fallback": "/images/sign-types/projecting-sign/whatis-street.jpg",
+    "fallbackAlt": "夕方の商店街。通行人の頭上に突き出し看板が並んでいる",
+    "prompt": "Low-angle view of an old projecting sign on a Japanese shopping street: thick orange rust on the steel bracket and anchor bolts, rust streaks running down the tiled wall, a cracked and yellowed acrylic face with faded text \"スナック 純\", and pedestrians walking directly underneath. Overcast, windy day."
+  },
+  "inspect-why-law": {
+    "page": "/service/inspection",
+    "section": "看板の点検が必要な3つの理由：多くの自治体で点検が義務に",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "有資格者が点検表を手に、ビルの壁面看板を確認する様子",
+    "fallback": "/images/sign-types/storefront-banner/flow-check.jpg",
+    "fallbackAlt": "店舗の前で看板の状態を確認するスタッフと店主",
+    "prompt": "A Japanese sign inspector in a navy uniform and white helmet, seen from behind, holds a clipboard with a printed inspection checklist and looks up at a large illuminated wall sign \"HOTEL KAEDE\" on a four-story building, while a colleague photographs the mounting points with a tablet. Overcast daylight, documentary style."
+  },
+  "inspect-why-cost": {
+    "page": "/service/inspection",
+    "section": "看板の点検が必要な3つの理由：点検は修理より圧倒的に安い",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "点検で見つかったボルトの緩みを、その場で増し締めする職人の手元",
+    "fallback": "/images/sign-types/channel-letter/install-highwork.jpg",
+    "fallbackAlt": "高所作業車で壁面の看板を点検する職人",
+    "prompt": "Close-up of a sign technician's gloved hands tightening an anchor bolt on the steel bracket of a projecting sign with a torque wrench, high on a building wall; a small yellow inspection tag hangs from the bracket and the edge of a white helmet is visible. Clear blue sky."
+  },
+  "inspect-flow-report": {
+    "page": "/service/inspection",
+    "section": "点検の流れ：04 写真付き報告書をお渡し",
+    "aspect": "4:3",
+    "priority": "C",
+    "alt": "劣化箇所の写真と緊急度を記載した看板の点検報告書",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-02-estimate.jpg",
+    "fallbackAlt": "ノートパソコンと書類で報告内容を確認する男性",
+    "prompt": "A printed sign inspection report lying on an office desk: pages with photos of rusted bolts circled in red, a checklist table with marks and urgency labels, next to a tablet showing the same close-up photos and a pen. Soft daylight, clean and professional."
+  },
+  "inspect-after-removal": {
+    "page": "/service/inspection, /service/removal",
+    "section": "点検のあとも、ワンストップで：撤去・処分（撤去ページ「撤去までの流れ」04 撤去・処分・補修でも使用）",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "使われなくなったポール看板を高所作業車で撤去する様子",
+    "fallback": "/images/sign-types/freestanding-sign/const-crane.jpg",
+    "fallbackAlt": "高所作業車のバケットからポール看板の枠を作業する職人",
+    "prompt": "Two workers in navy uniforms and white helmets in the bucket of an aerial work platform removing the faded, cracked face panels of an old unused roadside pole sign beside a closed shop's parking lot in suburban Japan; a crane truck with orange cones waits below. Clear afternoon."
+  },
+  "repair-menu-led": {
+    "page": "/service/repair, /service/inspection",
+    "section": "修理・リニューアルのメニュー：LED交換・LED化（点検ページ「点検のあとも」の修理・LED交換でも使用）",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "面板を外した電飾看板の中で、LEDモジュールと電源を交換する職人",
+    "fallback": "/images/sign-types/freestanding-sign/make-led.jpg",
+    "fallbackAlt": "LEDモジュールを組み込んだ内照看板の箱",
+    "prompt": "A Japanese sign technician in navy uniform, seen from the side on an aerial work platform, replacing a strip of LED modules inside an internally lit box sign whose acrylic face panel has been removed and set aside; new LED modules and a power supply unit rest on the platform floor. Early evening, the street below softly blurred."
+  },
+  "design-decide-color": {
+    "page": "/service/design",
+    "section": "看板デザインで決めること：配色",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "業種に合わせた配色の看板が並ぶ通り（和食は黒×金、クリニックは白×青、カフェは木目×白）",
+    "fallback": "/images/sign-types/plate-sign/hero/hero-02-yakitori.jpg",
+    "fallbackAlt": "黒地に白い筆文字で店名を入れた焼鳥店の看板",
+    "prompt": "Three neighboring small shops on a Japanese street photographed head-on in soft daylight, each with a sign in a typical color scheme for its trade: a black fascia with gold brush letters \"割烹 一灯\" for a Japanese restaurant, a white panel with blue letters \"あおば内科\" for a clinic, and a natural wood board with white letters \"KINOKO CAFE\" for a cafe. High contrast, easy to read from the sidewalk."
+  },
+  "design-decide-font": {
+    "page": "/service/design",
+    "section": "看板デザインで決めること：フォント",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "筆文字の和食店とセリフ体のサロン。書体で店の雰囲気が変わる看板",
+    "fallback": "/images/sign-types/channel-letter/gallery-shizuku.jpg",
+    "fallbackAlt": "木の外壁に白い筆文字で店名を入れた割烹の看板",
+    "prompt": "Two neighboring storefronts on a Japanese street at the same eye level: on the left a dark-wood Japanese restaurant with large white brush-calligraphy letters \"そば 庵\", on the right a cream-walled hair salon with slim gold serif letters \"Maison Lien\". Soft afternoon light, both signs sharp and legible, showing how the typeface sets the mood."
+  },
+  "design-decide-copy": {
+    "page": "/service/design",
+    "section": "看板デザインで決めること：文言と情報の優先順位",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "業態名・店名・営業時間の順に大きさを変え、何の店か一目でわかる看板",
+    "fallback": "/images/sign-types/window-sign/gallery-ramen.jpg",
+    "fallbackAlt": "「中華そば」「千歳」と営業時間を大きさの順に配置したラーメン店のウィンドウサイン",
+    "prompt": "Front view of a small Japanese ramen shop at dusk with a wide illuminated fascia sign laid out in a clear hierarchy: a large red word \"らーめん\", the shop name \"麺屋 たけ\" in bold white letters, and small opening hours \"11:00-22:00\" beneath; a noren curtain at the entrance and a passer-by glancing up at the sign."
+  },
+  "design-decide-size": {
+    "page": "/service/design",
+    "section": "看板デザインで決めること：サイズと視認距離",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "通りの向かい側からでも読める大きさで文字を設計した看板",
+    "fallback": "/images/sign-types/projecting-sign/whatis-street.jpg",
+    "fallbackAlt": "夕方の商店街。歩行者の目線の先に突き出し看板が並んでいる",
+    "prompt": "Pedestrian-eye-level view from across a two-lane Japanese shopping street toward a small bakery whose fascia sign \"パン工房 こむぎ\" has large letters clearly readable at about 15 meters; a person on the near sidewalk glances across at it. Late afternoon light with a realistic sense of distance."
+  },
+  "company-about-history": {
+    "page": "/company",
+    "section": "看板の専門企業として、30年以上：30年以上の看板専門実績",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "経験を積んだ職人が看板を仕上げる自社工場",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-05-production.jpg",
+    "fallbackAlt": "工場のUVプリンターで看板を出力する職人",
+    "prompt": "Wide view of a well-organized Japanese sign workshop: a veteran craftsman with gray hair in a navy uniform, seen in profile, finishing the edge of a large acrylic sign panel, while younger staff run a flatbed UV printer and a CNC router in the background; finished signs for various shops lean against the wall. Bright, clean lighting."
+  },
+  "company-about-onestop": {
+    "page": "/company",
+    "section": "看板の専門企業として、30年以上：デザイン〜製作〜施工までワンストップ",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "デザイナーと職人が、看板のデザイン案と製作方法を打ち合わせる様子",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-04-design.jpg",
+    "fallbackAlt": "デザイナーがモニターで看板のデザインデータを作成する様子",
+    "prompt": "In a Japanese sign company studio beside the workshop, a designer seen from behind shows a storefront sign mockup on a large monitor to a craftsman in navy work clothes holding an acrylic color sample; printed sign proofs and material samples are spread on the desk. Natural daylight."
+  },
+  "company-about-network": {
+    "page": "/company",
+    "section": "看板の専門企業として、30年以上：全国50拠点以上の施工ネットワーク",
+    "aspect": "4:3",
+    "priority": "A",
+    "alt": "各地の現場で看板を取り付ける施工チームと作業車",
+    "fallback": "/images/sign-types/plate-sign/flow/flow-06-installation.jpg",
+    "fallbackAlt": "取り付けが完了した店舗の看板を見上げて確認する職人",
+    "prompt": "Three Japanese sign installers in navy uniforms and white helmets, seen from behind, standing beside a white aerial work platform truck and looking up at a newly installed illuminated fascia sign \"ひなた整骨院\" on a roadside clinic in a regional city. Golden-hour light."
+  },
+  "company-about-trust": {
+    "page": "/company",
+    "section": "看板の専門企業として、30年以上：上場グループの信頼性",
+    "aspect": "4:3",
+    "priority": "B",
+    "alt": "店舗オーナーに看板の提案と見積もりを説明する担当者",
+    "fallback": "/images/industries/office.jpg",
+    "fallbackAlt": "石張りのオフィスビルの入口と、ステンレス切文字の社名サイン",
+    "prompt": "A bright meeting room in a Japanese sign company: a staff member in a navy jacket, seen in profile, explains a printed sign proposal and estimate to a smiling shop-owner couple across the table, with sign material samples and a tablet showing a storefront mockup. Calm, trustworthy atmosphere, natural light."
   }
 }

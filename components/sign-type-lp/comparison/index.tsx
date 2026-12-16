@@ -1,7 +1,24 @@
-import { Lightbulb } from "lucide-react"
+import { visual } from "@/lib/visual"
 import { SegmentCard } from "./segment-card"
 import { ComparisonTable } from "./comparison-table"
-import { SIGN_COMPARISON_SEGMENTS } from "@/data/sign-types/plate-sign"
+import { SIGN_COMPARISON_SEGMENTS, type SegmentCardData } from "@/data/sign-types/plate-sign"
+
+/** 比較カードの写真（各看板の実例）。プレート看板はページ内の他の写真と重ならないよう画像スロットを使う */
+const SEGMENT_IMAGES: Record<SegmentCardData["id"], { src: string; alt: string }> = {
+  plate: visual("lp-plate-compare-plate"),
+  acrylic: {
+    src: "/images/sign-types/acrylic-sign/hero/hero-main.jpg",
+    alt: "クリニック入口の外壁に取り付けた透明アクリル看板",
+  },
+  culp: {
+    src: "/images/sign-types/karup-letter/hero/hero-main.jpg",
+    alt: "店舗の外壁に取り付けた白いカルプ文字（LINO）",
+  },
+  stainless: {
+    src: "/images/sign-types/stainless-letter/hero.jpg",
+    alt: "黒い外壁に取り付けたステンレス切文字（STUDIO）",
+  },
+}
 
 export function SignComparison() {
   return (
@@ -30,10 +47,6 @@ export function SignComparison() {
 
         <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-accent/40 bg-accent/10 px-5 py-4 md:mt-10 md:px-6 md:py-5">
           <p className="text-sm leading-relaxed text-primary">
-            <Lightbulb
-              className="mr-1.5 inline h-4 w-4 align-text-bottom text-accent"
-              aria-hidden="true"
-            />
             <span className="font-black">看板選びの考え方：</span>
             看板はそれぞれに得意な用途があります。「どれが一番良い」ではなく、
             <span className="font-bold">
@@ -45,7 +58,7 @@ export function SignComparison() {
 
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
           {SIGN_COMPARISON_SEGMENTS.map((segment) => (
-            <SegmentCard key={segment.id} segment={segment} />
+            <SegmentCard key={segment.id} segment={segment} image={SEGMENT_IMAGES[segment.id]} />
           ))}
         </div>
 
@@ -65,10 +78,6 @@ export function SignComparison() {
 
           <div className="mt-4 rounded-2xl border border-accent/40 bg-accent/5 px-5 py-4 md:px-6 md:py-5">
             <p className="text-sm leading-relaxed text-primary md:text-[15px]">
-              <Lightbulb
-                className="mr-1.5 inline h-4 w-4 align-text-bottom text-accent"
-                aria-hidden="true"
-              />
               <span className="font-black">
                 プレート看板のサイズ自由度について：
               </span>
@@ -82,8 +91,7 @@ export function SignComparison() {
         </div>
 
         <div className="mt-10 rounded-3xl bg-muted/50 p-6 md:mt-14 md:p-8">
-          <h3 className="flex items-center gap-2 text-base font-black text-primary md:text-lg">
-            <Lightbulb className="h-5 w-5 text-accent" aria-hidden="true" />
+          <h3 className="text-base font-black text-primary md:text-lg">
             迷ったら「プレート看板」がおすすめの理由
           </h3>
           <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground md:text-[14.5px]">

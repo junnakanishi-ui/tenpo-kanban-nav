@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Calculator, Lightbulb } from "lucide-react"
+import { ArrowRight, Calculator } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
@@ -10,11 +10,16 @@ import { PageCta, PhotoCtaBand } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
 import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { PhotoCard } from "@/components/site/photo-card"
 import { BUDGET_GROUPS, PRICE_ROWS, SET_PLANS, SAVING_TIPS } from "@/data/price-guide"
 import { INSTALLATION_FEES, DESIGN_FEES } from "@/data/installation-fees"
 import { signTypes } from "@/data/signTypes"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, signTypePath } from "@/lib/routes"
+import { visual, type VisualSlotId } from "@/lib/visual"
+
+/** 「看板を安く、効果的に作るコツ」の写真（SAVING_TIPS の並び順） */
+const TIP_SLOTS: VisualSlotId[] = ["price-tip-data", "price-tip-diy", "price-tip-bundle", "price-tip-ec"]
 
 export const metadata: Metadata = pageMetadata({
   title: "店舗看板の料金目安｜看板11種の製作費・施工費・予算別の選び方｜店舗看板ナビ",
@@ -217,17 +222,19 @@ export default function PricePage() {
         <section aria-labelledby="tips-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="tips-heading" eyebrow="TIPS" title="看板を安く、効果的に作るコツ" />
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
-              {SAVING_TIPS.map((t) => (
-                <li key={t.title} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <Lightbulb className="h-5 w-5 text-accent" aria-hidden="true" />
-                  <p className="mt-3 font-bold text-primary">{t.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
-                  {t.href && (
-                    <Link href={t.href} className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary underline-offset-4 hover:underline">
-                      くわしく <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  )}
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+              {SAVING_TIPS.map((t, i) => (
+                <li key={t.title}>
+                  <PhotoCard
+                    image={visual(TIP_SLOTS[i % TIP_SLOTS.length])}
+                    title={t.title}
+                    badge={`TIP ${String(i + 1).padStart(2, "0")}`}
+                    href={t.href}
+                    linkLabel="くわしく"
+                    className="h-full"
+                  >
+                    {t.desc}
+                  </PhotoCard>
                 </li>
               ))}
             </ul>

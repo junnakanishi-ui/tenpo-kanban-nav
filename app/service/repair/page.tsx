@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Lightbulb, Paintbrush, RefreshCw, Wrench, Zap } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
@@ -13,6 +13,7 @@ import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { REPAIR_FEES } from "@/data/service-fees"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
+import { visual } from "@/lib/visual"
 
 const HERO_IMG = "/images/sign-types/channel-letter/make-wiring.jpg"
 const ST = "/images/sign-types"
@@ -36,10 +37,11 @@ const SYMPTOMS = [
 ]
 
 const MENU = [
-  { icon: Zap, title: "LED交換・LED化", desc: "不点灯のLEDモジュール・電源ユニットの交換。蛍光灯の内照式看板はLEDバーライトに替えると消費電力が1/2〜1/3になり、交換の手間も減ります。", img: `${ST}/channel-letter/make-wiring.jpg` },
-  { icon: RefreshCw, title: "面板・シートの張り替え", desc: "看板の枠や箱はそのまま、表示面だけを新しく。店名変更・メニュー変更・デザイン刷新を低コストで実現します。", img: `${ST}/window-sign/whatis-cutting.jpg` },
-  { icon: Wrench, title: "取付部の補修・再固定", desc: "緩んだアンカーの打ち替え、サビたブラケットの交換、落下防止ワイヤーの追加。点検とセットで安心を。", img: `${ST}/channel-letter/install-anchor.jpg` },
-  { icon: Paintbrush, title: "塗り替え・部分リニューアル", desc: "自立看板の支柱やポールの防錆塗装、枠の塗り替え。立体文字の一部交換、色の変更にも対応します。", img: `${ST}/freestanding-sign/make-welding.jpg` },
+  // LED交換はヒーローと同じ写真にならないよう画像スロットを使う
+  { title: "LED交換・LED化", desc: "不点灯のLEDモジュール・電源ユニットの交換。蛍光灯の内照式看板はLEDバーライトに替えると消費電力が1/2〜1/3になり、交換の手間も減ります。", img: visual("repair-menu-led") },
+  { title: "面板・シートの張り替え", desc: "看板の枠や箱はそのまま、表示面だけを新しく。店名変更・メニュー変更・デザイン刷新を低コストで実現します。", img: { src: `${ST}/window-sign/whatis-cutting.jpg`, alt: "カッティングシートで切り出した新しい表示文字" } },
+  { title: "取付部の補修・再固定", desc: "緩んだアンカーの打ち替え、サビたブラケットの交換、落下防止ワイヤーの追加。点検とセットで安心を。", img: { src: `${ST}/channel-letter/install-anchor.jpg`, alt: "手袋をした手で看板をアンカーに固定する作業" } },
+  { title: "塗り替え・部分リニューアル", desc: "自立看板の支柱やポールの防錆塗装、枠の塗り替え。立体文字の一部交換、色の変更にも対応します。", img: { src: `${ST}/freestanding-sign/make-welding.jpg`, alt: "看板の鋼材フレームを溶接する職人" } },
 ]
 
 const JUDGE = [
@@ -48,10 +50,10 @@ const JUDGE = [
 ]
 
 const FLOW = [
-  { n: "01", title: "症状と写真を送る", desc: "「右半分が点かない」「シートが剥がれた」など症状と、看板の全体・不具合箇所の写真をLINEかフォームで。" },
-  { n: "02", title: "写真で診断・概算", desc: "翌営業日までに原因の見立てと修理費の概算、修理か作り替えかの判断をお伝えします。" },
-  { n: "03", title: "現地で確認・修理", desc: "部材を用意して地域の協力職人が伺います。多くは半日で完了。高所は高所作業車を手配します。" },
-  { n: "04", title: "完了報告", desc: "修理後の点灯・固定状態を写真でご報告。修理箇所は保証付きです。" },
+  { n: "01", title: "症状と写真を送る", desc: "「右半分が点かない」「シートが剥がれた」など症状と、看板の全体・不具合箇所の写真をLINEかフォームで。", img: { src: "/images/photo-guide/storefront-wide.jpg", alt: "看板の全体が写るように正面から撮った店舗の写真" } },
+  { n: "02", title: "写真で診断・概算", desc: "翌営業日までに原因の見立てと修理費の概算、修理か作り替えかの判断をお伝えします。", img: { src: `${ST}/plate-sign/flow/flow-02-estimate.jpg`, alt: "ノートパソコンで修理費の見積もりを確認する様子" } },
+  { n: "03", title: "現地で確認・修理", desc: "部材を用意して地域の協力職人が伺います。多くは半日で完了。高所は高所作業車を手配します。", img: { src: `${ST}/plate-sign/construction/scene-04-high-pro.jpg`, alt: "高所作業車に乗って2階の電飾看板を修理する職人" } },
+  { n: "04", title: "完了報告", desc: "修理後の点灯・固定状態を写真でご報告。修理箇所は保証付きです。", img: { src: `${ST}/plate-sign/flow/flow-06-installation.jpg`, alt: "修理を終えた看板を見上げて仕上がりを確認する職人" } },
 ]
 
 const FAQS: FaqItem[] = [
@@ -159,13 +161,10 @@ export default function RepairPage() {
               {MENU.map((m) => (
                 <li key={m.title} className="flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-border">
                   <div className="relative aspect-[4/3] bg-muted">
-                    <Image src={m.img} alt={m.title} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                    <Image src={m.img.src} alt={m.img.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center gap-2">
-                      <m.icon className="h-5 w-5 text-accent" aria-hidden="true" />
-                      <h3 className="font-black text-primary">{m.title}</h3>
-                    </div>
+                    <h3 className="font-black text-primary">{m.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{m.desc}</p>
                   </div>
                 </li>
@@ -208,10 +207,7 @@ export default function RepairPage() {
             <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
               {JUDGE.map((j) => (
                 <div key={j.title} className={`rounded-3xl p-6 md:p-8 ${j.tone === "primary" ? "bg-primary text-primary-foreground" : "bg-card ring-1 ring-border"}`}>
-                  <h3 className={`flex items-center gap-2 text-xl font-black ${j.tone === "primary" ? "" : "text-primary"}`}>
-                    <Lightbulb className="h-5 w-5 text-accent" aria-hidden="true" />
-                    {j.title}
-                  </h3>
+                  <h3 className={`text-xl font-black ${j.tone === "primary" ? "" : "text-primary"}`}>{j.title}</h3>
                   <ul className="mt-4 space-y-2.5">
                     {j.items.map((it) => (
                       <li key={it} className={`flex items-start gap-2 text-sm ${j.tone === "primary" ? "text-primary-foreground/85" : "text-foreground/85"}`}>
@@ -234,12 +230,17 @@ export default function RepairPage() {
         <section aria-labelledby="flow-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="flow-heading" eyebrow="FLOW" title="修理の流れ" lead="ご相談から修理完了まで、通常1〜2週間。部材の取り寄せが必要な場合はご案内します。" />
-            <ol className="mt-10 grid gap-4 md:mt-12 md:grid-cols-4">
+            <ol className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
               {FLOW.map((s) => (
-                <li key={s.n} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <p className="text-2xl font-black text-accent">{s.n}</p>
-                  <h3 className="mt-2 font-bold text-primary">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                <li key={s.n} className="flex gap-4 rounded-2xl bg-card p-3 ring-1 ring-border sm:flex-col sm:gap-0 sm:overflow-hidden sm:p-0">
+                  <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-full sm:rounded-none">
+                    <Image src={s.img.src} alt={s.img.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 112px" className="object-cover" />
+                  </div>
+                  <div className="min-w-0 flex-1 sm:p-5">
+                    <p className="text-xl font-black leading-none text-accent sm:text-2xl">{s.n}</p>
+                    <h3 className="mt-1.5 font-bold text-primary sm:mt-2">{s.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:mt-2">{s.desc}</p>
+                  </div>
                 </li>
               ))}
             </ol>

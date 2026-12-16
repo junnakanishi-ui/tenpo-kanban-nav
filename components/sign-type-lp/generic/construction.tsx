@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Check, CheckCircle2, Wrench } from "lucide-react"
+import { ArrowRight, Check } from "lucide-react"
 import type { LpChecklist, SignTypeLP } from "@/data/sign-types/lp-types"
 import { INSTALLATION_FEES } from "@/data/installation-fees"
 import { ROUTES } from "@/lib/routes"
@@ -8,23 +8,24 @@ import { SectionHeading } from "./section-heading"
 
 function ChecklistCard({
   data,
-  titleIcon: TitleIcon,
-  iconClassName,
+  badge,
+  badgeClassName,
 }: {
   data: LpChecklist
-  titleIcon: typeof CheckCircle2
-  iconClassName: string
+  /** 写真の左上に載せるラベル */
+  badge: string
+  badgeClassName: string
 }) {
   return (
     <div className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
       <div className="relative aspect-[16/10]">
         <Image src={data.image.src} alt={data.image.alt} fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
+        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-black tracking-wider ${badgeClassName}`}>
+          {badge}
+        </span>
       </div>
       <div className="p-5 md:p-6">
-        <h3 className="flex items-center gap-2 text-lg font-bold text-primary">
-          <TitleIcon className={`h-5 w-5 shrink-0 ${iconClassName}`} aria-hidden="true" />
-          {data.title}
-        </h3>
+        <h3 className="text-lg font-bold text-primary">{data.title}</h3>
         <ul className="mt-4 space-y-2">
           {data.items.map((item) => (
             <li key={item} className="flex gap-2 text-sm leading-relaxed text-muted-foreground">
@@ -48,8 +49,8 @@ export function LpConstruction({ lp }: { lp: SignTypeLP }) {
         <SectionHeading id="installation-heading" eyebrow="INSTALLATION" title="取付・施工について" lead={lead} />
 
         <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
-          <ChecklistCard data={diyOk} titleIcon={CheckCircle2} iconClassName="text-accent" />
-          <ChecklistCard data={proRecommend} titleIcon={Wrench} iconClassName="text-primary" />
+          <ChecklistCard data={diyOk} badge="DIY OK" badgeClassName="bg-accent text-accent-foreground" />
+          <ChecklistCard data={proRecommend} badge="プロ施工" badgeClassName="bg-primary/90 text-primary-foreground backdrop-blur" />
         </div>
 
         <div className="mt-8 rounded-2xl bg-muted/60 p-5 ring-1 ring-border md:p-6">

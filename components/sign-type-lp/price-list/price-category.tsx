@@ -1,20 +1,6 @@
 import type { ReactNode } from "react"
-import {
-  ArrowDownSquare,
-  Square,
-  SquareEqual,
-  SquarePlus,
-  type LucideIcon,
-} from "lucide-react"
 import { PriceRow } from "./price-row"
 import type { PriceListCategoryConfig } from "@/data/sign-types/plate-sign"
-
-const ICON_MAP: Record<string, LucideIcon> = {
-  arrowDownSquare: ArrowDownSquare,
-  square: Square,
-  squareHalf: SquareEqual,
-  squarePlus: SquarePlus,
-}
 
 type PriceCategoryProps = {
   category: PriceListCategoryConfig
@@ -35,20 +21,13 @@ function renderNote(text: string): ReactNode {
 }
 
 export function PriceCategory({ category }: PriceCategoryProps) {
-  const Icon = ICON_MAP[category.iconName]
-
   return (
     <div className="mb-9 last:mb-0">
-      <div className="mb-4 flex items-center gap-3 px-1">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-card text-accent ring-1 ring-border">
-          <Icon className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <div className="flex-1">
-          <h3 className="text-base font-black text-primary md:text-lg">
-            {category.title}
-          </h3>
-          <p className="text-xs text-muted-foreground">{category.description}</p>
-        </div>
+      <div className="mb-4 border-l-4 border-accent pl-3">
+        <h3 className="text-base font-black text-primary md:text-lg">
+          {category.title}
+        </h3>
+        <p className="text-xs text-muted-foreground">{category.description}</p>
       </div>
 
       <div className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
@@ -78,7 +57,6 @@ export function PriceCategory({ category }: PriceCategoryProps) {
 
         {category.note && (
           <div className="border-t border-dashed border-border bg-background px-5 py-4 text-xs leading-relaxed text-muted-foreground">
-            <span className="mr-1">💡</span>
             {renderNote(category.note)}
           </div>
         )}

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ChevronRight, Info } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 type FlowStep = {
   number: number;
@@ -232,8 +232,7 @@ export default function FlowSection() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-start gap-3 rounded-2xl bg-secondary px-5 py-5 md:flex-row md:gap-4 md:px-6">
-          <Info className="h-6 w-6 flex-shrink-0 text-primary" strokeWidth={2} />
+        <div className="mt-10 rounded-2xl bg-secondary px-5 py-5 md:px-6">
           <p className="text-sm leading-relaxed text-primary">
             <span className="font-bold">納期について:</span>{" "}
             製作のみは最短7営業日、施工含む場合は10営業日が目安です。お急ぎの場合もまずはご相談ください。
