@@ -164,7 +164,7 @@ function SignCard({ sign }: { sign: SignType }) {
             {sign.uses.map((u) => (
               <li
                 key={u}
-                className="rounded-full bg-secondary px-2.5 py-1 text-[11px] font-bold text-primary"
+                className="rounded-full bg-secondary px-2.5 py-1 text-[12px] font-bold text-primary"
               >
                 {u}
               </li>
@@ -188,7 +188,7 @@ function SignCard({ sign }: { sign: SignType }) {
           sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
           className="object-cover grayscale"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-muted px-2.5 py-1 text-[11px] font-bold text-muted-foreground ring-1 ring-border backdrop-blur">
+        <span className="absolute left-3 top-3 rounded-full bg-muted px-2.5 py-1 text-[12px] font-bold text-muted-foreground ring-1 ring-border backdrop-blur">
           準備中
         </span>
       </div>
@@ -200,7 +200,7 @@ function SignCard({ sign }: { sign: SignType }) {
           {sign.uses.map((u) => (
             <li
               key={u}
-              className="rounded-full bg-card px-2.5 py-1 text-[11px] font-bold text-muted-foreground ring-1 ring-border"
+              className="rounded-full bg-card px-2.5 py-1 text-[12px] font-bold text-muted-foreground ring-1 ring-border"
             >
               {u}
             </li>

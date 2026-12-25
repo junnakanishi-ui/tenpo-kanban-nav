@@ -29,7 +29,7 @@ function ToggleButton({
         "rounded-lg border py-2 text-xs font-medium transition-all",
         active
           ? "border-2 border-[#0F2742] bg-[#EAF4FF] text-[#0F2742]"
-          : "border border-slate-200 bg-white text-slate-600 hover:border-[#0F2742]"
+          : "border border-slate-200 bg-white text-muted-foreground hover:border-[#0F2742]"
       )}
     >
       {label}

@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { Check } from "lucide-react"
 import { STAINLESS_MOUNTINGS, type StainlessMounting } from "@/data/simulators/stainless-letter"
+import { Jp } from "@/components/site/jp"
 
 const MOUNTING_IMAGES: Record<StainlessMounting, { src: string; alt: string }> = {
   ボルト出し: {
@@ -18,12 +19,12 @@ export function MountingSection() {
     <section id="mounting" aria-labelledby="mounting-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">MOUNTING</p>
+          <p className="eyebrow">MOUNTING</p>
           <h2
             id="mounting-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            2つの取り付け方法
+            <Jp>2つの取り付け方法</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             設置場所と用途に合わせて、ボルト出しと両面テープ式から選べます。
@@ -48,7 +49,7 @@ export function MountingSection() {
                   />
                 </div>
                 <div className="px-5 py-5">
-                  <h3 className="text-lg font-black text-primary">{mounting.name}</h3>
+                  <h3 className="text-lg font-black text-primary"><Jp>{mounting.name}</Jp></h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{mounting.desc}</p>
 
                   <ul className="mt-4 space-y-1.5">
@@ -85,7 +86,7 @@ export function MountingSection() {
         <div className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2">
           <div className="rounded-2xl bg-secondary p-6 ring-1 ring-border">
             <h3 className="text-base font-black text-primary md:text-lg">
-              屋外の店舗サインなら → ボルト出しで強度を確保
+              <Jp>屋外の店舗サインなら → ボルト出しで強度を確保</Jp>
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               店舗ファサードや社名サインなど、長期間の屋外設置にはスタッドボルト式が安心。壁から浮かせて影を出すスペーサー加工も選べます。
@@ -93,7 +94,7 @@ export function MountingSection() {
           </div>
           <div className="rounded-2xl bg-secondary p-6 ring-1 ring-border">
             <h3 className="text-base font-black text-primary md:text-lg">
-              オフィス・店内のロゴ掲示なら → 両面テープ式で穴あけ不要
+              <Jp>オフィス・店内のロゴ掲示なら → 両面テープ式で穴あけ不要</Jp>
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               原寸大の位置合わせ用紙を同封するので、自分でもきれいに設置しやすい方式です。ガラス面や穴あけが難しい内装壁にも向きます。

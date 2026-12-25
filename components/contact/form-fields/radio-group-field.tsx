@@ -32,14 +32,14 @@ export const RadioGroupField = forwardRef<HTMLDivElement, Props>(function RadioG
 ) {
   return (
     <div ref={ref} className="space-y-2">
-      <p className="block text-sm font-bold text-primary">
+      <p className="block text-[15px] font-bold text-primary md:text-base">
         {label}
         {required ? (
-          <span className="ml-1.5 rounded bg-accent/15 px-1.5 py-0.5 text-[10px] font-bold text-accent">
+          <span className="ml-1.5 rounded bg-accent/15 px-1.5 py-0.5 text-[12px] font-bold text-accent">
             必須
           </span>
         ) : (
-          <span className="ml-1.5 text-[10px] font-bold text-muted-foreground">任意</span>
+          <span className="ml-1.5 text-[12px] font-bold text-muted-foreground">任意</span>
         )}
       </p>
       <div className={`grid grid-cols-1 gap-2 ${COLS[columns]}`}>
@@ -48,7 +48,7 @@ export const RadioGroupField = forwardRef<HTMLDivElement, Props>(function RadioG
           return (
             <label
               key={opt.value}
-              className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3.5 py-3 text-sm font-bold transition ${
+              className={`flex cursor-pointer items-start gap-2.5 rounded-xl border px-4 py-3.5 text-[15px] font-bold transition md:text-base ${
                 checked
                   ? 'border-accent bg-accent/10 text-accent'
                   : 'border-border bg-card text-primary hover:border-accent/50'
@@ -60,7 +60,7 @@ export const RadioGroupField = forwardRef<HTMLDivElement, Props>(function RadioG
                 value={opt.value}
                 checked={checked}
                 onChange={() => onChange?.(opt.value)}
-                className="mt-0.5 h-4 w-4 shrink-0 accent-accent"
+                className="mt-1 h-[18px] w-[18px] shrink-0 accent-accent"
               />
               <span>
                 {opt.label}

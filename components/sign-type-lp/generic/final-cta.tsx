@@ -4,6 +4,7 @@ import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { LineButton } from "@/components/site/line-button"
 import { SITE_CONTACT } from "@/data/site-contact"
 import { ROUTES } from "@/lib/routes"
+import { Jp } from "@/components/site/jp"
 
 export function LpFinalCta({ lp }: { lp: SignTypeLP }) {
   const { label = "CONTACT", title, subtitle } = lp.finalCta
@@ -11,9 +12,9 @@ export function LpFinalCta({ lp }: { lp: SignTypeLP }) {
     <section id="final-cta" aria-labelledby="final-cta-heading" className="bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">{label}</p>
+          <p className="eyebrow">{label}</p>
           <h2 id="final-cta-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            {title}
+            <Jp>{title}</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">{subtitle}</p>
 

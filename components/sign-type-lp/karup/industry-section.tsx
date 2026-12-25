@@ -1,17 +1,18 @@
 import Image from "next/image"
 import { KARUP_INDUSTRIES } from "@/data/sign-types/karup-letter"
+import { Jp } from "@/components/site/jp"
 
 export function IndustrySection() {
   return (
     <section id="by-industry" aria-labelledby="by-industry-heading" className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">BY INDUSTRY</p>
+          <p className="eyebrow">BY INDUSTRY</p>
           <h2
             id="by-industry-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            業種別・カルプ文字の活用例
+            <Jp>業種別・カルプ文字の活用例</Jp>
           </h2>
         </div>
 
@@ -31,7 +32,7 @@ export function IndustrySection() {
                 />
               </div>
               <div className="p-5">
-                <h3 className="text-lg font-bold text-primary">{item.industry}</h3>
+                <h3 className="text-lg font-bold text-primary"><Jp>{item.industry}</Jp></h3>
                 <p className="mt-1 text-sm text-muted-foreground">{item.catch}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {item.description}

@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { label: "看板の種類", href: ROUTES.signTypes },
   { label: "業種から選ぶ", href: ROUTES.industries },
   { label: "料金の目安", href: ROUTES.price },
+  { label: "製作のみ", href: ROUTES.productionOnly },
   { label: "全国施工", href: ROUTES.installation },
   { label: "看板の知識", href: ROUTES.guide },
   { label: "ご依頼の流れ", href: ROUTES.flow },
@@ -53,53 +54,45 @@ export function SiteHeader() {
   const readySignTypes = signTypes.filter((s) => s.ready)
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-content items-center justify-between px-4 md:px-6">
-        <Link href="/" className="flex items-center gap-2" aria-label="店舗看板ナビ トップへ">
+    <>
+    <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-background/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-3 px-4 md:px-6 lg:h-[72px]">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="店舗看板ナビ トップへ">
           <span
             aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground font-bold"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary font-bold text-primary-foreground lg:h-10 lg:w-10"
           >
             看
           </span>
-          <span className="text-base font-bold tracking-tight text-primary md:text-lg">店舗看板ナビ</span>
+          <span className="flex flex-col leading-none">
+            <span className="whitespace-nowrap text-[17px] font-black tracking-[0.06em] text-primary lg:text-xl">店舗看板ナビ</span>
+            <span className="mt-1.5 hidden whitespace-nowrap text-[12px] font-bold tracking-[0.08em] text-foreground lg:block">
+              看板の製作のみ・全国施工に対応
+            </span>
+          </span>
         </Link>
 
-        <nav aria-label="メインナビゲーション" className="hidden xl:block">
-          <ul className="flex items-center gap-5">
-            {NAV_ITEMS.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={`text-sm font-medium transition-colors hover:text-primary ${
-                      active ? "text-primary" : "text-foreground/80"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 lg:gap-3">
           <a
             href={SITE_CONTACT.telHref}
             onClick={() => trackEvent("tel_click", { place: "header" })}
-            className="hidden items-center gap-1.5 rounded-full border border-border bg-card px-3 py-2 text-sm font-bold text-primary lg:inline-flex"
+            className="hidden items-center gap-2.5 pr-1 lg:flex"
+            aria-label={`電話で相談する ${SITE_CONTACT.telDisplay}`}
           >
-            <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
-            {SITE_CONTACT.telDisplay}
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/15">
+              <Phone className="h-[18px] w-[18px] text-accent" aria-hidden="true" />
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="whitespace-nowrap text-[22px] font-black tracking-[0.04em] text-primary">{SITE_CONTACT.telDisplay}</span>
+              <span className="mt-1 whitespace-nowrap text-[12px] font-bold tracking-[0.06em] text-foreground">受付 {SITE_CONTACT.hours.tel}</span>
+            </span>
           </a>
           <a
             href={SITE_CONTACT.lineUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("line_click", { place: "header" })}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#06C755] px-3 py-2 text-sm font-bold text-white transition-colors hover:bg-[#05a847] md:px-4"
+            className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#06C755] px-3.5 text-[14px] font-bold leading-none text-white transition-colors hover:bg-[#05a847] lg:h-12 lg:px-5 lg:text-[15px]"
             aria-label="LINEで相談する"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -108,9 +101,9 @@ export function SiteHeader() {
           </a>
           <Link
             href={ROUTES.contact}
-            className="hidden items-center justify-center rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-foreground shadow-sm transition-transform hover:scale-[1.02] sm:inline-flex md:px-5"
+            className="hidden h-10 items-center justify-center whitespace-nowrap rounded-full bg-accent px-4 text-[14px] font-bold leading-none text-accent-foreground shadow-sm transition-transform hover:scale-[1.02] sm:inline-flex lg:h-12 lg:px-6 lg:text-[15px]"
           >
-            無料見積もり
+            無料で見積もり
           </Link>
           <button
             type="button"
@@ -118,7 +111,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
-            className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card xl:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-card lg:hidden"
           >
             {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
@@ -129,7 +122,7 @@ export function SiteHeader() {
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-background xl:hidden"
+          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-background lg:hidden"
         >
           <div className="mx-auto max-w-content px-4 py-5 pb-28 md:px-6">
             <div className="grid grid-cols-3 gap-2">
@@ -229,5 +222,28 @@ export function SiteHeader() {
         </div>
       )}
     </header>
+
+    {/* PC用ナビ（ヘッダーの下の行。スクロールすると上のバーだけが残る） */}
+    <nav aria-label="メインナビゲーション" className="hidden border-b border-border bg-card lg:block">
+      <ul className="mx-auto flex max-w-content items-stretch justify-between px-6">
+        {NAV_ITEMS.map((item) => {
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
+          return (
+            <li key={item.href} className="flex">
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative flex items-center whitespace-nowrap px-1 py-3.5 text-[15px] font-bold leading-none tracking-[0.06em] text-primary transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-full after:transition-colors hover:after:bg-accent/60 xl:text-base ${
+                  active ? "after:bg-accent" : "after:bg-transparent"
+                }`}
+              >
+                {item.label}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+    </>
   )
 }

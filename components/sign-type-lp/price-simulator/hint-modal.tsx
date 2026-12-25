@@ -37,7 +37,7 @@ export function HintModal({ open, onOpenChange, hintKey }: HintModalProps) {
             }}
           />
         </div>
-        <DialogDescription className="text-sm leading-relaxed text-slate-700">
+        <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
           {content.description}
         </DialogDescription>
       </DialogContent>

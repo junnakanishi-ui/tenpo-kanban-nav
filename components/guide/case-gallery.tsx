@@ -8,6 +8,7 @@ import { ACRYLIC_INDUSTRIES } from "@/data/sign-types/acrylic-sign"
 import { KARUP_INDUSTRIES } from "@/data/sign-types/karup-letter"
 import { signTypes } from "@/data/signTypes"
 import { ROUTES, signTypePath } from "@/lib/routes"
+import { Jp } from "@/components/site/jp"
 
 export type CaseItem = {
   src: string
@@ -109,7 +110,7 @@ export function CaseGallery({ items }: { items: CaseItem[] }) {
     <section aria-labelledby="article-cases" className="mt-12">
       <p className="text-xs font-bold tracking-widest text-accent">WORKS</p>
       <h2 id="article-cases" className="mt-1 text-xl font-black text-primary">
-        この記事に関連する施工事例
+        <Jp>この記事に関連する施工事例</Jp>
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
         記事で取り上げた看板を、実際の店舗に取り付けた事例です。写真から、それぞれの看板の価格・サイズ・事例をまとめたページへ移動できます。
@@ -127,15 +128,15 @@ export function CaseGallery({ items }: { items: CaseItem[] }) {
                   className="object-cover transition duration-500 group-hover:scale-[1.05]"
                 />
                 {c.tag ? (
-                  <span className="absolute left-2 top-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-primary/85 px-2.5 py-0.5 text-[10px] font-bold text-primary-foreground backdrop-blur sm:text-[11px]">
+                  <span className="absolute left-2 top-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-primary/85 px-2.5 py-0.5 text-[12px] font-bold text-primary-foreground backdrop-blur sm:text-[12px]">
                     {c.tag}
                   </span>
                 ) : null}
               </div>
               <div className="flex flex-1 flex-col p-3 sm:p-4">
                 <p className="text-xs font-black text-accent">{TYPE_NAME[c.slug] ?? "看板"}</p>
-                <p className="mt-1 line-clamp-3 flex-1 text-xs leading-relaxed text-foreground/80 sm:text-[13px]">{c.caption}</p>
-                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-primary sm:text-xs">
+                <p className="mt-1 line-clamp-3 flex-1 text-xs leading-relaxed text-foreground sm:text-[13px]">{c.caption}</p>
+                <span className="mt-2 inline-flex items-center gap-1 text-[12px] font-bold text-primary sm:text-xs">
                   価格と事例を見る
                   <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>

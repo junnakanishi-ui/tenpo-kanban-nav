@@ -14,6 +14,7 @@ import { pageMetadata } from "@/lib/seo"
 import { ROUTES, signTypePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
 import { PhotoCard } from "@/components/site/photo-card"
+import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
   title: "看板の製作のみ大歓迎｜取付金具・テンプレート・説明書付きで全国発送｜店舗看板ナビ",
@@ -123,8 +124,9 @@ export default function ProductionOnlyPage() {
       <main>
         <PageHero
           eyebrow="PRODUCTION ONLY"
-          title={"看板の製作のみ、大歓迎。\n取付金具と説明書を付けて、全国へお届け。"}
-          lead="「取り付けは自分でやる」「内装の工務店に頼む」「同業者として製作だけ外注したい」。どんな理由でも、製作だけのご依頼を歓迎します。看板通販を20年以上運営してきた当社にとって、作ってお届けすることは本業そのものです。"
+          title={"看板の製作のみ、大歓迎。\n金具と説明書付きで全国へ。"}
+          lead="「取り付けは自分で」「工務店に頼む」「製作だけ外注したい」。どんな理由でも歓迎です。取付金具・原寸テンプレート・説明書を付けてお届けします。"
+          intro="「取り付けは自分でやる」「内装の工務店に頼む」「同業者として製作だけ外注したい」。どんな理由でも、製作だけのご依頼を歓迎します。看板通販を20年以上運営してきた当社にとって、作ってお届けすることは本業そのものです。"
           breadcrumbs={[{ label: "製作のみのご依頼" }]}
           image={{ src: "/images/sign-types/channel-letter/make-letters.jpg", alt: "工場でチャンネル文字を製作している様子" }}
           badges={["1枚・1文字から製作OK", "取付金具・テンプレート・説明書付き", "送料 全国一律1,870円〜"]}
@@ -141,7 +143,7 @@ export default function ProductionOnlyPage() {
         <section aria-labelledby="who-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="who-heading" eyebrow="FOR WHOM" title="こんなご依頼が増えています" lead="施工費を抑えたい方から、プロの製作外注まで。" />
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
+            <div className="cards-2 mt-10 md:mt-12">
               {WHO.map((w) => (
                 <PhotoCard key={w.title} image={w.img} title={w.title}>
                   {w.desc}
@@ -156,8 +158,8 @@ export default function ProductionOnlyPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
               <div>
-                <p className="text-sm font-bold tracking-widest text-accent">INCLUDED</p>
-                <h2 id="included-heading" className="mt-3 text-2xl font-black text-primary md:text-4xl">箱を開けたら、取り付けられる。</h2>
+                <p className="eyebrow">INCLUDED</p>
+                <h2 id="included-heading" className="mt-3 text-2xl font-black text-primary md:text-4xl"><Jp>箱を開けたら、取り付けられる。</Jp></h2>
                 <p className="mt-4 leading-relaxed text-muted-foreground">
                   製作のみのご依頼でも、取り付けに必要なものは一式同梱してお届けします。ご注文時に壁の素材をお知らせいただければ、それに合った金具を選びます。
                 </p>
@@ -177,7 +179,7 @@ export default function ProductionOnlyPage() {
                 {INCLUDED.map((i, n) => (
                   <div key={i.title} className="relative aspect-square overflow-hidden rounded-2xl bg-muted">
                     <Image src={i.img.src} alt={i.img.alt} fill sizes="(min-width: 1024px) 280px, 50vw" className="object-cover" />
-                    <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[11px] font-bold text-primary-foreground">
+                    <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[12px] font-bold text-primary-foreground">
                       {String(n + 1).padStart(2, "0")} {i.tag}
                     </span>
                   </div>
@@ -239,7 +241,7 @@ export default function ProductionOnlyPage() {
         <section aria-labelledby="examples-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="examples-heading" eyebrow="PRICE EXAMPLES" title="製作のみの価格例" lead="税込・取付金具込みの目安です。各看板のページでサイズ別の概算をシミュレーションできます。" />
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+            <div className="cards-2 mt-10 md:mt-12">
               {EXAMPLES.map((e) => (
                 <Link key={e.name} href={signTypePath(e.slug)} className="group overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow hover:shadow-lg">
                   <div className="relative aspect-[4/3] overflow-hidden bg-muted">
@@ -263,11 +265,11 @@ export default function ProductionOnlyPage() {
         <section aria-labelledby="factory-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="factory-heading" eyebrow="MAKING" title="製作の現場から" lead="立体文字の組み立てからLED配線、幕の印刷、フレームの溶接まで。" />
-            <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-4 md:gap-4">
+            <ul className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 md:mt-12 md:gap-5">
               {GALLERY.map((g) => (
                 <li key={g.src} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                   <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 300px, 50vw" className="object-cover" />
-                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[11px] font-bold text-primary-foreground">{g.tag}</span>
+                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[12px] font-bold text-primary-foreground">{g.tag}</span>
                 </li>
               ))}
             </ul>

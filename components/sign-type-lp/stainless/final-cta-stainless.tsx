@@ -1,20 +1,21 @@
 import Link from "next/link"
 import { ArrowRight, Phone } from "lucide-react"
 import { SITE_CONTACT } from "@/data/site-contact"
+import { Jp } from "@/components/site/jp"
 
 export function FinalCtaStainless() {
   return (
     <section id="final-cta-stainless" aria-labelledby="final-cta-stainless-heading" className="bg-primary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">CONTACT</p>
+          <p className="eyebrow">CONTACT</p>
           <h2
             id="final-cta-stainless-heading"
             className="mt-3 text-balance text-2xl font-black text-primary-foreground md:text-4xl"
           >
-            高級感のあるステンレスサイン、まずは無料見積もりから
+            <Jp>高級感のあるステンレスサイン、まずは無料見積もりから</Jp>
           </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-primary-foreground/80">
+          <p className="mt-4 text-pretty leading-relaxed text-primary-foreground/90">
             製作のみ・施工込みどちらもご相談いただけます。仕上げ・サイズ・設置場所など、専門スタッフがお見積もりまでサポートします。
           </p>
 

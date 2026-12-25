@@ -90,7 +90,7 @@ export function QuickEstimate({ config, slug }: { config: EstimateConfig; slug: 
                     </span>
                     <span className="flex shrink-0 flex-col items-end gap-1">
                       {opt.badge && (
-                        <span className="rounded bg-accent/15 px-1.5 py-0.5 text-[10px] font-bold text-accent-foreground">
+                        <span className="rounded bg-accent/15 px-1.5 py-0.5 text-[12px] font-bold text-accent-foreground">
                           {opt.badge}
                         </span>
                       )}
@@ -205,9 +205,9 @@ export function QuickEstimate({ config, slug }: { config: EstimateConfig; slug: 
           <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
         </Link>
         <LineButton label="LINEで相談する" location={`lp-estimate:${slug}`} className="mt-2 w-full" />
-        <p className="mt-3 text-center text-[11px] text-muted-foreground">見積もり無料・しつこい営業はしません</p>
+        <p className="mt-3 text-center text-[12px] text-muted-foreground">見積もり無料・しつこい営業はしません</p>
 
-        <ul className="mt-4 space-y-1 text-[11px] leading-relaxed text-muted-foreground">
+        <ul className="mt-4 space-y-1 text-[12px] leading-relaxed text-muted-foreground">
           {config.notes.map((n) => (
             <li key={n}>※{n}</li>
           ))}

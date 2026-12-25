@@ -2,20 +2,21 @@ import Link from "next/link"
 import { ArrowRight, Calculator } from "lucide-react"
 import { FeatureCard } from "./feature-card"
 import { PLATE_SIGN_WHAT_IS_FEATURES } from "@/data/sign-types/plate-sign"
+import { Jp } from "@/components/site/jp"
 
 export function WhatIsSection() {
   return (
     <section id="what-is" aria-labelledby="what-is-heading">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">
+          <p className="eyebrow">
             WHAT IS
           </p>
           <h2
             id="what-is-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            アルミ複合板プレート看板とは？
+            <Jp>アルミ複合板プレート看板とは？</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             <span className="rounded bg-accent/15 px-1 font-bold text-primary">

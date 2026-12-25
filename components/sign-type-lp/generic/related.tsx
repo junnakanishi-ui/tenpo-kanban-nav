@@ -3,6 +3,7 @@ import Link from "next/link"
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { signTypes } from "@/data/signTypes"
 import { SectionHeading } from "./section-heading"
+import { Jp } from "@/components/site/jp"
 
 export function LpRelated({ lp }: { lp: SignTypeLP }) {
   const items = lp.related
@@ -27,8 +28,8 @@ export function LpRelated({ lp }: { lp: SignTypeLP }) {
                   <Image src={item.img} alt={item.alt} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
                 </div>
                 <div className={`p-5 ${!item.ready ? "opacity-60" : ""}`}>
-                  <h3 className="text-lg font-bold text-primary">{item.name}</h3>
-                  <p className="mt-1 text-xs font-bold text-accent-foreground/70">{item.price}</p>
+                  <h3 className="text-lg font-bold text-primary"><Jp>{item.name}</Jp></h3>
+                  <p className="mt-1 text-xs font-bold text-accent">{item.price}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
                   <div className="mt-4">
                     {item.ready ? (

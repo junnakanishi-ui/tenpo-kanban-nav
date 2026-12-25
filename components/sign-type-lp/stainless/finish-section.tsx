@@ -4,6 +4,7 @@ import {
   STAINLESS_FINISH_ORDER,
   type StainlessFinish,
 } from "@/data/simulators/stainless-letter"
+import { Jp } from "@/components/site/jp"
 
 const FINISH_IMAGE_SLUG: Record<StainlessFinish, string> = {
   ヘアライン: "hairline",
@@ -22,12 +23,12 @@ export function FinishSection() {
     <section id="finish" aria-labelledby="finish-heading" className="bg-muted">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">FINISH</p>
+          <p className="eyebrow">FINISH</p>
           <h2
             id="finish-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            用途で選べる4つの仕上げ
+            <Jp>用途で選べる4つの仕上げ</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             仕上げによって印象もメンテナンス方法も変わります。設置場所やブランドイメージに合わせてお選びください。
@@ -54,7 +55,7 @@ export function FinishSection() {
                 </div>
                 <div className="px-5 py-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-lg font-black text-primary">{finish.name}</h3>
+                    <h3 className="text-lg font-black text-primary"><Jp>{finish.name}</Jp></h3>
                     {finish.badge && (
                       <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-bold text-accent">
                         {finish.badge}

@@ -3,10 +3,14 @@ import { pageMetadata } from "@/lib/seo"
 import Link from "next/link"
 import { ArrowRight, ChevronDown, Phone } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
+import { PageHero } from "@/components/site/page-hero"
+import { HeroCollage } from "@/components/site/hero-collage"
+import { ROUTES } from "@/lib/routes"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
 import { SignTypesExplorer } from "@/components/sign-type-lp/sign-types-explorer"
 import { SITE_CONTACT } from "@/data/site-contact"
+import { Jp } from "@/components/site/jp"
 
 const FAQ_ITEMS = [
   {
@@ -112,52 +116,42 @@ export default function SignTypesHubPage() {
       <SiteHeader />
       <main>
         {/* ① ヒーロー */}
-        <section aria-labelledby="sign-types-hero-heading">
-          <div className="mx-auto max-w-content px-4 py-14 text-center md:px-6 md:py-24">
-            <p className="text-sm font-bold tracking-widest text-accent">SIGN TYPES</p>
-            <h1
-              id="sign-types-hero-heading"
-              className="mt-3 text-3xl font-black text-primary md:text-5xl"
-            >
-              店舗看板の種類一覧
-            </h1>
-            <div className="mx-auto mt-6 max-w-3xl space-y-4 leading-relaxed text-muted-foreground">
-              <p>
-                店舗看板にはプレート看板・アクリル看板・カルプ文字・チャンネル文字・店頭幕など、用途や予算に応じて選べる種類があります。このページでは代表的な11種類を用途・価格帯で比較できる看板種類一覧としてまとめ、店舗看板の比較検討に役立つ情報を掲載しています。
-              </p>
-              <p>
-                初めて看板を検討する方でも、設置場所（ファサード・表札・案内・誘導・販促）や予算から絞り込めるよう整理しました。プレート看板・アクリル看板・カルプ文字の各詳細ページでは価格シミュレーションで概算も確認できます。店頭幕・スタンド看板・のぼり旗など、目的に合った看板を見つける起点としてご活用ください。
-              </p>
-            </div>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
-              <Link
-                href={SITE_CONTACT.contactPath}
-                className="inline-flex min-w-[230px] items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform hover:-translate-y-0.5"
-              >
-                価格・施工で相談する
-                <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-              </Link>
-              <a
-                href={SITE_CONTACT.telHref}
-                className="inline-flex min-w-[230px] items-center justify-center gap-2 rounded-full bg-card px-7 py-3.5 text-sm font-bold text-primary ring-1 ring-border transition-colors hover:bg-secondary"
-              >
-                <Phone className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                電話で相談する
-              </a>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          eyebrow="SIGN TYPES"
+          title={"店舗看板の種類一覧。\n11種類を用途と価格で比較。"}
+          lead="プレート看板・アクリル看板・カルプ文字・店頭幕など、代表的な11種類を用途と価格帯で比べられます。はじめての方でも、設置場所と予算から絞り込めます。"
+          intro={[
+            "店舗看板にはプレート看板・アクリル看板・カルプ文字・チャンネル文字・店頭幕など、用途や予算に応じて選べる種類があります。このページでは代表的な11種類を用途・価格帯で比較できる看板種類一覧としてまとめ、店舗看板の比較検討に役立つ情報を掲載しています。",
+            "初めて看板を検討する方でも、設置場所（ファサード・表札・案内・誘導・販促）や予算から絞り込めるよう整理しました。プレート看板・アクリル看板・カルプ文字の各詳細ページでは価格シミュレーションで概算も確認できます。店頭幕・スタンド看板・のぼり旗など、目的に合った看板を見つける起点としてご活用ください。",
+          ]}
+          breadcrumbs={[{ label: "看板の種類" }]}
+          media={
+            <HeroCollage
+              main={{ src: "/images/sign-types/plate-sign.jpg", alt: "店舗の壁面に取り付けたプレート看板の例", label: "プレート看板" }}
+              subs={[
+                { src: "/images/sign-types/karup-letter.jpg", alt: "壁面に取り付けたカルプ文字（立体文字）の例", label: "カルプ文字" },
+                { src: "/images/sign-types/projecting-sign.jpg", alt: "通りに張り出した突き出し看板の例", label: "突き出し看板" },
+              ]}
+            />
+          }
+          primary={{ label: "無料で見積もり・相談する", href: SITE_CONTACT.contactPath }}
+          tertiary={[
+            { label: "30秒で看板診断", href: ROUTES.diagnosis },
+            { label: "料金の目安を見る", href: ROUTES.price },
+          ]}
+          location="sign-types"
+        />
 
         {/* ② フィルター＋カード一覧 */}
         <section aria-labelledby="sign-types-explore-heading" className="bg-muted">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-bold tracking-widest text-accent">EXPLORE</p>
+              <p className="eyebrow">EXPLORE</p>
               <h2
                 id="sign-types-explore-heading"
                 className="mt-3 text-2xl font-black text-primary md:text-4xl"
               >
-                用途・価格帯から看板を探す
+                <Jp>用途・価格帯から看板を探す</Jp>
               </h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 用途（ファサード・表札・案内・販促）と価格帯のフィルターで、11種類から条件に合う看板を絞り込めます。
@@ -173,12 +167,12 @@ export default function SignTypesHubPage() {
         <section aria-labelledby="sign-types-guide-heading">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-bold tracking-widest text-accent">HOW TO CHOOSE</p>
+              <p className="eyebrow">HOW TO CHOOSE</p>
               <h2
                 id="sign-types-guide-heading"
                 className="mt-3 text-2xl font-black text-primary md:text-4xl"
               >
-                看板の選び方ガイド
+                <Jp>看板の選び方ガイド</Jp>
               </h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 失敗しない看板選びのポイントは、設置場所・予算・耐久性・視認性の4つです。まず設置場所で候補を絞り、予算と見え方の優先度で比較しましょう。
@@ -232,12 +226,12 @@ export default function SignTypesHubPage() {
             />
 
             <div className="text-center">
-              <p className="text-sm font-bold tracking-widest text-accent">FAQ</p>
+              <p className="eyebrow">FAQ</p>
               <h2
                 id="sign-types-faq-heading"
                 className="mt-3 text-2xl font-black text-primary md:text-4xl"
               >
-                看板の種類に関するよくある質問
+                <Jp>看板の種類に関するよくある質問</Jp>
               </h2>
             </div>
 
@@ -273,14 +267,14 @@ export default function SignTypesHubPage() {
         <section id="final-cta" aria-labelledby="sign-types-final-cta-heading" className="bg-primary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-sm font-bold tracking-widest text-accent">CONTACT</p>
+              <p className="eyebrow">CONTACT</p>
               <h2
                 id="sign-types-final-cta-heading"
                 className="mt-3 text-balance text-2xl font-black text-primary-foreground md:text-4xl"
               >
-                どの看板が合うか、プロに相談しませんか？
+                <Jp>どの看板が合うか、プロに相談しませんか？</Jp>
               </h2>
-              <p className="mt-4 text-pretty leading-relaxed text-primary-foreground/80">
+              <p className="mt-4 text-pretty leading-relaxed text-primary-foreground/90">
                 看板の種類選び・サイズ・価格まで、専門スタッフがまとめてご相談に応じます。電話・LINE・フォームからお気軽にどうぞ。
               </p>
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">

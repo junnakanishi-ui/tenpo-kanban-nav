@@ -1,5 +1,6 @@
 import { PhotoCard } from "@/components/site/photo-card"
 import { visual, type VisualSlotId } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 type Feature = {
   id: string
@@ -44,19 +45,19 @@ export function WhatIsSection() {
     <section id="what-is" aria-labelledby="what-is-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">WHAT IS</p>
+          <p className="eyebrow">WHAT IS</p>
           <h2
             id="what-is-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            ステンレス切文字とは？
+            <Jp>ステンレス切文字とは？</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             ステンレス切文字とは、ステンレス（SUS304）をレーザーカットで文字・ロゴ・記号の形に加工した金属の切文字サインです。SUS304は耐食性・耐熱性・強度に優れ「さびにくい」金属として知られ、屋外でも長期間美しさを保てます。当社では3mm・5mmの板厚を採用。金属ならではの重厚感・高級感が、店舗ファサードからオフィス内装まで空間の格を一段上げます。
           </p>
         </div>
 
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
+        <ul className="cards-2 mt-10 md:mt-12">
           {FEATURES.map((feature) => (
             <li key={feature.id} className="flex">
               <PhotoCard image={visual(feature.slot)} title={feature.title} className="w-full">

@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react"
 import type { GuideArticle } from "@/data/guides/types"
 import { getGuideCategory } from "@/data/guides/categories"
 import { guidePath } from "@/lib/routes"
+import { Jp } from "@/components/site/jp"
 
 export function formatDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number)
@@ -28,13 +29,13 @@ export function GuideCard({ article, large }: Props) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {cat && (
-          <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-accent-foreground shadow-sm">
+          <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[12px] font-bold text-accent-foreground shadow-sm">
             {cat.name}
           </span>
         )}
       </div>
       <div className={`flex flex-1 flex-col p-5 ${large ? "md:p-8" : ""}`}>
-        <h3 className={`font-black leading-snug text-primary ${large ? "text-xl md:text-2xl" : "text-base"}`}>{article.title}</h3>
+        <h3 className={`font-black leading-snug text-primary ${large ? "text-xl md:text-2xl" : "text-base"}`}><Jp>{article.title}</Jp></h3>
         <p className={`mt-2 flex-1 leading-relaxed text-muted-foreground ${large ? "text-sm md:text-base" : "line-clamp-3 text-sm"}`}>{article.description}</p>
         <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground">
           <time dateTime={article.updatedAt ?? article.publishedAt}>{formatDate(article.updatedAt ?? article.publishedAt)}</time>

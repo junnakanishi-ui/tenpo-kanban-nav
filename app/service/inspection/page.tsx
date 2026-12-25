@@ -14,6 +14,8 @@ import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
 import { PhotoCard } from "@/components/site/photo-card"
+import { Jp } from "@/components/site/jp"
+import { FlowSteps } from "@/components/site/flow-steps"
 
 const HERO = visual("hero-inspection")
 const HERO_IMG = HERO.src
@@ -128,8 +130,9 @@ export default function InspectionPage() {
       <main>
         <PageHero
           eyebrow="SIGN INSPECTION"
-          title={"看板の点検、全国どこでも。\n落下事故と条例違反を、起きる前に防ぐ。"}
-          lead="突き出し看板・電飾看板・自立看板は、外から見えない取付部や配線から劣化します。有資格者の所見付きで、取付部・本体・電気系統を点検し、写真付きの報告書をお渡しします。自治体へ提出する点検報告書の作成も対応。点検後の修理・撤去もそのままご依頼いただけます。"
+          title={"看板の点検、全国どこでも。\n落下事故を、起きる前に防ぐ。"}
+          lead="突き出し看板・電飾看板・自立看板の取付部・本体・電気系統を点検し、写真付きの報告書をお渡しします。自治体へ提出する点検報告書の作成にも対応。"
+          intro="突き出し看板・電飾看板・自立看板は、外から見えない取付部や配線から劣化します。有資格者の所見付きで、取付部・本体・電気系統を点検し、写真付きの報告書をお渡しします。自治体へ提出する点検報告書の作成も対応。点検後の修理・撤去もそのままご依頼いただけます。"
           breadcrumbs={[{ label: "看板点検" }]}
           image={HERO}
           badges={["全国47都道府県対応", "写真付き報告書", "他社製の看板もOK"]}
@@ -170,12 +173,12 @@ export default function InspectionPage() {
               {CHECKLIST.map((c, i) => (
                 <div key={c.area} className="rounded-2xl bg-card p-6 ring-1 ring-border">
                   <h3 className="flex items-baseline gap-2 font-black text-primary">
-                    <span className="text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-                    {c.area}
+                    <Jp><span className="text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+                    {c.area}</Jp>
                   </h3>
                   <ul className="mt-4 space-y-2">
                     {c.items.map((it) => (
-                      <li key={it} className="flex items-start gap-2 text-sm text-foreground/85">
+                      <li key={it} className="flex items-start gap-2 text-sm text-foreground">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                         {it}
                       </li>
@@ -190,14 +193,14 @@ export default function InspectionPage() {
         <section aria-labelledby="target-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="target-heading" eyebrow="TARGETS" title="特に点検をおすすめする看板" lead="設置から5年以上経っている、強風の後に音がする、夜に一部が点かない。ひとつでも当てはまれば点検のタイミングです。" />
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+            <ul className="cards-2 mt-10 md:mt-12">
               {TARGETS.map((t) => (
                 <li key={t.name} className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
                   <div className="relative aspect-[4/3] bg-muted">
                     <Image src={t.img} alt={t.name} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                   </div>
                   <div className="p-5">
-                    <h3 className="font-black text-primary">{t.name}</h3>
+                    <h3 className="font-black text-primary"><Jp>{t.name}</Jp></h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.risk}</p>
                   </div>
                 </li>
@@ -231,20 +234,7 @@ export default function InspectionPage() {
         <section aria-labelledby="flow-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="flow-heading" eyebrow="FLOW" title="点検の流れ" lead="ご相談から報告書のお渡しまで、通常1〜2週間です。" />
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 md:grid-cols-3 lg:grid-cols-5">
-              {FLOW.map((s) => (
-                <li key={s.n} className="flex gap-4 rounded-2xl bg-card p-3 ring-1 ring-border sm:flex-col sm:gap-0 sm:overflow-hidden sm:p-0">
-                  <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-full sm:rounded-none">
-                    <Image src={s.img.src} alt={s.img.alt} fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 112px" className="object-cover" />
-                  </div>
-                  <div className="min-w-0 flex-1 sm:p-5">
-                    <p className="text-xl font-black leading-none text-accent sm:text-2xl">{s.n}</p>
-                    <h3 className="mt-1.5 font-bold text-primary sm:mt-2">{s.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:mt-2">{s.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
           </div>
         </section>
 

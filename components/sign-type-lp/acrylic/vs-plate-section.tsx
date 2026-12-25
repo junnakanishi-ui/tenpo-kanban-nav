@@ -4,6 +4,7 @@ import {
   ACRYLIC_VS_PLATE_CONCLUSION,
   ACRYLIC_VS_PLATE_ROWS,
 } from "@/data/sign-types/acrylic-sign"
+import { Jp } from "@/components/site/jp"
 
 function WinnerBadge() {
   return (
@@ -26,7 +27,7 @@ function ConclusionCard({
 }) {
   return (
     <div className={`rounded-2xl p-6 md:p-7 ${className}`}>
-      <h3 className="text-lg font-black text-primary md:text-xl">{title}</h3>
+      <h3 className="text-lg font-black text-primary md:text-xl"><Jp>{title}</Jp></h3>
       <ul className="mt-4 space-y-2">
         {points.map((point) => (
           <li key={point} className="flex gap-2 text-sm leading-relaxed text-primary">
@@ -54,12 +55,12 @@ export function VsPlateSection() {
     <section id="vs-plate" aria-labelledby="vs-plate-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">VS PLATE</p>
+          <p className="eyebrow">VS PLATE</p>
           <h2
             id="vs-plate-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            アクリルとアルミ複合板プレート、どちらが良い？
+            <Jp>アクリルとアルミ複合板プレート、どちらが良い？</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             店舗の入口を上品に見せたいか、大きく目立たせたいか。用途で選び方が変わります

@@ -15,6 +15,8 @@ import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
 import { PhotoCard } from "@/components/site/photo-card"
+import { Jp } from "@/components/site/jp"
+import { FlowSteps } from "@/components/site/flow-steps"
 
 const HERO = visual("hero-design")
 const HERO_IMG = HERO.src
@@ -97,13 +99,14 @@ export default function DesignPage() {
       <main>
         <PageHero
           eyebrow="SIGN DESIGN"
-          title={"集客目線でつくる、看板デザイン。\n設置写真への合成イメージで確認できます。"}
-          lead="看板のデザインは「きれい」より「3秒で何の店かわかる」が先。配色・フォント・文言の優先順位を集客目線で設計し、店舗の写真に看板を合成した完成イメージでご確認いただきます。デザイン費は5,500円〜、ロゴがなくても大丈夫。デザインから製作・全国施工まで一式で対応します。"
+          title={"集客目線の、看板デザイン。\n完成イメージを見て決める。"}
+          lead="「きれい」より「3秒で何の店かわかる」を優先して設計します。店舗の写真に看板を合成した完成イメージで確認でき、デザイン費は5,500円〜。"
+          intro="看板のデザインは「きれい」より「3秒で何の店かわかる」が先。配色・フォント・文言の優先順位を集客目線で設計し、店舗の写真に看板を合成した完成イメージでご確認いただきます。デザイン費は5,500円〜、ロゴがなくても大丈夫。デザインから製作・全国施工まで一式で対応します。"
           breadcrumbs={[{ label: "看板デザイン制作" }]}
           image={HERO}
           badges={["デザイン費 5,500円〜", "合成イメージで確認", "データ入稿なら無料"]}
           facts={[
-            { label: "デザイン費", value: "5,500円〜（税込）" },
+            { label: "デザイン費（税込）", value: "5,500円〜" },
             { label: "初回案まで", value: "3〜5営業日" },
             { label: "修正", value: "納得いくまで対応" },
           ]}
@@ -115,14 +118,14 @@ export default function DesignPage() {
         <section id="plans" aria-labelledby="plans-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="plans-heading" eyebrow="PLANS" title="デザイン費の4プラン" lead="税込の目安です。看板の製作・施工と一式でご依頼いただく場合の料金です。" />
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+            <ul className="cards-2 mt-10 md:mt-12">
               {PLANS.map((p, i) => (
                 <li key={p.label} className={`flex flex-col rounded-2xl p-6 ${i === 1 ? "bg-primary text-primary-foreground" : "bg-card ring-1 ring-border"}`}>
                   <p className={`text-xs font-bold tracking-widest ${i === 1 ? "text-accent" : "text-accent"}`}>PLAN {i + 1}</p>
-                  <h3 className={`mt-2 text-lg font-black leading-snug ${i === 1 ? "" : "text-primary"}`}>{p.label}</h3>
+                  <h3 className={`mt-2 text-lg font-black leading-snug ${i === 1 ? "" : "text-primary"}`}><Jp>{p.label}</Jp></h3>
                   <p className={`mt-2 text-2xl font-black ${i === 1 ? "text-accent" : "text-primary"}`}>{p.value}</p>
-                  <p className={`mt-3 flex-1 text-sm leading-relaxed ${i === 1 ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{p.desc}</p>
-                  <p className={`mt-4 text-xs font-bold ${i === 1 ? "text-primary-foreground/70" : "text-muted-foreground"}`}>例：{p.example}</p>
+                  <p className={`mt-3 flex-1 text-sm leading-relaxed ${i === 1 ? "text-primary-foreground/90" : "text-muted-foreground"}`}>{p.desc}</p>
+                  <p className={`mt-4 text-xs font-bold ${i === 1 ? "text-primary-foreground/90" : "text-muted-foreground"}`}>例：{p.example}</p>
                 </li>
               ))}
             </ul>
@@ -132,7 +135,7 @@ export default function DesignPage() {
         <section aria-labelledby="decide-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="decide-heading" eyebrow="WHAT WE DESIGN" title="看板デザインで決めること" lead="おしゃれさよりも先に、通りを歩く人に「何の店か」「入っていいか」が伝わること。4つの要素を集客目線で設計します。" />
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+            <div className="cards-2 mt-10 md:mt-12">
               {DECIDE.map((d, i) => (
                 <PhotoCard key={d.title} image={d.img} title={d.title} badge={String(i + 1).padStart(2, "0")}>
                   {d.desc}
@@ -160,11 +163,11 @@ export default function DesignPage() {
         <section aria-labelledby="gallery-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="gallery-heading" eyebrow="WORKS" title="デザインの事例" lead="「この雰囲気で」とお伝えいただければ、同じテイストでご提案します。" />
-            <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-4 md:gap-4">
+            <ul className="mosaic mt-10 md:mt-12">
               {GALLERY.map((g) => (
                 <li key={g.src} className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                   <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 300px, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[11px] font-bold text-primary-foreground">{g.tag}</span>
+                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[12px] font-bold text-primary-foreground">{g.tag}</span>
                 </li>
               ))}
             </ul>
@@ -181,20 +184,7 @@ export default function DesignPage() {
         <section aria-labelledby="flow-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="flow-heading" eyebrow="FLOW" title="デザインから設置までの流れ" />
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 md:grid-cols-3 lg:grid-cols-5">
-              {FLOW.map((s) => (
-                <li key={s.n} className="flex gap-4 rounded-2xl bg-card p-3 ring-1 ring-border sm:flex-col sm:gap-0 sm:overflow-hidden sm:p-0">
-                  <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-full sm:rounded-none">
-                    <Image src={s.img.src} alt={s.img.alt} fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 112px" className="object-cover" />
-                  </div>
-                  <div className="min-w-0 flex-1 sm:p-5">
-                    <p className="text-xl font-black leading-none text-accent sm:text-2xl">{s.n}</p>
-                    <h3 className="mt-1.5 font-bold text-primary sm:mt-2">{s.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:mt-2">{s.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
           </div>
         </section>
 
@@ -205,12 +195,12 @@ export default function DesignPage() {
                 <Image src={`${ST}/storefront-banner/whatis-print.jpg`} alt="入稿データから看板を印刷する様子" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
               </div>
               <div>
-                <p className="text-sm font-bold tracking-widest text-accent">DATA</p>
-                <h2 id="data-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl">ご自身のデータで製作する場合</h2>
+                <p className="eyebrow">DATA</p>
+                <h2 id="data-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl"><Jp>ご自身のデータで製作する場合</Jp></h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">デザインデータをお持ちなら、デザイン費は不要です。製作前にこちらでデータを確認し、解像度や色の問題があればご連絡します。</p>
                 <ul className="mt-5 space-y-2.5">
                   {DATA_OK.map((d) => (
-                    <li key={d} className="flex items-start gap-2 text-sm text-foreground/85">
+                    <li key={d} className="flex items-start gap-2 text-sm text-foreground">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                       {d}
                     </li>

@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { SectionHeading } from "./section-heading"
+import { Jp } from "@/components/site/jp"
 
 export function LpIndustries({ lp }: { lp: SignTypeLP }) {
   if (!lp.industries) return null
@@ -26,8 +27,8 @@ export function LpIndustries({ lp }: { lp: SignTypeLP }) {
                   />
                 </div>
                 <div className="p-5">
-                  <h3 className="text-lg font-bold text-primary">{item.industry}</h3>
-                  <p className="mt-1 text-sm font-bold text-accent-foreground/80">{item.catch}</p>
+                  <h3 className="text-lg font-bold text-primary"><Jp>{item.industry}</Jp></h3>
+                  <p className="mt-1 text-sm font-bold text-accent">{item.catch}</p>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
                   {item.href && <span className="mt-3 inline-block text-sm font-bold text-primary">業種別ページを見る →</span>}
                 </div>

@@ -44,7 +44,7 @@ export function Step1Size({ width, height, qty, onChange }: Step1Props) {
     >
       <div className="flex items-end gap-3">
         <div className="flex-1">
-          <Label className="mb-1.5 block text-[13px] text-slate-500">
+          <Label className="mb-1.5 block text-[13px] text-muted-foreground">
             横幅 (W) mm
           </Label>
           <Input
@@ -67,7 +67,7 @@ export function Step1Size({ width, height, qty, onChange }: Step1Props) {
         </div>
         <div className="pb-2.5 text-lg text-slate-300">×</div>
         <div className="flex-1">
-          <Label className="mb-1.5 block text-[13px] text-slate-500">
+          <Label className="mb-1.5 block text-[13px] text-muted-foreground">
             高さ (H) mm
           </Label>
           <Input
@@ -89,7 +89,7 @@ export function Step1Size({ width, height, qty, onChange }: Step1Props) {
           />
         </div>
         <div className="w-24">
-          <Label className="mb-1.5 block text-[13px] text-slate-500">枚数</Label>
+          <Label className="mb-1.5 block text-[13px] text-muted-foreground">枚数</Label>
           <Input
             type="text"
             inputMode="numeric"

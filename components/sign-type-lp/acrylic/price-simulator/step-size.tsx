@@ -30,7 +30,7 @@ export function StepSize({ type, value, onChange }: Props) {
                 "rounded-lg border py-2 text-xs font-medium transition-all",
                 isActive
                   ? "border-2 border-[#0F2742] bg-[#EAF4FF] text-[#0F2742]"
-                  : "border border-slate-200 bg-white text-slate-600 hover:border-[#0F2742]"
+                  : "border border-slate-200 bg-white text-muted-foreground hover:border-[#0F2742]"
               )}
             >
               {size.label}
@@ -38,7 +38,7 @@ export function StepSize({ type, value, onChange }: Props) {
           )
         })}
       </div>
-      <p className="mt-3 text-xs text-slate-500">
+      <p className="mt-3 text-xs text-muted-foreground">
         透明は200角〜／白・黒は300×200〜。表にないサイズも製作可
       </p>
     </StepCard>

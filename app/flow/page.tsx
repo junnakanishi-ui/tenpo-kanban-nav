@@ -12,6 +12,7 @@ import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, signTypePath } from "@/lib/routes"
+import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
   title: "ご依頼の流れ｜相談から製作・施工まで6ステップ・納期の目安・お支払い方法｜店舗看板ナビ",
@@ -145,8 +146,9 @@ export default function FlowPage() {
       <main>
         <PageHero
           eyebrow="FLOW"
-          title="ご依頼の流れ"
-          lead="写真を送っていただくところから、お届け・施工まで6ステップ。デザインは設置場所の写真に合成した完成イメージで確認でき、ご納得いただいてから製作に入ります。お見積もり・ご提案は無料です。"
+          title={"ご依頼の流れ。\n写真1枚から、6ステップ。"}
+          lead="写真を送っていただくところから、お届け・施工まで。完成イメージを確認してから製作に入るので安心です。お見積もり・ご提案は無料。"
+          intro="写真を送っていただくところから、お届け・施工まで6ステップ。デザインは設置場所の写真に合成した完成イメージで確認でき、ご納得いただいてから製作に入ります。お見積もり・ご提案は無料です。"
           breadcrumbs={[{ label: "ご依頼の流れ" }]}
           facts={[
             { label: "ご提案・お見積もり", value: "翌営業日まで" },
@@ -172,7 +174,7 @@ export default function FlowPage() {
                         <span className="text-3xl font-black text-accent">{s.n}</span>
                         <span className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">{s.time}</span>
                       </div>
-                      <h3 className="mt-2 text-xl font-black text-primary md:text-2xl">{s.title}</h3>
+                      <h3 className="mt-2 text-xl font-black text-primary md:text-2xl"><Jp>{s.title}</Jp></h3>
                       <p className="mt-3 leading-relaxed text-muted-foreground">{s.desc}</p>
                       <ul className="mt-4 space-y-1.5">
                         {s.points.map((p) => (
@@ -229,10 +231,10 @@ export default function FlowPage() {
         <section aria-labelledby="prepare-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="prepare-heading" eyebrow="PREPARE" title="ご相談時にあると助かるもの" lead="「必須」は写真と文言だけ。あとは、なくても大丈夫です。" />
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5 md:mt-12">
+            <ul className="cards-3 mt-10 md:mt-12">
               {PREPARE.map((p) => (
                 <li key={p.title} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${p.must ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground"}`}>
+                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-[12px] font-bold ${p.must ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground"}`}>
                     {p.must ? "必須" : "あれば"}
                   </span>
                   <p className="mt-3 font-bold text-primary">{p.title}</p>

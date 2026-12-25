@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Phone } from "lucide-react";
 import { visual } from "@/lib/visual";
+import { Jp } from "@/components/site/jp"
 
 type Scene = {
   image: { src: string; alt: string };
@@ -68,13 +69,13 @@ const TRUST_ITEMS = [
 
 function SceneBadge({ scene }: { scene: Scene }) {
   const styles = {
-    ok: "bg-green-600 text-white",
+    ok: "bg-green-700 text-white",
     maybe: "bg-accent text-accent-foreground",
     pro: "bg-red-600 text-white",
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold ${styles[scene.badgeType]}`}
+      className={`inline-flex items-center rounded-full px-2.5 py-1 text-[12px] font-bold ${styles[scene.badgeType]}`}
     >
       {scene.badgeLabel}
     </span>
@@ -92,16 +93,16 @@ export default function ConstructionSection() {
     >
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">
+          <p className="eyebrow">
             CONSTRUCTION
           </p>
           <h2
             id="construction-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            自分でつけられそうなら、
+            <Jp>自分でつけられそうなら、
             <br className="hidden md:block" />
-            製作だけでもOK。
+            製作だけでもOK。</Jp>
           </h2>
           <p className="mx-auto mt-4 max-w-3xl leading-relaxed text-muted-foreground">
             弊社では
@@ -118,11 +119,11 @@ export default function ConstructionSection() {
 
         <div className="mt-12 md:mt-16">
           <div className="text-center">
-            <span className="inline-block rounded-full bg-accent/10 px-3 py-1 text-[11px] font-bold tracking-widest text-accent">
+            <span className="inline-block rounded-full bg-accent/10 px-3 py-1 text-[12px] font-bold tracking-widest text-accent">
               SELF CHECK
             </span>
             <h3 className="mt-3 text-xl font-extrabold text-primary md:text-2xl">
-              こんな状況なら、自分で取付けOK
+              <Jp>こんな状況なら、自分で取付けOK</Jp>
             </h3>
             <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               下のシーンを見比べて、「これならいけそう」と思えれば製作のみのご依頼で十分です。
@@ -170,7 +171,7 @@ export default function ConstructionSection() {
           </div>
           <div className="flex-1 px-6 pb-6 sm:py-5 sm:pl-0 sm:pr-7">
             <h4 className="text-base font-extrabold text-primary md:text-lg">
-              取付がもっとラクになる「穴あけ加工」
+              <Jp>取付がもっとラクになる「穴あけ加工」</Jp>
             </h4>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               看板の四隅などに、ビス留め用の穴をあらかじめ加工してお届け。届いたあとは、穴に合わせて電動ドリルで壁にビスを打つだけ。位置を測る手間もありません。
@@ -193,13 +194,13 @@ export default function ConstructionSection() {
           </div>
 
           <div className="px-6 py-10 md:px-10 md:py-12">
-            <p className="text-sm font-bold tracking-widest text-accent">
+            <p className="eyebrow">
               FULL SUPPORT
             </p>
             <h3 className="mt-2 text-balance text-xl font-black md:text-2xl">
-              難しそうなら、施工までお任せください。
+              <Jp>難しそうなら、施工までお任せください。</Jp>
             </h3>
-            <p className="mt-3 leading-relaxed text-primary-foreground/85">
+            <p className="mt-3 leading-relaxed text-primary-foreground/90">
               落下リスクや電気工事のリスクは絶対に避けたいもの。
               <br className="hidden md:block" />
               弊社は<span className="font-bold">全国どこでも施工対応</span>
@@ -213,7 +214,7 @@ export default function ConstructionSection() {
                   className="rounded-xl bg-white/10 px-4 py-4 ring-1 ring-white/15"
                 >
                   <dt className="text-lg font-black text-accent">{item.title}</dt>
-                  <dd className="mt-1 text-xs leading-relaxed text-primary-foreground/70">
+                  <dd className="mt-1 text-xs leading-relaxed text-primary-foreground/90">
                     {item.label}
                   </dd>
                 </div>

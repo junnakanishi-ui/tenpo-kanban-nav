@@ -32,8 +32,9 @@ export default function GuideHubPage() {
       <main>
         <PageHero
           eyebrow="GUIDE"
-          title={"看板のこと、\n作る前に知っておきたいことを全部。"}
-          lead="看板の種類と名前、費用の相場、目立つデザインのコツ、条例や許可申請、資材の選び方、点検・撤去まで。1990年創業の看板製作会社のスタッフが、お客様から日々受ける質問をもとに書いています。読んだあとは、そのまま写真を送って無料で相談できます。"
+          title={"看板を作る前に、\n知っておきたいこと全部。"}
+          lead="種類と名前、費用の相場、目立つデザイン、条例と許可、資材の選び方、点検・撤去まで。看板製作会社のスタッフが、日々の質問をもとに書いています。"
+          intro="看板の種類と名前、費用の相場、目立つデザインのコツ、条例や許可申請、資材の選び方、点検・撤去まで。1990年創業の看板製作会社のスタッフが、お客様から日々受ける質問をもとに書いています。読んだあとは、そのまま写真を送って無料で相談できます。"
           breadcrumbs={[{ label: "看板の知識・ガイド" }]}
           badges={["記事を読んでそのまま無料相談", "製作のみ・施工・撤去 全国対応", "資材だけの購入は通販サイトへ"]}
           primary={{ label: "写真を送って相談する", href: ROUTES.contact }}
@@ -45,7 +46,7 @@ export default function GuideHubPage() {
         <section aria-labelledby="cat-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
             <SectionHeading id="cat-heading" eyebrow="CATEGORIES" title="知りたいことから探す" />
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="cards-3 mt-10">
               {GUIDE_CATEGORIES.map((c) => {
                 const count = getGuidesByCategory(c.slug).length
                 return (
@@ -76,7 +77,7 @@ export default function GuideHubPage() {
                   </div>
                   <div className="flex flex-1 flex-col p-5 md:p-6">
                     <p className="text-base font-black leading-snug md:text-lg">読むより先に、写真で相談したい方へ</p>
-                    <p className="mt-2 text-sm leading-relaxed text-primary-foreground/75">店舗の写真を送るだけで、看板の種類・サイズ・概算金額を翌営業日までにご提案します。相談・見積もりは無料です。</p>
+                    <p className="mt-2 text-sm leading-relaxed text-primary-foreground/90">店舗の写真を送るだけで、看板の種類・サイズ・概算金額を翌営業日までにご提案します。相談・見積もりは無料です。</p>
                     <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-bold text-accent">
                       無料で相談する <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
@@ -114,7 +115,7 @@ export default function GuideHubPage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {GUIDE_CATEGORIES.map((c) => (
                 <Link key={c.slug} href={guideCategoryPath(c.slug)} className="inline-flex items-center justify-between rounded-2xl bg-card px-5 py-3.5 text-sm font-bold text-primary ring-1 ring-border hover:bg-secondary">
                   {c.name}の記事一覧

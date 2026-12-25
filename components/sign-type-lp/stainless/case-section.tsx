@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { Jp } from "@/components/site/jp"
 
 const CASES = [
   {
@@ -44,12 +45,12 @@ export function CaseSection() {
     <section id="works" aria-labelledby="works-heading" className="bg-muted">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">WORKS</p>
+          <p className="eyebrow">WORKS</p>
           <h2
             id="works-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            ステンレス切文字の参考価格・事例
+            <Jp>ステンレス切文字の参考価格・事例</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             仕様・サイズ・参考価格の目安です。設置場所や文字内容により変動します。

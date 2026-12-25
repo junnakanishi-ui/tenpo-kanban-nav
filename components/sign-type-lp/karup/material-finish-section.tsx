@@ -4,18 +4,19 @@ import {
   KARUP_COLOR_IMAGES,
   KARUP_FINISH_SHOWCASE,
 } from "@/data/sign-types/karup-letter"
+import { Jp } from "@/components/site/jp"
 
 export function MaterialFinishSection() {
   return (
     <section id="material-finish" aria-labelledby="material-finish-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">MATERIAL & FINISH</p>
+          <p className="eyebrow">MATERIAL & FINISH</p>
           <h2
             id="material-finish-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            白・黒 × 仕上げで自由に表現
+            <Jp>白・黒 × 仕上げで自由に表現</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             ベースの白/黒カルプに、素地・シート貼り・塗装の仕上げを組み合わせて、イメージ通りの立体文字に仕上げられます。
@@ -40,7 +41,7 @@ export function MaterialFinishSection() {
                   />
                 </div>
                 <div className="px-5 py-5">
-                  <h3 className="text-lg font-black text-primary">{color.name}</h3>
+                  <h3 className="text-lg font-black text-primary"><Jp>{color.name}</Jp></h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{color.description}</p>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {color.recommendedFor.map((tag) => (
@@ -59,7 +60,7 @@ export function MaterialFinishSection() {
         </ul>
 
         <h3 className="mt-14 text-center text-xl font-black text-primary md:mt-16">
-          仕上げは3種類から選べます
+          <Jp>仕上げは3種類から選べます</Jp>
         </h3>
         <ul className="mt-8 grid gap-5 md:grid-cols-3">
           {KARUP_FINISH_SHOWCASE.map((item) => (
@@ -77,7 +78,7 @@ export function MaterialFinishSection() {
                 />
               </div>
               <div className="px-5 py-5">
-                <h4 className="text-lg font-black text-primary">{item.name}</h4>
+                <h4 className="text-lg font-black text-primary"><Jp>{item.name}</Jp></h4>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{item.description}</p>
               </div>
             </li>

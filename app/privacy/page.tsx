@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/site/breadcrumbs"
 import { pageMetadata } from "@/lib/seo"
 import { COMPANY_NAME } from "@/data/company"
 import { SITE_CONTACT } from "@/data/site-contact"
+import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
   title: "プライバシーポリシー｜店舗看板ナビ",
@@ -81,16 +82,16 @@ export default function PrivacyPage() {
         <section className="bg-background">
           <div className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
             <Breadcrumbs items={[{ label: "プライバシーポリシー" }]} className="mb-6" />
-            <p className="text-sm font-bold tracking-widest text-accent">PRIVACY POLICY</p>
-            <h1 className="mt-3 text-2xl font-black text-primary md:text-4xl">プライバシーポリシー</h1>
+            <p className="eyebrow">PRIVACY POLICY</p>
+            <h1 className="mt-3 text-2xl font-black text-primary md:text-4xl"><Jp>プライバシーポリシー</Jp></h1>
             <p className="mt-4 leading-relaxed text-muted-foreground">
               {COMPANY_NAME}（以下「当社」）は、当社が運営する「店舗看板ナビ」においてお客様からお預かりする個人情報について、以下のとおり取り扱います。
             </p>
             <div className="mt-10 space-y-8">
               {SECTIONS.map((s) => (
                 <section key={s.title}>
-                  <h2 className="text-lg font-bold text-primary">{s.title}</h2>
-                  <div className="mt-2 space-y-2 text-sm leading-relaxed text-foreground/80">
+                  <h2 className="text-lg font-bold text-primary"><Jp>{s.title}</Jp></h2>
+                  <div className="mt-2 space-y-2 text-sm leading-relaxed text-foreground">
                     {s.body.map((p) => (
                       <p key={p}>{p}</p>
                     ))}

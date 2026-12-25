@@ -4,8 +4,11 @@
 export type LpImage = { src: string; alt: string }
 
 export type LpHero = {
-  /** 改行は \n */
+  /** 大見出し。行は \n で区切る。1行は全角13文字前後まで・2行が目安 */
   title: string
+  /** 見出し直下の短い説明（2〜3行・80文字前後） */
+  summary: string
+  /** ヒーロー直下に出す、くわしい導入文（長くてよい） */
   subtitle: string
   image: LpImage
   /** 省略時は共通バッジ（製作のみOK・全国施工・見積無料） */

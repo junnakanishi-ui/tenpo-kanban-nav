@@ -2,6 +2,7 @@ import Image from "next/image"
 import { Phone, MessageCircle, Mail } from "lucide-react"
 import { SITE_CONTACT } from "@/data/site-contact"
 import { visual } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 const CHANNELS = [
   {
@@ -67,16 +68,16 @@ export function ContactChannels() {
     <section id="contact-channels" aria-labelledby="contact-channels-heading" className="bg-primary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">CONTACT</p>
+          <p className="eyebrow">CONTACT</p>
           <h2
             id="contact-channels-heading"
             className="mt-3 text-balance text-2xl font-black text-primary-foreground md:text-4xl"
           >
-            専門知識を持ったスタッフが
+            <Jp>専門知識を持ったスタッフが
             <br className="hidden md:block" />
-            随時ご対応！
+            随時ご対応！</Jp>
           </h2>
-          <p className="mt-4 leading-relaxed text-primary-foreground/70">
+          <p className="mt-4 leading-relaxed text-primary-foreground/90">
             <span className="font-bold text-primary-foreground">大体のサイズと業種さえ教えていただければ</span>
             、概算をすぐにお出しできます。
             <br className="hidden sm:block" />
@@ -104,8 +105,8 @@ export function ContactChannels() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6 md:p-7">
-                  <h3 className="text-xl font-bold text-primary-foreground">{ch.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-primary-foreground/65 md:min-h-[72px]">{ch.description}</p>
+                  <h3 className="text-xl font-bold text-primary-foreground"><Jp>{ch.title}</Jp></h3>
+                  <p className="mt-3 text-sm leading-relaxed text-primary-foreground/90 md:min-h-[72px]">{ch.description}</p>
                   <p className="mt-auto pt-4 text-base font-bold text-primary-foreground md:text-lg">{ch.action}</p>
                   {ch.isExternal ? (
                     <a href={ch.href} target="_blank" rel="noopener noreferrer" className={buttonClass}>
@@ -130,8 +131,8 @@ export function ContactChannels() {
               key={h.label}
               className="rounded-2xl bg-primary-foreground/[0.04] px-4 py-3.5 text-center ring-1 ring-primary-foreground/[0.08]"
             >
-              <div className="text-xs font-bold tracking-widest text-primary-foreground/50">{h.label}</div>
-              <div className="mt-1 text-sm font-bold text-primary-foreground/85">{h.value}</div>
+              <div className="text-xs font-bold tracking-widest text-primary-foreground/90">{h.label}</div>
+              <div className="mt-1 text-sm font-bold text-primary-foreground/90">{h.value}</div>
             </li>
           ))}
         </ul>

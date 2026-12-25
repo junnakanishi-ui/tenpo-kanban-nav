@@ -1,6 +1,7 @@
 import Image from "next/image"
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { SectionHeading } from "./section-heading"
+import { Jp } from "@/components/site/jp"
 
 export function LpSpecGuide({ lp }: { lp: SignTypeLP }) {
   if (!lp.specGuide) return null
@@ -23,7 +24,7 @@ export function LpSpecGuide({ lp }: { lp: SignTypeLP }) {
                 />
               </div>
               <div className="px-5 py-5">
-                <h3 className="text-lg font-black text-primary">{item.title}</h3>
+                <h3 className="text-lg font-black text-primary"><Jp>{item.title}</Jp></h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{item.description}</p>
               </div>
             </li>

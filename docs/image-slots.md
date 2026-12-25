@@ -5,6 +5,141 @@
 - スロット数：**112**（生成済み 0 / 未生成 112）
 - 未生成のスロットは、既存の施工写真（「現在の代替写真」）を表示しています。
 
+## 受け取り状況
+
+生成画像は**後日まとめて受け取る予定**です（受け取り待ち）。受け取った画像を `public/images/visual/` に置いてこのファイルを再生成すると、下のチェックが自動で付きます。
+
+| 優先度 | 受け取り済み / 全体 |
+| --- | --- |
+| A（先に作る） | 0 / 55 |
+| B | 0 / 44 |
+| C | 0 / 13 |
+
+<details><summary>まだ受け取っていない画像の一覧（112件）</summary>
+
+**優先度A**
+
+- [ ] `home-start-diagnosis` — / まずはここから。3つの入り口：30秒で看板診断
+- [ ] `home-start-simulator` — / まずはここから。3つの入り口：概算価格シミュレーター
+- [ ] `home-start-photo` — / まずはここから。3つの入り口：写真を送って相談
+- [ ] `home-service-production` — / 製作のみ・自分で取付・施工込みの違い：製作のみ
+- [ ] `home-service-diy` — / 製作のみ・自分で取付・施工込みの違い：自分で取付
+- [ ] `home-service-full` — / 製作のみ・自分で取付・施工込みの違い：施工込み
+- [ ] `home-more-design` — / デザインから点検・修理・撤去まで：看板デザイン制作
+- [ ] `home-more-inspection` — / デザインから点検・修理・撤去まで：看板の点検
+- [ ] `home-more-repair` — / デザインから点検・修理・撤去まで：修理・LED交換
+- [ ] `home-more-removal` — / デザインから点検・修理・撤去まで：看板の撤去
+- [ ] `home-mistake-size` — / よくある失敗と解決策：サイズが小さすぎて遠くから見えない
+- [ ] `home-mistake-design` — / よくある失敗と解決策：業種に合わないデザインで集客できない
+- [ ] `home-mistake-material` — / よくある失敗と解決策：屋外用でない素材を使い1〜2年で色あせ
+- [ ] `home-mistake-cost` — / よくある失敗と解決策：施工後に追加費用が発生してしまう
+- [ ] `home-mistake-night` — / よくある失敗と解決策：夜間の集客を考えず昼間しか見えない看板に
+- [ ] `home-why-compare` — / 店舗看板ナビが選ばれる理由：11種類の看板を中立に比較
+- [ ] `home-why-national` — / 店舗看板ナビが選ばれる理由：全国対応・47都道府県
+- [ ] `home-why-beginner` — / 店舗看板ナビが選ばれる理由：看板はじめての方に最適化
+- [ ] `home-why-estimate` — / 店舗看板ナビが選ばれる理由：見積もり前に概算がわかる
+- [ ] `common-contact-tel` — 全ページ共通（ContactChannels） 電話・LINE・フォームの相談窓口：電話で相談
+- [ ] `common-contact-line` — 全ページ共通（ContactChannels） 電話・LINE・フォームの相談窓口：LINEで相談
+- [ ] `common-contact-form` — 全ページ共通（ContactChannels） 電話・LINE・フォームの相談窓口：フォームで相談
+- [ ] `removal-case-closing` — /service/removal こんなときに、ご相談ください：閉店・移転で看板を外したい
+- [ ] `removal-case-restore` — /service/removal こんなときに、ご相談ください：テナント退去の原状回復
+- [ ] `removal-case-renewal` — /service/removal こんなときに、ご相談ください：リニューアルで新しい看板に替えたい
+- [ ] `removal-case-danger` — /service/removal こんなときに、ご相談ください：古い看板が危険・使っていない
+- [ ] `install-reason-network` — /service/installation 全国施工ができる理由：全国の協力職人ネットワーク
+- [ ] `install-reason-onestop` — /service/installation 全国施工ができる理由：製作と施工をまとめて1社で
+- [ ] `install-reason-photo` — /service/installation 全国施工ができる理由：写真で現地調査、費用は事前に確定
+- [ ] `prodonly-who-diy` — /service/production-only こんなご依頼が増えています：ご自身で取り付けたい店舗オーナー様
+- [ ] `prodonly-who-contractor` — /service/production-only こんなご依頼が増えています：内装工事と一緒に工務店へ頼みたい方
+- [ ] `photoconsult-step-proposal` — /service/photo-consult 相談は3ステップ、所要時間は3分：03 提案と概算が届く
+- [ ] `inspect-why-fall` — /service/inspection 看板の点検が必要な3つの理由：落下事故は“ある日突然”起きる
+- [ ] `inspect-why-law` — /service/inspection 看板の点検が必要な3つの理由：多くの自治体で点検が義務に
+- [ ] `inspect-why-cost` — /service/inspection 看板の点検が必要な3つの理由：点検は修理より圧倒的に安い
+- [ ] `repair-menu-led` — /service/repair, /service/inspection 修理・リニューアルのメニュー：LED交換・LED化（点検ページ「点検のあとも」の修理・LED交換でも使用）
+- [ ] `design-decide-color` — /service/design 看板デザインで決めること：配色
+- [ ] `company-about-history` — /company 看板の専門企業として、30年以上：30年以上の看板専門実績
+- [ ] `company-about-onestop` — /company 看板の専門企業として、30年以上：デザイン〜製作〜施工までワンストップ
+- [ ] `company-about-network` — /company 看板の専門企業として、30年以上：全国50拠点以上の施工ネットワーク
+- [ ] `lp-flow-consult` — /sign-types/channel-letter ほか汎用LP全種類 ご依頼の流れ：STEP 1 ご相談
+- [ ] `lp-flow-estimate` — /sign-types/channel-letter ほか汎用LP全種類 ご依頼の流れ：STEP 2 お見積もり・ご提案
+- [ ] `lp-flow-design` — /sign-types/channel-letter ほか汎用LP全種類 ご依頼の流れ：STEP 3 デザイン確認
+- [ ] `lp-flow-make-install` — /sign-types/channel-letter ほか汎用LP全種類 ご依頼の流れ：STEP 4 製作・お届け／施工
+- [ ] `lp-plate-fullsupport` — /sign-types/plate-sign 難しそうなら、施工までお任せください（FULL SUPPORT）
+- [ ] `lp-stainless-whatis-premium` — /sign-types/stainless-letter ステンレス切文字とは？：圧倒的な高級感・重厚感
+- [ ] `lp-stainless-whatis-weather` — /sign-types/stainless-letter ステンレス切文字とは？：屋外でもさびにくく長寿命
+- [ ] `lp-stainless-whatis-maintenance` — /sign-types/stainless-letter ステンレス切文字とは？：汚れに強くメンテが簡単
+- [ ] `lp-stainless-whatis-versatile` — /sign-types/stainless-letter ステンレス切文字とは？：屋外サインにも内装ロゴにも
+- [ ] `hero-inspection` — /service/inspection ページ上部（ヒーロー）・SNS共有画像
+- [ ] `hero-removal` — /service/removal ページ上部（ヒーロー）・SNS共有画像
+- [ ] `hero-repair` — /service/repair ページ上部（ヒーロー）・SNS共有画像
+- [ ] `hero-design` — /service/design ページ上部（ヒーロー）・SNS共有画像
+- [ ] `hero-area` — /area/[都道府県]（47ページ共通） ページ上部（ヒーロー）・SNS共有画像
+- [ ] `hero-led-sign` — /sign-types/led-sign ページ上部（ヒーロー）・一覧カード
+
+**優先度B**
+
+- [ ] `home-mistake-rules` — / よくある失敗と解決策：管理規約・条例違反で再設置に
+- [ ] `home-final-cta` — / まずは30秒の看板診断から、はじめませんか？（最後のCTA）
+- [ ] `common-photo-band` — サービスページなど（PhotoCtaBand） 写真を送るだけで相談できます（中ほどのCTA帯）
+- [ ] `install-option-highwork` — /service/installation 高所・申請・撤去もまとめて：高所作業車・足場
+- [ ] `install-option-permit` — /service/installation 高所・申請・撤去もまとめて：各種申請の代行
+- [ ] `install-option-electric` — /service/installation 高所・申請・撤去もまとめて：既存看板の撤去・電源工事
+- [ ] `prodonly-who-trade` — /service/production-only こんなご依頼が増えています：看板業者・デザイン会社・施工店様
+- [ ] `prodonly-who-remote` — /service/production-only こんなご依頼が増えています：遠方・離島など施工が難しい地域の方
+- [ ] `prodonly-included-hardware` — /service/production-only 箱を開けたら、取り付けられる：取付用の金具・ビス・両面テープ
+- [ ] `prodonly-included-manual` — /service/production-only 箱を開けたら、取り付けられる：施工説明書・取付図面
+- [ ] `inspect-after-removal` — /service/inspection, /service/removal 点検のあとも、ワンストップで：撤去・処分（撤去ページ「撤去までの流れ」04 撤去・処分・補修でも使用）
+- [ ] `design-decide-font` — /service/design 看板デザインで決めること：フォント
+- [ ] `design-decide-copy` — /service/design 看板デザインで決めること：文言と情報の優先順位
+- [ ] `design-decide-size` — /service/design 看板デザインで決めること：サイズと視認距離
+- [ ] `company-about-trust` — /company 看板の専門企業として、30年以上：上場グループの信頼性
+- [ ] `lp-midcta-photo` — /sign-types/channel-letter ほか汎用LP全種類 中間CTA：設置場所の写真を送るだけで概算をお出しします
+- [ ] `lp-plate-drill-hole` — /sign-types/plate-sign 取付がもっとラクになる「穴あけ加工」
+- [ ] `lp-plate-diy-outdoor-pair` — /sign-types/plate-sign こんな状況なら、自分で取付けOK：2人で取付、屋外、低所(〜2m)
+- [ ] `lp-plate-diy-large-team` — /sign-types/plate-sign こんな状況なら、自分で取付けOK：3人以上で取付、サブロク版まで
+- [ ] `lp-plate-compare-plate` — /sign-types/plate-sign 他の看板種類との違い：プレート看板（コスパ重視・デザイン自由度）
+- [ ] `guide-cat-basics` — /guide, /guide/category/basics 知りたいことから探す：看板の基礎知識（カテゴリページのヒーローにも使用）
+- [ ] `guide-cat-cost` — /guide, /guide/category/cost 知りたいことから探す：費用・相場（カテゴリページのヒーローにも使用）
+- [ ] `guide-cat-design` — /guide, /guide/category/design 知りたいことから探す：デザイン・集客（カテゴリページのヒーローにも使用）
+- [ ] `guide-cat-rules` — /guide, /guide/category/rules 知りたいことから探す：ルール・法律（カテゴリページのヒーローにも使用）
+- [ ] `guide-cat-diy-materials` — /guide, /guide/category/diy-materials 知りたいことから探す：自作・看板資材（カテゴリページのヒーローにも使用）
+- [ ] `guide-cat-opening` — /guide, /guide/category/opening 知りたいことから探す：開業・店舗運営（カテゴリページのヒーローにも使用）
+- [ ] `guide-cat-maintenance` — /guide, /guide/category/maintenance 知りたいことから探す：点検・修理・撤去（カテゴリページのヒーローにも使用）
+- [ ] `guide-inline-cta-photo` — /guide/[slug]（全記事） 本文中の相談CTA「写真を送るだけで相談できます」
+- [ ] `area-hub-hero` — /area ページ上部（全国47都道府県に対応しています）
+- [ ] `area-service-production-only` — /area/[slug]（47都道府県共通） 〇〇で承っていること：製作のみ（全国発送）
+- [ ] `area-service-installation` — /area/[slug]（47都道府県共通） 〇〇で承っていること：製作＋施工
+- [ ] `area-service-inspection` — /area/[slug]（47都道府県共通） 〇〇で承っていること：看板の点検
+- [ ] `area-service-removal` — /area/[slug]（47都道府県共通） 〇〇で承っていること：看板の撤去・修理
+- [ ] `price-tip-data` — /price 看板を安く、効果的に作るコツ：デザインデータを入稿する
+- [ ] `price-tip-diy` — /price 看板を安く、効果的に作るコツ：製作のみで頼み、自分で付ける
+- [ ] `price-tip-bundle` — /price 看板を安く、効果的に作るコツ：複数の看板をまとめて施工する
+- [ ] `price-tip-ec` — /price 看板を安く、効果的に作るコツ：既製品で済むものは通販で
+- [ ] `industry-cafe` — /industries/cafe（一覧カード・ヒーロー） 業種の代表写真
+- [ ] `industry-izakaya` — /industries/izakaya（一覧カード・ヒーロー） 業種の代表写真
+- [ ] `industry-ramen` — /industries/ramen（一覧カード・ヒーロー） 業種の代表写真
+- [ ] `industry-bakery` — /industries/bakery（一覧カード・ヒーロー） 業種の代表写真
+- [ ] `industry-bar-snack` — /industries/bar-snack（一覧カード・ヒーロー） 業種の代表写真
+- [ ] `industry-dental` — /industries/dental（一覧カード・ヒーロー） 業種の代表写真
+- [ ] `industry-music-school` — /industries/music-school（一覧カード・ヒーロー） 業種の代表写真
+
+**優先度C**
+
+- [ ] `removal-renewal-before` — /service/removal 撤去と新しい看板の取り付けを、同じ日に（BEFORE）
+- [ ] `removal-renewal-after` — /service/removal 撤去と新しい看板の取り付けを、同じ日に（AFTER）
+- [ ] `inspect-flow-report` — /service/inspection 点検の流れ：04 写真付き報告書をお渡し
+- [ ] `guide-author-consult` — /guide/[slug]（全記事） 記事末尾の著者ボックス：相談・提案（編集部）
+- [ ] `guide-author-factory` — /guide/[slug]（全記事） 記事末尾の著者ボックス：自社工場
+- [ ] `guide-author-install` — /guide/[slug]（全記事） 記事末尾の著者ボックス：施工職人
+- [ ] `guide-ec-materials` — /guide/[slug]（EC送客のある記事） 資材・既製品だけ欲しい方は、看板通販サインシティで
+- [ ] `area-region-hokkaido-tohoku` — /area, /area/[北海道・東北の各県] 地方ブロック：北海道・東北（気候と看板づくりの注意点）
+- [ ] `area-region-kanto` — /area, /area/[関東の各都県] 地方ブロック：関東（気候と看板づくりの注意点）
+- [ ] `area-region-chubu-hokuriku` — /area, /area/[中部・北陸の各県] 地方ブロック：中部・北陸（気候と看板づくりの注意点）
+- [ ] `area-region-kansai` — /area, /area/[関西の各府県] 地方ブロック：関西（気候と看板づくりの注意点）
+- [ ] `area-region-chugoku-shikoku` — /area, /area/[中国・四国の各県] 地方ブロック：中国・四国（気候と看板づくりの注意点）
+- [ ] `area-region-kyushu-okinawa` — /area, /area/[九州・沖縄の各県] 地方ブロック：九州・沖縄（気候と看板づくりの注意点）
+
+</details>
+
 ## 差し替え手順
 
 1. 下のプロンプトで画像を生成する（各プロンプトの末尾に「共通サフィックス」を付ける）。

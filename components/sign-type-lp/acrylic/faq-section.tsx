@@ -1,14 +1,15 @@
 import { ChevronDown } from "lucide-react"
 import { ACRYLIC_FAQS } from "@/data/sign-types/acrylic-sign"
+import { Jp } from "@/components/site/jp"
 
 export function FaqSection() {
   return (
     <section id="faq" aria-labelledby="faq-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">FAQ</p>
+          <p className="eyebrow">FAQ</p>
           <h2 id="faq-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            よくあるご質問
+            <Jp>よくあるご質問</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             アクリル看板についてよく寄せられる質問にお答えします

@@ -7,6 +7,7 @@ import { SITE_CONTACT } from "@/data/site-contact"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES } from "@/lib/routes"
 import { ThanksTracker } from "./thanks-tracker"
+import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
   title: "送信完了｜店舗看板ナビ",
@@ -27,8 +28,8 @@ export default function ContactThanksPage() {
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent/15">
                 <CheckCircle2 className="h-9 w-9 text-accent" aria-hidden="true" />
               </div>
-              <p className="mt-6 text-sm font-bold tracking-widest text-accent">THANK YOU</p>
-              <h1 className="mt-2 text-2xl font-black text-primary md:text-3xl">送信が完了しました</h1>
+              <p className="mt-6 eyebrow">THANK YOU</p>
+              <h1 className="mt-2 text-2xl font-black text-primary md:text-3xl"><Jp>送信が完了しました</Jp></h1>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 お問い合わせありがとうございます。内容を確認のうえ、担当者より
                 <strong className="font-bold text-primary">翌営業日まで</strong>

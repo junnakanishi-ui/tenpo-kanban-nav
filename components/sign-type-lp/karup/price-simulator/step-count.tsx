@@ -27,7 +27,7 @@ export function StepCount({ value, onChange }: Props) {
         </button>
         <span className="min-w-[3rem] text-center text-2xl font-medium text-[#0F2742]">
           {value}
-          <span className="ml-1 text-sm text-slate-500">文字</span>
+          <span className="ml-1 text-sm text-muted-foreground">文字</span>
         </span>
         <button
           type="button"

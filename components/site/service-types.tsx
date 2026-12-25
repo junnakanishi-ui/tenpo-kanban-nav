@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { Check } from "lucide-react"
 import { visual, type VisualSlotId } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 const plans: {
   img: VisualSlotId
@@ -43,11 +44,11 @@ export function ServiceTypes() {
     <section id="service-types" aria-labelledby="service-heading" className="bg-secondary/60">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold tracking-wider text-accent">SERVICE TYPE</p>
+          <p className="eyebrow">SERVICE TYPE</p>
           <h2 id="service-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            製作のみ・自分で取付・施工込みの違い
+            <Jp>製作のみ・自分で取付・施工込みの違い</Jp>
           </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-foreground/70">
+          <p className="mt-4 text-pretty leading-relaxed text-foreground">
             予算と状況に合わせて選べる、3つの依頼方法。迷ったら「施工込み」がおすすめです。
           </p>
         </div>
@@ -80,16 +81,16 @@ export function ServiceTypes() {
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-6 md:p-8">
-                  <p className="text-[11px] font-bold tracking-widest text-accent">{p.subtitle}</p>
-                  <h3 className="mt-1 text-xl font-bold leading-tight md:text-2xl">{p.title}</h3>
-                  <p className={`mt-4 text-sm leading-relaxed md:text-base ${isPrimary ? "opacity-90" : "text-foreground/75"}`}>
+                  <p className="text-[12px] font-bold tracking-widest text-accent">{p.subtitle}</p>
+                  <h3 className="mt-1 text-xl font-bold leading-tight md:text-2xl"><Jp>{p.title}</Jp></h3>
+                  <p className={`mt-4 text-sm leading-relaxed md:text-base ${isPrimary ? "opacity-90" : "text-foreground"}`}>
                     {p.desc}
                   </p>
                   <ul className="mt-5 space-y-2.5">
                     {p.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2 text-sm">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                        <span className={isPrimary ? "opacity-90" : "text-foreground/80"}>{pt}</span>
+                        <span className={isPrimary ? "opacity-90" : "text-foreground"}>{pt}</span>
                       </li>
                     ))}
                   </ul>

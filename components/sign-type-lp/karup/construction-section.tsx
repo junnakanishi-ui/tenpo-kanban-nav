@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Check } from "lucide-react"
 import { KARUP_CONSTRUCTION } from "@/data/sign-types/karup-letter"
+import { Jp } from "@/components/site/jp"
 
 function ChecklistCard({
   title,
@@ -29,12 +30,12 @@ function ChecklistCard({
           className="object-cover"
           sizes="(min-width: 768px) 50vw, 100vw"
         />
-        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-black tracking-wider ${badgeClassName}`}>
+        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[12px] font-black tracking-wider ${badgeClassName}`}>
           {badge}
         </span>
       </div>
       <div className="p-5 md:p-6">
-        <h3 className="text-lg font-bold text-primary">{title}</h3>
+        <h3 className="text-lg font-bold text-primary"><Jp>{title}</Jp></h3>
         <ul className="mt-4 space-y-2">
           {items.map((item) => (
             <li key={item} className="flex gap-2 text-sm text-muted-foreground">
@@ -55,12 +56,12 @@ export function ConstructionSection() {
     <section id="installation" aria-labelledby="installation-heading" className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">INSTALLATION</p>
+          <p className="eyebrow">INSTALLATION</p>
           <h2
             id="installation-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            取付・施工について
+            <Jp>取付・施工について</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">{lead}</p>
         </div>

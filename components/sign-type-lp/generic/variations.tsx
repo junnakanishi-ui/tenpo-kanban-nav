@@ -2,6 +2,7 @@ import Image from "next/image"
 import { Check } from "lucide-react"
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { SectionHeading } from "./section-heading"
+import { Jp } from "@/components/site/jp"
 
 export function LpVariations({ lp }: { lp: SignTypeLP }) {
   if (!lp.variations) return null
@@ -30,7 +31,7 @@ export function LpVariations({ lp }: { lp: SignTypeLP }) {
                 )}
               </div>
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-lg font-black text-primary">{v.name}</h3>
+                <h3 className="text-lg font-black text-primary"><Jp>{v.name}</Jp></h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{v.description}</p>
                 {v.bullets && v.bullets.length > 0 && (
                   <ul className="mt-3 space-y-1">

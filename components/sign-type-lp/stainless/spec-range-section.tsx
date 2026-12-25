@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { STAINLESS_FINISHES } from "@/data/simulators/stainless-letter"
+import { Jp } from "@/components/site/jp"
 
 const SPEC_ROWS = [
   { label: "文字高の目安", value: "H15mm以上（価格表はH80以下〜H500の6段階）" },
@@ -22,12 +23,12 @@ export function SpecRangeSection() {
     <section id="specifications" aria-labelledby="specifications-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">SPECIFICATIONS</p>
+          <p className="eyebrow">SPECIFICATIONS</p>
           <h2
             id="specifications-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            製作可能なサイズとお手入れについて
+            <Jp>製作可能なサイズとお手入れについて</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             ステンレス切文字の製作可能範囲と、仕上げごとのお手入れ方法をまとめました。
@@ -83,7 +84,7 @@ export function SpecRangeSection() {
           </div>
 
           <div className="mt-6 rounded-2xl bg-card p-5 ring-1 ring-border md:p-6">
-            <h3 className="text-lg font-black text-primary">仕上げ別のお手入れ方法</h3>
+            <h3 className="text-lg font-black text-primary"><Jp>仕上げ別のお手入れ方法</Jp></h3>
             <ul className="mt-4 space-y-3">
               {maintenanceFinishes.map((finish) => (
                 <li key={finish.id} className="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
@@ -97,7 +98,7 @@ export function SpecRangeSection() {
           </div>
 
           <div className="mt-6 rounded-2xl bg-secondary p-5 ring-1 ring-primary/10 md:p-6">
-            <h3 className="text-lg font-black text-primary">ロゴデータがなくても製作可能</h3>
+            <h3 className="text-lg font-black text-primary"><Jp>ロゴデータがなくても製作可能</Jp></h3>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               入稿用のロゴデータ（AI・PDF等）がなくても、文字情報やイメージからデザイン相談・製作が可能です。
               「社名だけ入れたい」「雰囲気はこんな感じ」といった段階でもお気軽にご相談ください。

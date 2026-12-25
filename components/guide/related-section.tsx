@@ -7,6 +7,7 @@ import { industries } from "@/data/industries"
 import { GuideCard } from "@/components/guide/guide-card"
 import { PhotoRow } from "@/components/site/photo-card"
 import { ROUTES, industryPath, signTypePath } from "@/lib/routes"
+import { Jp } from "@/components/site/jp"
 
 type Props = {
   related: NonNullable<GuideArticle["related"]>
@@ -79,7 +80,7 @@ export function RelatedSignTypes({ slugs }: { slugs: string[] }) {
     <section aria-labelledby="related-signs" className="mt-12">
       <p className="text-xs font-bold tracking-widest text-accent">SIGN TYPES</p>
       <h2 id="related-signs" className="mt-1 text-xl font-black text-primary">
-        この記事に関連する看板の種類
+        <Jp>この記事に関連する看板の種類</Jp>
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">価格の目安・事例・サイズの選び方を、看板の種類ごとに詳しく解説しています。</p>
       <ul className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -109,7 +110,7 @@ export function RelatedIndustries({ slugs }: { slugs: string[] }) {
     <section aria-labelledby="related-industries" className="mt-12">
       <p className="text-xs font-bold tracking-widest text-accent">INDUSTRIES</p>
       <h2 id="related-industries" className="mt-1 text-xl font-black text-primary">
-        業種別の看板ガイド
+        <Jp>業種別の看板ガイド</Jp>
       </h2>
       <ul className="mt-5 flex flex-wrap gap-2">
         {items.map((i) => (
@@ -138,7 +139,7 @@ export function RelatedServices({ services, avoidImages = [] }: { services: Guid
     <section aria-labelledby="related-services" className="mt-12">
       <p className="text-xs font-bold tracking-widest text-accent">SERVICES</p>
       <h2 id="related-services" className="mt-1 text-xl font-black text-primary">
-        関連するサービス
+        <Jp>関連するサービス</Jp>
       </h2>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2">
         {items.map((s) => (
@@ -159,7 +160,7 @@ export function RelatedGuides({ articles }: { articles: GuideArticle[] }) {
     <section aria-labelledby="related-guides" className="mt-12">
       <p className="text-xs font-bold tracking-widest text-accent">RELATED ARTICLES</p>
       <h2 id="related-guides" className="mt-1 text-xl font-black text-primary">
-        あわせて読みたい記事
+        <Jp>あわせて読みたい記事</Jp>
       </h2>
       <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {articles.map((a) => (

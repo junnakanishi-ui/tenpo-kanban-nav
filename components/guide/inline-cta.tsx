@@ -28,7 +28,7 @@ export function InlineCta({
       <div className="flex-1 p-6 md:p-8">
         <p className="text-xs font-bold tracking-widest text-accent">FREE CONSULTATION</p>
         <p className="mt-2 text-balance text-lg font-black leading-snug md:text-xl">{title}</p>
-        <p className="mt-2 text-sm leading-relaxed text-primary-foreground/75">{subtitle}</p>
+        <p className="mt-2 text-sm leading-relaxed text-primary-foreground/90">{subtitle}</p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <LineButton label="LINEで写真を送る" location={`inline:${location}`} />
           <Link

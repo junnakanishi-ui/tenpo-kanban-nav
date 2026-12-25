@@ -105,9 +105,9 @@ export function ResultCard({ state, result, onChoiceChange }: Props) {
       {valid ? (
         <Link
           href={contactHref}
-          className="mt-3.5 block w-full rounded-md bg-[#F59E0B] px-4 py-[18px] text-white transition-colors hover:bg-[#D97706]"
+          className="mt-3.5 block w-full rounded-md bg-[#F59E0B] px-4 py-[18px] text-[#0F2742] transition-colors hover:bg-[#D97706]"
         >
-          <div className="flex items-center justify-center gap-1.5 text-[17px] font-medium leading-tight">
+          <div className="flex items-center justify-center gap-1.5 text-[17px] font-black leading-tight">
             <span>この内容で見積もり依頼</span>
             <ArrowRight className="h-4 w-4" />
           </div>
@@ -117,9 +117,9 @@ export function ResultCard({ state, result, onChoiceChange }: Props) {
         <button
           type="button"
           disabled
-          className="mt-3.5 block w-full cursor-not-allowed rounded-md bg-[#F59E0B]/50 px-4 py-[18px] text-white"
+          className="mt-3.5 block w-full cursor-not-allowed rounded-md bg-[#F59E0B]/50 px-4 py-[18px] text-[#0F2742]/70"
         >
-          <div className="flex items-center justify-center gap-1.5 text-[17px] font-medium leading-tight">
+          <div className="flex items-center justify-center gap-1.5 text-[17px] font-black leading-tight">
             <span>この内容で見積もり依頼</span>
             <ArrowRight className="h-4 w-4" />
           </div>

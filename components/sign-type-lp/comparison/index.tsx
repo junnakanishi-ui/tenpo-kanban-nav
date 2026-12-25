@@ -2,6 +2,7 @@ import { visual } from "@/lib/visual"
 import { SegmentCard } from "./segment-card"
 import { ComparisonTable } from "./comparison-table"
 import { SIGN_COMPARISON_SEGMENTS, type SegmentCardData } from "@/data/sign-types/plate-sign"
+import { Jp } from "@/components/site/jp"
 
 /** 比較カードの写真（各看板の実例）。プレート看板はページ内の他の写真と重ならないよう画像スロットを使う */
 const SEGMENT_IMAGES: Record<SegmentCardData["id"], { src: string; alt: string }> = {
@@ -29,14 +30,14 @@ export function SignComparison() {
     >
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">
+          <p className="eyebrow">
             COMPARE
           </p>
           <h2
             id="comparison-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            他の看板種類との違い
+            <Jp>他の看板種類との違い</Jp>
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
             「プレート看板で本当に合ってる？」と気になった方へ、
@@ -56,7 +57,7 @@ export function SignComparison() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+        <div className="cards-2 mt-10 md:mt-12">
           {SIGN_COMPARISON_SEGMENTS.map((segment) => (
             <SegmentCard key={segment.id} segment={segment} image={SEGMENT_IMAGES[segment.id]} />
           ))}
@@ -65,7 +66,7 @@ export function SignComparison() {
         <div className="mt-14 md:mt-20">
           <div className="text-center">
             <h3 className="text-xl font-black text-primary md:text-2xl">
-              詳しく比較したい方へ
+              <Jp>詳しく比較したい方へ</Jp>
             </h3>
             <p className="mt-2 text-sm text-muted-foreground">
               プレート看板を基準に、他3種類との違いを項目別でご覧いただけます。
@@ -92,7 +93,7 @@ export function SignComparison() {
 
         <div className="mt-10 rounded-3xl bg-muted/50 p-6 md:mt-14 md:p-8">
           <h3 className="text-base font-black text-primary md:text-lg">
-            迷ったら「プレート看板」がおすすめの理由
+            <Jp>迷ったら「プレート看板」がおすすめの理由</Jp>
           </h3>
           <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground md:text-[14.5px]">
             プレート看板は

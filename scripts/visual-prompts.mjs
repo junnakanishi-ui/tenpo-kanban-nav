@@ -2,6 +2,7 @@
 // 画像スロット（data/visual-slots/*.json）から docs/image-slots.md を生成する。
 //   node scripts/visual-prompts.mjs          … ドキュメントを再生成
 //   node scripts/visual-prompts.mjs --check  … スロット定義の検査のみ（fallback の存在・必須項目）
+//   node scripts/visual-prompts.mjs --status … まだ受け取っていない画像の一覧を表示
 import fs from "node:fs"
 import path from "node:path"
 
@@ -42,6 +43,16 @@ if (process.argv.includes("--check")) {
   console.log(`OK: ${all.length} slots (${all.filter((s) => s.generated).length} generated)`)
   process.exit(0)
 }
+const byPriority = (p) => all.filter((s) => s.priority === p)
+const progress = (p) => `${byPriority(p).filter((s) => s.generated).length} / ${byPriority(p).length}`
+if (process.argv.includes("--status")) {
+  for (const p of ["A", "B", "C"]) {
+    const rest = byPriority(p).filter((s) => !s.generated)
+    console.log(`優先度${p}: 受け取り済み ${progress(p)}（残り ${rest.length}）`)
+    for (const s of rest) console.log(`  - ${s.id}  … ${s.page} ${s.section}`)
+  }
+  process.exit(0)
+}
 
 const done = all.filter((s) => s.generated).length
 let md = `# 画像スロット一覧（生成プロンプト付き）
@@ -50,6 +61,22 @@ let md = `# 画像スロット一覧（生成プロンプト付き）
 
 - スロット数：**${all.length}**（生成済み ${done} / 未生成 ${all.length - done}）
 - 未生成のスロットは、既存の施工写真（「現在の代替写真」）を表示しています。
+
+## 受け取り状況
+
+生成画像は**後日まとめて受け取る予定**です（受け取り待ち）。受け取った画像を \`public/images/visual/\` に置いてこのファイルを再生成すると、下のチェックが自動で付きます。
+
+| 優先度 | 受け取り済み / 全体 |
+| --- | --- |
+| A（先に作る） | ${progress("A")} |
+| B | ${progress("B")} |
+| C | ${progress("C")} |
+
+<details><summary>まだ受け取っていない画像の一覧（${all.length - done}件）</summary>
+
+${["A", "B", "C"].map((p) => `**優先度${p}**\n\n${byPriority(p).map((s) => `- [${s.generated ? "x" : " "}] \`${s.id}\` — ${s.page} ${s.section}`).join("\n")}`).join("\n\n")}
+
+</details>
 
 ## 差し替え手順
 

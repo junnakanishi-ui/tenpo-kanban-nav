@@ -31,7 +31,7 @@ export function PriceRow({ item }: PriceRowProps) {
         <div className="font-bold text-primary">
           {item.width.toLocaleString()} × {item.height.toLocaleString()} mm
           {item.badge && (
-            <span className="ml-2 inline-block rounded bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent-foreground">
+            <span className="ml-2 inline-block rounded bg-accent/15 px-2 py-0.5 text-[12px] font-bold text-accent-foreground">
               {BADGE_LABELS[item.badge]}
             </span>
           )}
@@ -55,14 +55,14 @@ export function PriceRow({ item }: PriceRowProps) {
             {item.width.toLocaleString()} × {item.height.toLocaleString()} mm
           </div>
           {item.badge && (
-            <span className="rounded bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent-foreground">
+            <span className="rounded bg-accent/15 px-2 py-0.5 text-[12px] font-bold text-accent-foreground">
               {BADGE_LABELS[item.badge]}
             </span>
           )}
         </div>
         <div className="grid grid-cols-2 gap-2 text-xs">
           <div>
-            <div className="text-[10px] font-bold text-muted-foreground">
+            <div className="text-[12px] font-bold text-muted-foreground">
               製作のみ
             </div>
             <div className="font-bold text-primary">
@@ -70,7 +70,7 @@ export function PriceRow({ item }: PriceRowProps) {
             </div>
           </div>
           <div>
-            <div className="text-[10px] font-bold text-muted-foreground">
+            <div className="text-[12px] font-bold text-muted-foreground">
               製作+施工
             </div>
             <div className="font-bold text-muted-foreground">
@@ -78,7 +78,7 @@ export function PriceRow({ item }: PriceRowProps) {
             </div>
           </div>
         </div>
-        <div className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+        <div className="mt-2 text-[12px] leading-relaxed text-muted-foreground">
           {item.use}
         </div>
         <div className="mt-3 inline-flex items-center gap-1 rounded-full bg-card px-3 py-1.5 text-xs font-bold text-primary ring-1 ring-border">

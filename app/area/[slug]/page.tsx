@@ -20,6 +20,7 @@ import { pageMetadata } from "@/lib/seo"
 import { ROUTES, areaPath, industryPath, signTypePath } from "@/lib/routes"
 import { REGION_VISUAL_SLOTS } from "@/data/area-region-visuals"
 import { visual, type VisualSlotId } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 export const dynamicParams = false
 
@@ -84,14 +85,15 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
       <main>
         <PageHero
           eyebrow={`AREA / ${a.name}`}
-          title={`${a.name}の看板製作・施工、\n製作のみも施工込みも対応します。`}
-          lead={`${a.cities.join("・")}をはじめ${a.name}全域で、店舗看板のデザイン・製作・取り付け施工・点検・撤去に対応しています。窓口は${a.base}、現地には地域の協力職人が伺います。写真を送るだけで、製作費と施工費の概算を翌営業日までにご案内します。`}
+          title={`${a.name}の看板製作・施工。\n製作のみも施工込みも対応。`}
+          lead={`${a.name}全域で、店舗看板のデザイン・製作・取り付け・点検・撤去に対応します。写真を送るだけで、翌営業日までに概算をご案内します。`}
+          intro={`${a.cities.join("・")}をはじめ${a.name}全域で、店舗看板のデザイン・製作・取り付け施工・点検・撤去に対応しています。窓口は${a.base}、現地には地域の協力職人が伺います。写真を送るだけで、製作費と施工費の概算を翌営業日までにご案内します。`}
           breadcrumbs={[{ label: "対応エリア", href: ROUTES.area }, { label: a.name }]}
           image={{ src: HERO_IMG, alt: `${a.name}での看板施工の様子` }}
           facts={[
-            { label: "施工費", value: "33,000円〜（税込）" },
+            { label: "施工費（税込）", value: "33,000円〜" },
             { label: "窓口", value: a.base },
-            { label: "対応", value: "製作・施工・点検・撤去" },
+            { label: "対応内容", value: "製作・施工・点検・撤去" },
           ]}
           primary={{ label: "写真を送って見積もりを依頼", href: contactHref({ st: `${a.name}の看板` }) }}
           location={`area-${a.slug}`}
@@ -102,9 +104,9 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="grid gap-8 lg:grid-cols-2">
               <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <p className="text-sm font-bold tracking-widest text-accent">{a.name.toUpperCase()}</p>
+                <p className="eyebrow">{a.name.toUpperCase()}</p>
                 <h2 id="local-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl">
-                  {a.name}での対応について
+                  <Jp>{a.name}での対応について</Jp>
                 </h2>
                 <p className="mt-4 leading-relaxed text-muted-foreground">{a.note}</p>
                 <p className="mt-3 text-sm text-muted-foreground">
@@ -116,8 +118,8 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
                   <Image src={regionPhoto.src} alt={regionPhoto.alt} fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 40vw, 100vw" className="object-cover" />
                 </div>
                 <div className="p-6 sm:col-span-3 md:p-8">
-                  <p className="text-sm font-bold tracking-widest text-accent">CLIMATE</p>
-                  <h3 className="mt-3 text-xl font-black text-primary">{a.region}の気候と看板づくりの注意点</h3>
+                  <p className="eyebrow">CLIMATE</p>
+                  <h3 className="mt-3 text-xl font-black text-primary"><Jp>{a.region}の気候と看板づくりの注意点</Jp></h3>
                   <p className="mt-2 text-sm font-bold text-primary">{region.climate}</p>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{region.advice}</p>
                 </div>
@@ -130,7 +132,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
         <section aria-labelledby="service-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="service-heading" eyebrow="SERVICES" title={`${a.name}で承っていること`} lead="新しい看板の製作から、今ある看板の点検・修理・撤去まで。窓口はひとつです。" />
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+            <ul className="cards-2 mt-10 md:mt-12">
               {SERVICES.map((s) => (
                 <li key={s.title}>
                   <PhotoCard image={visual(s.slot)} title={s.title} href={s.href} className="h-full">
@@ -160,7 +162,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
                   {popular.map((r) => (
                     <tr key={r.slug} className="border-b border-border last:border-0">
                       <td className="px-5 py-4 font-bold text-primary">{r.name}</td>
-                      <td className="px-5 py-4 text-foreground/85">{r.production}</td>
+                      <td className="px-5 py-4 text-foreground">{r.production}</td>
                       <td className="px-5 py-4 font-black text-primary">{r.withInstall}</td>
                       <td className="px-5 py-4 text-right">
                         <Link href={signTypePath(r.slug)} className="whitespace-nowrap text-xs font-bold text-primary underline-offset-4 hover:underline">
@@ -199,8 +201,8 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
         <section aria-labelledby="types-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="types-heading" eyebrow="SIGN TYPES" title="看板の種類から選ぶ" lead="価格・事例・サイズの選び方を、種類ごとに詳しく解説しています。" />
-            <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-4 md:gap-4">
-              {signTypes.filter((s) => s.ready).slice(0, 8).map((s) => (
+            <ul className="tiles-3 mt-10 md:mt-12">
+              {signTypes.filter((s) => s.ready).map((s) => (
                 <li key={s.slug}>
                   <Link href={signTypePath(s.slug)} className="group block overflow-hidden rounded-2xl bg-card ring-1 ring-border">
                     <div className="relative aspect-[4/3] bg-muted">
@@ -231,8 +233,8 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
         {/* 近隣 */}
         <section aria-labelledby="neighbor-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-10 md:px-6 md:py-14">
-            <h2 id="neighbor-heading" className="text-center text-sm font-bold tracking-widest text-accent">
-              {a.region}のほかの対応エリア
+            <h2 id="neighbor-heading" className="text-center eyebrow">
+              <Jp>{a.region}のほかの対応エリア</Jp>
             </h2>
             <ul className="mt-4 flex flex-wrap justify-center gap-2">
               {neighbors.map((n) => (

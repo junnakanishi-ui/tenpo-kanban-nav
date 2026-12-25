@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { visual, type VisualSlotId } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 type Item = {
   mistake: string
@@ -56,9 +57,9 @@ export function CommonMistakes() {
     <section aria-labelledby="mistakes-heading" className="bg-secondary/60">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">PITFALLS</p>
+          <p className="eyebrow">PITFALLS</p>
           <h2 id="mistakes-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            よくある失敗と解決策
+            <Jp>よくある失敗と解決策</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             はじめての看板選びで起こりがちな「あるある」と、その回避策をまとめました。
@@ -86,7 +87,7 @@ export function CommonMistakes() {
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className="object-cover"
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-accent px-3 py-1 text-[11px] font-black tracking-wider text-accent-foreground">
+                  <span className="absolute left-3 top-3 rounded-full bg-accent px-3 py-1 text-[12px] font-black tracking-wider text-accent-foreground">
                     SOLUTION {String(idx + 1).padStart(2, "0")}
                   </span>
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-4 pb-3 pt-10 text-sm font-bold text-white">
@@ -97,12 +98,12 @@ export function CommonMistakes() {
                 <div className="flex flex-1 flex-col gap-4 p-6 md:p-7">
                   <div>
                     <p
-                      className={`flex items-center gap-2 text-[11px] font-bold tracking-widest ${
-                        isDark ? "text-accent" : "text-destructive"
+                      className={`flex items-center gap-2 text-[12px] font-bold tracking-widest ${
+                        isDark ? "text-accent" : "text-red-700"
                       }`}
                     >
                       <span
-                        className={`rounded px-1.5 py-0.5 text-[10px] font-black ${
+                        className={`rounded px-1.5 py-0.5 text-[12px] font-black ${
                           isDark ? "bg-accent/20" : "bg-destructive/10"
                         }`}
                       >
@@ -116,12 +117,12 @@ export function CommonMistakes() {
                   </div>
                   <div className={`mt-auto rounded-2xl p-4 ${isDark ? "bg-primary-foreground/10" : "bg-secondary"}`}>
                     <p
-                      className={`flex items-center gap-2 text-[11px] font-bold tracking-widest ${
+                      className={`flex items-center gap-2 text-[12px] font-bold tracking-widest ${
                         isDark ? "text-accent" : "text-primary"
                       }`}
                     >
                       <span
-                        className={`rounded px-1.5 py-0.5 text-[10px] font-black ${
+                        className={`rounded px-1.5 py-0.5 text-[12px] font-black ${
                           isDark ? "bg-accent text-accent-foreground" : "bg-primary text-primary-foreground"
                         }`}
                       >

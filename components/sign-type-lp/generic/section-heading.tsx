@@ -1,3 +1,5 @@
+import { Jp, jp } from "@/components/site/jp"
+
 type Props = {
   id: string
   eyebrow: string
@@ -6,19 +8,17 @@ type Props = {
   dark?: boolean
 }
 
+/** セクションの見出し（英字ラベル＋大見出し＋短い説明）。文節の途中では改行しない */
 export function SectionHeading({ id, eyebrow, title, lead, dark }: Props) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <p className="text-sm font-bold tracking-widest text-accent">{eyebrow}</p>
-      <h2
-        id={id}
-        className={`mt-3 text-balance text-2xl font-black md:text-4xl ${dark ? "text-primary-foreground" : "text-primary"}`}
-      >
-        {title}
+      <p className="eyebrow">{eyebrow}</p>
+      <h2 id={id} className={`mt-3 text-2xl font-black md:text-4xl ${dark ? "text-primary-foreground" : "text-primary"}`}>
+        <Jp>{title}</Jp>
       </h2>
       {lead && (
-        <p className={`mt-4 text-pretty leading-relaxed ${dark ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
-          {lead}
+        <p className={`jp mt-5 text-base [text-wrap:pretty] md:text-[17px] ${dark ? "text-primary-foreground/90" : "text-foreground"}`}>
+          {jp(lead)}
         </p>
       )}
     </div>

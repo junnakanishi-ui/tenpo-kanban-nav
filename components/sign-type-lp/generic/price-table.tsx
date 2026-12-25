@@ -30,7 +30,7 @@ export function LpPriceTable({ lp }: { lp: SignTypeLP }) {
                   <td className="px-3 py-2.5 font-bold text-primary">
                     {row.label}
                     {row.highlight && (
-                      <span className="ml-2 rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold text-accent-foreground">
+                      <span className="ml-2 rounded bg-accent px-1.5 py-0.5 text-[12px] font-bold text-accent-foreground">
                         人気
                       </span>
                     )}

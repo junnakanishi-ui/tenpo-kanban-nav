@@ -72,18 +72,18 @@ export function ResultCard({ state, result, onChoiceChange }: Props) {
         onClick={() => onChoiceChange("install")}
       />
 
-      <ul className="mt-2.5 space-y-1 text-xs text-slate-500">
+      <ul className="mt-2.5 space-y-1 text-xs text-muted-foreground">
         {ACRYLIC_SIM_NOTES.map((note) => (
           <li key={note}>・{note}</li>
         ))}
       </ul>
-      <div className="mt-2.5 text-center text-xs text-slate-500">（税込）※送料・金具別途</div>
+      <div className="mt-2.5 text-center text-xs text-muted-foreground">（税込）※送料・金具別途</div>
 
       <Link
         href={contactHref}
-        className="mt-3.5 block w-full rounded-md bg-[#F59E0B] px-4 py-[18px] text-white transition-colors hover:bg-[#D97706]"
+        className="mt-3.5 block w-full rounded-md bg-[#F59E0B] px-4 py-[18px] text-[#0F2742] transition-colors hover:bg-[#D97706]"
       >
-        <div className="flex items-center justify-center gap-1.5 text-[17px] font-medium leading-tight">
+        <div className="flex items-center justify-center gap-1.5 text-[17px] font-black leading-tight">
           <span>この内容で見積もり依頼</span>
           <ArrowRight className="h-4 w-4" />
         </div>
@@ -104,10 +104,10 @@ function SummaryRow({
 }) {
   return (
     <div className="flex justify-between gap-3 py-1 text-[13px]">
-      <span className="text-slate-500">{label}</span>
+      <span className="text-muted-foreground">{label}</span>
       <span className="text-right font-medium text-[#0F2742]">
         {value}
-        {suffix && <span className="ml-1 text-xs font-normal text-slate-500">{suffix}</span>}
+        {suffix && <span className="ml-1 text-xs font-normal text-muted-foreground">{suffix}</span>}
       </span>
     </div>
   )
@@ -142,16 +142,16 @@ function PriceBlock({
       <div
         className={cn(
           "mb-1.5 text-[13px] font-medium",
-          active ? "text-[#0F2742]" : "text-slate-600"
+          active ? "text-[#0F2742]" : "text-muted-foreground"
         )}
       >
         <span>{label}</span>
       </div>
       <div className="text-[26px] font-medium leading-none text-[#0F2742]">
         ¥{amount.toLocaleString()}
-        {showTilde && <span className="ml-0.5 text-[19px] text-slate-500">〜</span>}
+        {showTilde && <span className="ml-0.5 text-[19px] text-muted-foreground">〜</span>}
       </div>
-      <div className="mt-2 text-xs leading-relaxed text-slate-500">{note}</div>
+      <div className="mt-2 text-xs leading-relaxed text-muted-foreground">{note}</div>
     </button>
   )
 }

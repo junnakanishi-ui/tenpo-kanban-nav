@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { visual, type VisualSlotId } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 const reasons: { img: VisualSlotId; title: string; desc: string }[] = [
   {
@@ -29,11 +30,11 @@ export function WhyUs() {
     <section aria-labelledby="why-heading">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold tracking-wider text-accent">WHY US</p>
+          <p className="eyebrow">WHY US</p>
           <h2 id="why-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            店舗看板ナビが選ばれる理由
+            <Jp>店舗看板ナビが選ばれる理由</Jp>
           </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-foreground/70">
+          <p className="mt-4 text-pretty leading-relaxed text-foreground">
             看板は数年使うもの。だから、はじめての方にこそ「失敗しないナビゲーション」が必要だと考えています。
           </p>
         </div>
@@ -57,8 +58,8 @@ export function WhyUs() {
                 </div>
                 <div className="flex flex-col justify-center p-6 sm:col-span-3 md:p-7 lg:p-8">
                   <p className="text-xs font-bold tracking-widest text-accent">REASON 0{i + 1}</p>
-                  <h3 className="mt-1 text-lg font-bold text-primary md:text-xl">{r.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground/75 md:text-base">{r.desc}</p>
+                  <h3 className="mt-1 text-lg font-bold text-primary md:text-xl"><Jp>{r.title}</Jp></h3>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground md:text-base">{r.desc}</p>
                 </div>
               </li>
             )

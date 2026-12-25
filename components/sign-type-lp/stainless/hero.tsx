@@ -1,58 +1,30 @@
-import Image from "next/image"
-import { ArrowRight, Calculator, Phone } from "lucide-react"
-import { SITE_CONTACT } from "@/data/site-contact"
+import { PageHero } from "@/components/site/page-hero"
+import { PRICE_ROWS } from "@/data/price-guide"
+import { ROUTES } from "@/lib/routes"
+
+const price = PRICE_ROWS.find((r) => r.slug === "stainless-letter")
 
 export function Hero() {
   return (
-    <section id="hero" aria-labelledby="hero-heading" className="bg-secondary">
-      <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
-          <div>
-            <p className="text-sm font-bold tracking-widest text-accent">STAINLESS LETTER</p>
-            <h1
-              id="hero-heading"
-              className="mt-3 text-balance text-3xl font-black leading-tight text-primary md:text-5xl"
-            >
-              ステンレス切文字看板
-            </h1>
-            <p className="mt-4 text-lg font-bold text-primary">
-              金属の質感が生む、ワンランク上の高級感。
-            </p>
-            <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-              屋外の店舗ファサード・社名サインとしての耐久性と重厚感に加え、オフィスやショールームの内装ロゴ掲示など、屋内の装飾サインとしても人気です。SUS304製のヘアライン・鏡面・塗装・チタンゴールドから選べ、デザイン・製作から全国の取付施工まで対応します。
-            </p>
-
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href="#simulator"
-                className="inline-flex items-center gap-1.5 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-transform hover:scale-[1.02]"
-              >
-                <Calculator className="h-4 w-4" aria-hidden="true" />
-                料金シミュレーションを試す
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href={SITE_CONTACT.telHref}
-                className="inline-flex items-center gap-1.5 rounded-full bg-card px-6 py-3 text-sm font-bold text-primary ring-1 ring-border transition-colors hover:bg-background"
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                電話で相談
-              </a>
-            </div>
-          </div>
-
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-secondary to-muted ring-1 ring-border">
-            <Image
-              src="/images/sign-types/stainless-letter/hero.jpg"
-              alt="モダンな建物ファサードに取り付けられたヘアライン仕上げのステンレス切文字看板。金属の質感が高級感を演出する店舗サインの事例"
-              fill
-              className="object-cover"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              priority
-            />
-          </div>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      eyebrow="STAINLESS LETTER"
+      kicker="ステンレス切文字看板"
+      title={"金属の質感が生む、\nワンランク上の高級感。"}
+      lead="SUS304のステンレス切文字を、ヘアライン・鏡面・塗装・チタンゴールドから選べます。デザイン・製作から全国の取付施工まで対応します。"
+      intro="屋外の店舗ファサード・社名サインとしての耐久性と重厚感に加え、オフィスやショールームの内装ロゴ掲示など、屋内の装飾サインとしても人気です。SUS304製のヘアライン・鏡面・塗装・チタンゴールドから選べ、デザイン・製作から全国の取付施工まで対応します。"
+      breadcrumbs={[{ label: "看板の種類", href: ROUTES.signTypes }, { label: "ステンレス切文字" }]}
+      image={{
+        src: "/images/sign-types/stainless-letter/hero.jpg",
+        alt: "モダンな建物ファサードに取り付けられたヘアライン仕上げのステンレス切文字看板。金属の質感が高級感を演出する店舗サインの事例",
+      }}
+      facts={[
+        { label: "価格目安（製作のみ）", value: price?.production ?? "46,860円〜（6文字・H200）" },
+        { label: "施工込みの目安", value: price?.withInstall ?? "約8.5万円〜" },
+        { label: "納期目安", value: price?.leadTime ?? "2〜3週間" },
+      ]}
+      primary={{ label: "30秒で概算価格を見る", href: "#simulator" }}
+      tertiary={{ label: "無料で見積もりを依頼する", href: `${ROUTES.contact}?st=${encodeURIComponent("ステンレス切文字")}` }}
+      location="lp-hero:stainless-letter"
+    />
   )
 }

@@ -4,11 +4,12 @@ import {
   ACRYLIC_PRICE_LIST_SMALL,
   ACRYLIC_THICKNESS_GUIDE,
 } from "@/data/sign-types/acrylic-sign"
+import { Jp } from "@/components/site/jp"
 
 function PriceTable({ title, rows }: { title: string; rows: typeof ACRYLIC_PRICE_LIST_SMALL }) {
   return (
     <div className="rounded-2xl bg-card p-4 ring-1 ring-border md:p-5">
-      <h3 className="text-lg font-black text-primary">{title}</h3>
+      <h3 className="text-lg font-black text-primary"><Jp>{title}</Jp></h3>
       <div className="mt-3 overflow-x-auto">
         <table className="min-w-[680px] w-full border-collapse text-left text-sm">
           <thead>
@@ -40,9 +41,9 @@ export function PriceList() {
     <section id="price-list" aria-labelledby="price-list-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">PRICE LIST</p>
+          <p className="eyebrow">PRICE LIST</p>
           <h2 id="price-list-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            サイズ・価格早見表
+            <Jp>サイズ・価格早見表</Jp>
           </h2>
         </div>
         <div className="mt-10 space-y-5 md:mt-12">
@@ -52,7 +53,7 @@ export function PriceList() {
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {ACRYLIC_THICKNESS_GUIDE.map((item) => (
             <div key={item.thickness} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-              <h3 className="text-base font-black text-primary">{item.thickness}</h3>
+              <h3 className="text-base font-black text-primary"><Jp>{item.thickness}</Jp></h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
             </div>
           ))}

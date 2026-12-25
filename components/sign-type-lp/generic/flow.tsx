@@ -1,4 +1,4 @@
-import { PhotoCard } from "@/components/site/photo-card"
+import { FlowSteps } from "@/components/site/flow-steps"
 import { visual } from "@/lib/visual"
 import { SectionHeading } from "./section-heading"
 
@@ -39,22 +39,10 @@ export function LpFlow() {
           title="ご依頼の流れ"
           lead="来店や打ち合わせは不要。写真とメッセージのやり取りだけで、デザインから施工まで完結します。"
         />
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
-          {STEPS.map((step, i) => (
-            <li key={step.title} className="flex">
-              <PhotoCard
-                image={visual(step.slot)}
-                title={step.title}
-                badge={`STEP ${i + 1}`}
-                caption={step.time}
-                className="w-full"
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-              >
-                {step.description}
-              </PhotoCard>
-            </li>
-          ))}
-        </ol>
+        <FlowSteps
+          className="mt-10 md:mt-12"
+          steps={STEPS.map((step) => ({ title: step.title, desc: step.description, time: step.time, img: visual(step.slot) }))}
+        />
       </div>
     </section>
   )

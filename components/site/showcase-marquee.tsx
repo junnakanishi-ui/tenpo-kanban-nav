@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { signTypes, type SignType } from "@/data/signTypes"
+import { Jp } from "@/components/site/jp"
 
 function MarqueeRow({
   items,
@@ -52,7 +53,7 @@ export function ShowcaseMarquee() {
             SHOWCASE
           </p>
           <h2 className="mt-2 text-balance text-lg font-bold text-primary md:text-2xl">
-            店舗看板の提案例を見ながら、イメージを整理できます
+            <Jp>店舗看板の提案例を見ながら、イメージを整理できます</Jp>
           </h2>
         </div>
       </div>

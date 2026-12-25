@@ -15,6 +15,8 @@ import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
 import { BeforeAfter, PhotoCard } from "@/components/site/photo-card"
+import { Jp } from "@/components/site/jp"
+import { FlowSteps } from "@/components/site/flow-steps"
 
 const HERO = visual("hero-removal")
 const HERO_IMG = HERO.src
@@ -128,15 +130,16 @@ export default function RemovalPage() {
       <main>
         <PageHero
           eyebrow="SIGN REMOVAL"
-          title={"看板の撤去、全国どこでも。\n処分・配線処理・壁の補修までワンストップ。"}
-          lead="閉店・移転・テナント退去の原状回復、リニューアルに伴う撤去。壁面看板からLED電飾看板、高所の突き出し看板、基礎のある自立看板まで、撤去・処分・電気工事・補修を一式で承ります。写真を送るだけで、翌営業日までに撤去費の概算をご案内します。"
+          title={"看板の撤去、全国どこでも。\n処分から壁の補修まで一式。"}
+          lead="閉店・移転・原状回復・リニューアルに伴う看板の撤去を、処分・電気工事・壁の補修まで一式で承ります。写真を送るだけで概算をご案内します。"
+          intro="閉店・移転・テナント退去の原状回復、リニューアルに伴う撤去。壁面看板からLED電飾看板、高所の突き出し看板、基礎のある自立看板まで、撤去・処分・電気工事・補修を一式で承ります。写真を送るだけで、翌営業日までに撤去費の概算をご案内します。"
           breadcrumbs={[{ label: "看板撤去" }]}
           image={HERO}
           badges={["全国47都道府県対応", "処分・補修まで一式", "撤去＋新設の同日施工OK"]}
           facts={[
-            { label: "撤去費", value: "33,000円〜（税込）" },
+            { label: "撤去費（税込）", value: "33,000円〜" },
             { label: "対応エリア", value: "全国47都道府県" },
-            { label: "処分", value: "産業廃棄物として適正処理" },
+            { label: "概算のご案内", value: "写真を送って翌営業日まで" },
           ]}
           primary={{ label: "撤去の見積もりを依頼", href: contactHref({ st: "看板の撤去" }) }}
           lineLabel="LINEで看板の写真を送る"
@@ -146,7 +149,7 @@ export default function RemovalPage() {
         <section aria-labelledby="cases-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="cases-heading" eyebrow="CASES" title="こんなときに、ご相談ください" />
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+            <div className="cards-2 mt-10 md:mt-12">
               {CASES.map((c, i) => (
                 <PhotoCard key={c.title} image={c.img} title={c.title} badge={`CASE ${String(i + 1).padStart(2, "0")}`}>
                   {c.desc}
@@ -167,7 +170,7 @@ export default function RemovalPage() {
                 </div>
               ))}
             </div>
-            <h3 className="mt-14 text-center text-xl font-black text-primary md:text-2xl">看板の種類別・撤去費の目安</h3>
+            <h3 className="mt-14 text-center text-xl font-black text-primary md:text-2xl"><Jp>看板の種類別・撤去費の目安</Jp></h3>
             <div className="mt-6 overflow-x-auto rounded-2xl bg-card ring-1 ring-border">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
@@ -209,8 +212,8 @@ export default function RemovalPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
               <div>
-                <p className="text-sm font-bold tracking-widest text-accent">INCLUDED</p>
-                <h2 id="included-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl">撤去作業に含まれるもの</h2>
+                <p className="eyebrow">INCLUDED</p>
+                <h2 id="included-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl"><Jp>撤去作業に含まれるもの</Jp></h2>
                 <ul className="mt-6 space-y-3">
                   {INCLUDED.map((i) => (
                     <li key={i} className="flex items-start gap-3 rounded-2xl bg-card p-4 ring-1 ring-border">
@@ -230,7 +233,7 @@ export default function RemovalPage() {
                 {GALLERY.map((g) => (
                   <li key={g.src} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                     <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
-                    <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[11px] font-bold text-primary-foreground">{g.tag}</span>
+                    <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[12px] font-bold text-primary-foreground">{g.tag}</span>
                   </li>
                 ))}
               </ul>
@@ -241,20 +244,7 @@ export default function RemovalPage() {
         <section aria-labelledby="flow-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="flow-heading" eyebrow="FLOW" title="撤去までの流れ" lead="ご相談から撤去完了まで、通常1〜2週間。退去日が迫っている場合はご相談ください。" />
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 md:grid-cols-3 lg:grid-cols-5">
-              {FLOW.map((s) => (
-                <li key={s.n} className="flex gap-4 rounded-2xl bg-card p-3 ring-1 ring-border sm:flex-col sm:gap-0 sm:overflow-hidden sm:p-0">
-                  <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-full sm:rounded-none">
-                    <Image src={s.img.src} alt={s.img.alt} fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 112px" className="object-cover" />
-                  </div>
-                  <div className="min-w-0 flex-1 sm:p-5">
-                    <p className="text-xl font-black leading-none text-accent sm:text-2xl">{s.n}</p>
-                    <h3 className="mt-1.5 font-bold text-primary sm:mt-2">{s.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:mt-2">{s.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
           </div>
         </section>
 
@@ -262,8 +252,8 @@ export default function RemovalPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
               <div>
-                <p className="text-sm font-bold tracking-widest text-accent">RENEWAL</p>
-                <h2 id="renewal-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl">撤去と新しい看板の取り付けを、同じ日に。</h2>
+                <p className="eyebrow">RENEWAL</p>
+                <h2 id="renewal-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl"><Jp>撤去と新しい看板の取り付けを、同じ日に。</Jp></h2>
                 <p className="mt-4 leading-relaxed text-muted-foreground">
                   古い看板を外して新しい看板を付けるなら、同日施工が最も経済的です。高所作業車と職人の出張が1回分で済み、看板がない日もありません。古い電飾看板をLED仕様のプレート看板やチャンネル文字に替えると、電気代も下がります。
                 </p>

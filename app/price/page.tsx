@@ -17,6 +17,8 @@ import { signTypes } from "@/data/signTypes"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, signTypePath } from "@/lib/routes"
 import { visual, type VisualSlotId } from "@/lib/visual"
+import { jp, Jp } from "@/components/site/jp"
+import { cardGrid } from "@/lib/card-grid"
 
 /** 「看板を安く、効果的に作るコツ」の写真（SAVING_TIPS の並び順） */
 const TIP_SLOTS: VisualSlotId[] = ["price-tip-data", "price-tip-diy", "price-tip-bundle", "price-tip-ec"]
@@ -45,8 +47,8 @@ export default function PricePage() {
       <main>
         <PageHero
           eyebrow="PRICE GUIDE"
-          title="店舗看板の料金目安"
-          lead="看板11種類の製作費と施工費の目安を、種類別・予算別にまとめました。すべて税込。各看板のページでは、サイズと仕様を選ぶだけで概算がわかるシミュレーションも使えます。"
+          title={"店舗看板の料金目安。\n種類別・予算別にひと目で。"}
+          lead="看板11種類の製作費と施工費の目安を、種類別・予算別にまとめました（すべて税込）。サイズと仕様を選ぶだけの概算シミュレーションも使えます。"
           breadcrumbs={[{ label: "料金の目安" }]}
           facts={[
             { label: "いちばん安い看板", value: "のぼり 1,562円〜" },
@@ -113,7 +115,7 @@ export default function PricePage() {
                       <Image src={g.img} alt={g.alt} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/80 to-transparent p-4">
                         <p className="text-2xl font-black text-primary-foreground">{g.label}</p>
-                        <p className="text-xs text-primary-foreground/80">{g.range}</p>
+                        <p className="text-xs text-primary-foreground/90">{g.range}</p>
                       </div>
                     </div>
                     <div className="p-6 md:col-span-8 md:p-8">
@@ -157,7 +159,7 @@ export default function PricePage() {
               {SET_PLANS.map((p) => (
                 <div key={p.id} className="flex flex-col rounded-2xl bg-card p-6 ring-1 ring-border">
                   <p className="text-xs font-bold tracking-widest text-accent">{p.eyebrow}</p>
-                  <h3 className="mt-2 text-xl font-black text-primary">{p.title}</h3>
+                  <h3 className="mt-2 text-xl font-black text-primary"><Jp>{p.title}</Jp></h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                   <ul className="mt-4 space-y-1.5 text-sm">
                     {p.items.map((it) => (
@@ -186,12 +188,12 @@ export default function PricePage() {
             <SectionHeading id="fees-heading" eyebrow="FEES" title="施工費・デザイン費の内訳" lead="見積もりに出てくる項目の目安です。あとから追加費用が出ないよう、事前にすべてご案内します。" />
             <div className="mt-10 grid gap-8 md:mt-12 lg:grid-cols-2">
               <div>
-                <h3 className="text-lg font-black text-primary">施工費・付帯費用</h3>
+                <h3 className="text-lg font-black text-primary"><Jp>施工費・付帯費用</Jp></h3>
                 <dl className="mt-4 space-y-2">
                   {INSTALLATION_FEES.map((f) => (
                     <div key={f.label} className="flex items-center justify-between gap-4 rounded-xl bg-card px-4 py-3 ring-1 ring-border">
-                      <dt className="text-sm text-primary">{f.label}</dt>
-                      <dd className="whitespace-nowrap text-sm font-black text-primary">{f.value}</dd>
+                      <dt className="jp min-w-0 text-sm text-primary">{jp(f.label)}</dt>
+                      <dd className="jp min-w-0 text-right text-sm font-black text-primary">{jp(f.value)}</dd>
                     </div>
                   ))}
                 </dl>
@@ -200,12 +202,12 @@ export default function PricePage() {
                 </Link>
               </div>
               <div>
-                <h3 className="text-lg font-black text-primary">デザイン費（入稿データがあれば不要）</h3>
+                <h3 className="text-lg font-black text-primary"><Jp>デザイン費（入稿データがあれば不要）</Jp></h3>
                 <dl className="mt-4 space-y-2">
                   {DESIGN_FEES.map((f) => (
                     <div key={f.label} className="flex items-center justify-between gap-4 rounded-xl bg-card px-4 py-3 ring-1 ring-border">
-                      <dt className="text-sm text-primary">{f.label}</dt>
-                      <dd className="whitespace-nowrap text-sm font-black text-primary">{f.value}</dd>
+                      <dt className="jp min-w-0 text-sm text-primary">{jp(f.label)}</dt>
+                      <dd className="jp min-w-0 text-right text-sm font-black text-primary">{jp(f.value)}</dd>
                     </div>
                   ))}
                 </dl>
@@ -222,7 +224,7 @@ export default function PricePage() {
         <section aria-labelledby="tips-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="tips-heading" eyebrow="TIPS" title="看板を安く、効果的に作るコツ" />
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+            <ul className={`${cardGrid(SAVING_TIPS.length)} mt-10 md:mt-12`}>
               {SAVING_TIPS.map((t, i) => (
                 <li key={t.title}>
                   <PhotoCard

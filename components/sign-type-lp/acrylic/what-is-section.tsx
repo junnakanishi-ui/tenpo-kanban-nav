@@ -3,18 +3,19 @@ import {
   ACRYLIC_WHAT_IS_FEATURES,
   ACRYLIC_WHAT_IS_LEAD,
 } from "@/data/sign-types/acrylic-sign"
+import { Jp } from "@/components/site/jp"
 
 export function WhatIsSection() {
   return (
     <section id="what-is" aria-labelledby="what-is-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">WHAT IS</p>
+          <p className="eyebrow">WHAT IS</p>
           <h2
             id="what-is-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            アクリル看板とは？
+            <Jp>アクリル看板とは？</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             {ACRYLIC_WHAT_IS_LEAD}
@@ -37,7 +38,7 @@ export function WhatIsSection() {
                 />
               </div>
               <div className="px-5 py-5">
-                <h3 className="text-lg font-black text-primary">{feature.title}</h3>
+                <h3 className="text-lg font-black text-primary"><Jp>{feature.title}</Jp></h3>
                 <p className="mt-2 leading-relaxed text-muted-foreground">
                   {feature.description}
                 </p>

@@ -16,6 +16,8 @@ import { pageMetadata } from "@/lib/seo"
 import { ROUTES, areaPath, signTypePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
 import { PhotoCard } from "@/components/site/photo-card"
+import { Jp } from "@/components/site/jp"
+import { FlowSteps } from "@/components/site/flow-steps"
 
 const ST = "/images/sign-types"
 
@@ -147,12 +149,13 @@ export default function InstallationPage() {
       <main>
         <PageHero
           eyebrow="NATIONWIDE INSTALLATION"
-          title={"看板の施工、全国どこでも。\n製作から取り付けまで、窓口はひとつ。"}
-          lead="北海道から沖縄まで、47都道府県の看板施工に対応しています。壁面のプレート看板からチャンネル文字、高所の突き出し看板、基礎工事が必要な自立看板まで。写真を送っていただければ、製作費と施工費をまとめて事前にご案内します。"
+          title={"看板の施工、全国どこでも。\n製作も取付も、窓口はひとつ。"}
+          lead="北海道から沖縄まで、47都道府県の看板施工に対応しています。写真を送っていただければ、製作費と施工費をまとめてお見積もりします。"
+          intro="北海道から沖縄まで、47都道府県の看板施工に対応しています。壁面のプレート看板からチャンネル文字、高所の突き出し看板、基礎工事が必要な自立看板まで。写真を送っていただければ、製作費と施工費をまとめて事前にご案内します。"
           breadcrumbs={[{ label: "全国施工" }]}
           image={{ src: "/images/sign-types/channel-letter/install-crane.jpg", alt: "クレーン車を使って看板を取り付ける施工の様子" }}
           facts={[
-            { label: "施工費", value: "33,000円〜（税込）" },
+            { label: "施工費（税込）", value: "33,000円〜" },
             { label: "対応エリア", value: "全国47都道府県" },
             { label: "現地調査", value: "基本無料" },
           ]}
@@ -203,7 +206,7 @@ export default function InstallationPage() {
               ))}
             </div>
 
-            <h3 className="mt-14 text-center text-xl font-black text-primary md:text-2xl">看板の種類別・施工費の目安</h3>
+            <h3 className="mt-14 text-center text-xl font-black text-primary md:text-2xl"><Jp>看板の種類別・施工費の目安</Jp></h3>
             <div className="mt-6 overflow-x-auto rounded-2xl bg-card ring-1 ring-border">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
@@ -247,20 +250,7 @@ export default function InstallationPage() {
         <section aria-labelledby="flow-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="flow-heading" eyebrow="FLOW" title="施工までの流れ" lead="ご相談から施工完了まで、最短2〜3週間。オープン日が決まっている場合はお早めにご相談ください。" />
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 md:grid-cols-3 lg:grid-cols-5">
-              {FLOW.map((s) => (
-                <li key={s.n} className="flex gap-4 rounded-2xl bg-card p-3 ring-1 ring-border sm:flex-col sm:gap-0 sm:overflow-hidden sm:p-0">
-                  <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-full sm:rounded-none">
-                    <Image src={s.img.src} alt={s.img.alt} fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 112px" className="object-cover" />
-                  </div>
-                  <div className="min-w-0 flex-1 sm:p-5">
-                    <p className="text-xl font-black leading-none text-accent sm:text-2xl">{s.n}</p>
-                    <h3 className="mt-1.5 font-bold text-primary sm:mt-2">{s.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:mt-2">{s.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
             <div className="mt-6 text-center">
               <Link href={ROUTES.flow} className="text-sm font-bold text-primary underline-offset-4 hover:underline">
                 ご依頼の流れをくわしく見る →
@@ -273,11 +263,11 @@ export default function InstallationPage() {
         <section aria-labelledby="gallery-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="gallery-heading" eyebrow="WORKS" title="施工の現場から" lead="高所作業車・クレーン・基礎工事。どんな現場でも、安全第一で確実に取り付けます。" />
-            <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-4 md:gap-4">
+            <ul className="mosaic mt-10 md:mt-12">
               {GALLERY.map((g) => (
                 <li key={g.src} className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                   <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 300px, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[11px] font-bold text-primary-foreground">{g.tag}</span>
+                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[12px] font-bold text-primary-foreground">{g.tag}</span>
                 </li>
               ))}
             </ul>
@@ -289,8 +279,8 @@ export default function InstallationPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
               <div>
-                <p className="text-sm font-bold tracking-widest text-accent">AREA</p>
-                <h2 id="area-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl">対応エリア：全国47都道府県</h2>
+                <p className="eyebrow">AREA</p>
+                <h2 id="area-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl"><Jp>対応エリア：全国47都道府県</Jp></h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   名古屋本社・東京・千葉・大阪・福岡・札幌の拠点と、グループ全国50拠点以上のネットワークで対応します。
                 </p>
@@ -311,8 +301,8 @@ export default function InstallationPage() {
                 <p className="mt-3 text-xs text-muted-foreground">※離島・一部山間部は交通費・運搬費が別途かかる場合があります。都道府県名をクリックすると、地域ごとの対応内容をご覧いただけます。</p>
               </div>
               <div>
-                <p className="text-sm font-bold tracking-widest text-accent">OPTIONS</p>
-                <h2 className="mt-3 text-2xl font-black text-primary md:text-3xl">高所・申請・撤去もまとめて</h2>
+                <p className="eyebrow">OPTIONS</p>
+                <h2 className="mt-3 text-2xl font-black text-primary md:text-3xl"><Jp>高所・申請・撤去もまとめて</Jp></h2>
                 <ul className="mt-6 space-y-4">
                   {OPTIONS.map((o) => (
                     <li key={o.title} className="flex items-start gap-4 rounded-2xl bg-card p-3 ring-1 ring-border sm:p-4">
@@ -320,7 +310,7 @@ export default function InstallationPage() {
                         <Image src={o.img.src} alt={o.img.alt} fill sizes="160px" className="object-cover" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-bold text-primary">{o.title}</h3>
+                        <h3 className="font-bold text-primary"><Jp>{o.title}</Jp></h3>
                         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{o.desc}</p>
                       </div>
                     </li>

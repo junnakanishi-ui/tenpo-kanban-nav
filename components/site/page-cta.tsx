@@ -5,6 +5,7 @@ import { LineButton } from "@/components/site/line-button"
 import { SITE_CONTACT } from "@/data/site-contact"
 import { ROUTES } from "@/lib/routes"
 import { visual } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 type ContactParams = { st?: string; choice?: "製作のみ" | "製作＋施工" }
 
@@ -40,9 +41,9 @@ export function PageCta({
     <section id="cta" aria-labelledby="cta-heading" className="bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">{label}</p>
+          <p className="eyebrow">{label}</p>
           <h2 id="cta-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            {title}
+            <Jp>{title}</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">{subtitle}</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
@@ -91,7 +92,7 @@ export function PhotoCtaBand({ title, subtitle, location, formLabel = "フォー
             </div>
             <div>
               <p className="text-balance text-xl font-black text-primary-foreground md:text-2xl">{title}</p>
-              <p className="mt-2 text-sm leading-relaxed text-primary-foreground/70">{subtitle}</p>
+              <p className="mt-2 text-sm leading-relaxed text-primary-foreground/90">{subtitle}</p>
             </div>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">

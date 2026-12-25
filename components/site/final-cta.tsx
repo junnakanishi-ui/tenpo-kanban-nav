@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { ArrowRight, Calculator, Camera } from "lucide-react"
 import { visual } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 export function FinalCta() {
   const photo = visual("home-final-cta")
@@ -18,14 +19,14 @@ export function FinalCta() {
           />
           <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <p className="text-sm font-bold tracking-wider text-accent">GET STARTED</p>
+              <p className="eyebrow">GET STARTED</p>
               <h2
                 id="final-cta-heading"
                 className="mt-3 text-balance text-3xl font-black leading-tight md:text-5xl lg:text-[42px]"
               >
-                まずは30秒の看板診断から、
+                <Jp>まずは30秒の看板診断から、
                 <br className="hidden md:block" />
-                はじめませんか？
+                はじめませんか？</Jp>
               </h2>
               <p className="mt-5 text-pretty text-base leading-relaxed opacity-90 md:text-lg">
                 業種と設置場所をお選びいただくだけで、あなたのお店にぴったりの看板候補と概算価格がわかります。

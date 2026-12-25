@@ -225,9 +225,9 @@ export function DiagnosisQuiz() {
 
       {done && results.length > 0 && (
         <div id="diagnosis-result" className="mt-10 scroll-mt-24 rounded-3xl bg-primary p-6 text-primary-foreground md:p-10">
-          <p className="text-sm font-bold tracking-widest text-accent">RESULT</p>
+          <p className="eyebrow">RESULT</p>
           <h3 className="mt-2 text-2xl font-black md:text-3xl">あなたのお店におすすめの看板</h3>
-          <p className="mt-2 text-sm text-primary-foreground/70">{summary()}</p>
+          <p className="mt-2 text-sm text-primary-foreground/90">{summary()}</p>
           <ol className="mt-6 grid gap-4 md:grid-cols-3">
             {results.map(({ s, reason }, i) => (
               <li key={s.slug} className="overflow-hidden rounded-2xl bg-card text-foreground ring-1 ring-border">
@@ -258,12 +258,12 @@ export function DiagnosisQuiz() {
               <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
             </Link>
             <LineButton label="LINEで写真を送って相談" location="diagnosis-result" className="min-w-[240px]" />
-            <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 text-sm font-bold text-primary-foreground/80 underline-offset-4 hover:underline">
+            <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 text-sm font-bold text-primary-foreground/90 underline-offset-4 hover:underline">
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               もう一度診断する
             </button>
           </div>
-          <p className="mt-4 text-center text-xs text-primary-foreground/60">診断結果は目安です。写真を送っていただければ、建物に合わせて具体的にご提案します。</p>
+          <p className="mt-4 text-center text-xs text-primary-foreground/90">診断結果は目安です。写真を送っていただければ、建物に合わせて具体的にご提案します。</p>
         </div>
       )}
     </div>

@@ -14,6 +14,7 @@ import { COMPANY_LOCATIONS } from "@/data/company"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, areaPath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
   title: "看板の製作・施工・撤去の対応エリア｜全国47都道府県｜店舗看板ナビ",
@@ -29,8 +30,9 @@ export default function AreaHubPage() {
       <main>
         <PageHero
           eyebrow="SERVICE AREA"
-          title={"看板の製作・施工・撤去、\n全国47都道府県に対応しています。"}
-          lead="製作のみなら全国へ発送、施工・点検・撤去は地域の協力職人が伺います。窓口は名古屋本社と東京・千葉・大阪・福岡・札幌の各拠点。都道府県を選ぶと、その地域での対応内容と気候に合わせた看板づくりの注意点をご覧いただけます。"
+          title={"看板の製作・施工・撤去。\n全国47都道府県に対応。"}
+          lead="製作のみなら全国へ発送。施工・点検・撤去は、地域の協力職人が伺います。都道府県を選ぶと、その地域での対応内容がわかります。"
+          intro="製作のみなら全国へ発送、施工・点検・撤去は地域の協力職人が伺います。窓口は名古屋本社と東京・千葉・大阪・福岡・札幌の各拠点。都道府県を選ぶと、その地域での対応内容と気候に合わせた看板づくりの注意点をご覧いただけます。"
           breadcrumbs={[{ label: "対応エリア" }]}
           image={visual("area-hub-hero")}
           primary={{ label: "写真を送って見積もりを依頼", href: ROUTES.contact }}
@@ -60,7 +62,7 @@ export default function AreaHubPage() {
                 <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
                   <div className="lg:col-span-4">
                     <h2 id={`region-${i}`} className="text-2xl font-black text-primary md:text-3xl">
-                      {r}
+                      <Jp>{r}</Jp>
                     </h2>
                     <p className="mt-2 text-sm font-bold text-accent">気候：{REGION_NOTES[r].climate}</p>
                     <div className="relative mt-4 aspect-[16/9] overflow-hidden rounded-2xl bg-muted ring-1 ring-border lg:aspect-[4/3]">

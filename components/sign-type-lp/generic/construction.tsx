@@ -5,6 +5,7 @@ import type { LpChecklist, SignTypeLP } from "@/data/sign-types/lp-types"
 import { INSTALLATION_FEES } from "@/data/installation-fees"
 import { ROUTES } from "@/lib/routes"
 import { SectionHeading } from "./section-heading"
+import { Jp } from "@/components/site/jp"
 
 function ChecklistCard({
   data,
@@ -20,12 +21,12 @@ function ChecklistCard({
     <div className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
       <div className="relative aspect-[16/10]">
         <Image src={data.image.src} alt={data.image.alt} fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
-        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-black tracking-wider ${badgeClassName}`}>
+        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[12px] font-black tracking-wider ${badgeClassName}`}>
           {badge}
         </span>
       </div>
       <div className="p-5 md:p-6">
-        <h3 className="text-lg font-bold text-primary">{data.title}</h3>
+        <h3 className="text-lg font-bold text-primary"><Jp>{data.title}</Jp></h3>
         <ul className="mt-4 space-y-2">
           {data.items.map((item) => (
             <li key={item} className="flex gap-2 text-sm leading-relaxed text-muted-foreground">
@@ -54,7 +55,7 @@ export function LpConstruction({ lp }: { lp: SignTypeLP }) {
         </div>
 
         <div className="mt-8 rounded-2xl bg-muted/60 p-5 ring-1 ring-border md:p-6">
-          <h3 className="text-base font-black text-primary">施工費の目安（全国対応）</h3>
+          <h3 className="text-base font-black text-primary"><Jp>施工費の目安（全国対応）</Jp></h3>
           <dl className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {fees.map((f) => (
               <div key={f.label} className="rounded-xl bg-card px-4 py-3 ring-1 ring-border">

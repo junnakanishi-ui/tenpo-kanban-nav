@@ -2,6 +2,7 @@ import Link from "next/link"
 import { PhotoCard } from "@/components/site/photo-card"
 import { ROUTES } from "@/lib/routes"
 import { visual, type VisualSlotId } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 const ITEMS: { img: VisualSlotId; title: string; desc: string; href: string }[] = [
   { img: "home-more-design", title: "看板デザイン制作", desc: "デザイン費5,500円〜。設置写真への合成イメージで確認。", href: ROUTES.design },
@@ -16,15 +17,15 @@ export function MaintenanceTeaser() {
     <section aria-labelledby="maint-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold tracking-wider text-accent">MORE SERVICES</p>
+          <p className="eyebrow">MORE SERVICES</p>
           <h2 id="maint-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            デザインから点検・修理・撤去まで、全国対応
+            <Jp>デザインから点検・修理・撤去まで、全国対応</Jp>
           </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-foreground/70">
+          <p className="mt-4 text-pretty leading-relaxed text-foreground">
             新しい看板だけでなく、今ある看板のお困りごとも。窓口はひとつ、47都道府県どこでも伺います。
           </p>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="cards-2 mt-10">
           {ITEMS.map((it) => (
             <li key={it.href} className="flex">
               <PhotoCard

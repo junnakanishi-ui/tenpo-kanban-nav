@@ -32,7 +32,7 @@ export function LpGallery({ lp }: { lp: SignTypeLP }) {
                 </div>
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 pt-10 md:p-4">
                   {item.tag && (
-                    <span className="inline-block rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold text-accent-foreground">
+                    <span className="inline-block rounded bg-accent px-1.5 py-0.5 text-[12px] font-bold text-accent-foreground">
                       {item.tag}
                     </span>
                   )}

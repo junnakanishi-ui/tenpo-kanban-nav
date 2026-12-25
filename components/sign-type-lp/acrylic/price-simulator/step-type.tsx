@@ -46,7 +46,7 @@ export function StepType({ value, onChange }: Props) {
               </div>
               <div className="p-2">
                 <p className="text-[13px] font-medium text-[#0F2742]">{type.shortName}</p>
-                <p className="mt-0.5 text-[11px] text-slate-500">{type.finishLabel}</p>
+                <p className="mt-0.5 text-[12px] text-muted-foreground">{type.finishLabel}</p>
               </div>
             </button>
           )

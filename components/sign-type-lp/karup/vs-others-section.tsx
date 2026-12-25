@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Check } from "lucide-react"
 import { KARUP_VS_CONCLUSION, KARUP_VS_ROWS } from "@/data/sign-types/karup-letter"
+import { Jp } from "@/components/site/jp"
 
 function WinnerBadge() {
   return (
@@ -25,7 +26,7 @@ function ConclusionCard({
 }) {
   return (
     <div className={`rounded-2xl p-6 md:p-7 ${className}`}>
-      <h3 className="text-lg font-black text-primary md:text-xl">{title}</h3>
+      <h3 className="text-lg font-black text-primary md:text-xl"><Jp>{title}</Jp></h3>
       <ul className="mt-4 space-y-2">
         {points.map((point) => (
           <li key={point} className="flex gap-2 text-sm leading-relaxed text-primary">
@@ -58,12 +59,12 @@ export function VsOthersSection() {
     <section id="vs-others" aria-labelledby="vs-others-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">VS OTHERS</p>
+          <p className="eyebrow">VS OTHERS</p>
           <h2
             id="vs-others-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            カルプ文字・ステンレス切文字・アクリル切文字の違い
+            <Jp>カルプ文字・ステンレス切文字・アクリル切文字の違い</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             立体文字には複数の素材があります。コスト・質感・耐久性で選び方が変わります

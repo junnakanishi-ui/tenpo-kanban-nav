@@ -42,7 +42,7 @@ export function StepFinish({ finish, paintColor, onFinish, onPaintColor }: Props
               {info.badge && (
                 <span
                   className={cn(
-                    "absolute -top-2 right-2 rounded-md px-2 py-0.5 text-[10px] font-medium",
+                    "absolute -top-2 right-2 rounded-md px-2 py-0.5 text-[12px] font-medium",
                     isActive ? "bg-primary-foreground text-primary" : "bg-accent text-accent-foreground"
                   )}
                 >

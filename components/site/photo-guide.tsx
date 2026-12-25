@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 import { photoGuideTips, type PhotoGuideTip } from "@/data/photoGuideTips"
+import { Jp } from "@/components/site/jp"
 
 export function PhotoGuide() {
   return (
@@ -9,11 +10,11 @@ export function PhotoGuide() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left */}
           <div className="lg:col-span-5">
-            <p className="text-sm font-bold tracking-widest text-accent">PHOTO GUIDE</p>
+            <p className="eyebrow">PHOTO GUIDE</p>
             <h2 id="photo-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-              この3枚があると
+              <Jp>この3枚があると
               <br className="hidden md:block" />
-              見積もりがスムーズです
+              見積もりがスムーズです</Jp>
             </h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">
               スマホで撮った写真でOK。3枚あれば、最適な看板と概算金額をかなり正確にお伝えできます。
@@ -58,8 +59,8 @@ export function PhotoGuide() {
                     </span>
                   </div>
                   <div className="flex flex-col justify-center p-5 sm:col-span-7 md:p-7">
-                    <p className="text-[11px] font-bold tracking-widest text-accent">PHOTO {idx + 1}</p>
-                    <h3 className="mt-1 text-lg font-bold text-primary md:text-xl">{tip.title}</h3>
+                    <p className="text-[12px] font-bold tracking-widest text-accent">PHOTO {idx + 1}</p>
+                    <h3 className="mt-1 text-lg font-bold text-primary md:text-xl"><Jp>{tip.title}</Jp></h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">
                       {tip.desc}
                     </p>

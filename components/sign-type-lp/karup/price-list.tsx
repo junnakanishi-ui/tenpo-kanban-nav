@@ -1,16 +1,17 @@
 import { KARUP_PRICE_LIST, KARUP_PRICE_LIST_NOTE } from "@/data/sign-types/karup-letter"
+import { Jp } from "@/components/site/jp"
 
 export function PriceList() {
   return (
     <section id="price-list" aria-labelledby="price-list-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">PRICE LIST</p>
+          <p className="eyebrow">PRICE LIST</p>
           <h2
             id="price-list-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            文字高×厚みの価格早見表
+            <Jp>文字高×厚みの価格早見表</Jp>
           </h2>
         </div>
 

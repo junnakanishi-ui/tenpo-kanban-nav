@@ -16,7 +16,7 @@ export function StepCard({ stepNumber, title, subtitle, tooltip, children }: Ste
         <div className="flex flex-1 items-center gap-2">
           <div>
             <div className="text-[17px] font-medium text-[#0F2742]">{title}</div>
-            {subtitle && <div className="mt-0.5 text-[13px] text-slate-500">{subtitle}</div>}
+            {subtitle && <div className="mt-0.5 text-[13px] text-muted-foreground">{subtitle}</div>}
           </div>
           {tooltip}
         </div>

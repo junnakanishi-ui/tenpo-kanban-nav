@@ -2,22 +2,23 @@ import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
 import { industries, type Industry } from "@/data/industries"
 import { visualOr } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 export function Industries() {
   return (
     <section id="industries" aria-labelledby="industries-heading" className="bg-secondary/60">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="max-w-2xl">
-          <p className="text-sm font-bold tracking-widest text-accent">BY INDUSTRY</p>
+          <p className="eyebrow">BY INDUSTRY</p>
           <h2 id="industries-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            業種から選ぶ
+            <Jp>業種から選ぶ</Jp>
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
             業種ごとに「お客様に伝わる看板」のセオリーは異なります。あなたの業種に合うおすすめ看板セットから探せます。
           </p>
         </div>
 
-        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-4">
+        <ul className="cards-3 mt-10">
           {industries.map((item: Industry) => {
             const img = visualOr(`industry-${item.slug}`, { src: item.img, alt: item.alt })
             return (
@@ -39,11 +40,11 @@ export function Industries() {
                     className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/30 to-transparent"
                   />
                   <h3 className="absolute bottom-3 left-3 right-3 text-lg font-bold text-primary-foreground md:text-xl">
-                    {item.name}
+                    <Jp>{item.name}</Jp>
                   </h3>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <p className="text-[11px] font-bold tracking-widest text-accent">おすすめ</p>
+                  <p className="text-[12px] font-bold tracking-widest text-accent">おすすめ</p>
                   <p className="mt-1 text-sm font-bold leading-snug text-primary">{item.recommend}</p>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary">

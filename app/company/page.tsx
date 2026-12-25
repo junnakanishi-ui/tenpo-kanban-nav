@@ -15,6 +15,7 @@ import { SITE_CONTACT } from "@/data/site-contact"
 import { pageMetadata } from "@/lib/seo"
 import { visual } from "@/lib/visual"
 import { PhotoCard } from "@/components/site/photo-card"
+import { Jp } from "@/components/site/jp"
 
 const STRENGTHS = [
   {
@@ -74,7 +75,7 @@ function ExternalSiteCard({ name, url, desc }: { name: string; url: string; desc
         className="group flex h-full flex-col rounded-2xl bg-card p-5 ring-1 ring-border transition-all hover:-translate-y-0.5 hover:shadow-xl md:p-6"
       >
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-bold text-primary">{name}</h3>
+          <h3 className="font-bold text-primary"><Jp>{name}</Jp></h3>
           <ArrowUpRight
             className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
             aria-hidden="true"
@@ -105,12 +106,12 @@ export default function CompanyPage() {
         {/* ① ヒーロー */}
         <section aria-labelledby="company-hero-heading">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <p className="text-sm font-bold tracking-widest text-accent">COMPANY</p>
+            <p className="eyebrow">COMPANY</p>
             <h1
               id="company-hero-heading"
               className="mt-3 text-3xl font-black text-primary md:text-5xl"
             >
-              運営会社
+              <Jp>運営会社</Jp>
             </h1>
             <div className="mt-6 max-w-3xl space-y-4 leading-relaxed text-muted-foreground">
               <p>
@@ -131,31 +132,31 @@ export default function CompanyPage() {
         <section aria-labelledby="company-about-heading" className="bg-muted">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-bold tracking-widest text-accent">ABOUT</p>
+              <p className="eyebrow">ABOUT</p>
               <h2
                 id="company-about-heading"
                 className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
               >
-                看板の専門企業として、30年以上
+                <Jp>看板の専門企業として、30年以上</Jp>
               </h2>
             </div>
 
             <div className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2 md:gap-8">
               <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <h3 className="text-lg font-bold text-primary md:text-xl">看板通販の先駆企業</h3>
+                <h3 className="text-lg font-bold text-primary md:text-xl"><Jp>看板通販の先駆企業</Jp></h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
                   2001年から看板通販「サインシティ」を運営。数百種類の看板を取り扱い、デザインから製作・オリジナル商品開発まで、看板に関わるあらゆるニーズに応えてきた実績があります。
                 </p>
               </div>
               <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <h3 className="text-lg font-bold text-primary md:text-xl">上場グループの確かな基盤</h3>
+                <h3 className="text-lg font-bold text-primary md:text-xl"><Jp>上場グループの確かな基盤</Jp></h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
                   2015年よりグリーンクロスグループの一員。全国50拠点以上のネットワークを活かし、製作だけでなく全国の施工にも対応できる体制を整えています。
                 </p>
               </div>
             </div>
 
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-5">
+            <ul className="cards-2 mt-10">
               {STRENGTHS.map((s) => (
                 <li key={s.title} className="flex">
                   <PhotoCard image={s.img} title={s.title} className="w-full">
@@ -171,12 +172,12 @@ export default function CompanyPage() {
         <section aria-labelledby="company-profile-heading">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-bold tracking-widest text-accent">PROFILE</p>
+              <p className="eyebrow">PROFILE</p>
               <h2
                 id="company-profile-heading"
                 className="mt-3 text-2xl font-black text-primary md:text-4xl"
               >
-                会社概要
+                <Jp>会社概要</Jp>
               </h2>
             </div>
 
@@ -198,12 +199,12 @@ export default function CompanyPage() {
         <section aria-labelledby="company-history-heading" className="bg-muted">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-bold tracking-widest text-accent">HISTORY</p>
+              <p className="eyebrow">HISTORY</p>
               <h2
                 id="company-history-heading"
                 className="mt-3 text-2xl font-black text-primary md:text-4xl"
               >
-                沿革
+                <Jp>沿革</Jp>
               </h2>
             </div>
 
@@ -236,12 +237,12 @@ export default function CompanyPage() {
         <section aria-labelledby="company-locations-heading">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-bold tracking-widest text-accent">LOCATIONS</p>
+              <p className="eyebrow">LOCATIONS</p>
               <h2
                 id="company-locations-heading"
                 className="mt-3 text-2xl font-black text-primary md:text-4xl"
               >
-                全国の拠点
+                <Jp>全国の拠点</Jp>
               </h2>
               <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
                 名古屋本社を中心に、東京・千葉・大阪・福岡・札幌に営業所を構え、全国のお客様に対応しています。
@@ -254,7 +255,7 @@ export default function CompanyPage() {
                   key={loc.name}
                   className="rounded-2xl bg-card p-5 ring-1 ring-border md:p-6"
                 >
-                  <h3 className="font-bold text-primary">{loc.name}</h3>
+                  <h3 className="font-bold text-primary"><Jp>{loc.name}</Jp></h3>
                   <address className="mt-3 space-y-1.5 text-sm not-italic leading-relaxed text-muted-foreground">
                     <p>〒{loc.zip}</p>
                     <p>{loc.address}</p>
@@ -281,19 +282,19 @@ export default function CompanyPage() {
         <section aria-labelledby="company-network-heading" className="bg-muted">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-bold tracking-widest text-accent">NETWORK</p>
+              <p className="eyebrow">NETWORK</p>
               <h2
                 id="company-network-heading"
                 className="mt-3 text-2xl font-black text-primary md:text-4xl"
               >
-                運営サイト・グループ会社
+                <Jp>運営サイト・グループ会社</Jp>
               </h2>
             </div>
 
             <div className="mt-10 space-y-12">
               <div>
                 <h3 className="text-center text-lg font-bold text-primary md:text-left">
-                  運営サイト
+                  <Jp>運営サイト</Jp>
                 </h3>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5">
                   {RELATED_SITES.map((site) => (
@@ -304,7 +305,7 @@ export default function CompanyPage() {
 
               <div>
                 <h3 className="text-center text-lg font-bold text-primary md:text-left">
-                  グループ会社
+                  <Jp>グループ会社</Jp>
                 </h3>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5">
                   {GROUP_SITES.map((site) => (
@@ -320,14 +321,14 @@ export default function CompanyPage() {
         <section id="final-cta" aria-labelledby="company-final-cta-heading" className="bg-primary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-sm font-bold tracking-widest text-accent">CONTACT</p>
+              <p className="eyebrow">CONTACT</p>
               <h2
                 id="company-final-cta-heading"
                 className="mt-3 text-balance text-2xl font-black text-primary-foreground md:text-4xl"
               >
-                看板のことなら、お気軽にご相談ください
+                <Jp>看板のことなら、お気軽にご相談ください</Jp>
               </h2>
-              <p className="mt-4 text-pretty leading-relaxed text-primary-foreground/80">
+              <p className="mt-4 text-pretty leading-relaxed text-primary-foreground/90">
                 看板の種類選び・デザイン・製作・全国施工まで、専門スタッフがまとめてご相談に応じます。お見積もり・ご質問は無料です。
               </p>
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">

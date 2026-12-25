@@ -11,6 +11,7 @@ import { JsonLd, faqLd } from "@/components/seo/json-ld"
 import { ALL_FAQS, FAQ_GROUPS } from "@/data/faq"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES } from "@/lib/routes"
+import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
   title: "よくある質問｜料金・製作のみ・全国施工・デザイン・納期・お支払い｜店舗看板ナビ",
@@ -28,7 +29,7 @@ export default function FaqPage() {
         <PageHero
           eyebrow="FAQ"
           title="よくあるご質問"
-          lead="料金・製作のみ・全国施工・デザイン・納期・お支払いなど、店舗看板ナビに寄せられるご質問にまとめてお答えします。見つからない場合は、LINEかフォームからお気軽にどうぞ。"
+          lead="料金・製作のみ・全国施工・デザイン・納期・お支払いについて、よくいただくご質問にお答えします。"
           breadcrumbs={[{ label: "よくある質問" }]}
           location="faq"
         />
@@ -51,7 +52,7 @@ export default function FaqPage() {
           <section key={g.id} id={g.id} aria-labelledby={`${g.id}-heading`} className={i % 2 === 0 ? "bg-muted/50" : "bg-background"}>
             <div className="mx-auto max-w-content px-4 py-12 md:px-6 md:py-16">
               <div className="mx-auto max-w-4xl">
-                <h2 id={`${g.id}-heading`} className="text-2xl font-black text-primary md:text-3xl">{g.title}</h2>
+                <h2 id={`${g.id}-heading`} className="text-2xl font-black text-primary md:text-3xl"><Jp>{g.title}</Jp></h2>
                 <p className="mt-2 text-sm text-muted-foreground">{g.lead}</p>
                 <div className="mt-6">
                   <FaqAccordion items={g.items} />

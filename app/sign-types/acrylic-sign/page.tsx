@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/seo"
-import { ROUTES, signTypePath } from "@/lib/routes"
-import { JsonLd, breadcrumbLd, serviceLd } from "@/components/seo/json-ld"
+import { signTypePath } from "@/lib/routes"
+import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
@@ -19,6 +19,7 @@ import { FaqSection } from "@/components/sign-type-lp/acrylic/faq-section"
 import { RelatedLinksSection } from "@/components/sign-type-lp/acrylic/related-links-section"
 import { FinalCtaAcrylic } from "@/components/sign-type-lp/acrylic/final-cta-acrylic"
 import { ContactChannels } from "@/components/site/contact-channels"
+import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
   title:
@@ -42,11 +43,6 @@ export default function AcrylicSignPage() {
             path: signTypePath("acrylic-sign"),
             image: "/images/sign-types/acrylic-sign.jpg",
           }),
-          breadcrumbLd([
-            { label: "ホーム", href: ROUTES.home },
-            { label: "看板の種類", href: ROUTES.signTypes },
-            { label: "アクリル看板", href: signTypePath("acrylic-sign") },
-          ]),
         ]}
       />
       <main>
@@ -56,14 +52,14 @@ export default function AcrylicSignPage() {
         <section id="simulator" aria-labelledby="acrylic-simulator-heading" className="bg-primary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-bold tracking-widest text-accent">PRICE SIMULATOR</p>
+              <p className="eyebrow">PRICE SIMULATOR</p>
               <h2
                 id="acrylic-simulator-heading"
                 className="mt-3 text-balance text-2xl font-black text-primary-foreground md:text-4xl"
               >
-                アクリル看板 料金シミュレーション
+                <Jp>アクリル看板 料金シミュレーション</Jp>
               </h2>
-              <p className="mt-4 leading-relaxed text-primary-foreground/70">
+              <p className="mt-4 leading-relaxed text-primary-foreground/90">
                 タイプ・サイズ・仕様を選ぶだけで、概算価格がすぐにわかります。
               </p>
             </div>

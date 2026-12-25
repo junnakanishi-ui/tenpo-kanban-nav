@@ -14,6 +14,8 @@ import { REPAIR_FEES } from "@/data/service-fees"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
+import { FlowSteps } from "@/components/site/flow-steps"
 
 const HERO = visual("hero-repair")
 const HERO_IMG = HERO.src
@@ -111,8 +113,9 @@ export default function RepairPage() {
       <main>
         <PageHero
           eyebrow="SIGN REPAIR"
-          title={"点かない・色あせ・剥がれ。\n看板の修理とLED交換、全国どこでも。"}
-          lead="電飾看板が点かない、蛍光灯がチラつく、シートが剥がれた、風でぐらつく。写真を送っていただければ、原因の見立てと修理費の概算、「修理か作り替えか」の判断を翌営業日までにお返しします。他社で作った看板も、製作元がわからない看板も対応します。"
+          title={"点かない・色あせ・剥がれ。\n看板の修理、全国どこでも。"}
+          lead="写真を送っていただければ、原因の見立てと修理費の概算、「修理か作り替えか」の判断を翌営業日までにお返しします。LED交換・他社製の看板もOK。"
+          intro="電飾看板が点かない、蛍光灯がチラつく、シートが剥がれた、風でぐらつく。写真を送っていただければ、原因の見立てと修理費の概算、「修理か作り替えか」の判断を翌営業日までにお返しします。他社で作った看板も、製作元がわからない看板も対応します。"
           breadcrumbs={[{ label: "看板修理・リニューアル" }]}
           image={HERO}
           badges={["全国47都道府県対応", "他社製の看板もOK", "写真での診断は無料"]}
@@ -144,7 +147,7 @@ export default function RepairPage() {
                     <tr key={s.symptom} className="border-b border-border last:border-0">
                       <td className="px-5 py-4 font-bold text-primary">{s.symptom}</td>
                       <td className="px-5 py-4 text-muted-foreground">{s.cause}</td>
-                      <td className="px-5 py-4 text-foreground/85">{s.fix}</td>
+                      <td className="px-5 py-4 text-foreground">{s.fix}</td>
                       <td className="px-5 py-4 font-black text-primary">{s.fee}</td>
                     </tr>
                   ))}
@@ -158,14 +161,14 @@ export default function RepairPage() {
         <section aria-labelledby="menu-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="menu-heading" eyebrow="MENU" title="修理・リニューアルのメニュー" />
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+            <ul className="cards-2 mt-10 md:mt-12">
               {MENU.map((m) => (
                 <li key={m.title} className="flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-border">
                   <div className="relative aspect-[4/3] bg-muted">
                     <Image src={m.img.src} alt={m.img.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <h3 className="font-black text-primary">{m.title}</h3>
+                    <h3 className="font-black text-primary"><Jp>{m.title}</Jp></h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{m.desc}</p>
                   </div>
                 </li>
@@ -208,10 +211,10 @@ export default function RepairPage() {
             <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
               {JUDGE.map((j) => (
                 <div key={j.title} className={`rounded-3xl p-6 md:p-8 ${j.tone === "primary" ? "bg-primary text-primary-foreground" : "bg-card ring-1 ring-border"}`}>
-                  <h3 className={`text-xl font-black ${j.tone === "primary" ? "" : "text-primary"}`}>{j.title}</h3>
+                  <h3 className={`text-xl font-black ${j.tone === "primary" ? "" : "text-primary"}`}><Jp>{j.title}</Jp></h3>
                   <ul className="mt-4 space-y-2.5">
                     {j.items.map((it) => (
-                      <li key={it} className={`flex items-start gap-2 text-sm ${j.tone === "primary" ? "text-primary-foreground/85" : "text-foreground/85"}`}>
+                      <li key={it} className={`flex items-start gap-2 text-sm ${j.tone === "primary" ? "text-primary-foreground/90" : "text-foreground"}`}>
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                         {it}
                       </li>
@@ -231,20 +234,7 @@ export default function RepairPage() {
         <section aria-labelledby="flow-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="flow-heading" eyebrow="FLOW" title="修理の流れ" lead="ご相談から修理完了まで、通常1〜2週間。部材の取り寄せが必要な場合はご案内します。" />
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
-              {FLOW.map((s) => (
-                <li key={s.n} className="flex gap-4 rounded-2xl bg-card p-3 ring-1 ring-border sm:flex-col sm:gap-0 sm:overflow-hidden sm:p-0">
-                  <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-full sm:rounded-none">
-                    <Image src={s.img.src} alt={s.img.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 112px" className="object-cover" />
-                  </div>
-                  <div className="min-w-0 flex-1 sm:p-5">
-                    <p className="text-xl font-black leading-none text-accent sm:text-2xl">{s.n}</p>
-                    <h3 className="mt-1.5 font-bold text-primary sm:mt-2">{s.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:mt-2">{s.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href={ROUTES.inspection} className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-bold text-primary ring-1 ring-border hover:bg-secondary">
                 まず点検してほしい方へ <ArrowRight className="h-4 w-4" aria-hidden="true" />

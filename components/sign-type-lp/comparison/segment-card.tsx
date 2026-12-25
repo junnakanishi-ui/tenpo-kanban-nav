@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { ArrowRight, ExternalLink } from "lucide-react"
 import type { SegmentCardData } from "@/data/sign-types/plate-sign"
+import { Jp } from "@/components/site/jp"
 
 type SegmentCardProps = {
   segment: SegmentCardData
@@ -26,7 +27,7 @@ export function SegmentCard({ segment, image }: SegmentCardProps) {
           className="object-cover"
         />
         <span
-          className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-bold tracking-wider ${
+          className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[12px] font-bold tracking-wider ${
             segment.isFeatured
               ? "bg-accent text-accent-foreground"
               : "bg-primary/85 text-primary-foreground backdrop-blur"
@@ -38,7 +39,7 @@ export function SegmentCard({ segment, image }: SegmentCardProps) {
 
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <h3 className="mb-1.5 text-lg font-black leading-tight text-primary md:text-xl">
-          {segment.title}
+          <Jp>{segment.title}</Jp>
         </h3>
         <p
           className={`mb-4 text-sm font-bold ${

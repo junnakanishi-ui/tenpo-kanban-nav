@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Calculator, ArrowRight } from "lucide-react"
 import { PriceCategory } from "./price-category"
 import { PLATE_SIGN_PRICE_LIST } from "@/data/sign-types/plate-sign"
+import { Jp } from "@/components/site/jp"
 
 export function PriceList() {
   return (
@@ -12,14 +13,14 @@ export function PriceList() {
     >
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">
+          <p className="eyebrow">
             PRICE LIST
           </p>
           <h2
             id="price-list-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            サイズ・価格早見表
+            <Jp>サイズ・価格早見表</Jp>
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
             よく選ばれる13規格の価格を、用途別に整理しました。
@@ -36,7 +37,7 @@ export function PriceList() {
 
         <div className="mt-10 rounded-3xl bg-card p-6 text-center ring-1 ring-border md:mt-14 md:p-8">
           <h3 className="text-base font-black text-primary md:text-lg">
-            他のサイズ・仕様で見積もりを取りたい方は
+            <Jp>他のサイズ・仕様で見積もりを取りたい方は</Jp>
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             表に無いサイズ、穴あけ加工、シート巻き込み、照明オプションなどの

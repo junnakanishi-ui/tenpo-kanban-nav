@@ -13,6 +13,7 @@ import { industries } from "@/data/industries"
 import { INDUSTRY_LPS } from "@/data/industries-lp"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, industryPath } from "@/lib/routes"
+import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
   title: "業種から選ぶ店舗看板｜飲食店・美容室・整体院・クリニック・不動産・塾・オフィス・工場｜店舗看板ナビ",
@@ -29,7 +30,8 @@ export default function IndustriesHubPage() {
         <PageHero
           eyebrow="BY INDUSTRY"
           title="業種から、看板を選ぶ。"
-          lead="同じ看板でも、業種によって“効く使い方”は違います。飲食店は業態名を、サロンは入りやすさを、クリニックは診療科目を。業種ごとの課題とおすすめの組み合わせ、予算別プラン、文言のアイデアをまとめました。"
+          lead="同じ看板でも、業種によって“効く使い方”は違います。業種ごとの課題と、おすすめの組み合わせ・予算別プランをまとめました。"
+          intro="同じ看板でも、業種によって“効く使い方”は違います。飲食店は業態名を、サロンは入りやすさを、クリニックは診療科目を。業種ごとの課題とおすすめの組み合わせ、予算別プラン、文言のアイデアをまとめました。"
           breadcrumbs={[{ label: "業種から選ぶ" }]}
           primary={{ label: "写真を送って提案をもらう", href: ROUTES.contact }}
           tertiary={{ label: "30秒 看板診断", href: ROUTES.diagnosis }}
@@ -39,7 +41,7 @@ export default function IndustriesHubPage() {
         <section aria-labelledby="list-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="list-heading" eyebrow="INDUSTRIES" title="あなたの業種を選んでください" lead="近い業種のページでも参考になります。見つからない場合はお問い合わせください。" />
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+            <ul className="cards-3 mt-10 md:mt-12">
               {industries.map((i) => {
                 const lp = INDUSTRY_LPS.find((l) => l.slug === i.slug)
                 const img = visualOr(`industry-${i.slug}`, { src: i.img, alt: i.alt })
@@ -52,7 +54,7 @@ export default function IndustriesHubPage() {
                       <div className="flex flex-1 flex-col p-5">
                         <p className="text-lg font-black text-primary">{i.name}</p>
                         <p className="mt-1 text-xs font-bold text-accent">おすすめ：{i.recommend}</p>
-                        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{lp ? lp.hero.title.replace(/\n/g, " ") : i.desc}</p>
+                        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{lp ? lp.hero.title.replace(/\n/g, "") : i.desc}</p>
                         <p className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary">
                           業種別の看板を見る <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </p>
@@ -75,7 +77,7 @@ export default function IndustriesHubPage() {
                 { title: "③ 店先で“今”を伝えて後押しする", desc: "メニュー・料金・キャンペーン。スタンド看板・店頭幕・のぼりは、入店の最後の一押しです。" },
               ].map((b) => (
                 <div key={b.title} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <h3 className="font-black text-primary">{b.title}</h3>
+                  <h3 className="font-black text-primary"><Jp>{b.title}</Jp></h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.desc}</p>
                 </div>
               ))}

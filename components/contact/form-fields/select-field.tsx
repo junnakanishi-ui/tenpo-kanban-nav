@@ -19,18 +19,18 @@ export const SelectField = forwardRef<HTMLSelectElement, Props>(function SelectF
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={inputId} className="block text-sm font-bold text-primary">
+      <label htmlFor={inputId} className="block text-[15px] font-bold text-primary md:text-base">
         {label}
         {required ? (
-          <span className="ml-1.5 rounded bg-accent/15 px-1.5 py-0.5 text-[10px] font-bold text-accent">必須</span>
+          <span className="ml-1.5 rounded bg-accent/15 px-1.5 py-0.5 text-[12px] font-bold text-accent">必須</span>
         ) : (
-          <span className="ml-1.5 text-[10px] font-bold text-muted-foreground">任意</span>
+          <span className="ml-1.5 text-[12px] font-bold text-muted-foreground">任意</span>
         )}
       </label>
       <select
         ref={ref}
         id={inputId}
-        className={`w-full appearance-none rounded-lg bg-card px-3.5 py-2.5 text-sm text-primary ring-1 ring-border focus:outline-none focus:ring-2 focus:ring-accent ${
+        className={`w-full appearance-none rounded-xl bg-card px-4 py-3 text-base text-primary ring-1 ring-border focus:outline-none focus:ring-2 focus:ring-accent ${
           error ? 'ring-red-400' : ''
         } ${className ?? ''}`}
         aria-invalid={!!error}

@@ -2,6 +2,7 @@ import Image from "next/image"
 import { ExternalLink, ShoppingCart } from "lucide-react"
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { SectionHeading } from "./section-heading"
+import { Jp } from "@/components/site/jp"
 
 export function LpEcLinks({ lp }: { lp: SignTypeLP }) {
   if (!lp.ec) return null
@@ -27,11 +28,11 @@ export function LpEcLinks({ lp }: { lp: SignTypeLP }) {
                   </div>
                 )}
                 <div className="flex flex-1 flex-col p-5">
-                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold text-accent-foreground">
+                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[12px] font-bold text-accent-foreground">
                     <ShoppingCart className="h-3 w-3" aria-hidden="true" />
                     ネット最安挑戦中
                   </span>
-                  <h3 className="mt-3 text-base font-black text-primary">{item.name}</h3>
+                  <h3 className="mt-3 text-base font-black text-primary"><Jp>{item.name}</Jp></h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
                   <div className="mt-auto flex items-end justify-between pt-4">
                     {item.price ? <span className="text-sm font-black text-primary">{item.price}</span> : <span />}

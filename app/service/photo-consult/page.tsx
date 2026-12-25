@@ -17,6 +17,7 @@ import { pageMetadata } from "@/lib/seo"
 import { ROUTES } from "@/lib/routes"
 import { visual } from "@/lib/visual"
 import { PhotoCard } from "@/components/site/photo-card"
+import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
   title: "写真を送るだけで看板の提案と概算が届く｜無料・翌営業日まで・LINEでOK｜店舗看板ナビ",
@@ -100,7 +101,8 @@ export default function PhotoConsultPage() {
         <PageHero
           eyebrow="PHOTO CONSULT"
           title={"写真を送るだけで、\n看板の提案と概算が届く。"}
-          lead="店舗の写真をスマホで撮って、LINEかフォームで送るだけ。おすすめの看板の種類・サイズと、製作費・施工費の概算を翌営業日までにお返しします。サイズを測っていなくても大丈夫、現地調査も不要です。"
+          lead="店舗の写真をスマホで撮って、LINEかフォームで送るだけ。おすすめの看板と、製作費・施工費の概算を翌営業日までにお返しします。"
+          intro="店舗の写真をスマホで撮って、LINEかフォームで送るだけ。おすすめの看板の種類・サイズと、製作費・施工費の概算を翌営業日までにお返しします。サイズを測っていなくても大丈夫、現地調査も不要です。"
           breadcrumbs={[{ label: "写真を送って相談" }]}
           image={{ src: "/images/hero/hero-photo-consult.jpg", alt: "スマートフォンで店舗の写真を撮って看板の相談をするイメージ" }}
           badges={["相談・概算 無料", "翌営業日までに返信", "サイズ未計測でもOK"]}
@@ -142,7 +144,7 @@ export default function PhotoConsultPage() {
                     <span className="absolute left-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent text-sm font-black text-accent-foreground shadow-md">{i + 1}</span>
                   </div>
                   <div className="p-5">
-                    <h3 className="font-bold text-primary">{tip.title}</h3>
+                    <h3 className="font-bold text-primary"><Jp>{tip.title}</Jp></h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{tip.desc}</p>
                   </div>
                 </li>
@@ -181,8 +183,8 @@ export default function PhotoConsultPage() {
                 </div>
               </div>
               <div>
-                <p className="text-sm font-bold tracking-widest text-accent">YOU GET</p>
-                <h2 id="get-heading" className="mt-3 text-2xl font-black text-primary md:text-4xl">翌営業日までに届くもの</h2>
+                <p className="eyebrow">YOU GET</p>
+                <h2 id="get-heading" className="mt-3 text-2xl font-black text-primary md:text-4xl"><Jp>翌営業日までに届くもの</Jp></h2>
                 <ul className="mt-6 space-y-3">
                   {YOU_GET.map((y) => (
                     <li key={y.title} className="rounded-2xl bg-card p-4 ring-1 ring-border">
@@ -202,7 +204,7 @@ export default function PhotoConsultPage() {
             <SectionHeading id="send-heading" eyebrow="SEND" title="写真を送る方法を選んでください" lead="どちらも同じ担当者が対応します。24時間受付。" dark />
             <div className="mx-auto mt-10 grid max-w-4xl gap-5 md:mt-12 md:grid-cols-2">
               <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <h3 className="text-lg font-black text-primary">LINEで送る（おすすめ）</h3>
+                <h3 className="text-lg font-black text-primary"><Jp>LINEで送る（おすすめ）</Jp></h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   友だち追加して、写真と一言を送るだけ。スマホの写真をそのまま送れるので一番手軽です。やりとりもLINEで完結します。
                 </p>
@@ -212,7 +214,7 @@ export default function PhotoConsultPage() {
                 <p className="mt-2 text-center text-xs text-muted-foreground">{SITE_CONTACT.hours.lineForm}</p>
               </div>
               <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <h3 className="text-lg font-black text-primary">フォームで送る</h3>
+                <h3 className="text-lg font-black text-primary"><Jp>フォームで送る</Jp></h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   詳しい内容を書いて送りたい方に。写真やロゴデータはギガファイル便のURLを貼り付けて添付できます。メールでお返事します。
                 </p>
@@ -226,7 +228,7 @@ export default function PhotoConsultPage() {
                 <p className="mt-2 text-center text-xs text-muted-foreground">所要時間 約2分・添付はギガファイル便URLで</p>
               </div>
             </div>
-            <p className="mt-6 text-center text-sm text-primary-foreground/70">
+            <p className="mt-6 text-center text-sm text-primary-foreground/90">
               お電話でも承ります：{SITE_CONTACT.telDisplay}（{SITE_CONTACT.hours.tel}）
             </p>
           </div>

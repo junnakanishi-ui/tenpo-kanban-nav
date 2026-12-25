@@ -1,18 +1,19 @@
 import Image from "next/image"
 import Link from "next/link"
 import { KARUP_RELATED_SIGNS } from "@/data/sign-types/karup-letter"
+import { Jp } from "@/components/site/jp"
 
 export function RelatedLinksSection() {
   return (
     <section id="related-signs" aria-labelledby="related-signs-heading" className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">RELATED</p>
+          <p className="eyebrow">RELATED</p>
           <h2
             id="related-signs-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            他の看板種類も気になる方へ
+            <Jp>他の看板種類も気になる方へ</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             店舗の用途や目的に応じて、最適な看板種類は変わります
@@ -33,7 +34,7 @@ export function RelatedLinksSection() {
                   />
                 </div>
                 <div className={`p-5 md:p-6 ${!item.ready ? "opacity-60" : ""}`}>
-                  <h3 className="text-lg font-bold text-primary">{item.name}</h3>
+                  <h3 className="text-lg font-bold text-primary"><Jp>{item.name}</Jp></h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
                   <div className="mt-4">
                     {item.ready ? (

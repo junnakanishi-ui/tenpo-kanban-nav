@@ -1,5 +1,6 @@
 import Image from "next/image"
 import type { WhatIsFeature } from "@/data/sign-types/plate-sign"
+import { Jp } from "@/components/site/jp"
 
 type FeatureCardProps = {
   feature: WhatIsFeature
@@ -19,7 +20,7 @@ export function FeatureCard({ feature }: FeatureCardProps) {
       </div>
       <div className="flex flex-1 flex-col p-6 md:p-7">
         <h3 className="text-xl font-bold text-primary md:text-2xl">
-          {feature.title}
+          <Jp>{feature.title}</Jp>
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
           {feature.description}

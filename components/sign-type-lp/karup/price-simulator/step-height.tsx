@@ -18,7 +18,7 @@ export function StepHeight({ value, onChange }: Props) {
         <div>
           <div className="mb-2 text-center text-3xl font-medium text-[#0F2742]">
             {value}
-            <span className="ml-1 text-lg text-slate-500">mm</span>
+            <span className="ml-1 text-lg text-muted-foreground">mm</span>
           </div>
           <input
             type="range"
@@ -30,7 +30,7 @@ export function StepHeight({ value, onChange }: Props) {
             className="h-2 w-full cursor-pointer accent-[#0F2742]"
             aria-label="文字高"
           />
-          <div className="mt-1 flex justify-between text-xs text-slate-500">
+          <div className="mt-1 flex justify-between text-xs text-muted-foreground">
             <span>50mm</span>
             <span>600mm</span>
           </div>
@@ -45,7 +45,7 @@ export function StepHeight({ value, onChange }: Props) {
                 "rounded-lg border py-2 text-xs font-medium transition-all",
                 value === h
                   ? "border-2 border-[#0F2742] bg-[#EAF4FF] text-[#0F2742]"
-                  : "border border-slate-200 bg-white text-slate-600 hover:border-[#0F2742]"
+                  : "border border-slate-200 bg-white text-muted-foreground hover:border-[#0F2742]"
               )}
             >
               {h}mm

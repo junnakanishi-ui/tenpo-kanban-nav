@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { ACRYLIC_INDUSTRIES, type IndustryItem } from "@/data/sign-types/acrylic-sign"
+import { Jp } from "@/components/site/jp"
 
 function typeBadgeClass(type: IndustryItem["recommendedType"]): string {
   switch (type) {
@@ -17,12 +18,12 @@ export function IndustrySection() {
     <section id="by-industry" aria-labelledby="by-industry-heading" className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">BY INDUSTRY</p>
+          <p className="eyebrow">BY INDUSTRY</p>
           <h2
             id="by-industry-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            業種別・おすすめのアクリル看板
+            <Jp>業種別・おすすめのアクリル看板</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             業種ごとに合うタイプの目安をご紹介します
@@ -45,7 +46,7 @@ export function IndustrySection() {
                 />
               </div>
               <div className="p-5">
-                <h3 className="text-lg font-bold text-primary">{item.industry}</h3>
+                <h3 className="text-lg font-bold text-primary"><Jp>{item.industry}</Jp></h3>
                 <p className="mt-1 text-sm text-muted-foreground">{item.catch}</p>
                 <p
                   className={`mt-3 inline-block rounded-full px-3 py-1 text-xs font-bold ${typeBadgeClass(item.recommendedType)}`}

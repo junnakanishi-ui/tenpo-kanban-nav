@@ -11,11 +11,11 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-heading" className="bg-secondary/60">
       <div className="mx-auto max-w-4xl px-4 py-14 md:px-6 md:py-20">
         <div className="text-center">
-          <p className="text-sm font-bold tracking-wider text-accent">FAQ</p>
+          <p className="eyebrow">FAQ</p>
           <h2 id="faq-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
             よくある質問
           </h2>
-          <p className="mt-4 leading-relaxed text-foreground/70">
+          <p className="mt-4 leading-relaxed text-foreground">
             お問い合わせの前に、よく聞かれる質問をまとめました。
           </p>
         </div>
@@ -61,7 +61,7 @@ export function Faq() {
                     >
                       A
                     </span>
-                    <p className="text-sm leading-relaxed text-foreground/85 md:text-base">{item.a}</p>
+                    <p className="text-sm leading-relaxed text-foreground md:text-base">{item.a}</p>
                   </div>
                 </div>
               </li>

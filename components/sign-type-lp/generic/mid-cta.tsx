@@ -20,7 +20,7 @@ export function LpMidCta({ lp }: { lp: SignTypeLP }) {
               <p className="text-balance text-xl font-black text-primary-foreground md:text-2xl">
                 設置場所の写真を送るだけで、{lp.name}の概算をお出しします
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-primary-foreground/70">
+              <p className="mt-2 text-sm leading-relaxed text-primary-foreground/90">
                 サイズがわからなくても大丈夫。正面から撮った写真があれば、ほとんどのケースで現地調査なしに概算をご案内できます。
               </p>
             </div>

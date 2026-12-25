@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 import { visual, type VisualSlotId } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 const items: {
   img: VisualSlotId
@@ -45,11 +46,11 @@ export function StartHere() {
     <section id="start-here" aria-labelledby="start-here-heading" className="bg-secondary/60">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold tracking-wider text-accent">START HERE</p>
+          <p className="eyebrow">START HERE</p>
           <h2 id="start-here-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            まずはここから。3つの入り口
+            <Jp>まずはここから。3つの入り口</Jp>
           </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-foreground/70">
+          <p className="mt-4 text-pretty leading-relaxed text-foreground">
             看板選びは、ここから始めれば大丈夫。診断・価格・写真相談、お好きな入り口からどうぞ。
           </p>
         </div>
@@ -82,12 +83,12 @@ export function StartHere() {
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover transition duration-500 group-hover:scale-[1.04]"
                   />
-                  <span className={`absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest ${badge}`}>
+                  <span className={`absolute left-4 top-4 rounded-full px-3 py-1 text-[12px] font-bold tracking-widest ${badge}`}>
                     {item.eyebrow}
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-6 md:p-8">
-                  <h3 className="text-xl font-bold leading-snug md:text-2xl">{item.title}</h3>
+                  <h3 className="text-xl font-bold leading-snug md:text-2xl"><Jp>{item.title}</Jp></h3>
                   <p className="mb-6 mt-3 text-sm leading-relaxed opacity-90 md:text-base">{item.desc}</p>
                   <a
                     href={item.href}

@@ -43,7 +43,7 @@ export function WorksGallery() {
     >
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">
+          <p className="eyebrow">
             WORKS
           </p>
           <h2
@@ -68,7 +68,7 @@ export function WorksGallery() {
         </div>
 
         <ul
-          className="mt-8 grid grid-cols-2 gap-4 md:mt-10 md:grid-cols-3 md:gap-5 lg:grid-cols-4"
+          className="mt-8 grid grid-cols-2 gap-4 md:mt-10 md:grid-cols-3 md:gap-5"
           role="tabpanel"
         >
           {filteredWorks.map((work) => (

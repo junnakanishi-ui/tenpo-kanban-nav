@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { PriceRow } from "./price-row"
 import type { PriceListCategoryConfig } from "@/data/sign-types/plate-sign"
+import { Jp } from "@/components/site/jp"
 
 type PriceCategoryProps = {
   category: PriceListCategoryConfig
@@ -25,23 +26,23 @@ export function PriceCategory({ category }: PriceCategoryProps) {
     <div className="mb-9 last:mb-0">
       <div className="mb-4 border-l-4 border-accent pl-3">
         <h3 className="text-base font-black text-primary md:text-lg">
-          {category.title}
+          <Jp>{category.title}</Jp>
         </h3>
         <p className="text-xs text-muted-foreground">{category.description}</p>
       </div>
 
       <div className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
         <div className="hidden border-b border-border bg-secondary/50 md:grid md:grid-cols-[2fr_1fr_1fr_2.5fr_auto] md:items-center md:gap-4 md:px-5 md:py-3">
-          <div className="text-[11px] font-bold tracking-widest text-muted-foreground">
+          <div className="text-[12px] font-bold tracking-widest text-muted-foreground">
             サイズ
           </div>
-          <div className="text-[11px] font-bold tracking-widest text-muted-foreground">
+          <div className="text-[12px] font-bold tracking-widest text-muted-foreground">
             製作のみ（税込）
           </div>
-          <div className="text-[11px] font-bold tracking-widest text-muted-foreground">
+          <div className="text-[12px] font-bold tracking-widest text-muted-foreground">
             製作+施工（税込）
           </div>
-          <div className="text-[11px] font-bold tracking-widest text-muted-foreground">
+          <div className="text-[12px] font-bold tracking-widest text-muted-foreground">
             用途例
           </div>
           <div></div>

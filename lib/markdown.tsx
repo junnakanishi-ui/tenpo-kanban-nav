@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { EcLink } from "@/components/guide/ec-link"
+import { jp } from "@/components/site/jp"
 
 /**
  * 記事本文用の小さな Markdown レンダラー。
@@ -226,20 +227,20 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNod
           <h2
             key={i}
             id={b.id}
-            className="mt-14 scroll-mt-28 border-l-4 border-accent pl-4 text-xl font-black leading-snug text-primary first:mt-0 md:text-2xl"
+            className="jp mt-16 scroll-mt-28 border-l-4 border-accent pl-4 text-[22px] font-black leading-[1.5] text-primary first:mt-0 md:text-[28px]"
           >
-            {renderInline(b.text, location)}
+            {jp(renderInline(b.text, location))}
           </h2>
         )
       case "h3":
         return (
-          <h3 key={i} id={b.id} className="mt-10 scroll-mt-28 text-lg font-black leading-snug text-primary md:text-xl">
-            {renderInline(b.text, location)}
+          <h3 key={i} id={b.id} className="jp mt-11 scroll-mt-28 text-lg font-black leading-[1.55] text-primary md:text-[22px]">
+            {jp(renderInline(b.text, location))}
           </h3>
         )
       case "p":
         return (
-          <p key={i} className="mt-5 text-pretty leading-[1.9] text-foreground/85">
+          <p key={i} className="mt-6 text-pretty text-base leading-[2] text-foreground">
             {b.lines.map((l, j) => (
               <span key={j}>
                 {renderInline(l, location)}
@@ -252,8 +253,8 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNod
         return (
           <ul key={i} className="mt-5 space-y-2 pl-1">
             {b.items.map((it, j) => (
-              <li key={j} className="flex gap-3 leading-[1.85] text-foreground/85">
-                <span className="mt-[0.7em] h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <li key={j} className="flex gap-3 text-base leading-[1.9] text-foreground">
+                <span className="mt-[0.75em] h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                 <span>{renderInline(it, location)}</span>
               </li>
             ))}
@@ -263,8 +264,8 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNod
         return (
           <ol key={i} className="mt-5 space-y-2.5">
             {b.items.map((it, j) => (
-              <li key={j} className="flex gap-3 leading-[1.85] text-foreground/85">
-                <span className="mt-[0.25em] flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-black text-primary-foreground">
+              <li key={j} className="flex gap-3 text-base leading-[1.9] text-foreground">
+                <span className="mt-[0.3em] flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-black text-primary-foreground">
                   {j + 1}
                 </span>
                 <span>{renderInline(it, location)}</span>
@@ -289,7 +290,7 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNod
                 {b.rows.map((row, r) => (
                   <tr key={r} className={r % 2 === 0 ? "bg-card" : "bg-muted/50"}>
                     {row.map((c, j) => (
-                      <td key={j} className={`px-4 py-3 align-top leading-relaxed ${j === 0 ? "font-bold text-primary" : "text-foreground/85"}`}>
+                      <td key={j} className={`px-4 py-3 align-top leading-relaxed ${j === 0 ? "font-bold text-primary" : "text-foreground"}`}>
                         {renderInline(c, location)}
                       </td>
                     ))}

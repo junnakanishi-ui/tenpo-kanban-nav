@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { Jp } from "@/components/site/jp"
 
 type RelatedLink = {
   id: string
@@ -97,7 +98,7 @@ function RelatedCard({ link }: { link: RelatedLink }) {
 
       <div className="p-5">
         <span
-          className={`inline-block rounded px-2 py-0.5 text-[10px] font-bold ${
+          className={`inline-block rounded px-2 py-0.5 text-[12px] font-bold ${
             link.tagType === "all"
               ? "bg-accent text-accent-foreground"
               : "bg-secondary text-primary"
@@ -106,7 +107,7 @@ function RelatedCard({ link }: { link: RelatedLink }) {
           {link.tag}
         </span>
         <h3 className="mt-2 text-lg font-extrabold leading-snug text-primary">
-          {link.title}
+          <Jp>{link.title}</Jp>
         </h3>
         <p className="mt-1 text-xs font-semibold text-muted-foreground">
           {link.priceLabel}
@@ -150,18 +151,18 @@ export default function RelatedLinksSection() {
     <section className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">
+          <p className="eyebrow">
             RELATED
           </p>
           <h2 className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            他の看板も見てみる
+            <Jp>他の看板も見てみる</Jp>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-muted-foreground">
             プレート看板以外にも、お店の規模や雰囲気に合わせて選べる看板があります。それぞれの特徴を見比べてみてください。
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="cards-2 mt-10">
           {RELATED_LINKS.map((link) => (
             <RelatedCard key={link.id} link={link} />
           ))}
@@ -169,8 +170,12 @@ export default function RelatedLinksSection() {
 
         <div className="mx-auto mt-10 max-w-3xl rounded-2xl bg-secondary px-5 py-4 md:px-6">
           <p className="text-sm leading-relaxed text-primary">
-            <span className="font-bold">業種別の看板事例ページも準備中。</span>
-            飲食店・サロン・クリニック・不動産など、業種ごとの実例を見比べられるコンテンツも順次公開予定です。
+            <span className="font-bold">業種から選ぶこともできます。</span>
+            飲食店・美容室・クリニック・不動産など、業種ごとのおすすめ看板と費用の目安をまとめています。{" "}
+            <Link href="/industries" className="inline-flex items-center gap-1 font-bold underline underline-offset-4 hover:text-accent">
+              業種別の看板を見る
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </p>
         </div>
       </div>

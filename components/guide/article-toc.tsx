@@ -10,7 +10,7 @@ export function ArticleToc({ headings, className = "" }: { headings: Heading[]; 
       <ol className="mt-3 space-y-1.5">
         {h2s.map((h, i) => (
           <li key={h.id}>
-            <a href={`#${h.id}`} className="flex gap-2 text-sm leading-snug text-foreground/80 hover:text-primary">
+            <a href={`#${h.id}`} className="flex gap-2 text-sm leading-snug text-foreground hover:text-primary">
               <span className="w-5 shrink-0 font-black text-accent">{String(i + 1).padStart(2, "0")}</span>
               <span>{h.text}</span>
             </a>

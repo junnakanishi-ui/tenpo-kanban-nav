@@ -4,6 +4,8 @@ import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { LineButton } from "@/components/site/line-button"
 import { ROUTES } from "@/lib/routes"
 import { SectionHeading } from "./section-heading"
+import { Jp } from "@/components/site/jp"
+import { cardGrid } from "@/lib/card-grid"
 
 export function LpCopyIdeas({ lp }: { lp: SignTypeLP }) {
   if (!lp.copyIdeas) return null
@@ -14,11 +16,11 @@ export function LpCopyIdeas({ lp }: { lp: SignTypeLP }) {
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading id="copy-ideas-heading" eyebrow="COPY IDEAS" title={title} lead={lead} />
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:mt-12">
+        <ul className={`${cardGrid(groups.length)} mt-10 md:mt-12`}>
           {groups.map((g, i) => (
             <li key={g.industry} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-              <p className="text-[11px] font-black tracking-widest text-accent">IDEA {String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-1 text-base font-black text-primary">{g.industry}</h3>
+              <p className="text-[12px] font-black tracking-widest text-accent">IDEA {String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-1 text-base font-black text-primary"><Jp>{g.industry}</Jp></h3>
               <ul className="mt-3 space-y-2">
                 {g.lines.map((line) => (
                   <li key={line} className="rounded-lg bg-secondary px-3 py-2 text-sm font-bold leading-snug text-primary">

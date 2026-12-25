@@ -5,6 +5,7 @@ import { signTypes } from "@/data/signTypes"
 import { industries } from "@/data/industries"
 import { GUIDE_CATEGORIES } from "@/data/guides/categories"
 import { ROUTES, guideCategoryPath, industryPath } from "@/lib/routes"
+import { Jp } from "@/components/site/jp"
 
 type FooterLink = { label: string; href: string; ready?: boolean; external?: boolean }
 
@@ -44,27 +45,27 @@ const GROUP_LINKS: FooterLink[] = [
 function FooterList({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <div>
-      <h3 className="text-sm font-bold text-primary">{title}</h3>
+      <h3 className="text-sm font-bold text-primary"><Jp>{title}</Jp></h3>
       <ul className="mt-4 space-y-2.5">
         {links.map((l) => (
           <li key={l.label}>
             {l.ready === false ? (
               <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground/50" aria-disabled="true">
                 {l.label}
-                <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-bold text-muted-foreground/70">準備中</span>
+                <span className="rounded bg-muted px-1.5 py-0.5 text-[12px] font-bold text-muted-foreground/70">準備中</span>
               </span>
             ) : l.external ? (
               <a
                 href={l.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-sm text-foreground/70 transition-colors hover:text-primary"
+                className="inline-flex items-center gap-1 text-sm text-foreground transition-colors hover:text-primary"
               >
                 {l.label}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             ) : (
-              <Link href={l.href} className="text-sm text-foreground/70 transition-colors hover:text-primary">
+              <Link href={l.href} className="text-sm text-foreground transition-colors hover:text-primary">
                 {l.label}
               </Link>
             )}
@@ -97,9 +98,9 @@ export function SiteFooter() {
               >
                 看
               </span>
-              <span className="text-base font-bold tracking-tight text-primary md:text-lg">店舗看板ナビ</span>
+              <span className="text-base font-bold text-primary md:text-lg">店舗看板ナビ</span>
             </Link>
-            <p className="mt-4 text-sm leading-relaxed text-foreground/70">
+            <p className="mt-4 text-sm leading-relaxed text-foreground">
               店舗看板の種類・価格・設置方法が、はじめてでもわかる看板選びナビ。
               <br />
               看板製作のみも大歓迎、施工は全国47都道府県に対応します。
@@ -116,14 +117,14 @@ export function SiteFooter() {
                 href={SITE_CONTACT.lineUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-foreground/70 hover:text-primary"
+                className="flex items-center gap-2 text-sm text-foreground hover:text-primary"
               >
                 <MessageCircle className="h-4 w-4 text-[#06C755]" aria-hidden="true" />
                 公式LINEで相談
               </a>
               <Link
                 href={SITE_CONTACT.contactPath}
-                className="flex items-center gap-2 text-sm text-foreground/70 hover:text-primary"
+                className="flex items-center gap-2 text-sm text-foreground hover:text-primary"
               >
                 <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
                 お問い合わせフォーム

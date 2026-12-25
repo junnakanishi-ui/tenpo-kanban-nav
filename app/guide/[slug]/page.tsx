@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
 import { Breadcrumbs } from "@/components/site/breadcrumbs"
+import { jp, Jp } from "@/components/site/jp"
 import { PageCta, PhotoCtaBand } from "@/components/site/page-cta"
 import { FaqAccordion } from "@/components/site/faq-list"
 import { JsonLd, articleLd, faqLd } from "@/components/seo/json-ld"
@@ -119,8 +120,8 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                     {cat.name}
                   </Link>
                 )}
-                <h1 className="mt-4 text-balance text-2xl font-black leading-snug text-primary md:text-4xl md:leading-snug">{a.title}</h1>
-                <p className="mt-4 text-pretty leading-relaxed text-muted-foreground md:text-lg">{a.description}</p>
+                <h1 className="jp mt-4 text-2xl font-black leading-[1.5] text-primary md:text-[2.125rem] md:leading-[1.5]">{jp(a.title)}</h1>
+                <p className="mt-4 text-base text-foreground md:text-[17px]">{a.description}</p>
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -150,7 +151,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                   <p className="mt-1 text-base font-black text-primary">この記事でわかること</p>
                   <ul className="mt-3 space-y-2">
                     {a.summary.map((s) => (
-                      <li key={s} className="flex items-start gap-2 text-sm leading-relaxed text-foreground/85">
+                      <li key={s} className="flex items-start gap-2 text-sm leading-relaxed text-foreground">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                         {s}
                       </li>
@@ -173,7 +174,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                   <section aria-labelledby="article-faq" className="mt-12">
                     <p className="text-xs font-bold tracking-widest text-accent">FAQ</p>
                     <h2 id="article-faq" className="mt-1 text-xl font-black text-primary">
-                      よくある質問
+                      <Jp>よくある質問</Jp>
                     </h2>
                     <div className="mt-5">
                       <FaqAccordion items={a.faqs} />
@@ -192,7 +193,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                   <div className="rounded-2xl bg-primary p-5 text-primary-foreground">
                     <p className="text-xs font-bold tracking-widest text-accent">CONSULT</p>
                     <p className="mt-2 text-base font-black leading-snug">写真を送るだけで、看板の提案と概算が届きます</p>
-                    <p className="mt-2 text-xs leading-relaxed text-primary-foreground/70">相談・見積もり無料。製作のみOK、施工は全国対応。翌営業日までに返信します。</p>
+                    <p className="mt-2 text-xs leading-relaxed text-primary-foreground/90">相談・見積もり無料。製作のみOK、施工は全国対応。翌営業日までに返信します。</p>
                     <div className="mt-4 flex flex-col gap-2">
                       <LineButton label="LINEで写真を送る" location={`side:${location}`} className="w-full" />
                       <Link

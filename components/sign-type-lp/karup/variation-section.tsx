@@ -1,22 +1,23 @@
 import Image from "next/image"
 import Link from "next/link"
 import { KARUP_VARIATIONS } from "@/data/sign-types/karup-letter"
+import { Jp } from "@/components/site/jp"
 
 export function VariationSection() {
   return (
     <section id="variations" aria-labelledby="variations-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">VARIATIONS</p>
+          <p className="eyebrow">VARIATIONS</p>
           <h2
             id="variations-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            文字だけじゃない、自由な立体表現
+            <Jp>文字だけじゃない、自由な立体表現</Jp>
           </h2>
         </div>
 
-        <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 md:mt-12">
+        <ul className="cards-2 mt-10 md:mt-12">
           {KARUP_VARIATIONS.map((item) => (
             <li
               key={item.id}
@@ -32,7 +33,7 @@ export function VariationSection() {
                 />
               </div>
               <div className="p-3 md:p-4">
-                <h3 className="font-bold text-primary">{item.title}</h3>
+                <h3 className="font-bold text-primary"><Jp>{item.title}</Jp></h3>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>

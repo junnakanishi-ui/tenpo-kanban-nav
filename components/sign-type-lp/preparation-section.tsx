@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { MessageCircle, Calculator } from "lucide-react";
+import { Jp } from "@/components/site/jp"
 
 type PreparationItem = {
   number: number;
@@ -51,13 +52,13 @@ const PREPARATION_ITEMS: PreparationItem[] = [
 function BadgeLabel({ item }: { item: PreparationItem }) {
   if (item.badgeType === "good") {
     return (
-      <span className="rounded-full bg-accent/15 px-2.5 py-1 text-[11px] font-bold text-accent">
+      <span className="rounded-full bg-accent/15 px-2.5 py-1 text-[12px] font-bold text-accent">
         {item.badgeLabel}
       </span>
     );
   }
   return (
-    <span className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-bold text-muted-foreground">
+    <span className="rounded-full bg-muted px-2.5 py-1 text-[12px] font-bold text-muted-foreground">
       {item.badgeLabel}
     </span>
   );
@@ -68,11 +69,11 @@ export default function PreparationSection() {
     <section className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">PREPARATION</p>
+          <p className="eyebrow">PREPARATION</p>
           <h2 className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            あると、よりスムーズに
+            <Jp>あると、よりスムーズに
             <br />
-            お見積もりできます。
+            お見積もりできます。</Jp>
           </h2>
           <p className="mx-auto mt-4 max-w-3xl leading-relaxed text-muted-foreground">
             お写真とおおよそのサイズがあれば、
@@ -117,7 +118,7 @@ export default function PreparationSection() {
                   <BadgeLabel item={item} />
                 </div>
                 <h3 className="mt-3 text-base font-extrabold text-primary md:text-lg">
-                  {item.title}
+                  <Jp>{item.title}</Jp>
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {item.description}

@@ -2,18 +2,19 @@ import Link from "next/link"
 import { ArrowRight, Phone } from "lucide-react"
 import { ACRYLIC_FINAL_CTA } from "@/data/sign-types/acrylic-sign"
 import { SITE_CONTACT } from "@/data/site-contact"
+import { Jp } from "@/components/site/jp"
 
 export function FinalCtaAcrylic() {
   return (
     <section id="final-cta-acrylic" aria-labelledby="final-cta-acrylic-heading" className="bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-bold tracking-widest text-accent">{ACRYLIC_FINAL_CTA.label}</p>
+          <p className="eyebrow">{ACRYLIC_FINAL_CTA.label}</p>
           <h2
             id="final-cta-acrylic-heading"
             className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
           >
-            {ACRYLIC_FINAL_CTA.title}
+            <Jp>{ACRYLIC_FINAL_CTA.title}</Jp>
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">{ACRYLIC_FINAL_CTA.subtitle}</p>
 

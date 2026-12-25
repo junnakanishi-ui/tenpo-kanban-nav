@@ -11,6 +11,7 @@ import { GUIDE_CATEGORIES, GUIDE_CATEGORY_SLUGS, getGuideCategory, getGuidesByCa
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guideCategoryPath } from "@/lib/routes"
 import { visual, type VisualSlotId } from "@/lib/visual"
+import { Jp } from "@/components/site/jp"
 
 export const dynamicParams = false
 
@@ -72,7 +73,7 @@ export default async function GuideCategoryPage({ params }: { params: Promise<{ 
         <section aria-labelledby="list-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-10 md:px-6 md:py-16">
             <h2 id="list-heading" className="text-xl font-black text-primary md:text-2xl">
-              {cat.name}の記事（{articles.length}件）
+              <Jp>{cat.name}の記事（{articles.length}件）</Jp>
             </h2>
             {articles.length === 0 ? (
               <p className="mt-6 rounded-2xl bg-card p-6 text-sm text-muted-foreground ring-1 ring-border">記事を準備中です。</p>

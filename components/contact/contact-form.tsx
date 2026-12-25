@@ -210,20 +210,20 @@ export function ContactForm({ defaultValues }: Props) {
             />
           </div>
           <div>
-            <p className="text-sm font-black text-primary">写真を送るだけならLINEが早いです</p>
-            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+            <p className="text-base font-black text-primary">写真を送るだけならLINEが早いです</p>
+            <p className="mt-1 text-sm leading-relaxed text-foreground">
               設置したい場所の写真と「こんな看板にしたい」の一言でOK。営業時間内なら当日中に概算をお返しします。
               もちろん下のフォームからでも同じ内容を承ります。
             </p>
           </div>
         </div>
-        <LineButton label="LINEで写真を送る" location="contact-form-top" className="shrink-0 px-5 py-3 text-xs" />
+        <LineButton label="LINEで写真を送る" location="contact-form-top" className="shrink-0 px-5 py-3 text-sm" />
       </div>
 
       {/* シミュレーター結果カード */}
       {sim && (
         <div className="rounded-2xl bg-secondary p-5 ring-1 ring-primary/15 md:p-7">
-          <p className="text-sm font-bold tracking-widest text-accent">SIMULATOR RESULT</p>
+          <p className="eyebrow">SIMULATOR RESULT</p>
           <h3 className="mt-2 text-lg font-black text-primary">シミュレーターでお選びいただいた内容</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             この内容でお見積もりのご依頼を承ります。修正がある場合は下記の内容欄にご記入ください。
@@ -403,8 +403,8 @@ export function ContactForm({ defaultValues }: Props) {
         >
           {submitState.status === 'submitting' ? '送信中...' : '無料で見積もり・相談を送る'}
         </button>
-        <p className="text-center text-xs text-muted-foreground">
-          送信後、翌営業日までに担当者よりご連絡します。しつこい営業電話はしません。
+        <p className="jp text-center text-sm font-bold text-primary">
+          送信後、翌営業日までに担当者よりご連絡します。<wbr />しつこい営業電話はしません。
         </p>
         <p className="text-xs text-muted-foreground">
           ご入力いただいた情報は
@@ -425,8 +425,8 @@ function StepHeading({ step, title, note }: { step: number; title: string; note?
         {step}
       </span>
       <div>
-        <h3 className="text-lg font-black text-primary">{title}</h3>
-        {note && <p className="mt-0.5 text-xs text-muted-foreground">{note}</p>}
+        <h3 className="text-xl font-black text-primary">{title}</h3>
+        {note && <p className="mt-0.5 text-sm text-foreground">{note}</p>}
       </div>
     </div>
   )

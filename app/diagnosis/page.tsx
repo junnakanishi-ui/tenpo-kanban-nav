@@ -33,8 +33,8 @@ export default function DiagnosisPage() {
       <main>
         <PageHero
           eyebrow="30 SEC DIAGNOSIS"
-          title="30秒 看板診断"
-          lead="看板を付けたい場所・いちばんの目的・予算の3つに答えるだけ。あなたのお店に合う看板の種類と価格目安がわかります。結果からそのまま無料のお見積もりへ進めます。"
+          title={"30秒 看板診断。\nお店に合う看板がわかる。"}
+          lead="場所・目的・予算の3つに答えるだけ。合う看板の種類と価格の目安がその場でわかり、そのまま無料の見積もりへ進めます。"
           breadcrumbs={[{ label: "30秒 看板診断" }]}
           badges={["質問は3つだけ", "結果はその場で表示", "そのまま無料見積もりへ"]}
           primary={{ label: "診断をはじめる", href: "#diagnosis" }}
@@ -53,7 +53,7 @@ export default function DiagnosisPage() {
         <section aria-labelledby="industry-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="industry-heading" eyebrow="BY INDUSTRY" title="業種から看板を選ぶ" lead="同じ業種のお店がどんな看板を組み合わせているか、業種別ページでご覧いただけます。" />
-            <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:mt-12">
+            <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-3 md:gap-4">
               {industries.map((i) => (
                 <li key={i.slug}>
                   <Link href={industryPath(i.slug)} className="flex items-center justify-between rounded-2xl bg-card p-4 text-sm font-bold text-primary ring-1 ring-border transition-colors hover:bg-secondary">

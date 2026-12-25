@@ -45,7 +45,7 @@ export function Step3Finish({
                 "rounded-md border text-[13px] transition-colors",
                 hole
                   ? "border-2 border-[#0F2742] bg-[#EAF4FF] px-[13px] py-[7px] font-medium text-[#0F2742]"
-                  : "border-slate-200 bg-white px-3.5 py-2 text-slate-700 hover:border-[#0F2742]"
+                  : "border-slate-200 bg-white px-3.5 py-2 text-muted-foreground hover:border-[#0F2742]"
               )}
             >
               穴あけ加工 +¥800
@@ -67,7 +67,7 @@ export function Step3Finish({
                     "rounded-md border text-[13px] transition-colors",
                     isActive
                       ? "border-2 border-[#0F2742] bg-[#EAF4FF] px-[13px] py-[7px] font-medium text-[#0F2742]"
-                      : "border-slate-200 bg-white px-3.5 py-2 text-slate-700 hover:border-[#0F2742]"
+                      : "border-slate-200 bg-white px-3.5 py-2 text-muted-foreground hover:border-[#0F2742]"
                   )}
                 >
                   {c.label}
@@ -83,7 +83,7 @@ export function Step3Finish({
 
 function SectionDivider({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2 flex items-center gap-2 text-[11px] text-slate-400">
+    <div className="mb-2 flex items-center gap-2 text-[12px] text-muted-foreground">
       <span>{children}</span>
       <span className="h-px flex-1 bg-slate-200" />
     </div>
