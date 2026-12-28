@@ -36,7 +36,8 @@ const PRESETS = [
 type Edge = "加工なし" | "角R加工" | "シート巻き込み"
 type Light = "不要" | "最適なものを提案" | "アームライト" | "アドビュー"
 
-const LIGHT_FEE: Record<Light, number> = { 不要: 0, 最適なものを提案: 0, アームライト: 20000, アドビュー: 40000 }
+/** 照明の金額（税抜）。アドビューは通販のいちばん短いもの（税込45,540円）に合わせる */
+const LIGHT_FEE: Record<Light, number> = { 不要: 0, 最適なものを提案: 0, アームライト: 20000, アドビュー: 41400 }
 
 const NOTES = [
   "送料は別途です（大きさと届け先で変わります）。",
@@ -45,25 +46,40 @@ const NOTES = [
   "大きさがはっきりしなくても大丈夫です。写真とだいたいの寸法で見積もり、正確な採寸は現地調査（基本無料）でもお受けします。",
 ]
 
-function toNumber(raw: string): number {
-  const n = parseInt(raw.replace(/[０-９]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xfee0)).replace(/[^0-9]/g, ""), 10)
-  return Number.isNaN(n) ? 0 : Math.min(n, 20000)
+/** 全角の数字や「．」も受け取れるようにそろえる */
+const toHalf = (raw: string) => raw.replace(/[０-９．]/g, (s) => String.fromCharCode(s.charCodeAt(0) - 0xfee0)).replace(/[^0-9.]/g, "")
+
+/** 入力欄の cm を、計算で使う mm に直す（20m まで） */
+function toMm(text: string): number {
+  const n = parseFloat(text)
+  return Number.isNaN(n) ? 0 : Math.min(Math.round(n * 10), 20000)
 }
 
+const cm = (mm: number) => String(mm / 10)
+
+/** 大きさの入力欄。お店の人はメジャーで測るので cm で入れてもらい、値は mm で持つ */
 function SizeField({ label, value, fallback, onChange }: { label: string; value: number; fallback: number; onChange: (n: number) => void }) {
+  const [draft, setDraft] = useState<string | null>(null)
   return (
     <label className="block">
       <span className="block text-[15px] font-bold text-primary md:text-base">{label}</span>
       <span className="mt-1.5 flex items-center gap-2">
         <input
           type="text"
-          inputMode="numeric"
-          value={value === 0 ? "" : String(value)}
-          onChange={(e) => onChange(toNumber(e.target.value))}
-          onBlur={() => value === 0 && onChange(fallback)}
+          inputMode="decimal"
+          value={draft ?? cm(value)}
+          onChange={(e) => {
+            const text = toHalf(e.target.value)
+            setDraft(text)
+            onChange(toMm(text))
+          }}
+          onBlur={() => {
+            setDraft(null)
+            if (value === 0) onChange(fallback)
+          }}
           className="h-14 w-full min-w-0 rounded-xl bg-card px-4 text-xl font-black tabular-nums text-primary ring-1 ring-[#b9c5d3] focus:outline-none focus:ring-[3px] focus:ring-primary"
         />
-        <span className="shrink-0 text-base font-bold text-primary">mm</span>
+        <span className="shrink-0 text-base font-bold text-primary">cm</span>
       </span>
     </label>
   )
@@ -97,8 +113,8 @@ export function PriceSimulator() {
   const from = design.cost > 0 || LIGHT_FEE[light] > 0
   const href = `/contact?${encodeSimulatorParams({
     signType: "プレート看板",
-    width,
-    height,
+    width: width || 900,
+    height: height || 600,
     qty,
     design: design.value,
     finish,
@@ -114,7 +130,7 @@ export function PriceSimulator() {
         <ResultPanel
           location="sim-plate"
           rows={[
-            { label: "大きさ", value: `${width}×${height}mm` },
+            { label: "大きさ", value: `横${cm(width || 900)}×縦${cm(height || 600)}cm` },
             { label: "枚数", value: `${qty}枚` },
             { label: "仕上げ", value: finish },
             { label: "照明", value: light },
@@ -147,6 +163,11 @@ export function PriceSimulator() {
           <SizeField label="よこ" value={width} fallback={900} onChange={setWidth} />
           <SizeField label="たて" value={height} fallback={600} onChange={setHeight} />
         </div>
+        {Math.max(width, height) > 10000 && (
+          <p role="status" className="text-[15px] font-bold leading-[1.7] text-primary md:text-base">
+            10mを超えています。単位はcmです（1800mmなら「180」）。
+          </p>
+        )}
         <SizeScale w={width} h={height} />
         <SubLabel>枚数</SubLabel>
         <CountInput label="枚数" value={qty} unit="枚" max={999} onChange={setQty} />

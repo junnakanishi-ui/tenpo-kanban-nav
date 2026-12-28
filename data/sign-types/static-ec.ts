@@ -20,7 +20,7 @@ export const STATIC_EC: Record<"plate-sign" | "acrylic-sign" | "karup-letter" | 
     lead: "ネット最安に挑戦中です！ データをお持ちの方や、板だけ欲しい方は、当社が運営する看板の通販サインシティでそのまま注文できます。",
     items: [
       { name: "アクリルプレート看板", description: "デザインのデータがあれば、大きさを選んでそのまま注文できます。", url: `${EC_BASE}/main/acrylic-plate/index.html` },
-      { name: "アクリル板", description: "看板や什器づくりに使う板だけを。色や厚みから選べます。", url: `${EC_BASE}/itazai/01/` },
+      { name: "アクリル板", description: "看板や棚づくりに使う板だけを。色や厚みから選べます。", url: `${EC_BASE}/itazai/01/` },
       { name: "表札", description: "ステンレス・真鍮・ガラス・木など、素材から選べる既製の表札。", url: `${EC_BASE}/kenzai/08/` },
     ],
   },

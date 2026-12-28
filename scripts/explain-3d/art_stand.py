@@ -8,3 +8,7 @@ Q={'chacha':(480,26,746,772),'esthe':(439,36,788,759),'happyhour':(410,115,816,6
 for k,b in Q.items():
     im=Image.open(B+f'design-{k}.jpg').convert('RGB').crop((b[0]+3,b[1]+3,b[2]-3,b[3]-3)); im=im.resize((im.width*3,im.height*3),Image.LANCZOS).filter(ImageFilter.UnsharpMask(3,90,2)); im.save(os.path.join(HERE,'art',f'st_{k}.png'))
     a=np.asarray(ImageEnhance.Color(im).enhance(1.28),float)/255; Image.fromarray(((a**1.18)*0.96*255).clip(0,255).astype('uint8')).save(os.path.join(HERE,'art',f'st_{k}_d.png'))   # 昼の場面用（少し濃く）
+# art9.cjs で作った鍼灸院の面も、昼の場面用に少し濃くする
+p=os.path.join(HERE,'art','st_shinkyu2.png')
+if os.path.exists(p):
+    a=np.asarray(Image.open(p).convert('RGB'),float)/255; Image.fromarray(((a**1.12)*0.965*255).clip(0,255).astype('uint8')).save(os.path.join(HERE,'art','st_shinkyu2_d.png'))

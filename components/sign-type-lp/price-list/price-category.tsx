@@ -23,8 +23,8 @@ function renderNote(text: string): ReactNode {
   )
 }
 
-const head = "whitespace-nowrap px-3 py-3.5 text-[15px] font-bold md:px-6 md:text-base"
-const price = "whitespace-nowrap px-3 py-4 text-base md:px-6 md:text-[17px]"
+const head = "px-1.5 py-3.5 text-[15px] font-bold leading-snug first:pl-3.5 last:pr-3 md:px-6 md:text-base md:first:pl-6 md:last:pr-6"
+const cell = "whitespace-nowrap px-1.5 pt-4 md:px-6"
 
 export function PriceCategory({ category }: { category: PriceListCategoryConfig }) {
   return (
@@ -38,33 +38,42 @@ export function PriceCategory({ category }: { category: PriceListCategoryConfig 
         <table className="w-full border-collapse text-left">
           <thead>
             <tr className="bg-primary text-primary-foreground">
-              <th scope="col" className={head}>大きさと使い道</th>
+              <th scope="col" className={head}>
+                <span className="inline-block">大きさ</span>
+                <span className="inline-block">（横×縦）</span>
+              </th>
               <th scope="col" className={head}>看板だけ</th>
-              <th scope="col" className={head}>取付込み</th>
+              <th scope="col" className={head}>
+                <span className="inline-block">取り付け</span>
+                <span className="inline-block">まで</span>
+              </th>
             </tr>
           </thead>
-          <tbody>
-            {category.items.map((item) => {
-              const sum = priceOf(item.width, item.height)
-              return (
-              <tr key={`${item.width}-${item.height}`} className="border-b border-border align-top last:border-b-0">
-                <th scope="row" className="px-3 py-4 md:px-6">
-                  <span className="block text-base font-black leading-snug text-primary md:text-[17px]">
-                    横{Math.round(item.width / 10)}×縦{Math.round(item.height / 10)}cm
+          {category.items.map((item) => {
+            const sum = priceOf(item.width, item.height)
+            return (
+              // 金額の行と、使い道の行。スマホでも大きさと金額が1行に並び、使い道は横いっぱいに読める
+              <tbody key={`${item.width}-${item.height}`} className="border-b border-border last:border-b-0">
+                <tr className="align-baseline">
+                  <th scope="row" className={`${cell} pl-3.5 text-base font-black text-primary md:pl-6 md:text-lg`}>
+                    {Math.round(item.width / 10)}×{Math.round(item.height / 10)}cm
+                  </th>
+                  <td className={`${cell} text-base font-black text-primary md:text-lg`}>{yen(sum.onlyTotalInTax)}</td>
+                  <td className={`${cell} pr-3 text-[15px] font-bold text-foreground md:pr-6 md:text-[17px]`}>{yen(sum.installTotalInTax)}〜</td>
+                </tr>
+                <tr>
+                  <td colSpan={3} className="px-3.5 pb-4 pt-1 text-[15px] leading-[1.7] text-foreground md:px-6 md:text-base">
                     {item.badge && (
-                      <span className="ml-2 inline-block rounded bg-accent px-2 py-0.5 align-[0.1em] text-[15px] font-bold leading-normal text-accent-foreground">
+                      <span className="mr-2 inline-block rounded bg-accent px-2 py-0.5 text-[15px] font-bold leading-normal text-accent-foreground">
                         {BADGE[item.badge]}
                       </span>
                     )}
-                  </span>
-                  <span className="mt-0.5 block text-[15px] font-normal leading-[1.6] text-foreground">{item.use}</span>
-                </th>
-                <td className={`${price} font-black text-primary`}>{yen(sum.onlyTotalInTax)}</td>
-                <td className={`${price} font-bold text-foreground`}>{yen(sum.installTotalInTax)}〜</td>
-              </tr>
-              )
-            })}
-          </tbody>
+                    {item.use}
+                  </td>
+                </tr>
+              </tbody>
+            )
+          })}
         </table>
         {category.note && <p className="border-t border-border bg-secondary px-4 py-4 text-[15px] leading-[1.8] text-foreground md:px-6">{renderNote(category.note)}</p>}
       </div>

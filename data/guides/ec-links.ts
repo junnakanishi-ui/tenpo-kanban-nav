@@ -43,7 +43,7 @@ export const EC = {
 export const EC_LINKS = {
   alumiboard: { item: "アルミ複合板", label: "アルミ複合板（カット販売・1枚から）", href: EC.alumiboard, note: "3mm厚の定番から大判サイズまで。指定サイズへのカットも注文できます。", photo: { src: "/images/explain/ec/alumiboard.webp", alt: "積み重ねたアルミ複合板と、手前に立てかけた切り口" }, sign: "plate-sign" },
   cuttingsheet: { item: "カッティングシート", label: "カッティングシート・マーキングフィルム", href: EC.cuttingsheet, note: "屋外用の長期耐候シートを色・幅から選べます。", photo: { src: "/images/explain/ec/cuttingsheet.webp", alt: "赤・青・黄・白・黒のカッティングシートのロール" }, sign: "window-sign" },
-  magnet: { item: "マグネットシート", label: "マグネットシート（車用・什器用）", href: EC.magnet, note: "車体に貼って剥がせる広告用マグネット。白無地・カラー・印刷対応。", photo: { src: "/images/explain/ec/magnet.webp", alt: "白い車のドアに貼った店名入りのマグネットシート" } },
+  magnet: { item: "マグネットシート", label: "マグネットシート（車・棚に貼れる）", href: EC.magnet, note: "車体に貼って剥がせる広告用マグネット。白無地・カラー・印刷対応。", photo: { src: "/images/explain/ec/magnet.webp", alt: "白い車のドアに貼った店名入りのマグネットシート" } },
   nobori: { item: "のぼり旗", label: "のぼり旗（既製デザイン・オリジナル）", href: EC.nobori, note: "「営業中」「ランチ」など既製のぼりは1枚から即納。オリジナルも1枚1,562円〜。", photo: { src: "/images/explain/scene/nobori-ready.jpg", alt: "「営業中」「テイクアウト」「新規開店」ののぼり旗" }, sign: "original-nobori" },
   noboriPole: { item: "のぼりポール・注水台", label: "のぼりポール・注水台", href: EC.noboriPole, note: "3m伸縮ポール、注水式の立て台、取付用のパーツまで。", photo: { src: "/images/explain/ec/nobori-pole.webp", alt: "注水台に立てたのぼりポール" }, sign: "original-nobori" },
   standA: { item: "A型スタンド看板", label: "A型スタンド看板（本体のみ・板つき）", href: EC.standA, note: "屋外用のアルミA型・木製A型・ポスター差し替え式。ネット最安値に挑戦中。", photo: { src: "/images/sign-types/stand-sign/var-a-white.jpg", alt: "白いA型スタンド看板" }, sign: "stand-sign" },
