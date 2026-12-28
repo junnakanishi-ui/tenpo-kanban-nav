@@ -1,5 +1,6 @@
 // サイト共通のよくある質問。/faq ページとトップ等から参照する。
 import type { FaqItem } from "@/components/site/faq-list"
+import { SITE_CONTACT } from "@/data/site-contact"
 
 export type FaqGroup = { id: string; title: string; lead: string; items: FaqItem[] }
 
@@ -211,7 +212,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: "co-how",
         question: "相談はどうすればいいですか？",
-        answer: "LINE・問い合わせフォーム・お電話（052-265-7603、平日9:00〜18:00）の3つです。設置場所の写真を送っていただくのが一番早く、LINEならスマホの写真をそのまま送れます。",
+        answer: `LINE・問い合わせフォーム・お電話（${SITE_CONTACT.telDisplay}、${SITE_CONTACT.hours.tel}）の3つです。設置場所の写真を送っていただくのが一番早く、LINEならスマホの写真をそのまま送れます。`,
       },
       {
         id: "co-line",

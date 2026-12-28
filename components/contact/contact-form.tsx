@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { ChevronDown } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { SITE_CONTACT } from '@/data/site-contact'
 import { TextField } from './form-fields/text-field'
 import { TextareaField } from './form-fields/textarea-field'
 import { RadioGroupField } from './form-fields/radio-group-field'
@@ -63,7 +64,7 @@ const PREFERRED_OPTIONS = (
 ).map((key) => ({
   value: key,
   label: PREFERRED_CONTACT_LABELS[key],
-  description: key === 'email' ? '見積もりとご提案をメールでお送りします' : '平日 9:00〜18:00 にお電話します',
+  description: key === 'email' ? '見積もりとご提案をメールでお送りします' : `${SITE_CONTACT.hours.tel} にお電話します`,
 }))
 
 const SIGN_TYPE_BASE_OPTIONS = [

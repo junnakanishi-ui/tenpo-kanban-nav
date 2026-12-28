@@ -1,6 +1,7 @@
 import type { ContactFormValues } from '@/types/contact'
 import { INQUIRY_TYPE_LABELS, PREFERRED_CONTACT_LABELS, TIMELINE_LABELS } from '@/types/contact'
 import { EMAIL_SIGNATURE } from './email-signature'
+import { SITE_CONTACT } from '@/data/site-contact'
 
 const RULE = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
 
@@ -144,7 +145,7 @@ export function buildUserThankYouEmailText(values: ContactFormValues, photos: Ph
   if (!photos.attached) {
     lines.push('設置場所の写真をまだお送りいただいていない場合は、このメールへの返信または公式LINEでお送りいただけると、より具体的なご提案ができます。')
   }
-  lines.push('お急ぎの場合は、お電話(052-265-7603 / 平日9:00〜18:00)にてお問い合わせください。')
+  lines.push(`お急ぎの場合は、お電話(${SITE_CONTACT.telDisplay} / ${SITE_CONTACT.hours.tel})にてお問い合わせください。`)
   lines.push('')
   lines.push('※このメールは自動送信です。')
   lines.push('')
