@@ -73,7 +73,7 @@ export function ContactChannels({
                 フォームで相談
                 <ArrowRight className="ml-auto h-5 w-5 transition-transform group-hover:translate-x-1" strokeWidth={2.5} aria-hidden="true" />
               </span>
-              <span className="mt-2 text-base font-medium leading-relaxed">写真も一緒に送れます。24時間いつでも受付、翌営業日までにお返事します。</span>
+              <span className="jp mt-2 text-base font-medium leading-relaxed">{jp("写真も一緒に送れます。24時間いつでも受付、翌営業日までにお返事します。")}</span>
             </CtaLink>
           </li>
           <li>
@@ -86,7 +86,7 @@ export function ContactChannels({
                 LINEで相談
                 <ArrowRight className="ml-auto h-5 w-5 transition-transform group-hover:translate-x-1" strokeWidth={2.5} aria-hidden="true" />
               </span>
-              <span className="mt-2 text-base font-bold leading-relaxed">スマホで撮った写真をそのまま送るだけ。友だち追加だけでもどうぞ。</span>
+              <span className="jp mt-2 text-base font-medium leading-relaxed text-[#0b1f38] [text-shadow:none]">{jp("スマホで撮った写真をそのまま送るだけ。友だち追加だけでもどうぞ。")}</span>
             </LineLink>
           </li>
           <li>
@@ -98,8 +98,11 @@ export function ContactChannels({
                 <Phone className="h-6 w-6 shrink-0" aria-hidden="true" />
                 {SITE_CONTACT.telDisplay}
               </span>
-              <span className="mt-2 text-base font-medium leading-relaxed text-foreground">
-                すぐに聞きたい方はお電話で。{SITE_CONTACT.hours.tel}に受け付けています。
+              <span className="jp mt-2 text-base font-medium leading-relaxed text-foreground">
+                {jp("すぐに聞きたい方はお電話で。")}
+                <wbr />
+                <span className="whitespace-nowrap">{SITE_CONTACT.hours.tel}</span>
+                {jp("に受け付けています。")}
               </span>
             </TelLink>
           </li>
@@ -123,7 +126,7 @@ export function ContactChannels({
                   <p className="text-lg font-black leading-snug text-primary-foreground">
                     <Jp>{s.title}</Jp>
                   </p>
-                  <p className="mt-1.5 text-base leading-[1.8] text-primary-foreground/95">{s.desc}</p>
+                  <p className="jp mt-1.5 text-base leading-[1.8] text-primary-foreground/95">{jp(s.desc)}</p>
                 </div>
               </li>
             ))}

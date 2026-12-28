@@ -38,3 +38,13 @@ yarn-error.log*
 
 # 公開のときに作る軽い画像（scripts/build-images.mjs）
 /public/img/
+
+# 3D画像づくりの作業ファイル（scripts/explain-3d）
+/scripts/explain-3d/venv/
+/scripts/explain-3d/art/
+/scripts/explain-3d/fonts/
+/scripts/explain-3d/hdri/
+/scripts/explain-3d/out/
+/scripts/explain-3d/log/
+/scripts/explain-3d/__pycache__/
+/scripts/explain-3d/jobs*

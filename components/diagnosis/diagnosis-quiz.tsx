@@ -16,18 +16,20 @@ type Place = "wall" | "glass" | "front" | "road" | "upper"
 type Purpose = "name" | "night" | "promo" | "premium"
 type Budget = "b1" | "b2" | "b3" | "b4"
 
-const PLACES: { id: Place; label: string; desc: string }[] = [
-  { id: "wall", label: "建物の壁面・入口の上", desc: "正面の壁に店名を出したい" },
-  { id: "glass", label: "ガラス面（窓・ドア）", desc: "ガラス張りの店舗・テナント" },
-  { id: "front", label: "店先・歩道", desc: "入口の前に置きたい" },
-  { id: "road", label: "駐車場・道路際", desc: "車から見つけてほしい" },
-  { id: "upper", label: "ビルの2階以上・空中階", desc: "通りから階上の店を知らせたい" },
+const ST = "/images/sign-types"
+
+const PLACES: { id: Place; label: string; desc: string; img: string }[] = [
+  { id: "wall", label: "建物の壁面・入口の上", desc: "正面の壁に店名を出したい", img: `${ST}/plate-sign/hero/hero-03-ramen.jpg` },
+  { id: "glass", label: "ガラス面（窓・ドア）", desc: "ガラス張りの店舗・テナント", img: `${ST}/window-sign/gallery-hidamari.jpg` },
+  { id: "front", label: "店先・歩道", desc: "入口の前に置きたい", img: `${ST}/stand-sign/scene-nail.jpg` },
+  { id: "road", label: "駐車場・道路際", desc: "車から見つけてほしい", img: "/images/explain/scene/pole-parking.jpg" },
+  { id: "upper", label: "ビルの2階以上・空中階", desc: "通りから上の階のお店を知らせたい", img: `${ST}/projecting-sign/scene-juku.jpg` },
 ]
-const PURPOSES: { id: Purpose; label: string; desc: string }[] = [
-  { id: "name", label: "店名・業種を知らせたい", desc: "まずは“ここに店がある”を" },
-  { id: "night", label: "夜も目立たせたい", desc: "夜間営業・暗い通り" },
-  { id: "promo", label: "販促・キャンペーンを告知", desc: "ランチ・セール・募集など" },
-  { id: "premium", label: "高級感・ブランド感を出したい", desc: "サロン・クリニック・オフィス" },
+const PURPOSES: { id: Purpose; label: string; desc: string; img: string }[] = [
+  { id: "name", label: "店名・業種を知らせたい", desc: "まずは“ここに店がある”を", img: "/images/explain/dress/plate-sign-day.webp" },
+  { id: "night", label: "夜も目立たせたい", desc: "夜間営業・暗い通り", img: `${ST}/led-sign.jpg` },
+  { id: "promo", label: "販促・キャンペーンを告知", desc: "ランチ・セール・募集など", img: "/images/explain/scene/nobori-lunch.jpg" },
+  { id: "premium", label: "高級感・ブランド感を出したい", desc: "サロン・クリニック・オフィス", img: `${ST}/stainless-letter/scene-clinic.jpg` },
 ]
 const BUDGETS: { id: Budget; label: string; rank: number }[] = [
   { id: "b1", label: "〜5万円", rank: 1 },
@@ -131,21 +133,26 @@ function recommend(place: Place, purpose: Purpose, budget: Budget) {
     .slice(0, 3)
 }
 
-function OptionButton({ active, label, desc, onClick }: { active: boolean; label: string; desc?: string; onClick: () => void }) {
+function OptionButton({ active, label, desc, img, onClick }: { active: boolean; label: string; desc?: string; img?: string; onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left ring-1 transition-colors ${
+      className={`flex min-h-14 w-full items-center gap-3 rounded-2xl text-left sm:gap-3.5 ring-1 transition-colors ${img ? "p-2 pr-3.5" : "px-4 py-3"} ${
         active ? "bg-secondary ring-2 ring-primary" : "bg-card ring-primary/20 hover:ring-primary"
       }`}
     >
-      <span>
+      {img && (
+        <span className="relative block h-[72px] w-[84px] shrink-0 sm:h-[76px] sm:w-[100px] overflow-hidden rounded-xl bg-muted">
+          <Image src={img} alt="" fill sizes="100px" className="object-cover" />
+        </span>
+      )}
+      <span className="min-w-0 flex-1">
         <span className="block text-[17px] font-bold leading-snug text-primary">
           <Jp>{label}</Jp>
         </span>
-        {desc && <span className="mt-0.5 block text-[15px] leading-[1.6] text-foreground">{desc}</span>}
+        {desc && <span className="mt-0.5 block text-[15px] leading-[1.6] text-foreground"><Jp>{desc}</Jp></span>}
       </span>
       <span aria-hidden="true" className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${active ? "bg-primary text-primary-foreground" : "ring-2 ring-inset ring-primary/20"}`}>
         {active && <Check className="h-[18px] w-[18px]" strokeWidth={3} />}
@@ -201,12 +208,12 @@ export function DiagnosisQuiz() {
       <div className="grid gap-x-8 gap-y-11 lg:grid-cols-3">
         <Question n={1} title="どこに付けたいですか？">
           {PLACES.map((p) => (
-            <OptionButton key={p.id} active={place === p.id} label={p.label} desc={p.desc} onClick={() => { setPlace(p.id); setDone(false) }} />
+            <OptionButton key={p.id} active={place === p.id} label={p.label} desc={p.desc} img={p.img} onClick={() => { setPlace(p.id); setDone(false) }} />
           ))}
         </Question>
         <Question n={2} title="いちばんの目的は？">
           {PURPOSES.map((p) => (
-            <OptionButton key={p.id} active={purpose === p.id} label={p.label} desc={p.desc} onClick={() => { setPurpose(p.id); setDone(false) }} />
+            <OptionButton key={p.id} active={purpose === p.id} label={p.label} desc={p.desc} img={p.img} onClick={() => { setPurpose(p.id); setDone(false) }} />
           ))}
         </Question>
         <Question n={3} title="ご予算は？">
@@ -246,7 +253,7 @@ export function DiagnosisQuiz() {
                   </span>
                   <span className="mt-4 block text-xl font-black leading-snug md:text-[1.375rem]">{s.name}</span>
                   <span className="mt-1 block text-lg font-black text-accent">{getPriceRow(s.slug)?.from ?? s.price}</span>
-                  <span className="mt-1.5 block text-base leading-[1.8] text-primary-foreground/95">{reason}</span>
+                  <span className="mt-1.5 block text-base leading-[1.8] text-primary-foreground/95"><Jp>{reason}</Jp></span>
                   <span className="mt-2.5 inline-flex items-center gap-1.5 text-base font-bold underline underline-offset-4">
                     価格と写真を見る
                     <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
