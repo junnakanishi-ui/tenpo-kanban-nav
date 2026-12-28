@@ -35,9 +35,9 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
     items: [
       {
         src: `${IMG}/gallery-torimaru.jpg`,
-        alt: "炭火焼鳥店の入口両脇に黒地白文字の縦型店頭幕を2枚掲げた店舗",
+        alt: "夜の焼鳥店。軒下に黒い横長の幕を張り、ライトで照らしている",
         tag: "焼鳥店",
-        caption: "入口の両脇に縦型を2枚。黒地×白の筆文字で“本格感”を演出",
+        caption: "軒下いっぱいに黒い幕と白い筆文字。ライトを当てると、夜も店名が浮かび上がる",
       },
       {
         src: `${IMG}/gallery-ramen-isshin.jpg`,
@@ -126,7 +126,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
         id: "tate",
         name: "縦型店頭幕",
         description: "入口の横や柱に張る縦長の幕。人の背丈サイズで目に入りやすく、両脇に2枚並べると店構えが一気に“お店らしく”なります。",
-        image: { src: `${IMG}/var-tate-night.jpg`, alt: "夜の店舗入口横に掲げた縦型店頭幕" },
+        image: { src: "/images/explain/scene/banner-tate.jpg", alt: "窓と入口のあいだの壁に張った、縦長の店頭幕" },
         badge: "一番人気",
         priceHint: "7,040円〜（W600×H1800）／10,010円〜（W900×H1800）",
         bullets: ["入口横・柱に", "2枚セットで店構えに", "最も使いやすい定番"],
@@ -159,7 +159,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
         id: "oudan",
         name: "横断幕・懸垂幕",
         description: "ベランダやビルの壁面、フェンスに張る大型の幕。オープン告知やセール、求人、イベントの告知に。ビル壁面は施工もお任せください。",
-        image: { src: `${IMG}/spec-balcony.jpg`, alt: "ベランダの手すりに張った横断幕" },
+        image: { src: `${IMG}/spec-balcony.jpg`, alt: "2階のベランダの手すりに張った、生徒募集の横断幕" },
         priceHint: "19,470円〜（H900×W3600）",
         bullets: ["オープン・セール告知", "ベランダ・フェンスに", "大型サイズ対応"],
       },
@@ -274,7 +274,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
         spec: "入口両脇に2枚・写真入りデザイン制作・お客様取付",
         production: "20,020円＋デザイン 8,000円",
         total: "約30,000円（送料込み）",
-        image: { src: `${IMG}/gallery-torimaru.jpg`, alt: "入口両脇の縦型店頭幕" },
+        image: { src: `${IMG}/gallery-ramen-isshin.jpg`, alt: "ラーメン店の入口の横に張った、写真入りの縦長の幕" },
         tags: ["製作のみ", "2枚セット"],
       },
       {
@@ -428,7 +428,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
         "3m以上の大型幕で風荷重が心配な場所",
         "テント生地の張り替え・日よけテントの製作",
       ],
-      image: { src: `${IMG}/spec-balcony.jpg`, alt: "ビルのベランダに取り付けた横断幕" },
+      image: { src: `${IMG}/spec-balcony.jpg`, alt: "2階のベランダに取り付けた大きな横断幕" },
     },
   },
   faqs: [

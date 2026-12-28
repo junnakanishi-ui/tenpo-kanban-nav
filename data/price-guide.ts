@@ -14,7 +14,7 @@ export type PriceRow = {
 }
 
 export const PRICE_ROWS: PriceRow[] = [
-  { slug: "original-nobori", name: "オリジナルのぼり旗", from: "1,562円〜", production: "1,562円〜/枚（10枚以上 693円〜）", withInstall: "—（工事不要）", leadTime: "5〜7営業日", note: "販促・キャンペーン告知" },
+  { slug: "original-nobori", name: "オリジナルのぼり旗", from: "1,562円〜", production: "1,562円〜/枚（10枚以上 693〜880円）", withInstall: "—（工事不要）", leadTime: "5〜7営業日", note: "販促・キャンペーン告知" },
   { slug: "storefront-banner", name: "店頭幕・日よけ幕", from: "7,040円〜", fromTotal: "約4.5万円〜", production: "7,040円〜", withInstall: "約45,000円〜", leadTime: "最短5営業日", note: "オープン・店名の訴求" },
   { slug: "stand-sign", name: "スタンド看板", from: "約1.5万円〜", production: "本体 6,820円〜／面板込み 約15,000円〜", withInstall: "—（工事不要）", leadTime: "最短当日〜7営業日", note: "店先・入口の最後の一押し" },
   { slug: "window-sign", name: "ウィンドウサイン", from: "3,300円〜/m²", fromTotal: "約5万円〜", production: "3,300円〜/m²", withInstall: "約49,500円〜", leadTime: "3〜7営業日", note: "ガラス面・目隠し" },
@@ -64,7 +64,7 @@ export const BUDGET_GROUPS: BudgetGroup[] = [
     catch: "店舗デビューの定番ゾーン。施工込みで“看板が付く”。",
     desc: "壁面の店名看板を施工込みで付けられる、最も選ばれている予算帯。プレート看板やアクリル看板、立体文字のカルプ文字、LEDの突き出し看板までこの範囲です。初めての出店なら「プレート看板＋スタンド看板」から。",
     img: "/images/price-ranges/budget-medium.jpg",
-    alt: "10万円前後のプレート看板とアクリル看板の例",
+    alt: "白い壁にプレート看板を付けたサロン",
     items: [
       { slug: "plate-sign", spec: "W1820×H600・施工込み", price: "約5万円〜" },
       { slug: "projecting-sign", spec: "φ600 LED・施工込み", price: "約11万円〜" },
@@ -81,7 +81,7 @@ export const BUDGET_GROUPS: BudgetGroup[] = [
     catch: "高級感と視認性を両立する中規模店舗向け。",
     desc: "ステンレス切文字や大型アクリル、人気のφ900 LED突き出し看板、ファサード看板と突き出し看板の組み合わせなど。“通りから見つかる＋入口で信頼される”を同時に叶える予算帯です。",
     img: "/images/price-ranges/budget-large.jpg",
-    alt: "20万円前後のステンレス切文字と突き出し看板の例",
+    alt: "突き出し看板と、ガラスの診療案内をそろえたクリニック",
     items: [
       { slug: "stainless-letter", spec: "6文字 H300・施工込み", price: "約11万円〜" },
       { slug: "projecting-sign", spec: "φ900 LED・2階・高所作業車込み", price: "約18万円〜" },

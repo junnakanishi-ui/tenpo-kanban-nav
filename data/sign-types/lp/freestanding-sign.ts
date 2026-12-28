@@ -21,7 +21,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
       "自立看板は、地面に基礎を打って建てるポールサイン・野立て看板・タワーサインの総称です。駐車場のある店舗やクリニック、工場、ロードサイド店では、走る車から最初に見つけてもらう看板がこれ。表示板のデザインから鋼材フレーム製作、基礎工事・申請代行まで一式でお任せください。フレームと表示板だけの製作のみも歓迎です。",
     image: {
       src: `${IMG}/hero.jpg`,
-      alt: "ロードサイドの店舗前に建つ黒いタワー型の自立看板。店名と駐車場の案内が入っている",
+      alt: "道路ぎわに立つ、オレンジ色の歯科医院の自立看板",
     },
     facts: [
       { label: "価格目安", value: "小型 45,210円〜／大型 約40万円〜" },
@@ -35,9 +35,9 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
     items: [
       {
         src: `${IMG}/gallery-tower-black.jpg`,
-        alt: "黒いアルミフレームのタワー型自立看板。店名とロゴが白で入っている",
+        alt: "黒いタワー型の自立看板。店名と仕事の内容が白い文字で入っている",
         tag: "タワーサイン",
-        caption: "黒×白のタワーサイン。カフェ・美容室・クリニックの“上品な目印”に",
+        caption: "黒に白文字のタワー型。車検や貸し会議室など、たくさんの仕事も縦に並べて見せられる",
       },
       {
         src: `${IMG}/gallery-pole-yellow-night.jpg`,
@@ -47,39 +47,39 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
       },
       {
         src: `${IMG}/gallery-dental-road.jpg`,
-        alt: "歯科医院の駐車場前に建つポール型の自立看板。医院名と診療時間",
+        alt: "道路ぎわに立つ歯科医院の自立看板。オレンジに白い医院名",
         tag: "歯科医院",
-        caption: "医院名・診療時間・駐車場入口を1本で。ドライバーが減速して読める高さ",
+        caption: "道路ぎわに医院名を大きく。車の人が早めに気づいて、安全に曲がれる",
       },
       {
         src: `${IMG}/gallery-factory.jpg`,
-        alt: "工場の入口に建つ社名入りの野立て看板",
+        alt: "工場の入口に立つ、社名を縦書きにした自立看板",
         tag: "工場・事務所",
         caption: "工場・倉庫の入口に社名サイン。配送ドライバーが迷わない",
       },
       {
         src: `${IMG}/gallery-laundry.jpg`,
-        alt: "コインランドリーの駐車場に建つ自立看板。24時間営業の文字",
+        alt: "駐車場の入口に立つ、青いコインランドリーの自立看板",
         tag: "コインランドリー",
-        caption: "「24時間」「駐車場あり」。無人店舗は看板が“接客”そのもの",
+        caption: "店名の上に「P」と矢印。駐車場の入口がひと目でわかる",
       },
       {
         src: `${IMG}/gallery-carshop.jpg`,
-        alt: "中古車販売店の敷地に建つ大型の野立て看板",
-        tag: "車販売・整備",
-        caption: "大型野立て看板は遠方からの認知に。車検・買取の文言を大きく",
+        alt: "自動車整備店の駐車場に立つ、背の高い大きな看板",
+        tag: "自動車整備",
+        caption: "大きな板に店名と仕事の内容。道路の先からも読める",
       },
       {
         src: `${IMG}/gallery-ramen-pole.jpg`,
-        alt: "ラーメン店の駐車場に建つ赤いポール看板",
+        alt: "黒地に白い筆文字で「らーめん」と入れたポール看板",
         tag: "ロードサイド飲食",
-        caption: "赤×白のポール看板は飲食店の王道。走る車から「ラーメン」が一瞬で伝わる",
+        caption: "大きな「らーめん」と駐車場の矢印だけ。走る車からも一瞬で伝わる",
       },
       {
         src: `${IMG}/gallery-hospital.jpg`,
-        alt: "病院の敷地入口に建つ案内用の自立看板",
+        alt: "夜間休日急病診療所の入口に立つ案内の自立看板",
         tag: "病院・施設",
-        caption: "診療科目と入口の案内。来院者と救急の動線を分ける役割も",
+        caption: "大きな文字と矢印だけ。急いでいる人も迷わない案内に",
       },
       {
         src: `${IMG}/gallery-clinic-large.jpg`,
@@ -106,7 +106,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         title: "駐車場の入口を示す“誘導”の役割",
         description:
           "駐車場のある店舗では、入口を示す看板がないと通り過ぎられます。「P 入口」「お客様駐車場」を加えるだけで来店率が変わります。",
-        image: { src: `${IMG}/gallery-guide.jpg`, alt: "駐車場入口を示す案内用の自立看板" },
+        image: { src: "/images/explain/scene/pole-parking.jpg", alt: "駐車場に立てた「お客様専用駐車場」と「駐車場入口」の看板" },
       },
       {
         id: "night",
@@ -127,7 +127,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         name: "小型ポール看板（標識タイプ）",
         description:
           "アルミポールに表示板を付けた最もコンパクトなタイプ。駐車場の区画案内・EV充電・施設の案内など。置き型ベースなら基礎工事不要。",
-        image: { src: `${IMG}/gallery-guide.jpg`, alt: "小型のポール看板" },
+        image: { src: "/images/explain/scene/pole-parking.jpg", alt: "駐車場に立てた小型のポール看板" },
         priceHint: "45,210円〜",
         bullets: ["W300×H600前後", "基礎不要タイプも", "駐車場・案内用"],
       },
@@ -146,7 +146,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         name: "野立て看板（2〜3本足）",
         description:
           "複数の支柱で横長の大きな板を支えるタイプ。情報量を載せやすく、工場・車販売店・大型店の敷地案内に。",
-        image: { src: `${IMG}/gallery-carshop.jpg`, alt: "複数の支柱で支える野立て看板" },
+        image: { src: `${IMG}/gallery-carshop.jpg`, alt: "駐車場に立つ、複数の柱で支える大きな看板" },
         priceHint: "製作 16.5万円〜",
         bullets: ["W1800〜3600", "情報量が多い", "片面・両面"],
       },
@@ -165,7 +165,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         name: "置き型自立看板（基礎工事不要）",
         description:
           "重いベースプレートで自立させるタイプ。基礎を打てない賃貸地・舗装済みの駐車場に。必要に応じてアンカー固定します。",
-        image: { src: `${IMG}/gallery-apartment.jpg`, alt: "ベース付きの置き型自立看板" },
+        image: { src: "/images/sign-types/freestanding-sign.jpg", alt: "店の入口の横に置いた、土台付きの白い自立看板" },
         priceHint: "製作 8.8万円〜",
         bullets: ["基礎工事なし", "移設できる", "賃貸地に"],
       },
@@ -196,10 +196,10 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         options: [
           { id: "pole-sign", label: "1本足の看板", value: "ポールサイン 1本柱 W900×H1200 両面（高さ3m）", desc: "90×120cm・両面。高さ3m", tag: "定番", price: 250000, figure: { form: "pole", w: 900, h: 1200 } },
           { id: "field-2", label: "2本足の看板", value: "野立て看板 2本足 W1800×H900 片面", desc: "180×90cm・片面。道路ぞいに", price: 165000, figure: { form: "field", w: 1800, h: 900 } },
-          { id: "field-3", label: "大型の3本足", value: "大型野立て看板 3本足 W2700×H2800 片面", desc: "270×280cm・片面。遠くの車からも", price: 396000, figure: { form: "field", w: 2700, h: 2800 } },
+          { id: "field-3", label: "大型の3本足", value: "大型野立て看板 3本足 W2700×H2800 片面", desc: "270×280cm・片面。遠くの車からも", price: 396000, installPrice: 55000, figure: { form: "field", w: 2700, h: 2800 } },
           { id: "tower", label: "塔のような箱型", value: "タワーサイン 箱型 W600×H2400 両面", desc: "60×240cm・両面。すっきりした見た目", price: 330000, figure: { form: "tower", w: 600, h: 2400 } },
-          { id: "base", label: "置くだけの看板", value: "置き型自立看板 W600×H1200 両面（基礎不要）", desc: "60×120cm・両面。穴を掘りません", price: 88000, figure: { form: "base", w: 600, h: 1200 } },
-          { id: "pole-small", label: "小さな1本足", value: "小型ポール看板 W300×H600", desc: "30×60cm。標識のような形", price: 45210, figure: { form: "post", w: 300, h: 600 } },
+          { id: "base", label: "置くだけの看板", value: "置き型自立看板 W600×H1200 両面（基礎不要）", desc: "60×120cm・両面。穴を掘りません", price: 88000, installPrice: 38500, figure: { form: "base", w: 600, h: 1200 } },
+          { id: "pole-small", label: "小さな1本足", value: "小型ポール看板 W300×H600", desc: "30×60cm。標識のような形", price: 45210, installPrice: 55000, figure: { form: "post", w: 300, h: 600 } },
         ],
       },
       {
@@ -223,8 +223,8 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
     ],
     qty: { label: "作る数", min: 1, max: 3, default: 1, unit: "台", inStep: "type" },
     install: {
-      text: "基礎工事と取り付けの費用",
-      note: "工事の金額は、職人2名・穴掘りとコンクリートの基礎・諸経費の目安です。小さな1本足は55,000円〜、クレーンが必要な大きさは別にお見積もりします。",
+      text: "工事の費用",
+      note: "工事の金額は、職人2名・穴掘りとコンクリートの基礎・諸経費の目安です。大型の3本足は、基礎とクレーンの費用が別にかかります。",
       price: 110000,
     },
     notes: [
@@ -259,7 +259,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
       {
         id: "ex1",
         title: "歯科医院／ポールサイン 両面 LED内照（施工込み）",
-        spec: "W900×H1200 両面・高さ3m・医院名と診療時間・白ベースに緑文字",
+        spec: "W900×H1200 両面・高さ3m・オレンジに白い医院名",
         production: "375,000円＋デザイン 8,800円",
         install: "110,000円〜",
         total: "約49万円〜",
@@ -273,7 +273,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         production: "165,000円＋スポット 25,454円",
         install: "110,000円〜",
         total: "約30万円〜",
-        image: { src: `${IMG}/gallery-factory.jpg`, alt: "工場入口の野立て看板" },
+        image: { src: "/images/explain/scene/yard-factory.jpg", alt: "工場の入口に立つ2本足の看板。社名と「搬入口はこちら」の矢印" },
         tags: ["非電飾", "スポットライト"],
       },
       {
@@ -283,7 +283,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         production: "396,000円",
         install: "55,000円〜（基礎は別途）",
         total: "約45万円〜",
-        image: { src: `${IMG}/gallery-tools-shop.jpg`, alt: "大型の野立て看板" },
+        image: { src: `${IMG}/gallery-carshop.jpg`, alt: "駐車場に立つ、背の高い大きな看板" },
         tags: ["大型", "建て込み"],
       },
     ],
@@ -372,7 +372,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         industry: "車販売・整備・買取",
         catch: "大型野立てで遠くから認知",
         description: "敷地の広い車販売店は大型野立て看板が効果的。「車検」「買取」「レンタカー」などサービス名を列記して検索されやすく。",
-        image: { src: `${IMG}/gallery-carshop.jpg`, alt: "中古車販売店の野立て看板" },
+        image: { src: `${IMG}/gallery-carshop.jpg`, alt: "自動車整備店の大きな自立看板" },
       },
       {
         id: "public",

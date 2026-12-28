@@ -22,7 +22,9 @@ export function QuickEstimate({ config, slug }: { config: EstimateConfig; slug: 
   const q = config.qty
 
   const only = useMemo(() => calcProduction(config, sel, qty), [config, sel, qty])
-  const install = config.install ? only + config.install.price : undefined
+  // 取り付け費は、種類によって違うものがある（自立看板など）
+  const installFee = config.install ? (config.steps.map((s) => pickOption(config, s, sel, qty).installPrice).find((v) => v != null) ?? config.install.price) : undefined
+  const install = installFee != null ? only + installFee : undefined
   const total = choice === "install" && install != null ? install : only
 
   const pick = (step: EstimateStep, id: string) => setSel((s) => ({ ...s, [step.id]: id }))
@@ -144,7 +146,7 @@ export function QuickEstimate({ config, slug }: { config: EstimateConfig; slug: 
           only={only}
           onlyFrom
           install={install}
-          installFee={config.install?.price}
+          installFee={installFee}
           installText={config.install?.text}
           href={href}
           notes={config.install ? [...config.notes, config.install.note] : config.notes}

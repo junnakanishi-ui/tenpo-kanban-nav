@@ -131,10 +131,20 @@ export function PhotoRows({ items, className = "" }: { items: PhotoItem[]; class
 export type Choice = { title: string; items: readonly string[]; image: Img }
 
 /** 「自分で付ける」と「取り付けまで頼む」を大きく2つ並べる */
-export function DiyOrPro({ diy, pro, className = "" }: { diy: Choice; pro: Choice; className?: string }) {
+export function DiyOrPro({
+  diy,
+  pro,
+  badges = ["自分で付けられます", "取り付けまでお任せ"],
+  className = "",
+}: {
+  diy: Choice
+  pro: Choice
+  badges?: readonly [string, string]
+  className?: string
+}) {
   const cards = [
-    { ...diy, badge: "自分で付けられます", dark: false },
-    { ...pro, badge: "取り付けまでお任せ", dark: true },
+    { ...diy, badge: badges[0], dark: false },
+    { ...pro, badge: badges[1], dark: true },
   ]
   return (
     <ul className={`grid gap-5 md:grid-cols-2 md:gap-6 ${className}`.trim()}>

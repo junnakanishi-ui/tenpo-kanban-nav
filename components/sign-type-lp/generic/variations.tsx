@@ -2,7 +2,7 @@ import Image from "next/image"
 import { Check } from "lucide-react"
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { SectionHeading } from "@/components/site/section-heading"
-import { Jp } from "@/components/site/jp"
+import { Jp, jp } from "@/components/site/jp"
 
 export function LpVariations({ lp }: { lp: SignTypeLP }) {
   if (!lp.variations) return null
@@ -44,7 +44,13 @@ export function LpVariations({ lp }: { lp: SignTypeLP }) {
                   </ul>
                 )}
                 {v.priceHint && (
-                  <p className="mt-auto pt-4 text-lg font-black text-primary">{v.priceHint}</p>
+                  <p className="jp mt-auto pt-4 text-lg font-black leading-snug text-primary">
+                    {v.priceHint.split("／").map((p) => (
+                      <span key={p} className="block">
+                        {jp(p)}
+                      </span>
+                    ))}
+                  </p>
                 )}
               </div>
             </li>

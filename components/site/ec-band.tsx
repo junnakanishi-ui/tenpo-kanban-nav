@@ -10,7 +10,7 @@ type EcKey = keyof typeof EC_LINKS
 /** 既製品・資材だけ欲しい人を、看板通販サインシティへ案内する帯 */
 const PICKS: { key: EcKey; img: string; alt: string; note: string }[] = [
   { key: "standA", img: "/images/sign-types/stand-sign/var-a-white.jpg", alt: "白いA型スタンド看板", note: "店先に置くだけ。屋外用のアルミ製から木製まで。" },
-  { key: "nobori", img: "/images/sign-types/original-nobori/case-green-banners.jpg", alt: "店先に並べたのぼり旗", note: "「営業中」「ランチ」など、できあいの旗は1枚990円。" },
+  { key: "nobori", img: "/images/explain/scene/nobori-ready.jpg", alt: "「営業中」「テイクアウト」「新規開店」ののぼり旗", note: "「営業中」「ランチ」など、できあいの旗は1枚990円。" },
   { key: "alumiboard", img: "/images/explain/anatomy/plate-sign.webp", alt: "アルミ複合板の層をずらして見せた図", note: "看板の土台になる板。好きな大きさに切って届きます。" },
 ]
 

@@ -188,7 +188,14 @@ export function PageHero({
               {facts.map((f) => (
                 <div key={f.label} className="flex items-baseline justify-between gap-4 px-5 py-3.5 md:block md:px-7 md:py-5">
                   <dt className="shrink-0 text-xs font-bold tracking-[0.08em] text-accent">{f.label}</dt>
-                  <dd className="jp text-right text-base font-black leading-snug text-primary md:mt-1.5 md:text-left md:text-xl">{jp(f.value)}</dd>
+                  <dd className="jp text-right text-base font-black leading-snug text-primary md:mt-1.5 md:text-left md:text-xl">
+                    {/* 「小型 ○円〜／大型 ○円〜」は、折り返すなら「／」のところで */}
+                    {f.value.split("／").map((v, i, all) => (
+                      <span key={v} className="inline-block">
+                        {jp(i < all.length - 1 ? `${v}／` : v)}
+                      </span>
+                    ))}
+                  </dd>
                 </div>
               ))}
             </dl>

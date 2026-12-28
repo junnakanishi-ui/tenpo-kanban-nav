@@ -106,7 +106,7 @@ export const WINDOW_SIGN_LP: SignTypeLP = {
         title: "目隠し・日差し対策にもなる",
         description:
           "すりガラス調フィルムは外からの視線を遮りつつ光は通すため、サロン・クリニック・オフィスの“見られたくない”を解決。店名を白抜きにすれば看板と目隠しが1枚で完成します。",
-        image: { src: `${IMG}/var-frosted-office.jpg`, alt: "すりガラス調フィルムで目隠ししたオフィスの窓" },
+        image: { src: `${IMG}/var-frosted-office.jpg`, alt: "目の高さだけすりガラス調にした待合スペースの窓" },
       },
       {
         id: "night",
@@ -126,7 +126,7 @@ export const WINDOW_SIGN_LP: SignTypeLP = {
         id: "cut",
         name: "カッティングシート文字",
         description: "店名・ロゴ・営業時間を1色のシートで切り抜いた定番。白・黒・金など単色でスッキリ見え、屋外で5〜7年持つ耐久性。",
-        image: { src: `${IMG}/gallery-zeirishi.jpg`, alt: "黒い文字のカッティングシートを貼った税理士事務所の窓" },
+        image: { src: `${IMG}/gallery-zeirishi.jpg`, alt: "窓に白い切り文字を貼った税理士事務所" },
         badge: "定番",
         priceHint: "7,700円〜/m²（1色）",
         bullets: ["耐久5〜7年", "上品でスッキリ", "営業時間・電話番号に"],
@@ -255,7 +255,7 @@ export const WINDOW_SIGN_LP: SignTypeLP = {
       },
       {
         id: "ex2",
-        title: "整骨院／印刷シート2.5m²＋文字1m²（施工込み）",
+        title: "整体院／印刷シート2.5m²＋文字1m²（施工込み）",
         spec: "施術写真の印刷シート＋院名・受付時間の文字・貼り施工",
         production: "22,000円＋7,700円＋デザイン 8,800円",
         install: "38,500円〜",
@@ -265,13 +265,13 @@ export const WINDOW_SIGN_LP: SignTypeLP = {
       },
       {
         id: "ex3",
-        title: "不動産店／ガラス全面印刷6m²（施工込み）",
-        spec: "間口全面にフルカラー印刷シート・オリジナルデザイン・貼り施工",
+        title: "不動産店／印刷シート6m²（施工込み）",
+        spec: "窓の下半分に帯状のフルカラー印刷シート・オリジナルデザイン・貼り施工",
         production: "52,800円＋デザイン 13,200円",
         install: "38,500円〜",
         total: "約104,500円〜",
-        image: { src: `${IMG}/gallery-fudosan.jpg`, alt: "不動産店のウィンドウサイン" },
-        tags: ["施工込み", "全面貼り"],
+        image: { src: `${IMG}/gallery-fudosan.jpg`, alt: "窓の下半分に黄色の帯を貼った不動産店" },
+        tags: ["施工込み", "印刷シート"],
       },
     ],
   },
@@ -352,7 +352,7 @@ export const WINDOW_SIGN_LP: SignTypeLP = {
         industry: "学習塾・スクール",
         catch: "募集の時期に合わせて貼り替え",
         description: "「無料体験」「春期講習」などの告知を印刷シートで。夜は教室の明かりで看板が浮かび上がり、通学路の保護者に届きます。",
-        image: { src: `${IMG}/gallery-kotonoha.jpg`, alt: "学習塾のウィンドウサイン" },
+        image: { src: `${IMG}/gallery-kotonoha.jpg`, alt: "2階の窓を使った学習塾のウィンドウサイン" },
         href: "/industries/cram-school",
       },
       {

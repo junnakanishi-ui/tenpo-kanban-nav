@@ -89,7 +89,7 @@ export const industries: Industry[] = [
     recommend: "大型プレート看板＋誘導サイン＋安全表示",
     desc: "視認性と耐久性を重視。配送業者や来訪者にも分かりやすい誘導設計を。",
     img: "/images/industries/factory-warehouse.jpg",
-    alt: "工場の大型プレート看板",
+    alt: "工場の入口の塀に付けた社名の看板",
     href: "/industries/factory-warehouse",
   },
   {
@@ -133,8 +133,8 @@ export const industries: Industry[] = [
     name: "バー・スナック",
     recommend: "LED突き出し看板＋電飾スタンド＋アクリル看板",
     desc: "雰囲気と入りやすさを両立。階数表示と料金の一言で、初めての方の不安をなくします。",
-    img: "/images/sign-types/projecting-sign/gallery-bar-night.jpg",
-    alt: "夜に光るバーの突き出し看板",
+    img: "/images/sign-types/projecting-sign/gallery-bar-mimoza.jpg",
+    alt: "夜の路地で光るバーの突き出し看板",
     href: "/industries/bar-snack",
   },
   {

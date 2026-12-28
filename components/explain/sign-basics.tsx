@@ -9,6 +9,13 @@ import { contactHref } from "@/lib/contact-href"
 import { PRICE_ROWS } from "@/data/price-guide"
 import { QUICK, getAnatomy, getDressSign } from "@/data/sign-explain"
 
+/** 壁に付けない看板は「付けると」では伝わらないので、言い方を変える */
+const PLACE: Record<string, string> = {
+  "stand-sign": "お店の前に置くと、",
+  "original-nobori": "お店の前に立てると、",
+  "freestanding-sign": "お店の敷地に立てると、",
+}
+
 /** 同じ店に付けた、昼と夜の見え方 */
 function LookSection({ slug }: { slug: string }) {
   const d = getDressSign(slug)
@@ -16,7 +23,7 @@ function LookSection({ slug }: { slug: string }) {
   return (
     <section id="look" aria-labelledby="look-heading" className="scroll-mt-24 bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-        <SectionHeading id="look-heading" title={`${d.name}は、お店に付けるとこう見えます`} />
+        <SectionHeading id="look-heading" title={`${d.name}は、${PLACE[slug] ?? "お店に付けると"}こう見えます`} />
         <div className="mt-7 md:mt-9">
           <DayNight slug={slug} />
         </div>

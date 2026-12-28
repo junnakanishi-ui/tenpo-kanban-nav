@@ -69,10 +69,10 @@ export const LED_SIGN_LP: SignTypeLP = {
         caption: "バックライトで壁に光がにじむ。眩しすぎない上品な“光る看板”",
       },
       {
-        src: `${PJ}/gallery-bar-night.jpg`,
-        alt: "雨の夜に光るバーの丸型LED突き出し看板",
+        src: `${PJ}/gallery-bar-mimoza.jpg`,
+        alt: "夜の路地で光るバーの四角いLED突き出し看板",
         tag: "バー",
-        caption: "雨の夜でも光る丸型LED。夜営業のお店は電飾一択",
+        caption: "白く光る四角い看板。暗くなってから開くお店は、光る看板が主役",
       },
       {
         src: `${ST}/var-led-brewing.jpg`,
@@ -155,8 +155,8 @@ export const LED_SIGN_LP: SignTypeLP = {
         description:
           "壁から通りに向かって張り出す内照式。歩いてくる人・走る車の視線に届く唯一の電飾看板です。丸型・角型があり、サイズや取付の詳しい解説は突き出し看板のページをご覧ください。",
         image: {
-          src: `${PJ}/product-led-cafe.jpg`,
-          alt: "カフェのロゴを入れた、LEDで内側から光る丸型突き出し看板の製品イメージ",
+          src: `${PJ}/gallery-falb-burger.jpg`,
+          alt: "夜の繁華街で光る、バーガー店の突き出し看板",
         },
         badge: "夜営業の定番",
         priceHint: "製作 φ600 59,950円〜",
@@ -276,12 +276,12 @@ export const LED_SIGN_LP: SignTypeLP = {
     items: [
       {
         id: "ex1",
-        title: "居酒屋／壁面内照式 W1800×H600（施工込み）",
+        title: "飲食店／壁面内照式 W1800×H600（施工込み）",
         spec: "1階路面店・正面壁面・FFシート面板・入稿データあり",
         production: "約150,000円",
         install: "38,500円〜（施工費33,000円＋諸経費5,500円）",
         total: "約188,500円〜（電源工事別）",
-        image: { src: `${PJ}/gallery-yakitori-night.jpg`, alt: "夜に光る焼鳥店のLED看板" },
+        image: { src: "/images/explain/dress/led-sign-night.webp", alt: "夜、お店の正面で光る箱型の看板" },
         tags: ["1階", "内照式", "施工込み"],
       },
       {
@@ -291,7 +291,7 @@ export const LED_SIGN_LP: SignTypeLP = {
         production: "約80,000円＋59,950円",
         install: "約71,500円〜（高所作業車含む）",
         total: "約211,000円〜（電源工事別）",
-        image: { src: `${PJ}/gallery-seitai-led.jpg`, alt: "整体院のオレンジ色の角型LED突き出し看板" },
+        image: { src: `${PJ}/gallery-dental.jpg`, alt: "歯科医院の丸い突き出し看板" },
         tags: ["2階", "セット", "施工込み"],
       },
       {
@@ -358,7 +358,7 @@ export const LED_SIGN_LP: SignTypeLP = {
         industry: "飲食店",
         catch: "ディナー営業は“光る看板”から",
         description: "日没後に営業する店にとって電飾看板は必需品。正面の内照式で業態を伝え、LED突き出しで通りから見つけてもらう組み合わせが定番です。",
-        image: { src: `${PJ}/product-led-washoku.jpg`, alt: "小料理店の店名を筆文字で入れた白い丸型LED突き出し看板" },
+        image: { src: `${PJ}/gallery-manpuku.jpg`, alt: "夜に白く光る、炭火焼きの店の丸い突き出し看板" },
         href: "/industries/restaurant",
       },
       {
@@ -366,7 +366,7 @@ export const LED_SIGN_LP: SignTypeLP = {
         industry: "居酒屋・バー",
         catch: "繁華街の看板の中で埋もれない",
         description: "周囲も電飾だらけの繁華街では、面板のコントラストと光の強さが決め手。黒地×白文字、赤やオレンジの暖色系が映えます。",
-        image: { src: `${PJ}/gallery-bar-night.jpg`, alt: "雨の夜に光るバーの丸型LED突き出し看板" },
+        image: { src: `${PJ}/gallery-izakaya.jpg`, alt: "夜の路地で光る、居酒屋の赤い丸型の看板" },
         href: "/industries/restaurant",
       },
       {

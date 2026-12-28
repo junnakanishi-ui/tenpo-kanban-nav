@@ -95,8 +95,8 @@
     "aspect": "4:3",
     "priority": "B",
     "alt": "階数ごとに店名を表示した雑居ビルのバー・スナックの袖看板（夜）",
-    "fallback": "/images/sign-types/projecting-sign/gallery-bar-night.jpg",
-    "fallbackAlt": "夜に光るバーの突き出し看板",
+    "fallback": "/images/sign-types/projecting-sign/gallery-bar-mimoza.jpg",
+    "fallbackAlt": "夜の路地で光るバーの突き出し看板",
     "prompt": "Narrow Japanese bar building at night with a vertical stack of illuminated floor signs reading \"2F BAR LUNA\" and \"3F スナック さくら\", soft warm lighting, and a small glowing stand sign with an arrow at the stairway entrance."
   },
   "industry-dental": {

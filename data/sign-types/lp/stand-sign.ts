@@ -65,9 +65,9 @@ export const STAND_SIGN_LP: SignTypeLP = {
       },
       {
         src: `${IMG}/var-chalk.jpg`,
-        alt: "木枠のA型黒板看板。チョークやマーカーで手書きして使う",
+        alt: "「本日のランチ」と手書きした、木枠のA型の黒板",
         tag: "黒板",
-        caption: "手書き黒板は“今日だけ”の訴求に最適。本体はネット最安の既製品で",
+        caption: "手書きの黒板は“今日だけ”のお知らせにぴったり。日替わりの値段もすぐ書き換えられる",
       },
       {
         src: `${IMG}/var-led-cafe.jpg`,
@@ -159,7 +159,7 @@ export const STAND_SIGN_LP: SignTypeLP = {
         name: "A型黒板・手書きボード",
         description:
           "チョークやマーカーで手書き。本日のおすすめ・日替わりランチなど“今日だけ”の訴求に最適。既製品は通販サイトでネット最安に挑戦中。",
-        image: { src: `${IMG}/var-chalk.jpg`, alt: "手書きのA型黒板看板" },
+        image: { src: `${IMG}/var-chalk.jpg`, alt: "「本日のランチ」と手書きした、木枠のA型の黒板" },
         priceHint: "本体 6,820円〜",
         bullets: ["手書きで毎日更新", "カフェ・居酒屋", "木枠・アンティーク調も"],
       },
@@ -168,7 +168,7 @@ export const STAND_SIGN_LP: SignTypeLP = {
         name: "樹脂製スタンドプレート",
         description:
           "雨風に強く軽い樹脂製。駐車場の案内・満車空車・立入禁止などの屋外表示に。オリジナルのシート貼りで店舗用にも。",
-        image: { src: `${IMG}/var-t-type.jpg`, alt: "細身のスタンド看板（写仏・写経会の案内）" },
+        image: { src: "/images/explain/scene/stand-plate.jpg", alt: "店先に置いた樹脂製のスタンドプレート。「営業中」と「お客様専用」" },
         priceHint: "本体 7,700円〜",
         bullets: ["屋外・雨OK", "軽くて移動が楽", "駐車場・施設案内"],
       },
@@ -389,7 +389,12 @@ export const STAND_SIGN_LP: SignTypeLP = {
       "「のぼりで遠くの人の目を引き、店頭幕で店を知らせ、スタンド看板で入店を決めてもらう」が店頭販促の基本セットです。まとめてご依頼いただくとデザインのトーンも揃います。",
   },
   construction: {
-    lead: "スタンド看板は設置工事が不要です。面板の貼り込みと電飾の組み立ては当社で済ませてお届けするので、置くだけで使えます。",
+    lead: "面板の貼り込みと電飾の組み立ては、当社で済ませてお届けします。箱から出して置くだけで使えます。",
+    noWork: {
+      heading: "工事はいりません。届いたら置くだけ",
+      costTitle: "本体のほかに、かかる費用",
+      costText: "取り付けの工事はありません。かかるのは送料と、デザインを頼むときのデザイン代だけです。",
+    },
     diyOk: {
       title: "届いたらそのまま使えます",
       items: [

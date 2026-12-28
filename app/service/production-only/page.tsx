@@ -53,7 +53,7 @@ const DIFFICULTY = [
 const EXAMPLES = [
   { name: "カルプ文字 英字6文字（H200mm・白）", price: "39,160円〜", note: "原寸テンプレート・両面テープ・ビス付き", slug: "karup-letter", img: "/images/sign-types/channel-letter/var-karup.jpg" },
   { name: "ステンレス切文字 英字6文字（H200mm・HL）", price: "46,860円〜", note: "原寸テンプレート・スタッドボルト付き", slug: "stainless-letter", img: "/images/sign-types/channel-letter/var-stainless.jpg" },
-  { name: "突き出し看板 φ600 LED（印刷込み）", price: "59,950円〜", note: "取付ブラケット・アンカー付き", slug: "projecting-sign", img: "/images/sign-types/projecting-sign/product-led-cafe.jpg" },
+  { name: "突き出し看板 φ600 LED（印刷込み）", price: "59,950円〜", note: "取付ブラケット・アンカー付き", slug: "projecting-sign", img: "/images/sign-types/projecting-sign/gallery-hair-cube.jpg" },
   { name: "店頭幕 W900×H1800（印刷込み）", price: "10,010円〜", note: "ハトメ・ロープ付き", slug: "storefront-banner", img: "/images/price-ranges/budget-small.jpg" },
 ]
 

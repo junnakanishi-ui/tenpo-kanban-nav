@@ -48,6 +48,8 @@ export type LpPriceExample = {
   spec: string
   production: string
   install?: string
+  /** 省略時は「取り付け費」 */
+  installLabel?: string
   total: string
   image?: LpImage
   tags?: string[]
@@ -81,6 +83,8 @@ export type LpConstruction = {
   proRecommend: LpChecklist
   /** 省略時は共通の施工費目安を表示 */
   feeNotes?: { label: string; value: string }[]
+  /** 工事がいらない看板（のぼり・スタンド）だけ。取り付け費の案内のかわりに出す言葉 */
+  noWork?: { heading: string; costTitle: string; costText: string }
 }
 
 export type LpFaq = { id: string; question: string; answer: string }
@@ -116,6 +120,8 @@ export type EstimateOption = {
   tag?: string
   /** 税込価格。base の手順では1つあたりの金額、それ以外では追加料金 */
   price?: number
+  /** この選択肢だけ取り付け費が違うとき（税込） */
+  installPrice?: number
   /** 係数（base の合計に掛ける） */
   factor?: number
   image?: LpImage

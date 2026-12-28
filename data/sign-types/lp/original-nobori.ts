@@ -9,23 +9,23 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
   name: "オリジナルのぼり旗",
   nameEn: "ORIGINAL NOBORI FLAG",
   meta: {
-    title: "オリジナルのぼり旗 製作｜1枚1,562円〜・10枚以上693円〜｜デザイン・ポール・立て台まで｜店舗看板ナビ",
+    title: "オリジナルのぼり旗 製作｜1枚1,562円〜・10枚以上693〜880円｜デザイン・ポール・立て台まで｜店舗看板ナビ",
     description:
-      "フルカラーのオリジナルのぼり旗を1枚から製作。1枚1,562円〜、10枚以上なら1枚693円〜（税込・ポンジ W600×H1800）。デザイン制作、ポール・注水式立て台、既製のぼりまで。飲食店・整骨院・学習塾・不動産・キッチンカーの文言アイデアも。写真と載せたい文言を送るだけでデザイン案をご提案。",
+      "フルカラーのオリジナルのぼり旗を1枚から製作。1枚1,562円〜、10枚以上なら1枚693〜880円（税込・ポンジ W600×H1800）。デザイン制作、ポール・注水式立て台、既製のぼりまで。飲食店・整骨院・学習塾・不動産・キッチンカーの文言アイデアも。写真と載せたい文言を送るだけでデザイン案をご提案。",
   },
   hero: {
     title: "1枚から、フルカラーで。\n“いま”を伝える販促サイン。",
     summary:
-      "オリジナルデザインののぼり旗が1枚1,562円〜、10枚以上なら1枚693円〜。ランチ営業中・新規受付中・生徒募集など、伝えたいことをそのまま通りに出せます。",
+      "オリジナルデザインののぼり旗が1枚1,562円〜、10枚以上なら1枚693〜880円。ランチ営業中・新規受付中・生徒募集など、伝えたいことをそのまま通りに出せます。",
     subtitle:
-      "のぼり旗は、いちばん安く・いちばん早く・いちばん遠くから目を引く販促サインです。オリジナルデザインなら1枚1,562円〜、10枚以上で1枚693円〜。ランチ営業中、新規受付中、生徒募集、オープンセール。お店の“今”を道路に向けて掲げてください。載せたい文言を送るだけでデザイン案をお作りします。既製デザインのぼり（990円）は通販サイトで即日発送。",
+      "のぼり旗は、いちばん安く・いちばん早く・いちばん遠くから目を引く販促サインです。オリジナルデザインなら1枚1,562円〜、10枚以上で1枚693〜880円。ランチ営業中、新規受付中、生徒募集、オープンセール。お店の“今”を道路に向けて掲げてください。載せたい文言を送るだけでデザイン案をお作りします。既製デザインのぼり（990円）は通販サイトで即日発送。",
     image: {
       src: "/images/sign-types/original-nobori-flag.jpg",
-      alt: "店頭に並んだフルカラーのオリジナルのぼり旗。ランチ営業中とテイクアウトの文字",
+      alt: "お茶の店の前に並んだのぼり旗。新茶・抹茶スイーツ・ほうじ茶ソフトクリームの文字と写真が入っている",
     },
     facts: [
       { label: "オリジナル 1枚", value: "1,562円〜" },
-      { label: "10枚以上", value: "1枚 693円〜" },
+      { label: "10枚以上", value: "1枚 693〜880円" },
       { label: "納期目安", value: "データ確定から5〜7営業日" },
     ],
   },
@@ -34,46 +34,58 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
     lead: "“何をやっているか”が3文字で伝わるのが良いのぼり。色数に制限がないので、写真やイラストも入れられます。",
     items: [
       {
-        src: `${IMG}/case-green-banners.jpg`,
-        alt: "店舗の前に等間隔で並んだ緑色のオリジナルのぼり旗",
-        tag: "店頭・複数枚",
-        caption: "同じデザインを3〜5本並べると“お店の顔”になる。10枚以上で1枚693円〜",
+        src: "/images/explain/scene/nobori-lunch.jpg",
+        alt: "店先に並べた「ランチ営業中」と「日替わり定食」ののぼり旗",
+        tag: "飲食店",
+        caption: "「ランチ営業中」を3本並べるだけで、通りから“やっている店”に見える",
       },
       {
         src: `${IMG}/case-kitchen-car-event.jpg`,
-        alt: "イベント会場のキッチンカーの横に立てられたメニューののぼり旗",
+        alt: "韓国料理のキッチンカーのまわりに立てたのぼり旗",
         tag: "キッチンカー",
-        caption: "キッチンカーは看板を付けられない分、のぼりがメニュー表の代わり",
+        caption: "料理の名前を1本ずつ。離れた場所からも、何が食べられるかわかる",
       },
       {
         src: `${IMG}/case-kakigori-car.jpg`,
-        alt: "かき氷を売る移動販売車の横に立てたのぼり旗",
+        alt: "かき氷の移動販売車の横に立てた、青とオレンジののぼり旗",
         tag: "移動販売",
-        caption: "季節商品は写真入りのぼりで。遠くの家族連れが寄ってくる",
+        caption: "「かき氷」「ジュース」「ソフトクリーム」。季節の商品は色で呼び込む",
       },
       {
         src: `${IMG}/case-crepe-wagon.jpg`,
-        alt: "クレープのワゴンの横に立てたピンク色ののぼり旗",
+        alt: "クレープの移動販売車のまわりに立てた、やさしい色ののぼり旗",
         tag: "スイーツ",
-        caption: "ピンク×白で女性客に。SNSのアカウント名を入れて“あとで探せる”ように",
+        caption: "商品の写真を入れた、やさしい色ののぼり。子ども連れも寄ってきやすい",
       },
       {
-        src: `${IMG}/case-event-park.jpg`,
-        alt: "公園のイベントで会場を示すのぼり旗が並んでいる",
+        src: "/images/explain/scene/nobori-event.jpg",
+        alt: "会場の入口に5本並べた「朝市マルシェ」ののぼり旗",
         tag: "イベント",
-        caption: "イベント会場の入口に。遠くからでも“ここでやっている”がわかる",
+        caption: "同じデザインを並べて会場まで案内。遠くからでも“ここでやっている”がわかる",
       },
       {
-        src: `${IMG}/case-kebab-car.jpg`,
-        alt: "ケバブのキッチンカーの前に立てた赤いのぼり旗",
-        tag: "キッチンカー",
-        caption: "赤×黄色の食欲色で「ケバブ」の3文字。業種名を大きく、店名は小さく",
+        src: "/images/explain/scene/nobori-juku.jpg",
+        alt: "学習塾の入口に並べた「生徒募集中」「無料体験」ののぼり旗",
+        tag: "学習塾",
+        caption: "「生徒募集中」と「無料体験」。募集の時期だけ立てて、ふだんはしまえる",
       },
       {
-        src: `${IMG}/case-kitchen-car-2.jpg`,
-        alt: "複数のキッチンカーがそれぞれのぼり旗を立てている",
-        tag: "出店",
-        caption: "出店が並ぶ場所では“他と違う色”が武器。背景の色から選ぶのがコツ",
+        src: "/images/explain/scene/nobori-house.jpg",
+        alt: "住宅の前に立てた「現地見学会」「分譲中」ののぼり旗",
+        tag: "不動産",
+        caption: "見学会の会場に3本。車で来る人にも、場所がすぐわかる",
+      },
+      {
+        src: "/images/explain/scene/nobori-ramen.jpg",
+        alt: "ラーメン店の前に並べた「らーめん」「餃子」「深夜まで営業」ののぼり旗",
+        tag: "ラーメン店",
+        caption: "1本に1つだけ、太い字で。黒・赤・黄色は食べ物のお店の定番の色",
+      },
+      {
+        src: "/images/explain/scene/nobori-seitai.jpg",
+        alt: "整体院の前に並べた「肩こり腰痛」「当日予約OK」ののぼり旗",
+        tag: "整体院",
+        caption: "悩みの言葉をそのまま大きく。「当日予約OK」で入りやすく",
       },
     ],
   },
@@ -84,24 +96,24 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
     features: [
       {
         id: "cheap-fast",
-        title: "1枚から。10枚以上なら1枚693円〜",
+        title: "1枚から。10枚以上なら1枚693〜880円",
         description:
-          "同一デザインであれば枚数が増えるほど単価が下がります。店頭に3〜5本、駐車場に2本、合計10枚なら1枚693円〜。看板の中で最も費用対効果の高い販促ツールです。",
-        image: { src: `${IMG}/case-green-banners.jpg`, alt: "同じデザインを並べて立てたのぼり旗" },
+          "同一デザインであれば枚数が増えるほど単価が下がります。店頭に3〜5本、駐車場に2本、合計10枚なら1枚約880円、50枚以上なら693円〜。看板の中で最も費用対効果の高い販促ツールです。",
+        image: { src: "/images/explain/scene/nobori-event.jpg", alt: "同じデザインを5本並べたのぼり旗" },
       },
       {
         id: "fullcolor",
         title: "色数制限なし。写真もグラデーションもOK",
         description:
           "インクジェットのフルカラー印刷なので、料理やスイーツの写真、ロゴ、イラストもそのまま再現。既製品にない“お店らしさ”が出せます。",
-        image: { src: `${IMG}/case-kakigori-car.jpg`, alt: "写真入りのフルカラーのぼり旗" },
+        image: { src: "/images/sign-types/original-nobori-flag.jpg", alt: "抹茶スイーツとソフトクリームの写真を入れたのぼり旗" },
       },
       {
         id: "easy",
         title: "工事不要。立て台に差すだけ",
         description:
           "ポールと注水式立て台（水を入れて重りにする）があれば、どこにでも立てられます。閉店時はしまえるので、賃貸テナントや出店イベントにも。",
-        image: { src: `${IMG}/case-kitchen-car-event.jpg`, alt: "注水式の立て台で立てたのぼり旗" },
+        image: { src: "/images/explain/scene/nobori-ready.jpg", alt: "水を入れた立て台に差して立てたのぼり旗" },
       },
     ],
     note: "既製デザインのぼり（「ランチ営業中」「テイクアウト」など）は1枚990円で即日発送。ポール・立て台とあわせて、当社運営の看板通販サインシティがネット最安に挑戦中です。このページ下部からご覧いただけます。",
@@ -115,17 +127,17 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         name: "オリジナルのぼり（ポンジ・規格サイズ）",
         description:
           "W600×H1800mmの規格サイズにフルカラー印刷。薄手で風になびきやすく、裏からも文字が透けて読めます。もっとも多く選ばれる定番仕様。",
-        image: { src: `${IMG}/case-green-banners.jpg`, alt: "規格サイズのオリジナルのぼり" },
+        image: { src: "/images/explain/dress/original-nobori-day.webp", alt: "店先に立てた、標準サイズ（60×180cm）ののぼり旗" },
         badge: "定番",
-        priceHint: "1枚 1,562円〜／10枚以上 693円〜",
+        priceHint: "1枚 1,562円〜／10枚以上 693〜880円",
         bullets: ["W600×H1800", "ヒートカット・左チチ", "5〜7営業日"],
       },
       {
         id: "double",
         name: "遮光スエード・両面のぼり",
         description:
-          "厚手の生地で裏抜けを防ぎ、表と裏に別のデザインを印刷できます。両方向から人が来る通りや、裏面に別メニューを載せたいときに。",
-        image: { src: `${IMG}/case-kitchen-car-2.jpg`, alt: "両面印刷の厚手のぼり旗" },
+          "厚手の生地で裏抜けを防ぎ、表と裏に別のデザインを印刷できます。両方向から人が来る通りに向いています。写真の左は、片面印刷を裏から見たところ。両面なら、どちらから来ても右のように読めます。",
+        image: { src: "/images/explain/scene/nobori-both.jpg", alt: "左は片面印刷を裏から見たところ、右は表から見たところ" },
         priceHint: "1枚 約2,500円〜",
         bullets: ["裏抜けしない", "表裏別デザイン", "高級感"],
       },
@@ -134,7 +146,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         name: "大のぼり（W900×H2700）",
         description:
           "規格の約2倍の大きさ。ロードサイドや広い駐車場、イベント会場で遠くから目を引きます。専用の5mポールと重めの立て台をセットで。",
-        image: { src: `${IMG}/case-event-park.jpg`, alt: "イベント会場の大きなのぼり旗" },
+        image: { src: "/images/explain/scene/nobori-large.jpg", alt: "標準サイズのとなりに立てた、大きなのぼり旗" },
         priceHint: "1枚 約3,500円〜",
         bullets: ["W900×H2700", "ロードサイド・イベント", "5mポール"],
       },
@@ -143,7 +155,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         name: "ミニのぼり（卓上・レジ前）",
         description:
           "W100×H300前後の小さなのぼり。レジ横やテーブルに置いて、新メニューやキャンペーンの“最後の一押し”に。",
-        image: { src: `${IMG}/case-crepe-wagon.jpg`, alt: "小さなのぼりを使った店頭の販促" },
+        image: { src: "/images/explain/scene/nobori-mini.jpg", alt: "レジの横に置いた、「おすすめ」と「新商品」の小さなのぼり" },
         priceHint: "1枚 約600円〜",
         bullets: ["卓上スタンド付き", "レジ前・テーブル", "10枚〜がお得"],
       },
@@ -152,7 +164,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         name: "既製デザインのぼり",
         description:
           "「ランチ営業中」「テイクアウト」「生徒募集中」など、定番の文言が入った既製品。1枚990円で即日発送。まず1本立ててみたい方に。",
-        image: { src: `${IMG}/case-kebab-car.jpg`, alt: "既製デザインののぼり旗" },
+        image: { src: "/images/explain/scene/nobori-ready.jpg", alt: "「営業中」「テイクアウト」「新規開店」ののぼり旗" },
         badge: "即日発送",
         priceHint: "1枚 990円",
         bullets: ["2,000種以上", "最短当日発送", "通販サイトで"],
@@ -162,7 +174,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         name: "ポール・注水式立て台セット",
         description:
           "のぼりを立てるための2.4m（規格用）または5m（大のぼり用）のポールと、水を入れて重りにする注水式立て台。1本1,441円〜のセットで用意できます。",
-        image: { src: `${IMG}/case-kitchen-car-event.jpg`, alt: "ポールと注水式立て台" },
+        image: { src: "/images/explain/ec/nobori-pole.webp", alt: "のぼりのポールと、水を入れて重りにする立て台" },
         priceHint: "セット 1,441円〜/本",
         bullets: ["2.4m／5mポール", "注水式・コンクリート台", "強風用ポールも"],
       },
@@ -254,12 +266,13 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
     items: [
       {
         id: "ex1",
-        title: "ラーメン店／「ランチ営業中」「新メニュー」各3枚＋ポールセット",
+        title: "ラーメン店／「らーめん」「餃子」各3枚＋ポールセット",
         spec: "2デザイン×3枚（計6枚）＋ポール・注水台6本・文字デザイン",
         production: "のぼり 約8,600円＋デザイン 5,500円",
-        install: "ポールセット 8,646円（通販サイト）",
+        installLabel: "ポール・立て台",
+        install: "8,646円（通販サイト）",
         total: "約22,700円（送料別）",
-        image: { src: `${IMG}/case-green-banners.jpg`, alt: "店頭に並べたのぼり旗" },
+        image: { src: "/images/explain/scene/nobori-ramen.jpg", alt: "ラーメン店の前に並べたのぼり旗" },
         tags: ["2デザイン", "ポールセット"],
       },
       {
@@ -273,11 +286,11 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
       },
       {
         id: "ex3",
-        title: "整骨院 3店舗／「交通事故治療」のぼり 10枚＋大のぼり 2枚",
+        title: "整体院 3店舗／「肩こり腰痛」のぼり 10枚＋大のぼり 2枚",
         spec: "規格10枚（同一デザイン）＋大のぼりW900×H2700 2枚・入稿データあり",
         production: "規格 8,800円＋大のぼり 約6,900円",
         total: "約15,700円（送料別）",
-        image: { src: `${IMG}/case-event-park.jpg`, alt: "大きなのぼり旗" },
+        image: { src: "/images/explain/scene/nobori-seitai.jpg", alt: "整体院の前に並べたのぼり旗" },
         tags: ["10枚", "大のぼり"],
       },
     ],
@@ -291,28 +304,28 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         title: "文言は3〜7文字。業種名か、今やっていること",
         description:
           "「ランチ営業中」「新規受付中」「生徒募集」「焼きたてパン」。店名は下に小さくで十分です。長い説明文は読まれません。1本に1メッセージが鉄則。",
-        image: { src: `${IMG}/case-kebab-car.jpg`, alt: "短い文言で業種を伝えるのぼり旗" },
+        image: { src: "/images/explain/scene/nobori-ready.jpg", alt: "短い言葉だけを大きく入れたのぼり旗" },
       },
       {
         id: "color",
         title: "色は“背景と反対”を選ぶ",
         description:
           "赤と黄色は飲食の食欲色、青と白は信頼感（クリニック・不動産・塾）、緑は自然・健康（整骨院・カフェ）。ただし周囲の建物や隣店ののぼりと同じ色は埋もれるので、背景の色から逆算して選びます。",
-        image: { src: `${IMG}/case-crepe-wagon.jpg`, alt: "背景から浮き立つピンクののぼり旗" },
+        image: { src: "/images/explain/scene/nobori-seitai.jpg", alt: "白い壁の前でよく目立つ、緑ののぼり旗" },
       },
       {
         id: "layout",
-        title: "文字は縦書き・上から。チチは左が標準",
+        title: "文字は縦書き・上から。ポールは左が標準",
         description:
           "のぼりは縦に長いので、縦書きで上から読ませます。ポールを通す輪（チチ）は左側が標準で、右から人が来る場所では右チチにすると文字が隠れません。立てる場所の写真を送っていただければ判断します。",
-        image: { src: `${IMG}/case-kitchen-car-2.jpg`, alt: "縦書きで文字を配置したのぼり旗" },
+        image: { src: "/images/explain/anatomy/original-nobori.webp", alt: "縦書きののぼりと、左側でポールに通す輪" },
       },
       {
         id: "stand",
         title: "立て台は注水式、風の強い場所は強風用ポール",
         description:
           "注水式立て台（16L）は水を入れるだけで安定し、使わないときは軽く運べます。風の強い場所は2.4mではなく強風用の太いポールと、コンクリート製の重い立て台を。のぼりは半年〜1年で色あせるので、消耗品として予備を持つのがおすすめです。",
-        image: { src: `${IMG}/case-event-park.jpg`, alt: "立て台にしっかり固定されたのぼり旗" },
+        image: { src: "/images/explain/ec/nobori-pole.webp", alt: "水を入れて重りにする立て台" },
       },
     ],
   },
@@ -335,7 +348,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         industry: "飲食店",
         catch: "営業中と看板メニューを道路に向けて",
         description: "「ランチ営業中」で昼の客、「生ビール」「焼鳥」で夜の客。看板メニューの写真入りのぼりは、通りがかりの“今日はこれにしよう”を作ります。",
-        image: { src: `${IMG}/case-green-banners.jpg`, alt: "飲食店の店頭に並んだのぼり旗" },
+        image: { src: "/images/explain/scene/nobori-lunch.jpg", alt: "飲食店の店先に並んだランチ営業中ののぼり旗" },
         href: "/industries/restaurant",
       },
       {
@@ -350,7 +363,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         industry: "整骨院・治療院",
         catch: "「交通事故治療」「新規受付中」",
         description: "症状をキーワードで。緑や青で清潔感を出し、「予約なしOK」「土日も営業」で来院のハードルを下げます。複数店舗なら10枚以上でさらにお得。",
-        image: { src: `${IMG}/case-event-park.jpg`, alt: "治療院の店頭のぼり旗" },
+        image: { src: "/images/explain/scene/nobori-seitai.jpg", alt: "整体院の前に並んだ「肩こり腰痛」「当日予約OK」ののぼり旗" },
         href: "/industries/osteopathic-clinic",
       },
       {
@@ -358,7 +371,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         industry: "学習塾・習い事",
         catch: "募集時期に合わせて差し替え",
         description: "「生徒募集中」「無料体験」「春期講習」など、時期ごとに文言を変えて立てます。通学路の保護者に“ここに塾がある”を刷り込む効果も。",
-        image: { src: `${IMG}/case-crepe-wagon.jpg`, alt: "スクールの店頭に立てたのぼり旗" },
+        image: { src: "/images/explain/scene/nobori-juku.jpg", alt: "学習塾の入口に並んだ「生徒募集中」ののぼり旗" },
         href: "/industries/cram-school",
       },
       {
@@ -366,7 +379,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         industry: "不動産・住宅",
         catch: "現地見学会・分譲中を遠くから",
         description: "「見学会開催中」「分譲中」「賃貸・売買」。現地や駐車場に数本立てるだけで、通りがかりの来場が増えます。社名ロゴ入りで信頼感を。",
-        image: { src: `${IMG}/case-kitchen-car-2.jpg`, alt: "現地に立てた不動産ののぼり旗" },
+        image: { src: "/images/explain/scene/nobori-house.jpg", alt: "住宅の前に立てた「現地見学会」ののぼり旗" },
         href: "/industries/real-estate",
       },
       {
@@ -374,7 +387,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         industry: "イベント・出店・自治体",
         catch: "会場の入口と動線を示す",
         description: "イベント名ののぼりを入口と会場内に。同じデザインを10〜50枚並べると会場に統一感が出ます。回収して翌年も使えます。",
-        image: { src: `${IMG}/case-kakigori-car.jpg`, alt: "イベントで使われるのぼり旗" },
+        image: { src: "/images/explain/scene/nobori-event.jpg", alt: "朝市の会場に並べたのぼり旗" },
       },
     ],
   },
@@ -393,7 +406,12 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
       "「のぼりで気づかせる → 店頭幕で店を知らせる → スタンド看板でメニューを見せる」が店頭販促の基本セット。まとめてご依頼いただくとデザインのトーンが揃い、送料も一度で済みます。",
   },
   construction: {
-    lead: "のぼり旗は工事不要。ポールに通して立て台に差すだけで、届いたその日から使えます。",
+    lead: "ポールに通して立て台に差すだけなので、届いたその日から使えます。",
+    noWork: {
+      heading: "工事はいりません。届いたら立てるだけ",
+      costTitle: "旗のほかに、かかる費用",
+      costText: "取り付けの工事はありません。ポールや立て台をお持ちなら、旗と送料だけで済みます。",
+    },
     diyOk: {
       title: "届いたらそのまま立てられます",
       items: [
@@ -412,7 +430,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         "店頭幕・スタンド看板とデザインを揃えたい → まとめてデザインします",
         "文言に迷う → 業種と伝えたいことを教えていただければ、文言案からご提案",
       ],
-      image: { src: `${IMG}/case-event-park.jpg`, alt: "イベント会場に並んだのぼり旗" },
+      image: { src: "/images/explain/scene/nobori-event.jpg", alt: "同じデザインをまとめて並べたのぼり旗" },
     },
     feeNotes: [
       { label: "設置工事", value: "不要（立て台に差すだけ）" },

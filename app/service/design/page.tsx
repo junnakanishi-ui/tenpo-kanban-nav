@@ -63,7 +63,7 @@ const GALLERY = [
   { src: `${ST}/window-sign/gallery-dental.jpg`, alt: "歯科医院の診療時間を入れたウィンドウサイン", tag: "クリニック" },
   { src: `${ST}/channel-letter/gallery-yuimaru-dental.jpg`, alt: "カラフルな文字の歯科医院の看板", tag: "親しみ" },
   { src: `${ST}/stand-sign/design-happyhour.jpg`, alt: "ハッピーアワーを告知するスタンド看板", tag: "販促" },
-  { src: `${ST}/freestanding-sign/gallery-pole-yellow.jpg`, alt: "黄色と黒の高視認性ポール看板", tag: "ロードサイド" },
+  { src: `${ST}/freestanding-sign/gallery-pole-yellow.jpg`, alt: "黄色に白い文字の、よく目立つポール看板", tag: "ロードサイド" },
 ]
 
 const DATA_OK = [

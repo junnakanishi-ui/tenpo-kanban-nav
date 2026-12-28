@@ -1,7 +1,18 @@
 import Image from "next/image"
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { SectionHeading } from "@/components/site/section-heading"
-import { Jp } from "@/components/site/jp"
+import { Jp, jp } from "@/components/site/jp"
+
+/** 「約46,000円（送料別）」のただし書きを、金額とは別の小さい文字にする */
+function Total({ text }: { text: string }) {
+  const [amount, note] = text.replace(/）$/, "").split("（")
+  return (
+    <p className="flex flex-wrap items-baseline gap-x-2 text-2xl font-black text-primary">
+      {amount}
+      {note ? <span className="text-[15px] font-bold">{note}</span> : null}
+    </p>
+  )
+}
 
 export function LpPriceExamples({ lp }: { lp: SignTypeLP }) {
   if (!lp.priceExamples) return null
@@ -41,19 +52,19 @@ export function LpPriceExamples({ lp }: { lp: SignTypeLP }) {
                 <dl className="mt-4 space-y-2 border-t border-border pt-4 text-base">
                   <div className="flex justify-between gap-3">
                     <dt className="shrink-0 text-foreground">製作費</dt>
-                    <dd className="text-right font-bold text-primary">{ex.production}</dd>
+                    <dd className="jp text-right font-bold text-primary">{jp(ex.production)}</dd>
                   </div>
                   {ex.install && (
                     <div className="flex justify-between gap-3">
-                      <dt className="shrink-0 text-foreground">取り付け費</dt>
-                      <dd className="text-right font-bold text-primary">{ex.install}</dd>
+                      <dt className="shrink-0 text-foreground">{ex.installLabel ?? "取り付け費"}</dt>
+                      <dd className="jp text-right font-bold text-primary">{jp(ex.install)}</dd>
                     </div>
                   )}
                 </dl>
                 <div className="mt-auto pt-4">
                   <div className="rounded-xl bg-secondary px-4 py-3">
                     <p className="text-[15px] font-bold text-foreground">合計の目安（税込）</p>
-                    <p className="text-2xl font-black text-primary">{ex.total}</p>
+                    <Total text={ex.total} />
                   </div>
                 </div>
               </div>

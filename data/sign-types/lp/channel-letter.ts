@@ -265,7 +265,7 @@ export const CHANNEL_LETTER_LP: SignTypeLP = {
       },
       {
         id: "ex2",
-        title: "美容室／H250×8文字 バックライト（施工込み）",
+        title: "サロン／H250×8文字 バックライト（施工込み）",
         spec: "英字8文字・裏面発光・1階壁面・電気工事込み",
         production: "約214,000円（電源装置込み）",
         install: "66,000円〜",

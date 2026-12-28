@@ -65,7 +65,7 @@
 - 店頭幕：7,040円〜。縦型 W900×H1800 で 10,010円〜。施工込み約4.5万円〜。横断幕（メッシュ）13,090円〜
 - スタンド看板：本体 6,820円〜、面板デザイン込み約1.5万円〜。電飾スタンド約3万円〜。面板のみ作り直し 5,500円〜
 - ウィンドウサイン：3,300円〜/m²。すりガラス調 2m²＋文字 1m² で約14,300円〜。施工込み約5万円〜
-- オリジナルのぼり：1,562円〜/枚、10枚以上 693円〜/枚。5枚＋ポールセット約14,000円
+- オリジナルのぼり：1,562円〜/枚、10枚以上 693〜880円/枚。5枚＋ポールセット約14,000円
 - 自立看板：小型 45,210円〜（施工込み約10万円〜）、ポールサイン 25万円〜（施工込み約36万円〜）
 - 壁面電飾看板（内照式）：W1800×H600 で約15万円〜（製作）
 ### 施工・諸費用
@@ -100,6 +100,9 @@
 - 撤去：壁面看板の撤去は 33,000円〜（小型・1名半日）。突き出し看板・電飾看板は高所作業車が必要な場合 +33,000〜66,000円。電気工事（配線撤去・絶縁処理）が必要。撤去後の壁の補修（ビス穴の埋め・塗装）は別途。産業廃棄物として処分（アルミ・鉄・アクリル・LED）。テナント退去時は原状回復の範囲を契約書で確認。自立看板は基礎の撤去（はつり・埋め戻し）で費用が上がる。
 
 ## 使える画像（public 配下の絶対パス。ST = "/images/sign-types"）
+
+**使う前に必ず写真を開いて見る。** 説明（alt とキャプション）には、その写真に写っているものだけを書く。ファイル名から想像して書くと、写っていないものを説明してしまう（2026-12 に100か所以上直した）。
+
 - ヒーロー汎用：/images/hero/hero-storefront-main.jpg（店舗ファサード全般）, /images/hero/hero-dimensional-letter.jpg（立体文字）, /images/hero/hero-promotion-sign.jpg（販促看板）, /images/hero/hero-photo-consult.jpg（写真相談）
 - 価格帯：/images/price-ranges/budget-small.jpg, budget-medium.jpg, budget-large.jpg, budget-premium.jpg
 - 業種：/images/industries/restaurant.jpg, beauty-salon.jpg, osteopathic-clinic.jpg, medical-clinic.jpg, real-estate.jpg, cram-school.jpg, office.jpg, factory-warehouse.jpg
@@ -109,7 +112,8 @@
 - スタンド看板：${ST}/stand-sign/ var-a-white.jpg, var-a-black.jpg, var-chalk.jpg, var-poster.jpg, var-t-type.jpg, var-led-cafe.jpg, var-led-sushi.jpg, var-led-pharmacy.jpg, design-nail.jpg, design-happyhour.jpg, design-sumai.jpg, case-fukuju.jpg
 - 店頭幕：${ST}/storefront-banner/ hero.jpg, gallery-ramen-isshin.jpg, gallery-yakiniku.jpg, gallery-grand-open.jpg, gallery-bakery.jpg, gallery-karaage.jpg, spec-grommet.jpg, spec-rope.jpg, spec-mesh.jpg, spec-size.jpg, var-noren.jpg, whatis-print.jpg, whatis-install.jpg, consult.jpg, flow-design.jpg, case-kitchen-car.jpg, gallery-crepe-car.jpg
 - ウィンドウサイン：${ST}/window-sign/ hero.jpg, gallery-fudosan.jpg, gallery-dental.jpg, gallery-juku.jpg, gallery-nail.jpg, gallery-ramen.jpg, gallery-zeirishi.jpg, var-frosted-office.jpg, var-hair-salon.jpg, install-measure.jpg, install-open.jpg, whatis-cutting.jpg, whatis-tools.jpg, flow-consult.jpg
-- のぼり：${ST}/original-nobori/ case-crepe-wagon.jpg, case-event-park.jpg, case-green-banners.jpg, case-kakigori-car.jpg, case-kebab-car.jpg, case-kitchen-car-2.jpg, case-kitchen-car-event.jpg
+- のぼり：${ST}/original-nobori/ case-crepe-wagon.jpg, case-kakigori-car.jpg（ソフトクリーム・かき氷ののぼり）, case-kitchen-car-event.jpg（韓国料理）。case-event-park.jpg（のぼりはほとんど写っていない）と case-green-banners.jpg（もみほぐしの緑の布幕）は、のぼりの説明には使わない
+- 作った画像（のぼり・駐車場・工場など）：/images/explain/scene/ nobori-lunch.jpg, nobori-ramen.jpg, nobori-juku.jpg, nobori-school.jpg, nobori-house.jpg, nobori-seitai.jpg, nobori-ready.jpg, nobori-event.jpg, nobori-large.jpg, nobori-both.jpg, nobori-mini.jpg, pole-parking.jpg, stand-plate.jpg, banner-tate.jpg, yard-factory.jpg, magnet-car.jpg
 - 自立看板：${ST}/freestanding-sign/ hero.jpg, gallery-clinic-large.jpg, gallery-dental-road.jpg, gallery-factory.jpg, gallery-pole-yellow.jpg, gallery-pole-yellow-night.jpg, gallery-apartment.jpg, gallery-laundry.jpg, const-foundation.jpg, const-crane.jpg, const-anchor.jpg, const-excavator.jpg, make-welding.jpg, make-led.jpg
 - ステンレス切文字：${ST}/stainless-letter/ hero.jpg, case-01.jpg〜case-06.jpg, finish-hairline.jpg, finish-mirror.jpg, finish-paint.jpg, mounting-bolt.jpg, mounting-tape.jpg
 - 写真ガイド：/images/photo-guide/ 配下（ls で確認）
