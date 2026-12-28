@@ -226,25 +226,29 @@ export function ContactForm({ defaultValues }: Props) {
           <h2 className="text-xl font-black text-primary">試算で選んだ内容も、一緒に送ります</h2>
           <p className="mt-1.5 text-base leading-relaxed text-foreground">変えたいところがあれば、下の「ご相談内容」に書いてください。</p>
           <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
-            {sim.signType && <SimRow label="看板タイプ" value={sim.signType} />}
-            {sim.width && sim.height && <SimRow label="サイズ" value={`${sim.width}×${sim.height}mm`} />}
+            {sim.signType && <SimRow label="看板の種類" value={sim.signType} />}
+            {sim.width && sim.height && <SimRow label="大きさ" value={`よこ${sim.width / 10}cm × たて${sim.height / 10}cm`} />}
             {sim.qty && <SimRow label="枚数" value={`${sim.qty}枚`} />}
-            {sim.design && <SimRow label="データ" value={sim.design} />}
-            {sim.material && <SimRow label={sim.charHeight ? '色' : 'タイプ'} value={sim.material} />}
-            {sim.charHeight && <SimRow label="文字高" value={`${sim.charHeight}mm`} />}
-            {sim.charCount && <SimRow label="文字数" value={`${sim.charCount}文字`} />}
+            {sim.design && <SimRow label="デザイン" value={sim.design} />}
+            {sim.material && <SimRow label={sim.charHeight ? 'もとの色' : '板の色'} value={sim.material} />}
+            {sim.charHeight && <SimRow label="文字の高さ" value={`${sim.charHeight / 10}cm`} />}
+            {sim.charCount && <SimRow label="文字の数" value={`${sim.charCount}文字`} />}
             {sim.thickness && <SimRow label="厚み" value={sim.thickness} />}
-            {sim.mounting && <SimRow label="加工" value={sim.mounting} />}
-            {sim.size && <SimRow label="文字サイズ" value={sim.size} />}
-            {sim.spacer && <SimRow label="スペーサー" value={sim.spacer} />}
-            {sim.bevel && <SimRow label="面取り" value={sim.bevel} />}
-            {sim.mount && <SimRow label="取付金具" value={sim.mount} />}
+            {sim.mounting && <SimRow label="付け方" value={sim.mounting} />}
+            {sim.size && <SimRow label="文字の高さ" value={sim.size.replace(/^H(\d+)$/, (_, n) => `${Number(n) / 10}cm`)} />}
+            {sim.spacer && <SimRow label="壁から浮かせる" value={sim.spacer} />}
+            {sim.bevel && <SimRow label="ふちの面取り" value={sim.bevel} />}
+            {sim.mount && <SimRow label="付け方" value={sim.mount} />}
             {sim.finish && <SimRow label="仕上げ" value={sim.finish} />}
             {sim.light && <SimRow label="照明" value={sim.light} />}
-            {sim.options && <SimRow label="選択内容" value={sim.options} />}
-            {sim.choice && <SimRow label="ご希望" value={sim.choice} />}
+            {/* 「項目: 内容 / 項目: 内容」の形で受け取るので、1つずつ行に分ける。［ ］の中は担当者向けの仕様名なので画面には出さない */}
+            {sim.options?.split(' / ').map((line) => {
+              const i = line.indexOf(': ')
+              return i > 0 ? <SimRow key={line} label={line.slice(0, i)} value={line.slice(i + 2).replace(/［[^］]*］/g, '')} /> : <SimRow key={line} label="選んだ内容" value={line} />
+            })}
+            {sim.choice && <SimRow label="どこまで" value={sim.choice} />}
             {sim.estimatedPrice && (
-              <SimRow label="概算金額" value={`¥${sim.estimatedPrice.toLocaleString()}（税込）`} />
+              <SimRow label="金額の目安" value={`¥${sim.estimatedPrice.toLocaleString()}（税込）`} />
             )}
           </dl>
         </div>

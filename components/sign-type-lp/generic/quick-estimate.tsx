@@ -1,216 +1,166 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import Link from "next/link"
-import { ArrowRight, Check, Minus, Plus } from "lucide-react"
-import type { EstimateConfig } from "@/data/sign-types/lp-types"
-import { LineButton } from "@/components/site/line-button"
+import type { EstimateConfig, EstimateOption, EstimateStep } from "@/data/sign-types/lp-types"
+import { calcProduction, pickOption, type EstimateSelection } from "@/lib/estimate"
 import { encodeGenericParams } from "@/lib/simulator-params"
 import { ROUTES } from "@/lib/routes"
+import { GlassScale } from "@/components/sign-type-lp/simulator/glass-scale"
+import { figureView, SignFigure } from "@/components/sign-type-lp/simulator/sign-figure"
+import { SizeScale } from "@/components/sign-type-lp/simulator/size-scale"
+import { ChipOptions, CountInput, Note, PhotoOptions, ResultPanel, SimulatorShell, Step, SubLabel, yen, type Choice } from "@/components/sign-type-lp/simulator/ui"
 
-type Selection = Record<string, string>
-
-function initialSelection(config: EstimateConfig): Selection {
-  const s: Selection = {}
-  for (const step of config.steps) s[step.id] = step.defaultId ?? step.options[0].id
-  return s
+function initialSelection(config: EstimateConfig): EstimateSelection {
+  return Object.fromEntries(config.steps.map((s) => [s.id, s.defaultId ?? s.options[0].id]))
 }
 
-const round100 = (n: number) => Math.round(n / 100) * 100
-const fmt = (n: number) => n.toLocaleString("ja-JP")
-
-export function calcEstimate(config: EstimateConfig, sel: Selection, qty: number, withInstall: boolean) {
-  let base = 0
-  let factor = 1
-  let addPerUnit = 0
-  let addPerOrder = 0
-  for (const step of config.steps) {
-    const opt = step.options.find((o) => o.id === sel[step.id]) ?? step.options[0]
-    if (step.mode === "base") base += opt.price ?? 0
-    else if (step.mode === "factor") factor *= opt.factor ?? 1
-    else if (step.perOrder) addPerOrder += opt.price ?? 0
-    else addPerUnit += opt.price ?? 0
-  }
-  const production = round100((base * factor + addPerUnit) * qty + addPerOrder)
-  const install = withInstall && config.install ? config.install.price : 0
-  return { production, install, total: production + install }
-}
-
+/** 8種類の看板ページで使う料金計算。選択肢と金額は data/sign-types/lp/*.ts の estimate に書く */
 export function QuickEstimate({ config, slug }: { config: EstimateConfig; slug: string }) {
-  const [sel, setSel] = useState<Selection>(() => initialSelection(config))
+  const [sel, setSel] = useState<EstimateSelection>(() => initialSelection(config))
   const [qty, setQty] = useState(config.qty?.default ?? 1)
-  const [withInstall, setWithInstall] = useState(false)
+  const [choice, setChoice] = useState<Choice>("only")
+  const q = config.qty
 
-  const result = useMemo(() => calcEstimate(config, sel, qty, withInstall), [config, sel, qty, withInstall])
+  const only = useMemo(() => calcProduction(config, sel, qty), [config, sel, qty])
+  const install = config.install ? only + config.install.price : undefined
+  const total = choice === "install" && install != null ? install : only
 
-  const summary = config.steps.map((step) => {
-    const opt = step.options.find((o) => o.id === sel[step.id]) ?? step.options[0]
-    return { title: step.title, label: opt.label }
+  const pick = (step: EstimateStep, id: string) => setSel((s) => ({ ...s, [step.id]: id }))
+
+  /** 追加料金は、いま選んでいる大きさと数で計算して見せる */
+  const priceLabel = (step: EstimateStep, o: EstimateOption): string | undefined => {
+    if (step.mode === "base") return `${q?.per ? `${q.per} ` : ""}${yen(o.price ?? 0)}`
+    const free = step.options.find((x) => (x.factor ?? 1) === 1 && !x.price) ?? step.options[0]
+    const diff = calcProduction(config, { ...sel, [step.id]: o.id }, qty) - calcProduction(config, { ...sel, [step.id]: free.id }, qty)
+    return diff === 0 ? undefined : `${diff > 0 ? "＋" : "−"}${yen(Math.abs(diff))}`
+  }
+
+  /** 追加料金がかかる分け方（「デザインもお願いする」など）には、いちばん安いときの金額を添える */
+  const groupExtra = (step: EstimateStep, group: string): string | undefined => {
+    if (step.mode === "base") return undefined
+    const fees = step.options.filter((o) => o.group === group).map((o) => o.price ?? 0)
+    const min = Math.min(...fees)
+    return min > 0 ? `＋${yen(min)}${fees.length > 1 ? "〜" : ""}` : undefined
+  }
+
+  const countBody = q ? (
+    <>
+      <CountInput label={q.label} value={qty} unit={q.unit} min={q.min} max={q.max} onChange={setQty} />
+      {q.scale === "glass" ? <GlassScale area={qty} /> : null}
+    </>
+  ) : null
+
+  const renderStep = (step: EstimateStep) => {
+    const current = pickOption(config, step, sel, qty)
+    const inGroup = step.groups ? step.options.filter((o) => o.group === current.group) : step.options
+    const figures = inGroup.flatMap((o) => (o.figure ? [o.figure] : []))
+    const view = figures.length ? figureView(figures) : null
+    const cols = step.cols ?? (inGroup.length === 2 || inGroup.length === 4 ? 2 : 3)
+    return (
+      <Step key={step.id} title={step.title} lead={step.help}>
+        {step.groups ? (
+          <PhotoOptions
+            name={`${step.id}-group`}
+            legend={step.title}
+            cols={2}
+            options={step.groups.map((g) => ({ value: g.id, label: g.label, text: g.text, image: g.image, extra: groupExtra(step, g.id) }))}
+            value={current.group ?? step.groups[0].id}
+            onChange={(id) => {
+              const g = step.groups?.find((x) => x.id === id)
+              const next = step.options.find((o) => o.id === g?.defaultId) ?? step.options.find((o) => o.group === id)
+              if (next) pick(step, next.id)
+            }}
+          />
+        ) : null}
+        {inGroup.length > 1 ? (
+          inGroup.some((o) => o.image || o.figure) ? (
+            <PhotoOptions
+              name={step.id}
+              legend={step.name}
+              cols={cols}
+              options={inGroup.map((o) => ({
+                value: o.id,
+                label: o.label,
+                text: o.desc,
+                extra: priceLabel(step, o),
+                tag: o.tag,
+                image: o.image,
+                figure: o.figure && view ? <SignFigure figure={o.figure} view={view} label={`身長170cmの人と比べた「${o.label}」の大きさ`} /> : undefined,
+              }))}
+              value={current.id}
+              onChange={(id) => pick(step, id)}
+            />
+          ) : (
+            <ChipOptions
+              name={step.id}
+              legend={step.name}
+              cols={cols}
+              options={inGroup.map((o) => ({ value: o.id, label: o.label, text: o.desc, extra: priceLabel(step, o), tag: o.tag }))}
+              value={current.id}
+              onChange={(id) => pick(step, id)}
+            />
+          )
+        ) : null}
+        {step.note ? <Note>{step.note}</Note> : null}
+        {q?.inStep === step.id ? (
+          <>
+            <SubLabel>{q.label}</SubLabel>
+            {countBody}
+            {q.scale === "letters" && current.letterHeight ? <SizeScale h={current.letterHeight} letters={qty} /> : null}
+          </>
+        ) : null}
+      </Step>
+    )
+  }
+
+  const visible = config.steps.filter((s) => !s.auto)
+  // 画面の控えはふだんの言葉で出す。問い合わせには、担当者がすぐわかる正式な仕様名も添えて渡す
+  const picked = config.steps.map((step) => {
+    const o = pickOption(config, step, sel, qty)
+    const g = step.groups?.find((x) => x.id === o.group)
+    const single = step.options.filter((x) => x.group === o.group).length === 1
+    return { label: step.name, value: g && !single ? `${g.short ?? g.label}・${o.label}` : o.label, formal: o.value }
   })
-  const choice = withInstall && config.install ? "製作＋施工" : "製作のみ"
-  const optionsText = summary.map((s) => `${s.title}: ${s.label}`).join(" / ")
-  const contactHref = `${ROUTES.contact}?${encodeGenericParams({
+  // 数は「枚数」とは限らない（文字の数・広さなど）ので、単位を付けて選択内容の中に入れる
+  if (q) picked.splice(1, 0, { label: q.label, value: `${qty}${q.unit}`, formal: undefined })
+  const rows = picked.map(({ label, value }) => ({ label, value }))
+
+  const href = `${ROUTES.contact}?${encodeGenericParams({
     signType: config.signTypeLabel,
-    options: optionsText,
-    qty: config.qty ? qty : undefined,
-    estimatedPrice: result.total,
-    choice,
+    options: picked.map((r) => `${r.label}: ${r.value}${r.formal ? `［${r.formal}］` : ""}`).join(" / "),
+    estimatedPrice: total,
+    choice: choice === "install" && config.install ? "製作＋施工" : "製作のみ",
   })}`
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_380px] lg:items-start">
-      <div className="space-y-4">
-        {config.steps.map((step, idx) => (
-          <fieldset key={step.id} className="rounded-2xl bg-card p-5 ring-1 ring-border md:p-6">
-            <legend className="sr-only">{step.title}</legend>
-            <div className="flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-base font-black text-primary-foreground">
-                {idx + 1}
-              </span>
-              <h3 className="text-lg font-black text-primary">{step.title}</h3>
-            </div>
-            {step.help && <p className="mt-2 text-base leading-[1.75] text-foreground">{step.help}</p>}
-            <div className="mt-4 grid gap-2 sm:grid-cols-2">
-              {step.options.map((opt) => {
-                const active = sel[step.id] === opt.id
-                return (
-                  <button
-                    type="button"
-                    key={opt.id}
-                    onClick={() => setSel((s) => ({ ...s, [step.id]: opt.id }))}
-                    aria-pressed={active}
-                    className={`flex items-start justify-between gap-3 rounded-xl px-4 py-3 text-left transition ${
-                      active ? "bg-secondary ring-2 ring-primary" : "bg-background ring-1 ring-border hover:bg-secondary/50"
-                    }`}
-                  >
-                    <span>
-                      <span className="block text-base font-bold leading-snug text-primary">{opt.label}</span>
-                      {opt.desc && <span className="mt-1 block text-[15px] leading-[1.7] text-foreground">{opt.desc}</span>}
-                    </span>
-                    <span className="flex shrink-0 flex-col items-end gap-1">
-                      {opt.badge && (
-                        <span className="rounded bg-accent px-2 py-0.5 text-[15px] font-bold leading-normal text-accent-foreground">
-                          {opt.badge}
-                        </span>
-                      )}
-                      {active && <Check className="h-4 w-4 text-primary" strokeWidth={3} aria-hidden="true" />}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          </fieldset>
-        ))}
-
-        {config.qty && (
-          <div className="rounded-2xl bg-card p-5 ring-1 ring-border md:p-6">
-            <div className="flex items-center justify-between gap-4">
-              <h3 className="text-lg font-black text-primary">{config.qty.label}</h3>
-              <div className="inline-flex items-center rounded-full bg-background ring-1 ring-border">
-                <button
-                  type="button"
-                  onClick={() => setQty((q) => Math.max(config.qty!.min, q - 1))}
-                  aria-label="数量を減らす"
-                  className="flex h-12 w-12 items-center justify-center text-primary"
-                >
-                  <Minus className="h-5 w-5" aria-hidden="true" />
-                </button>
-                <span className="min-w-[4rem] text-center text-lg font-black text-primary">
-                  {qty}
-                  {config.qty.unit}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQty((q) => Math.min(config.qty!.max, q + 1))}
-                  aria-label="数量を増やす"
-                  className="flex h-12 w-12 items-center justify-center text-primary"
-                >
-                  <Plus className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {config.install && (
-          <label
-            className={`flex cursor-pointer items-start gap-3 rounded-2xl p-5 transition md:p-6 ${
-              withInstall ? "bg-secondary ring-2 ring-primary" : "bg-card ring-1 ring-border"
-            }`}
-          >
-            <input
-              type="checkbox"
-              checked={withInstall}
-              onChange={(e) => setWithInstall(e.target.checked)}
-              className="mt-1 h-5 w-5 shrink-0 accent-[#0f2742]"
-            />
-            <span>
-              <span className="block text-base font-bold text-primary">
-                {config.install.label}（+¥{fmt(config.install.price)}〜）
-              </span>
-              <span className="mt-1 block text-[15px] leading-[1.7] text-foreground">{config.install.desc}</span>
-            </span>
-          </label>
-        )}
-      </div>
-
-      <aside className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-7 lg:sticky lg:top-24">
-        <p className="text-xl font-black text-primary">{config.signTypeLabel}の概算</p>
-        <dl className="mt-4 space-y-2 text-[15px] text-foreground">
-          {summary.map((s) => (
-            <div key={s.title} className="flex justify-between gap-3">
-              <dt>{s.title}</dt>
-              <dd className="text-right font-bold text-primary">{s.label}</dd>
-            </div>
-          ))}
-          {config.qty && (
-            <div className="flex justify-between gap-3">
-              <dt>{config.qty.label}</dt>
-              <dd className="font-bold text-primary">
-                {qty}
-                {config.qty.unit}
-              </dd>
-            </div>
-          )}
-        </dl>
-
-        <div className="mt-5 border-t border-border pt-5">
-          <div className="flex items-baseline justify-between">
-            <span className="text-base font-bold text-primary">製作費</span>
-            <span className="text-xl font-black text-primary">¥{fmt(result.production)}</span>
-          </div>
-          {withInstall && config.install && (
-            <div className="mt-1 flex items-baseline justify-between">
-              <span className="text-base font-bold text-primary">取り付け費（目安）</span>
-              <span className="text-xl font-black text-primary">¥{fmt(result.install)}〜</span>
-            </div>
-          )}
-          <div className="mt-3 rounded-2xl bg-secondary px-4 py-3">
-            <p className="text-[15px] font-bold text-foreground">合計の目安（税込）</p>
-            <p className="text-[2rem] font-black leading-tight text-primary">
-              ¥{fmt(result.total)}
-              <span className="ml-1 text-sm">〜</span>
-            </p>
-          </div>
-        </div>
-
-        <Link
-          href={contactHref}
-          data-loc={`estimate:${slug}`}
-          className="mt-5 flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-full bg-accent px-5 text-base font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform hover:-translate-y-0.5"
-        >
-          この内容で見積もりを頼む
-          <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-        </Link>
-        <LineButton label="LINEで相談する" location={`lp-estimate:${slug}`} className="mt-2.5 min-h-[3.25rem] w-full" />
-        <p className="mt-3 text-center text-[15px] font-bold text-primary">見積もり無料・しつこい営業はしません</p>
-
-        <ul className="mt-4 space-y-1 text-[15px] leading-[1.7] text-foreground">
-          {config.notes.map((n) => (
-            <li key={n}>※{n}</li>
-          ))}
-        </ul>
-      </aside>
-    </div>
+    <SimulatorShell
+      total={`${yen(total)}〜`}
+      result={
+        <ResultPanel
+          location={`estimate:${slug}`}
+          rows={rows}
+          choice={choice}
+          onChoice={setChoice}
+          only={only}
+          onlyFrom
+          install={install}
+          installFee={config.install?.price}
+          installText={config.install?.text}
+          href={href}
+          notes={config.install ? [...config.notes, config.install.note] : config.notes}
+        />
+      }
+    >
+      {visible.map((step, i) =>
+        i === 0 && q && !q.inStep
+          ? [
+              renderStep(step),
+              <Step key="qty" title={q.title ?? `${q.label}を選ぶ`} lead={q.help}>
+                {countBody}
+              </Step>,
+            ]
+          : renderStep(step),
+      )}
+    </SimulatorShell>
   )
 }

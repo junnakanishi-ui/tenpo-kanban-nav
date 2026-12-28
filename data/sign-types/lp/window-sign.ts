@@ -1,4 +1,5 @@
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
+import { designStep } from "../estimate-design"
 
 const IMG = "/images/sign-types/window-sign"
 const EC = "https://www.trade-sign.com"
@@ -174,47 +175,52 @@ export const WINDOW_SIGN_LP: SignTypeLP = {
     ],
   },
   estimate: {
-    title: "ウィンドウサイン かんたん概算シミュレーション",
-    lead: "種類と面積を選ぶだけ。製作のみ・貼り施工込みの目安がその場でわかります。",
+    title: "種類と広さを選ぶと、すぐに金額がわかります",
+    lead: "ウィンドウサインの料金計算です。シートの種類と、貼る広さを選んでみてください。",
     signTypeLabel: "ウィンドウサイン",
     steps: [
       {
         id: "type",
-        title: "シートの種類（1m²あたり）",
-        help: "1m²は1m×1mの広さ。例：W1800×H1000のガラス面なら約1.8m²です。",
+        name: "シートの種類",
+        title: "シートの種類を選ぶ",
+        help: "目隠しをしたいのか、店名を見せたいのか。目的で選ぶと失敗しません。",
         mode: "base",
         defaultId: "frosted",
+        cols: 2,
         options: [
-          { id: "frosted", label: "すりガラス調フィルム", desc: "目隠し＋店名白抜き", price: 3300, badge: "人気" },
-          { id: "cut", label: "カッティングシート文字（1色）", desc: "店名・営業時間", price: 7700 },
-          { id: "print", label: "インクジェット印刷シート", desc: "写真・フルカラー", price: 8800 },
-          { id: "backlit", label: "バックライトフィルム", desc: "夜に光らせる", price: 9900 },
+          { id: "frosted", label: "すりガラス風", value: "すりガラス調フィルム", desc: "中を目隠ししながら、店名を見せる", tag: "定番", price: 3300, image: { src: `${IMG}/gallery-hidamari.jpg`, alt: "すりガラス風のシートに店名を抜いたカフェの窓" } },
+          { id: "cut", label: "切り文字（1色）", value: "カッティングシート文字（1色）", desc: "店名や営業時間を、ガラスにすっきり", price: 7700, image: { src: `${IMG}/gallery-seikotsu.jpg`, alt: "ガラスに白い切り文字で店名と受付時間を入れた整骨院" } },
+          { id: "print", label: "写真・フルカラー", value: "インクジェット印刷シート", desc: "写真やメニューを大きく見せる", price: 8800, image: { src: `${IMG}/gallery-ramen.jpg`, alt: "ラーメンの写真を大きく貼ったお店の窓" } },
+          { id: "backlit", label: "夜に光って見える", value: "バックライトフィルム", desc: "店内の明かりで、夜に浮かび上がる", price: 9900, image: { src: `${IMG}/gallery-juku.jpg`, alt: "夜、店内の明かりで光って見える学習塾の窓" } },
         ],
       },
-      {
-        id: "design",
-        title: "デザインデータ",
-        mode: "add",
-        perOrder: true,
-        options: [
-          { id: "have", label: "入稿データあり", desc: "AI・PDFなど", price: 0 },
-          { id: "text", label: "文字だけのデザインを依頼", desc: "店名・営業時間など", price: 5500, badge: "+5,500円" },
-          { id: "logo", label: "ロゴ・写真入りを依頼", desc: "写真はお客様提供", price: 8800, badge: "+8,800円" },
-          { id: "original", label: "オリジナルデザインを依頼", desc: "レイアウトから", price: 13200, badge: "+13,200円" },
-        ],
-      },
+      designStep([
+        { id: "text", label: "文字だけ", desc: "店名・営業時間など", price: 5500 },
+        { id: "logo", label: "ロゴ・写真入り", desc: "写真はお手持ちのもので", price: 8800 },
+        { id: "original", label: "ゼロから作る", desc: "配置からお任せ", price: 13200 },
+      ]),
     ],
-    qty: { label: "面積（m²）", min: 1, max: 20, default: 2, unit: "m²" },
+    qty: {
+      label: "貼る広さ",
+      min: 1,
+      max: 20,
+      default: 2,
+      unit: "m²",
+      per: "1m²",
+      title: "貼る広さを選ぶ",
+      help: "1m²は、よこ1m×たて1mの広さです。だいたいで大丈夫です。",
+      scale: "glass",
+    },
     install: {
-      label: "貼り施工もお願いする（全国対応）",
-      desc: "職人1名＋諸経費の目安。ガラス清掃・位置出し・水貼り施工込み。既存シートの剥がしは別途ご案内します。",
+      text: "貼る作業の費用",
+      note: "貼る作業の金額は、ガラスの掃除と位置決めを含みます。今あるシートをはがすときは、別にご案内します。",
       price: 38500,
     },
     notes: [
-      "税込の製作目安です。最低1m²から。送料は全国一律1,870円。",
-      "ご自身で貼る場合は、水貼り用スプレー・スキージー・貼り方説明書を同梱します。",
-      "ガラスの種類によっては熱割れ防止のためシートの色・貼り方をご提案します。",
-      "ガラス面の写真と幅・高さをお送りいただければ、翌営業日までに正式なお見積もりをご案内します。",
+      "1m²から作れます。送料は全国どこでも1,870円（税込）で、この金額には含みません。",
+      "ご自身で貼るときは、貼るための道具と説明書を一緒にお送りします。",
+      "ガラスの種類によっては、日光の熱でガラスが割れるのを防ぐため、色や貼り方をご提案します。",
+      "ガラスの写真と、だいたいの幅・高さを送っていただければ、翌営業日までに正式な金額をお出しします。",
     ],
   },
   priceTable: {

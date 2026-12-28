@@ -1,4 +1,5 @@
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
+import { designStep } from "../estimate-design"
 
 const IMG = "/images/sign-types/freestanding-sign"
 const EC = "https://www.trade-sign.com"
@@ -180,67 +181,57 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
     ],
   },
   estimate: {
-    title: "自立看板 かんたん概算シミュレーション",
-    lead: "種類・照明・基礎工事を選ぶだけで、製作費と施工費の目安がわかります。正式なお見積もりは現地の写真をもとに作成します。",
+    title: "種類を選ぶと、すぐに金額がわかります",
+    lead: "自立看板の料金計算です。種類と照明を選ぶと、製作費と工事費の目安が出ます。",
     signTypeLabel: "自立看板",
     steps: [
       {
         id: "type",
-        title: "種類とサイズ（表示板＋フレーム製作）",
+        name: "種類・大きさ",
+        title: "種類と大きさを選ぶ",
+        help: "車から見つけてもらうなら高さ3m前後、駐車場の案内なら小さめでも役に立ちます。",
         mode: "base",
         defaultId: "pole-sign",
+        cols: 3,
         options: [
-          { id: "pole-small", label: "小型ポール看板", desc: "W300×H600・標識タイプ", price: 45210 },
-          { id: "base", label: "置き型自立看板", desc: "W600×H1200 両面・基礎不要", price: 88000 },
-          { id: "field-2", label: "野立て看板 2本足", desc: "W1800×H900 片面", price: 165000 },
-          { id: "pole-sign", label: "ポールサイン 1本柱", desc: "W900×H1200 両面・高さ3m", price: 250000, badge: "定番" },
-          { id: "tower", label: "タワーサイン 箱型", desc: "W600×H2400 両面", price: 330000, badge: "デザイン性◎" },
-          { id: "field-3", label: "大型野立て看板 3本足", desc: "W2700×H2800 片面", price: 396000 },
+          { id: "pole-sign", label: "1本足の看板", value: "ポールサイン 1本柱 W900×H1200 両面（高さ3m）", desc: "90×120cm・両面。高さ3m", tag: "定番", price: 250000, figure: { form: "pole", w: 900, h: 1200 } },
+          { id: "field-2", label: "2本足の看板", value: "野立て看板 2本足 W1800×H900 片面", desc: "180×90cm・片面。道路ぞいに", price: 165000, figure: { form: "field", w: 1800, h: 900 } },
+          { id: "field-3", label: "大型の3本足", value: "大型野立て看板 3本足 W2700×H2800 片面", desc: "270×280cm・片面。遠くの車からも", price: 396000, figure: { form: "field", w: 2700, h: 2800 } },
+          { id: "tower", label: "塔のような箱型", value: "タワーサイン 箱型 W600×H2400 両面", desc: "60×240cm・両面。すっきりした見た目", price: 330000, figure: { form: "tower", w: 600, h: 2400 } },
+          { id: "base", label: "置くだけの看板", value: "置き型自立看板 W600×H1200 両面（基礎不要）", desc: "60×120cm・両面。穴を掘りません", price: 88000, figure: { form: "base", w: 600, h: 1200 } },
+          { id: "pole-small", label: "小さな1本足", value: "小型ポール看板 W300×H600", desc: "30×60cm。標識のような形", price: 45210, figure: { form: "post", w: 300, h: 600 } },
         ],
       },
       {
         id: "light",
-        title: "照明",
-        mode: "factor",
+        name: "照明",
+        title: "夜も見せますか？",
+        help: "夜も営業するお店や、夕方に車が多い道なら、照明付きがおすすめです。",
+        mode: "extra",
+        perOrder: true,
         defaultId: "unlit",
         options: [
-          { id: "unlit", label: "非電飾", desc: "アルミ複合板＋シート", factor: 1 },
-          { id: "led", label: "LED内照式", desc: "乳半アクリル・夜に光る", factor: 1.5, badge: "×1.5" },
+          { id: "unlit", label: "照明なし", value: "非電飾", desc: "昼が中心のお店に", factor: 1, image: { src: `${IMG}/gallery-pole-yellow.jpg`, alt: "昼の青空の下に立つ黄色い自立看板" } },
+          { id: "spot", label: "外から照らす", value: "LEDスポットライト 2台", desc: "ライト2台で看板を照らす", factor: 1, price: 25454, image: { src: "/images/explain/hint/arm.webp", alt: "看板に取り付けたライトで板を照らしているところ" } },
+          { id: "led", label: "中から光らせる", value: "LED内照式", desc: "いちばん目立つ。遠くからも読める", factor: 1.5, image: { src: `${IMG}/gallery-pole-yellow-night.jpg`, alt: "夜、中のLEDで光る黄色い自立看板" } },
         ],
       },
-      {
-        id: "spot",
-        title: "スポットライト（非電飾の夜間対策）",
-        mode: "add",
-        perOrder: true,
-        options: [
-          { id: "none", label: "なし", price: 0 },
-          { id: "spot2", label: "LEDスポットライト 2台", desc: "12,727円/台", price: 25454, badge: "+25,454円" },
-        ],
-      },
-      {
-        id: "design",
-        title: "デザインデータ",
-        mode: "add",
-        perOrder: true,
-        options: [
-          { id: "have", label: "入稿データあり", desc: "AI・PDFなど", price: 0 },
-          { id: "text", label: "文字・ロゴ中心を依頼", desc: "店名・診療科目・電話番号", price: 8800, badge: "+8,800円" },
-          { id: "original", label: "オリジナルデザインを依頼", desc: "写真・イラスト含む", price: 22000, badge: "+22,000円" },
-        ],
-      },
+      designStep([
+        { id: "text", label: "文字・ロゴ中心", desc: "店名・電話番号・矢印など", price: 8800 },
+        { id: "original", label: "写真・イラスト入り", desc: "ゼロからお任せ", price: 22000 },
+      ]),
     ],
-    qty: { label: "基数", min: 1, max: 3, default: 1, unit: "基" },
+    qty: { label: "作る数", min: 1, max: 3, default: 1, unit: "台", inStep: "type" },
     install: {
-      label: "基礎工事・建て込み施工もお願いする（全国対応）",
-      desc: "職人2名・基礎（掘削・コンクリート）・諸経費の目安。小型ポール看板は55,000円〜、大型・クレーンが必要な場合は別途お見積もりします。",
+      text: "基礎工事と取り付けの費用",
+      note: "工事の金額は、職人2名・穴掘りとコンクリートの基礎・諸経費の目安です。小さな1本足は55,000円〜、クレーンが必要な大きさは別にお見積もりします。",
       price: 110000,
     },
     notes: [
-      "税込の目安です。表示板（アルミ複合板またはアクリル）・鋼材フレーム・塗装・LEDを含みます。",
-      "基礎の大きさは看板の高さ・風荷重・地盤により変わります。現地調査（基本無料）のうえ正式見積もりをご案内します。",
-      "高さ4m超は工作物確認申請、地域により屋外広告物許可申請が必要です（代行 33,000円〜）。",
-      "フレームと表示板のみの製作（施工はお客様手配）も歓迎です。",
+      "表示する板・鉄骨の柱・塗装・LEDを含んだ金額です。",
+      "基礎の大きさは、看板の高さや風の強さ、地面の固さで変わります。現地を見たうえで（基本無料）、正式な金額をお出しします。",
+      "高さ4mを超えるものは確認申請が、地域によっては屋外広告物の許可が必要です。どちらも代行できます（33,000円〜）。",
+      "板と柱を作るだけ（取り付けは別の業者さん）のご依頼も歓迎です。",
     ],
   },
   priceTable: {

@@ -1,4 +1,5 @@
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
+import { designStep } from "../estimate-design"
 
 const IMG = "/images/sign-types/stand-sign"
 const EC = "https://www.trade-sign.com"
@@ -183,45 +184,43 @@ export const STAND_SIGN_LP: SignTypeLP = {
     ],
   },
   estimate: {
-    title: "スタンド看板 かんたん概算シミュレーション",
-    lead: "本体＋オリジナル面板（デザイン・印刷・貼り込み）の目安です。本体だけが必要な方は下部の通販サイトリンクへ。",
+    title: "種類を選ぶと、すぐに金額がわかります",
+    lead: "スタンド看板の料金計算です。本体と、デザインを印刷した板を合わせた金額が出ます。",
     signTypeLabel: "スタンド看板",
     steps: [
       {
         id: "type",
-        title: "種類とサイズ（本体＋面板込み）",
+        name: "種類・大きさ",
+        title: "種類と大きさを選ぶ",
+        help: "お店の前に置くだけで、工事はいりません。",
         mode: "base",
         defaultId: "a1-single",
+        groups: [
+          { id: "unlit", label: "光らない", text: "昼が中心のお店に。軽くて出し入れも簡単", defaultId: "a1-single", image: { src: `${IMG}/var-a-white.jpg`, alt: "折りたためるA型のスタンド看板" } },
+          { id: "lit", label: "夜に光る", text: "中にLED。暗くなってからも営業するお店に", defaultId: "led-a1", image: { src: `${IMG}/var-led-brewing.jpg`, alt: "中のLEDで光るスタンド看板" } },
+        ],
         options: [
-          { id: "a2-single", label: "A型 A2 片面", desc: "W420×H594の面板・省スペース", price: 14500 },
-          { id: "a1-single", label: "A型 A1 片面", desc: "W594×H841・最も汎用的", price: 20000, badge: "定番" },
-          { id: "a1-double", label: "A型 A1 両面", desc: "左右どちらからも見える", price: 33000, badge: "人気" },
-          { id: "b1-double", label: "A型 B1 両面", desc: "W728×H1030・大きく目立つ", price: 42000 },
-          { id: "stable-double", label: "倒れにくいタイプ 両面", desc: "風の強い場所に", price: 42000 },
-          { id: "led-a1", label: "LED電飾スタンド 両面", desc: "A1相当・夜も光る", price: 57000, badge: "夜の集客" },
-          { id: "led-large", label: "大型LED電飾スタンド 両面", desc: "W600×H1500前後", price: 80000 },
+          { id: "a2-single", group: "unlit", label: "小さめ・片面", value: "A型 A2 片面", desc: "42×59cm（A2）。せまい入口に", price: 14500, figure: { form: "aframe", w: 420, h: 594 } },
+          { id: "a1-single", group: "unlit", label: "ふつう・片面", value: "A型 A1 片面", desc: "59×84cm（A1）", tag: "定番", price: 20000, figure: { form: "aframe", w: 594, h: 841 } },
+          { id: "a1-double", group: "unlit", label: "ふつう・両面", value: "A型 A1 両面", desc: "右からも左からも見える", price: 33000, figure: { form: "aframe", w: 594, h: 841, both: true } },
+          { id: "b1-double", group: "unlit", label: "大きめ・両面", value: "A型 B1 両面", desc: "73×103cm（B1）。遠くからも目立つ", price: 42000, figure: { form: "aframe", w: 728, h: 1030, both: true } },
+          { id: "stable-double", group: "unlit", label: "倒れにくい・両面", value: "倒れにくいタイプ 両面", desc: "風の強い場所に", price: 42000, figure: { form: "base", w: 480, h: 1130, lift: 240, both: true } },
+          { id: "led-a1", group: "lit", label: "ふつう・両面", value: "LED電飾スタンド 両面（A1相当）", desc: "59×84cm（A1）くらい", tag: "定番", price: 57000, figure: { form: "ledstand", w: 594, h: 841, lit: true } },
+          { id: "led-large", group: "lit", label: "大型・両面", value: "大型LED電飾スタンド 両面", desc: "60×150cmくらい。通りの向こうからも", price: 80000, figure: { form: "ledstand", w: 600, h: 1500, lit: true } },
         ],
       },
-      {
-        id: "design",
-        title: "面板デザイン",
-        help: "載せたい文言と写真をお送りいただければ、業種に合わせてレイアウトします。",
-        mode: "add",
-        perOrder: true,
-        options: [
-          { id: "have", label: "入稿データあり", desc: "AI・PDFなど", price: 0 },
-          { id: "text", label: "文字中心のデザインを依頼", desc: "店名・メニュー・営業時間", price: 5500, badge: "+5,500円" },
-          { id: "photo", label: "写真・メニュー入りを依頼", desc: "写真はお客様提供", price: 13200, badge: "+13,200円" },
-          { id: "original", label: "イラスト・撮影込みで依頼", desc: "撮影手配・イラスト作成", price: 22000, badge: "+22,000円" },
-        ],
-      },
+      designStep([
+        { id: "text", label: "文字中心", desc: "店名・メニュー・営業時間", price: 5500 },
+        { id: "photo", label: "写真・メニュー入り", desc: "写真はお手持ちのもので", price: 13200 },
+        { id: "original", label: "撮影やイラストも", desc: "カメラマンの手配からお任せ", price: 22000 },
+      ]),
     ],
-    qty: { label: "台数", min: 1, max: 5, default: 1, unit: "台" },
+    qty: { label: "台数", min: 1, max: 5, default: 1, unit: "台", inStep: "type" },
     notes: [
-      "税込の目安です。本体は当社通販サイトの販売価格、面板はアルミ複合板（電飾は乳半アクリル）にインクジェット出力シートを貼り込んだ価格を含みます。",
-      "送料は本体サイズにより1,870円〜。設置工事は不要です。",
-      "面板のみの追加製作（貼り替え用）は5,500円〜/面で承ります。",
-      "お店の写真と載せたい内容をお送りいただければ、デザイン案と正式なお見積もりを翌営業日までにご案内します。",
+      "本体と、印刷した板を貼り込んだ金額です。",
+      "送料は本体の大きさによって1,870円〜です。この金額には含みません。",
+      "印刷した板だけの追加（貼り替え用）は、1面5,500円〜で作れます。",
+      "お店の写真と載せたい内容を送っていただければ、翌営業日までにデザイン案と正式な金額をお出しします。",
     ],
   },
   priceTable: {

@@ -10,7 +10,7 @@ import { toTaxIncluded } from "@/data/pricing-rules"
 import { cn } from "@/lib/utils"
 
 /**
- * 料金計算（プレート・アクリル・カルプ・ステンレス）で共通に使う部品。
+ * 料金計算（看板ページ12種類すべて）で共通に使う部品。
  * ・選択肢はできるだけ写真で見せる。スマホでは写真を左に置いた1行、PCでは写真を上に置いた列にする。
  * ・金額はすべて税込で出す（追加料金の表示も合計と同じ税込）。
  */
@@ -93,24 +93,38 @@ export type PhotoOption<V extends string> = {
   text?: string
   /** 「＋¥880」のような追加料金 */
   extra?: string
+  /** 「定番」など、選ぶ手がかりになる短い言葉 */
+  tag?: string
   image?: { src: string; alt: string }
+  /** 写真のかわりに出す絵（人と並べた大きさの図など） */
+  figure?: ReactNode
 }
 
-const FOCUS = "focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-accent"
+function Tag({ children }: { children: ReactNode }) {
+  return <span className="inline-block whitespace-nowrap rounded-md bg-accent px-2 text-[14px] font-bold leading-[1.7] text-accent-foreground">{children}</span>
+}
+
+// キーボードで選んでいるときだけ枠を出す（指やマウスで押したあとに枠が残らないように）
+const FOCUS = "has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
 
 function OptionBody({ option, active, square, stacked }: { option: PhotoOption<string>; active: boolean; square?: boolean; stacked: boolean }) {
+  const picture = Boolean(option.image || option.figure)
   return (
     <>
+      {option.figure ? <span className="relative block w-[40%] shrink-0 overflow-hidden bg-[#dfeaf6] sm:aspect-[3/2] sm:w-full">{option.figure}</span> : null}
       {option.image ? (
         <span className={cn("relative block shrink-0 overflow-hidden bg-secondary", stacked ? "w-[36%] sm:aspect-[3/2] sm:w-full" : "w-[36%] sm:w-52")}>
           <Image src={option.image.src} alt={option.image.alt} fill sizes={stacked ? "(min-width: 1024px) 260px, (min-width: 640px) 33vw, 36vw" : "(min-width: 640px) 208px, 36vw"} className="object-cover" />
         </span>
       ) : null}
-      <span className={cn("flex min-w-0 flex-1 items-start gap-2.5 p-3.5 md:p-4", option.image && !stacked && "sm:py-6 md:px-6", option.image && "min-h-[6.5rem]", !option.image && "items-center py-4")}>
+      <span className={cn("flex min-w-0 flex-1 items-start gap-2.5 p-3.5 md:p-4", picture && !stacked && "sm:py-6 md:px-6", picture ? "min-h-[6.5rem]" : "items-center py-4")}>
         <Mark on={active} square={square} />
         <span className="min-w-0">
-          <span className="block text-base font-black leading-[1.55] text-primary md:text-[17px]">
-            <Jp>{option.label}</Jp>
+          <span className="flex flex-wrap items-center gap-x-2 text-base font-black leading-[1.55] text-primary md:text-[17px]">
+            <span>
+              <Jp>{option.label}</Jp>
+            </span>
+            {option.tag ? <Tag>{option.tag}</Tag> : null}
           </span>
           {option.text ? <span className="jp mt-0.5 block text-[15px] leading-[1.65] text-foreground">{jp(option.text)}</span> : null}
           {option.extra ? <span className="mt-0.5 block text-base font-black text-accent">{option.extra}</span> : null}
@@ -183,15 +197,17 @@ export function ChipOptions<V extends string | number>({
 }: {
   name: string
   legend: string
-  options: readonly { value: V; label: string; text?: string; disabled?: boolean }[]
+  options: readonly { value: V; label: string; text?: string; extra?: string; tag?: string; disabled?: boolean }[]
   value: V
   onChange: (v: V) => void
   cols?: 2 | 3
 }) {
+  // 言葉が長いものは、スマホでは1列にして途中で折り返さないようにする
+  const long = options.some((o) => o.label.length > 8 || (o.text?.length ?? 0) > 13)
   return (
     <fieldset>
       <legend className="sr-only">{legend}</legend>
-      <div className={cn("grid gap-2.5", cols === 3 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2")}>
+      <div className={cn("grid gap-2.5", long || cols === 2 ? "grid-cols-1" : "grid-cols-2", cols === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
         {options.map((o) => {
           const active = o.value === value
           return (
@@ -206,8 +222,14 @@ export function ChipOptions<V extends string | number>({
               )}
             >
               <input type="radio" name={name} value={String(o.value)} checked={active} disabled={o.disabled} onChange={() => onChange(o.value)} className="sr-only" />
-              <span className="block text-base font-black leading-snug text-primary md:text-[17px]">{o.label}</span>
+              <span className="flex flex-wrap items-center gap-x-2 text-base font-black leading-snug text-primary md:text-[17px]">
+                <span>
+                  <Jp>{o.label}</Jp>
+                </span>
+                {o.tag ? <Tag>{o.tag}</Tag> : null}
+              </span>
               {o.text ? <span className="jp block text-[15px] leading-[1.6] text-foreground">{jp(o.text)}</span> : null}
+              {o.extra ? <span className="block text-base font-black text-accent">{o.extra}</span> : null}
             </label>
           )
         })}
@@ -246,9 +268,11 @@ type ResultProps = {
   choice: Choice
   onChoice: (c: Choice) => void
   only: number
-  install: number
+  /** 取り付けまでの合計。取り付けのない看板（置くだけ・送るだけ）では渡さない */
+  install?: number
   /** 取り付け費（税込） */
-  installFee: number
+  installFee?: number
+  installText?: string
   onlyFrom?: boolean
   /** この組み合わせでは作れないとき */
   invalid?: boolean
@@ -256,11 +280,14 @@ type ResultProps = {
   notes: readonly string[]
 }
 
-export function ResultPanel({ location, rows, choice, onChoice, only, install, installFee, onlyFrom, invalid, href, notes }: ResultProps) {
-  const cards: { id: Choice; title: string; text: string; amount: number; from: boolean }[] = [
-    { id: "only", title: "作るだけ（製作のみ）", text: "ご自身や、知り合いの業者さんが取り付け", amount: only, from: Boolean(onlyFrom) },
-    { id: "install", title: "取り付けまで頼む", text: `職人がうかがいます。取り付け費 ${yen(installFee)}〜を含む金額`, amount: install, from: true },
-  ]
+export function ResultPanel({ location, rows, choice, onChoice, only, install, installFee = 0, installText, onlyFrom, invalid, href, notes }: ResultProps) {
+  const cards: { id: Choice; title: string; text: string; amount: number; from: boolean }[] =
+    install == null
+      ? []
+      : [
+          { id: "only", title: "作るだけ（製作のみ）", text: "ご自身や、知り合いの業者さんが取り付け", amount: only, from: Boolean(onlyFrom) },
+          { id: "install", title: "取り付けまで頼む", text: `職人がうかがいます。${installText ?? "取り付け費"} ${yen(installFee)}〜を含む金額`, amount: install, from: true },
+        ]
   return (
     <div className="rounded-3xl bg-card p-5 md:p-7">
       <h3 className="text-[1.1875rem] font-black leading-snug text-primary md:text-[1.375rem]">お見積もりの目安</h3>
@@ -273,7 +300,17 @@ export function ResultPanel({ location, rows, choice, onChoice, only, install, i
         ))}
       </dl>
 
-      <fieldset className="mt-5">
+      {install == null ? (
+        <div className="mt-5 rounded-2xl bg-secondary p-4">
+          <p className="text-base font-black text-primary">合計の目安</p>
+          <p className="mt-0.5 text-[2.125rem] font-black leading-tight tabular-nums text-primary">
+            {yen(only)}
+            {onlyFrom ? <span className="text-xl">〜</span> : null}
+            <span className="ml-1.5 text-[15px] font-bold">税込</span>
+          </p>
+        </div>
+      ) : null}
+      <fieldset className={cn("mt-5", install == null && "hidden")}>
         <legend className="text-base font-black text-primary">どこまで頼みますか？</legend>
         <div className="mt-2.5 space-y-3">
           {cards.map((c) => {

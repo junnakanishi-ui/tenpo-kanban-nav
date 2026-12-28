@@ -1,4 +1,5 @@
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
+import { designStep } from "../estimate-design"
 
 const CL = "/images/sign-types/channel-letter"
 const PJ = "/images/sign-types/projecting-sign"
@@ -212,37 +213,41 @@ export const LED_SIGN_LP: SignTypeLP = {
     ],
   },
   estimate: {
-    title: "電飾看板 かんたん概算シミュレーション",
-    lead: "タイプとサイズを選ぶだけ。製作のみ・施工込みの目安がその場でわかります。",
+    title: "種類を選ぶと、すぐに金額がわかります",
+    lead: "光る看板の料金計算です。写真を見て、近いものを選んでみてください。",
     signTypeLabel: "電飾看板・LED看板",
     steps: [
       {
         id: "type",
-        title: "タイプ・サイズ",
-        help: "迷ったら、正面には壁面内照式、通りに向けてはLED突き出し。夜営業なら両方の組み合わせが定番です。",
+        name: "種類",
+        title: "どんな光る看板にしますか？",
+        help: "迷ったら、お店の正面には壁に付ける箱型、通りに向けては横に突き出すタイプが定番です。",
         mode: "base",
         defaultId: "wall-l",
+        cols: 3,
         options: [
-          { id: "wall-s", label: "小型内照式 W900×H450", desc: "入口上・小さな間口の店舗", price: 80000 },
-          { id: "wall-l", label: "壁面内照式 W1800×H600", desc: "正面看板の定番サイズ", price: 150000, badge: "定番" },
-          { id: "proj", label: "LED突き出し φ600", desc: "通りの向こうから見つかる", price: 59950, badge: "人気" },
-          { id: "stand", label: "電飾スタンド看板", desc: "工事不要・置くだけ", price: 30000 },
-          { id: "channel", label: "チャンネル文字 H200×6文字", desc: "文字そのものが光る", price: 140000 },
-          { id: "spot", label: "外照式LEDスポット 1灯", desc: "既存看板の夜間対策（取付別）", price: 15000 },
+          { id: "wall-l", label: "壁に付ける箱型・大", value: "壁面内照式 W1800×H600", desc: "180×60cm。お店の正面に", tag: "定番", price: 150000, image: { src: "/images/explain/dress/led-sign-night.webp", alt: "お店の正面で光る、横長の箱型の看板" } },
+          { id: "wall-s", label: "壁に付ける箱型・小", value: "小型内照式 W900×H450", desc: "90×45cm。小さな間口に", price: 80000, image: { src: "/images/explain/anatomy/led-sign.webp", alt: "中にLEDが入った、小さめの箱型の看板" } },
+          { id: "proj", label: "横に突き出す丸型", value: "LED突き出し φ600", desc: "直径60cm。通りの向こうからも見つかる", price: 59950, image: { src: `${PJ}/gallery-bar.jpg`, alt: "夜の路地で光るバーの丸い突き出し看板" } },
+          { id: "stand", label: "置くだけのスタンド型", value: "電飾スタンド看板", desc: "工事いらず。コンセントにつなぐだけ", price: 30000, image: { src: `${ST}/var-led-brewing.jpg`, alt: "ビールの写真が光るスタンド看板" } },
+          { id: "channel", label: "文字が光るタイプ", value: "チャンネル文字 H200×6文字", desc: "高さ20cm・6文字の金額", price: 140000, image: { src: `${CL}/gallery-elnoa-backlit.jpg`, alt: "壁に光がにじむ、文字の形の看板" } },
+          { id: "spot", label: "ライトを足す", value: "外照式LEDスポット 1灯", desc: "今ある看板を外から照らす。1灯の金額", price: 15000, image: { src: `${CL}/luco-spot.jpg`, alt: "看板の上に付けたスポットライト" } },
         ],
       },
+      designStep([
+        { id: "simple", label: "文字だけ", desc: "店名と業種など", price: 5500 },
+        { id: "logo", label: "ロゴ・イラスト入り", desc: "今あるロゴを使うときも", price: 13200 },
+      ]),
     ],
-    qty: { label: "台数", min: 1, max: 5, default: 1, unit: "台" },
+    qty: { label: "台数", min: 1, max: 5, default: 1, unit: "台", inStep: "type" },
     install: {
-      label: "取付施工もお願いする（全国対応）",
-      desc: "1階壁面への取付の目安（施工費33,000円〜＋諸経費5,500円〜）。2階以上・高所は高所作業車費33,000〜66,000円、電源工事は電気工事店の手配で別途ご案内します。",
+      text: "取り付け費",
+      note: "取り付けの金額は、1階の壁に付けるときの目安です。2階以上は高所作業車の費用（33,000〜66,000円）が、電源の工事は電気工事店の費用が別にかかります。",
       price: 38500,
     },
     notes: [
-      "本体・LED・面板印刷込みの税込目安です。デザイン費・送料は別途。",
-      "電源工事（分電盤からの配線・屋外コンセントの新設）は電気工事店の手配となり、別途ご案内します。",
-      "2階以上・高所への取付は高所作業車費用（33,000〜66,000円）が別途かかります。",
-      "設置場所の写真をお送りいただければ、翌営業日までに正式なお見積もりをご案内します。",
+      "本体・LED・表面の印刷を含んだ金額です。送料は含みません。",
+      "付けたい場所の写真を送っていただければ、翌営業日までに正式な金額をお出しします。",
     ],
   },
   priceTable: {

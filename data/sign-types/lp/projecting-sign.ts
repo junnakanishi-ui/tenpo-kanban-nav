@@ -1,4 +1,5 @@
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
+import { designStep } from "../estimate-design"
 
 const IMG = "/images/sign-types/projecting-sign"
 
@@ -183,51 +184,47 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
     ],
   },
   estimate: {
-    title: "突き出し看板 かんたん概算シミュレーション",
-    lead: "サイズとタイプを選ぶだけ。製作のみ・施工込みの目安がその場でわかります。",
+    title: "大きさを選ぶと、すぐに金額がわかります",
+    lead: "突き出し看板の料金計算です。光るかどうかと、大きさを選んでみてください。",
     signTypeLabel: "突き出し看板",
     steps: [
       {
         id: "size",
-        title: "サイズ・タイプ",
-        help: "φは直径です。迷ったら小規模店はφ600、商店街や2階以上はφ900が目安。",
+        name: "形・大きさ",
+        title: "形と大きさを選ぶ",
+        help: "小さなお店なら直径60cm、人通りの多い通りや2階なら90cmが目安です。",
         mode: "base",
         defaultId: "r600led",
+        groups: [
+          { id: "lit", label: "夜に光る", text: "中にLED。夜も営業するお店に", defaultId: "r600led", image: { src: `${IMG}/product-led-bakery.jpg`, alt: "中のLEDで光る、丸い突き出し看板" } },
+          { id: "unlit", label: "光らない", text: "昼が中心のお店に。費用を抑えられます", defaultId: "r450", image: { src: `${IMG}/product-steel-coffee.jpg`, alt: "光らない、薄い丸型の突き出し看板" } },
+        ],
         options: [
-          { id: "r300", label: "φ300 丸型（非電飾）", desc: "小さな入口・表札代わり", price: 25190 },
-          { id: "s450", label: "450角 角型（非電飾）", desc: "クリニック・オフィス", price: 32230 },
-          { id: "r450", label: "φ450 丸型（非電飾）", desc: "路地・小型店舗", price: 38610 },
-          { id: "r440led", label: "φ440 丸型 LED", desc: "小型でも夜に光る", price: 45650 },
-          { id: "r600slim", label: "φ600 薄型 LED", desc: "張り出しを抑えたい", price: 46090 },
-          { id: "r600led", label: "φ600 丸型 LED", desc: "小規模店の定番", price: 59950, badge: "定番" },
-          { id: "r900led", label: "φ900 丸型 LED", desc: "商店街・2階以上", price: 74250, badge: "人気No.1" },
-          { id: "s900led", label: "900角 角型 LED", desc: "大型・情報量多め", price: 90200 },
+          { id: "r440led", group: "lit", label: "丸・直径44cm", value: "φ440 丸型 LED", desc: "小さめでも夜に目立つ", price: 45650, figure: { form: "round", w: 440, h: 440, lit: true } },
+          { id: "r600slim", group: "lit", label: "丸・直径60cm（薄型）", value: "φ600 薄型 LED", desc: "出っぱりを抑えたいときに", price: 46090, figure: { form: "round", w: 600, h: 600, lit: true } },
+          { id: "r600led", group: "lit", label: "丸・直径60cm", value: "φ600 丸型 LED", desc: "小さなお店に", tag: "定番", price: 59950, figure: { form: "round", w: 600, h: 600, lit: true } },
+          { id: "r900led", group: "lit", label: "丸・直径90cm", value: "φ900 丸型 LED", desc: "商店街や2階以上に", price: 74250, figure: { form: "round", w: 900, h: 900, lit: true } },
+          { id: "s900led", group: "lit", label: "四角・90×90cm", value: "900角 角型 LED", desc: "文字を多めに入れたいときに", price: 90200, figure: { form: "square", w: 900, h: 900, lit: true } },
+          { id: "r300", group: "unlit", label: "丸・直径30cm", value: "φ300 丸型（非電飾）", desc: "小さな入口や表札がわりに", price: 25190, figure: { form: "round", w: 300, h: 300 } },
+          { id: "r450", group: "unlit", label: "丸・直径45cm", value: "φ450 丸型（非電飾）", desc: "路地や小さなお店に", price: 38610, figure: { form: "round", w: 450, h: 450 } },
+          { id: "s450", group: "unlit", label: "四角・45×45cm", value: "450角 角型（非電飾）", desc: "医院やオフィスに", price: 32230, figure: { form: "square", w: 450, h: 450 } },
         ],
       },
-      {
-        id: "design",
-        title: "デザインデータ",
-        help: "ロゴデータや完成データがあれば0円。なければ当社デザイナーが制作します。",
-        mode: "add",
-        perOrder: true,
-        options: [
-          { id: "have", label: "入稿データあり", desc: "AI・PDFなど完全データ", price: 0 },
-          { id: "simple", label: "文字だけのデザインを依頼", desc: "店名＋業種など", price: 5500, badge: "+5,500円" },
-          { id: "logo", label: "ロゴ・イラスト入りを依頼", desc: "既存ロゴの配置も", price: 13200, badge: "+13,200円" },
-        ],
-      },
+      designStep([
+        { id: "simple", label: "文字だけ", desc: "店名と業種など", price: 5500 },
+        { id: "logo", label: "ロゴ・イラスト入り", desc: "今あるロゴを使うときも", price: 13200 },
+      ]),
     ],
-    qty: { label: "台数", min: 1, max: 5, default: 1, unit: "台" },
+    qty: { label: "台数", min: 1, max: 5, default: 1, unit: "台", inStep: "size" },
     install: {
-      label: "取付施工もお願いする（全国対応）",
-      desc: "1階壁面への取付の目安（職人1名＋諸経費）。2階以上・高所は高所作業車費33,000円〜が加わります。LEDは電源工事を含めてご案内します。",
+      text: "取り付け費",
+      note: "取り付けの金額は、1階の壁に付けるときの目安です。2階以上は高所作業車の費用（33,000〜66,000円）が、光るタイプは電源の工事費が別にかかります。",
       price: 38500,
     },
     notes: [
-      "本体・両面印刷込みの税込目安です。送料は別途。",
-      "2階以上・高所への取付は高所作業車費用（33,000〜66,000円）が別途かかります。",
-      "屋外広告物の許可申請が必要な地域は、申請代行費用を別途ご案内します。",
-      "写真をお送りいただければ、翌営業日までに正式なお見積もりをご案内します。",
+      "本体と、両面の印刷を含んだ金額です。送料は含みません。",
+      "屋外広告物の許可が必要な地域では、申請の代行もできます（費用は別にご案内します）。",
+      "お店の写真を送っていただければ、翌営業日までに正式な金額をお出しします。",
     ],
   },
   priceTable: {
