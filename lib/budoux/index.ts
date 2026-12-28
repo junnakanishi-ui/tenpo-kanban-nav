@@ -83,6 +83,13 @@ const KEEP_TERMS = [
   "看板",
 ].sort((a, b) => b.length - a.length)
 
+/** 長いひとつながりの語で、ここなら区切ってよい位置（語, 何文字目のあと） */
+const CUT_TERMS: [string, number][] = [
+  ["インクジェット出力", 7],
+  ["ブラックボードマーカー", 7],
+  ["屋外用カッティング", 3],
+]
+
 /** この文字の直前では改行しない（行頭禁則） */
 const NO_BREAK_BEFORE = new Set([..."、。，．・：；？！?!）)」』】〕］}”’ー〜～…‥％%々ゝゞぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ／/｜"])
 /** この文字の直後では改行しない（行末禁則） */
@@ -110,17 +117,31 @@ export function boundaries(text: string): number[] {
       from = at + term.length
     }
   }
+  const cuts = new Set<number>()
+  for (const [term, len] of CUT_TERMS) {
+    const at = flat.indexOf(term)
+    if (at >= 0) cuts.add([...flat.slice(0, at)].length + len)
+  }
   const out: number[] = []
   for (let i = 1; i < n; i++) {
     const prev = chars[i - 1]
     const cur = chars[i]
     if (blocked[i]) continue
+    if (cuts.has(i)) {
+      out.push(i)
+      continue
+    }
     if (NO_BREAK_BEFORE.has(cur) || NO_BREAK_AFTER.has(prev)) continue
     // 閉じかっこの直後のひらがな（「営業中」を・“目印”に など）は助詞なので切らない
     if (CLOSERS.has(prev) && /[\u3041-\u3096]/.test(cur)) continue
     // 英数字の並びと、数字＋助数詞（3つ・30秒・5,500円 など）は切らない
     if (isAscii(prev) && isAscii(cur)) continue
     if (isDigit(prev) || (isDigit(cur) && (prev === "約" || prev === "全" || prev === "第" || prev === "各"))) continue
+    // 「プレート看板｜7,480円〜」「施工込み｜約10万円〜」のように、金額の前では区切れる
+    if (/[ぁ-んァ-ヶー一-龠）」]/.test(prev) && !/[約全第各計月枚]/.test(prev) && /^約?[\d,.]+(万|億)?円/.test(chars.slice(i, i + 12).join(""))) {
+      out.push(i)
+      continue
+    }
     // 「4か所」「2カ所」「数箇所」は切らない
     if (cur === "所" && "かカヶヵ箇".includes(prev)) continue
     // 読点・句点・中黒・縦棒のあとは必ず区切れる
