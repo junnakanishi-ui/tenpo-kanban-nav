@@ -109,7 +109,9 @@ export const BUDGET_GROUPS: BudgetGroup[] = [
 
 export type SetPlan = {
   id: string
-  eyebrow: string
+  /** 写真の上に載せる、どんな人向けかの一言 */
+  forWhom: string
+  image: { src: string; alt: string }
   title: string
   desc: string
   items: { label: string; price: string }[]
@@ -119,7 +121,8 @@ export type SetPlan = {
 export const SET_PLANS: SetPlan[] = [
   {
     id: "promo",
-    eyebrow: "STARTER",
+    forWhom: "まず人を集めたい方に",
+    image: { src: "/images/sign-types/storefront-banner/gallery-karaage.jpg", alt: "大きな店頭幕を張った、から揚げ店の店先" },
     title: "店頭販促セット",
     desc: "工事不要・最短1週間。オープン告知や季節のキャンペーンに。飲食店・整骨院・塾の定番。",
     items: [
@@ -132,7 +135,8 @@ export const SET_PLANS: SetPlan[] = [
   },
   {
     id: "facade",
-    eyebrow: "STANDARD",
+    forWhom: "お店の顔をひと通り",
+    image: { src: "/images/sign-types/window-sign/case-minato-seitai.jpg", alt: "壁の看板と、突き出し看板、ガラスのシートをそろえた整体院" },
     title: "ファサード標準セット",
     desc: "壁面の店名看板＋通りからの視認性＋ガラス面。路面店のオープン時に最も多い組み合わせ。施工は1日で完了。",
     items: [
@@ -145,7 +149,8 @@ export const SET_PLANS: SetPlan[] = [
   },
   {
     id: "premium",
-    eyebrow: "PREMIUM",
+    forWhom: "夜も目立たせたい方に",
+    image: { src: "/images/sign-types/channel-letter/gallery-orvena-lit.jpg", alt: "夜の店先で光る立体文字の看板" },
     title: "夜も光るブランドセット",
     desc: "チャンネル文字で夜の存在感、突き出し看板で通りからの誘導、すりガラス調で上質な入口。サロン・クリニック・ダイニングに。",
     items: [

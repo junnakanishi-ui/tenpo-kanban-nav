@@ -1,19 +1,19 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { SectionHeading, SplitSection } from "@/components/site/section-heading"
+import { PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { Band, CheckLines, FeeLines, InlineLink, MoreLink, TypeFeeLines } from "@/components/service/blocks"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { REMOVAL_FEES } from "@/data/service-fees"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
-import { BeforeAfter, PhotoCard } from "@/components/site/photo-card"
+import { BeforeAfter } from "@/components/site/photo-card"
 import { Jp } from "@/components/site/jp"
 import { FlowSteps } from "@/components/site/flow-steps"
 
@@ -144,60 +144,25 @@ export default function RemovalPage() {
           location="removal"
         />
 
-        <section aria-labelledby="cases-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="cases-heading" title="こんなときに、ご相談ください" />
-            <div className="cards-2 mt-10 md:mt-12">
-              {CASES.map((c, i) => (
-                <PhotoCard key={c.title} image={c.img} title={c.title} badge={`CASE ${String(i + 1).padStart(2, "0")}`}>
-                  {c.desc}
-                </PhotoCard>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Band labelledBy="cases-heading">
+          <SectionHeading id="cases-heading" title="こんなときに、ご相談ください" lead="他社が付けた看板でも、どこが作ったかわからない看板でも大丈夫です。" />
+          <PhotoColumns cols={2} className="mt-8 md:mt-10" items={CASES.map((c) => ({ id: c.title, title: c.title, text: c.desc, image: c.img }))} />
+        </Band>
 
-        <section id="fees" aria-labelledby="fees-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="fees-heading" title="撤去費用の目安" lead="税込の目安です。写真をお送りいただければ、高所作業車・電気工事・補修の要否を含めて事前に確定します。" />
-            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
-              {REMOVAL_FEES.map((f) => (
-                <div key={f.label} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <p className="text-xs font-bold text-muted-foreground">{f.label}</p>
-                  <p className="mt-1 text-xl font-black text-primary">{f.value}</p>
-                </div>
-              ))}
-            </div>
-            <h3 className="mt-14 text-center text-xl font-black text-primary md:text-2xl"><Jp>看板の種類別・撤去費の目安</Jp></h3>
-            <div className="mt-6 overflow-x-auto rounded-2xl bg-card ring-1 ring-border">
-              <table className="w-full min-w-[640px] text-sm">
-                <thead>
-                  <tr className="border-b border-border text-left text-sm text-muted-foreground">
-                    <th className="px-5 py-4 font-bold">看板の種類</th>
-                    <th className="px-5 py-4 font-bold">撤去費（税込・処分費別）</th>
-                    <th className="px-5 py-4 font-bold">内容・備考</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {FEE_BY_TYPE.map((r) => (
-                    <tr key={r.name} className="border-b border-border last:border-0">
-                      <td className="px-5 py-4 font-bold text-primary">{r.name}</td>
-                      <td className="px-5 py-4 font-black text-primary">{r.fee}</td>
-                      <td className="px-5 py-4 text-muted-foreground">{r.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-4 text-sm text-muted-foreground">
-              ※複数の看板を同時に撤去すると、作業費は1回分にまとまります。※費用の内訳と安くするコツは
-              <Link href={guidePath("sign-removal-cost")} className="mx-1 font-bold text-primary underline decoration-accent underline-offset-4">
-                看板撤去の費用相場
-              </Link>
-              の記事で解説しています。
-            </p>
+        <Band id="fees" labelledBy="fees-heading" tone="tint">
+          <SectionHeading id="fees-heading" title="看板を外すのに、いくらかかる？" lead="税込の目安です。写真を送っていただければ、作業車や電気工事、壁の補修が必要かどうかも含めて、先に金額をお伝えします。" />
+          <TypeFeeLines rows={FEE_BY_TYPE} className="mt-8 md:mt-10" />
+          <p className="mt-4 text-[15px] leading-[1.8] text-foreground">
+            処分費は別です。何枚かを同じ日に外すと、作業費は1回分で済みます。くわしくは
+            <InlineLink href={guidePath("sign-removal-cost")}>看板撤去の費用相場</InlineLink>
+            で説明しています。
+          </p>
+          <div className="mt-12 md:mt-16">
+            <SplitSection id="fee-detail-heading" title="撤去費用の内訳" lead="見積書には、かかるものを最初にすべて書きます。" sticky={false}>
+              <FeeLines rows={REMOVAL_FEES} />
+            </SplitSection>
           </div>
-        </section>
+        </Band>
 
         <PhotoCtaBand
           title="看板の写真を送るだけで、撤去費・処分費の概算をお出しします"
@@ -206,71 +171,56 @@ export default function RemovalPage() {
           st="看板の撤去"
         />
 
-        <section aria-labelledby="included-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
-              <div>
-                <h2 id="included-heading" className="text-2xl font-black text-primary md:text-3xl"><Jp>撤去作業に含まれるもの</Jp></h2>
-                <ul className="mt-6 space-y-3">
-                  {INCLUDED.map((i) => (
-                    <li key={i} className="flex items-start gap-3 rounded-2xl bg-card p-4 ring-1 ring-border">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-                      <span className="text-sm font-bold text-primary">{i}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 rounded-2xl bg-secondary p-5">
-                  <p className="text-sm font-bold text-primary">処分について</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    撤去した看板はアルミ・鉄・アクリル・LEDなどに分別し、産業廃棄物として適正に処理します。マニフェスト（処分証明）が必要な場合はお申し付けください。
-                  </p>
-                </div>
-              </div>
-              <ul className="grid grid-cols-2 gap-3">
-                {GALLERY.map((g) => (
-                  <li key={g.src} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                    <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
-                    <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-xs font-bold text-primary-foreground">{g.tag}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="flow-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="flow-heading" title="撤去までの流れ" lead="ご相談から撤去完了まで、通常1〜2週間。退去日が迫っている場合はご相談ください。" />
-            <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
-          </div>
-        </section>
-
-        <section aria-labelledby="renewal-heading" className="bg-secondary">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
-              <div>
-                <h2 id="renewal-heading" className="text-2xl font-black text-primary md:text-3xl"><Jp>撤去と新しい看板の取り付けを、同じ日に。</Jp></h2>
-                <p className="mt-4 leading-relaxed text-muted-foreground">
-                  古い看板を外して新しい看板を付けるなら、同日施工が最も経済的です。高所作業車と職人の出張が1回分で済み、看板がない日もありません。古い電飾看板をLED仕様のプレート看板やチャンネル文字に替えると、電気代も下がります。
+        <Band labelledBy="included-heading">
+          <div className="grid gap-9 lg:grid-cols-12 lg:items-center lg:gap-14">
+            <div className="lg:col-span-6">
+              <h2 id="included-heading" className="text-[1.625rem] font-black leading-[1.4] text-primary md:text-[2rem]">
+                <Jp>外したあとの片付けまで、全部やります</Jp>
+              </h2>
+              <CheckLines items={INCLUDED} className="mt-6" />
+              <div className="mt-7 border-l-4 border-accent pl-5">
+                <h3 className="text-lg font-black text-primary">外した看板はどうなる？</h3>
+                <p className="mt-1.5 text-base leading-[1.85] text-foreground">
+                  アルミ・鉄・アクリル・LEDなどに分けて、産業廃棄物として正しく処理します。処分の証明書（マニフェスト）が必要なときは、お申し付けください。
                 </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href={ROUTES.signTypes} className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-foreground shadow-md shadow-accent/30">
-                    新しい看板の種類と価格を見る <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                  <Link href={ROUTES.repair} className="inline-flex items-center gap-2 rounded-full bg-card px-6 py-3 text-sm font-bold text-primary ring-1 ring-border">
-                    修理・LED交換で延命する
-                  </Link>
-                </div>
-              </div>
-              <div>
-                <BeforeAfter before={visual("removal-renewal-before")} after={visual("removal-renewal-after")} beforeLabel="看板なし" afterLabel="看板を新設" />
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">同じ建物でも、看板と照明があるだけで「何の店か」「営業中か」が伝わり、通る人が足を止めます。</p>
               </div>
             </div>
+            <ul className="grid grid-cols-2 gap-3 md:gap-4 lg:col-span-6">
+              {GALLERY.map((g) => (
+                <li key={g.src} className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted md:rounded-2xl">
+                  <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1280px) 290px, (min-width: 1024px) 24vw, 46vw" className="object-cover" />
+                </li>
+              ))}
+            </ul>
           </div>
-        </section>
+        </Band>
 
-        <FaqSection items={FAQS} lead="看板撤去についてよく寄せられる質問にお答えします" />
+        <Band labelledBy="flow-heading" tone="tint">
+          <SectionHeading id="flow-heading" title="看板を外すまでの流れ" lead="ご相談から撤去まで、ふつう1〜2週間です。退去の日が迫っているときは、先に日付を教えてください。" />
+          <FlowSteps steps={FLOW} className="mt-8 md:mt-10" />
+        </Band>
+
+        <Band labelledBy="renewal-heading">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
+            <div className="lg:col-span-6">
+              <h2 id="renewal-heading" className="text-[1.625rem] font-black leading-[1.4] text-primary md:text-[2rem]">
+                <Jp>外す日に、新しい看板も付けられます</Jp>
+              </h2>
+              <p className="mt-4 text-base leading-[1.9] text-foreground md:text-[17px]">
+                古い看板を外して新しい看板を付けるなら、同じ日にまとめるのがいちばん安く済みます。作業車も職人の出張も1回分で、看板のない日もありません。古い光る看板をLEDに替えると、電気代も下がります。
+              </p>
+              <div className="mt-6 flex flex-col gap-x-7 gap-y-1 sm:flex-row sm:flex-wrap">
+                <MoreLink href={ROUTES.signTypes}>新しい看板の種類と価格を見る</MoreLink>
+                <MoreLink href={ROUTES.repair}>直して使い続ける</MoreLink>
+              </div>
+            </div>
+            <div className="lg:col-span-6">
+              <BeforeAfter before={visual("removal-renewal-before")} after={visual("removal-renewal-after")} beforeLabel="看板なし" afterLabel="看板あり" />
+            </div>
+          </div>
+        </Band>
+
+        <FaqSection items={FAQS} title="看板の撤去、よくあるご質問" location="removal-faq" className="bg-secondary" />
 
         <PageCta
           title="撤去費の概算、写真を送るだけでお出しします。"

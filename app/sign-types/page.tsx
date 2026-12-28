@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/seo"
-import Link from "next/link"
-import { ArrowRight, ChevronDown, Phone } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { PageHero } from "@/components/site/page-hero"
 import { HeroCollage } from "@/components/site/hero-collage"

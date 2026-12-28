@@ -1,20 +1,19 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { SectionHeading, SplitSection } from "@/components/site/section-heading"
+import { PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { Band, FeeLines, MoreLink, PhotoMosaic, TypeFeeLines } from "@/components/service/blocks"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { INSTALLATION_FEES } from "@/data/installation-fees"
 import { AREAS, REGIONS } from "@/data/areas"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, areaPath, signTypePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
-import { PhotoCard } from "@/components/site/photo-card"
 import { Jp } from "@/components/site/jp"
 import { FlowSteps } from "@/components/site/flow-steps"
 
@@ -161,79 +160,24 @@ export default function InstallationPage() {
           location="installation"
         />
 
-        {/* しくみ */}
-        <section aria-labelledby="how-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading
-              id="how-heading"
-              title="全国施工ができる理由"
-              lead="1990年設立・看板通販サインシティを運営する株式会社トレードが、製作と施工をまとめて引き受けます。"
-            />
-            <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
-              {HOW.map((h, i) => (
-                <PhotoCard
-                  key={h.title}
-                  image={h.img}
-                  title={h.title}
-                  badge={`REASON ${String(i + 1).padStart(2, "0")}`}
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                >
-                  {h.desc}
-                </PhotoCard>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Band labelledBy="how-heading">
+          <SectionHeading id="how-heading" title="遠くのお店でも、頼めます" lead="1990年設立の株式会社トレードが、看板づくりから取り付けまでまとめて引き受けます。作る会社と付ける会社を、別々に探す必要はありません。" />
+          <PhotoColumns className="mt-8 md:mt-10" items={HOW.map((h) => ({ id: h.title, title: h.title, text: h.desc, image: h.img }))} />
+        </Band>
 
         {/* 施工費 */}
-        <section id="fees" aria-labelledby="fees-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading
-              id="fees-heading"
-              title="施工費の目安"
-              lead="税込の目安です。写真をお送りいただければ、追加費用の有無を含めて事前に確定します。"
-            />
-            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
-              {INSTALLATION_FEES.map((f) => (
-                <div key={f.label} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <p className="text-xs font-bold text-muted-foreground">{f.label}</p>
-                  <p className="mt-1 text-xl font-black text-primary">{f.value}</p>
-                </div>
-              ))}
-            </div>
-
-            <h3 className="mt-14 text-center text-xl font-black text-primary md:text-2xl"><Jp>看板の種類別・施工費の目安</Jp></h3>
-            <div className="mt-6 overflow-x-auto rounded-2xl bg-card ring-1 ring-border">
-              <table className="w-full min-w-[640px] text-sm">
-                <thead>
-                  <tr className="border-b border-border text-left text-sm text-muted-foreground">
-                    <th className="px-5 py-4 font-bold">看板の種類</th>
-                    <th className="px-5 py-4 font-bold">施工費（税込）</th>
-                    <th className="px-5 py-4 font-bold">内容・備考</th>
-                    <th className="px-5 py-4 font-bold"></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {FEE_BY_TYPE.map((r) => (
-                    <tr key={r.name} className="border-b border-border last:border-0">
-                      <td className="px-5 py-4 font-bold text-primary">{r.name}</td>
-                      <td className="px-5 py-4 font-black text-primary">{r.fee}</td>
-                      <td className="px-5 py-4 text-muted-foreground">{r.note}</td>
-                      <td className="px-5 py-4 text-right">
-                        <Link href={signTypePath(r.slug)} className="whitespace-nowrap text-xs font-bold text-primary underline-offset-4 hover:underline">
-                          製作費を見る →
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-4 text-sm text-muted-foreground">
-              ※職人1名・半日〜1日の作業を想定した目安です。複数の看板を同時に施工すると、施工費は1回分にまとまります。※電源工事が必要な場合は電気工事店の手配を含めてお見積もりします。
-            </p>
+        <Band id="fees" labelledBy="fees-heading" tone="tint">
+          <SectionHeading id="fees-heading" title="取り付けだけで、いくらかかる？" lead="看板の種類ごとの目安です（税込）。職人が1回伺って、半日から1日で終わる作業を想定しています。" />
+          <TypeFeeLines rows={FEE_BY_TYPE.map((r) => ({ name: r.name, fee: r.fee, note: r.note, href: signTypePath(r.slug) }))} className="mt-8 md:mt-10" />
+          <p className="mt-4 text-[15px] leading-[1.8] text-foreground">
+            何枚かを同じ日に付けると、取り付けの費用は1回分で済みます。電気の工事が必要なときは、電気工事店の手配も含めてお見積もりします。
+          </p>
+          <div className="mt-12 md:mt-16">
+            <SplitSection id="fee-detail-heading" title="取り付け費用の内訳" lead="当日に金額が増えないように、かかるものは先にすべてお見せします。" sticky={false}>
+              <FeeLines rows={INSTALLATION_FEES} />
+            </SplitSection>
           </div>
-        </section>
+        </Band>
 
         <PhotoCtaBand
           title="設置場所の写真を送るだけで、施工費まで含めた概算をお出しします"
@@ -243,88 +187,58 @@ export default function InstallationPage() {
         />
 
         {/* 流れ */}
-        <section aria-labelledby="flow-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="flow-heading" title="施工までの流れ" lead="ご相談から施工完了まで、最短2〜3週間。オープン日が決まっている場合はお早めにご相談ください。" />
-            <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
-            <div className="mt-6 text-center">
-              <Link href={ROUTES.flow} className="text-sm font-bold text-primary underline-offset-4 hover:underline">
-                ご依頼の流れをくわしく見る →
-              </Link>
-            </div>
-          </div>
-        </section>
+        <Band labelledBy="flow-heading">
+          <SectionHeading
+            id="flow-heading"
+            title="取り付けまでの流れ"
+            lead="ご相談から取り付けまで、最短2〜3週間です。開店の日が決まっているときは、先に日付を教えてください。"
+            action={<MoreLink href={ROUTES.flow}>ご依頼の流れをくわしく見る</MoreLink>}
+          />
+          <FlowSteps steps={FLOW} className="mt-8 md:mt-10" />
+        </Band>
 
-        {/* 施工ギャラリー */}
-        <section aria-labelledby="gallery-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="gallery-heading" title="施工の現場から" lead="高所作業車・クレーン・基礎工事。どんな現場でも、安全第一で確実に取り付けます。" />
-            <ul className="mosaic mt-10 md:mt-12">
-              {GALLERY.map((g) => (
-                <li key={g.src} className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                  <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 300px, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-xs font-bold text-primary-foreground">{g.tag}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        {/* 施工の様子 */}
+        <Band labelledBy="gallery-heading" tone="tint">
+          <SectionHeading id="gallery-heading" title="高い場所も、大きな看板も" lead="作業車、クレーン、基礎の工事まで。建物に合った方法で、安全に取り付けます。" />
+          <PhotoMosaic items={GALLERY} className="mt-8 md:mt-10" />
+          <PhotoColumns className="mt-12 md:mt-16" items={OPTIONS.map((o) => ({ id: o.title, title: o.title, text: o.desc, image: o.img }))} />
+        </Band>
 
-        {/* 対応エリア + 付帯 */}
-        <section aria-labelledby="area-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-              <div>
-                <h2 id="area-heading" className="text-2xl font-black text-primary md:text-3xl"><Jp>対応エリア：全国47都道府県</Jp></h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  名古屋本社・東京・千葉・大阪・福岡・札幌の拠点と、グループ全国50拠点以上のネットワークで対応します。
-                </p>
-                <dl className="mt-6 space-y-3">
-                  {REGIONS.map((r) => (
-                    <div key={r} className="rounded-2xl bg-card p-4 ring-1 ring-border">
-                      <dt className="text-sm font-bold text-primary">{r}</dt>
-                      <dd className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-                        {AREAS.filter((a) => a.region === r).map((a) => (
-                          <Link key={a.slug} href={areaPath(a.slug)} className="text-muted-foreground underline-offset-4 hover:text-primary hover:underline">
-                            {a.short}
-                          </Link>
-                        ))}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-3 text-sm text-muted-foreground">※離島・一部山間部は交通費・運搬費が別途かかる場合があります。都道府県名をクリックすると、地域ごとの対応内容をご覧いただけます。</p>
-              </div>
-              <div>
-                <h2 className="text-2xl font-black text-primary md:text-3xl"><Jp>高所・申請・撤去もまとめて</Jp></h2>
-                <ul className="mt-6 space-y-4">
-                  {OPTIONS.map((o) => (
-                    <li key={o.title} className="flex items-start gap-4 rounded-2xl bg-card p-3 ring-1 ring-border sm:p-4">
-                      <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-40">
-                        <Image src={o.img.src} alt={o.img.alt} fill sizes="160px" className="object-cover" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-bold text-primary"><Jp>{o.title}</Jp></h3>
-                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{o.desc}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 rounded-2xl bg-secondary p-5">
-                  <p className="text-sm font-bold text-primary">ご自身で取り付けたい方へ</p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    製作のみのご依頼も大歓迎です。取付金具・原寸テンプレート・施工説明書を同梱してお届けします。
-                  </p>
-                  <Link href={ROUTES.productionOnly} className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline">
-                    製作のみのご依頼について <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
+        {/* 対応エリア */}
+        <Band labelledBy="area-heading">
+          <SplitSection
+            id="area-heading"
+            title="全国47都道府県に伺います"
+            lead="名古屋本社と東京・千葉・大阪・福岡・札幌の拠点、グループ全国50拠点以上の職人が動きます。離島や一部の山間部は、交通費や運搬費が別にかかることがあります。"
+          >
+            <dl className="divide-y divide-border border-y border-border">
+              {REGIONS.map((r) => (
+                <div key={r} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-baseline">
+                  <dt className="text-[17px] font-black text-primary">{r}</dt>
+                  <dd className="flex flex-wrap gap-x-5">
+                    {AREAS.filter((a) => a.region === r).map((a) => (
+                      <Link key={a.slug} href={areaPath(a.slug)} className="inline-flex min-h-11 items-center text-base text-foreground underline decoration-border decoration-2 underline-offset-[6px] hover:text-accent hover:decoration-accent">
+                        {a.short}
+                      </Link>
+                    ))}
+                  </dd>
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
+              ))}
+            </dl>
+          </SplitSection>
 
-        <FaqSection items={FAQS} lead="全国施工についてよく寄せられる質問にお答えします" />
+          <div className="mt-12 rounded-3xl bg-secondary p-6 md:mt-16 md:flex md:items-center md:justify-between md:gap-10 md:p-9">
+            <div>
+              <h2 className="text-xl font-black leading-snug text-primary md:text-2xl">
+                <Jp>自分で付けたい方は、看板だけの注文もできます</Jp>
+              </h2>
+              <p className="mt-2 text-base leading-[1.8] text-foreground">金具と、穴の位置を合わせる型紙、付け方の説明書を一緒にお届けします。</p>
+            </div>
+            <MoreLink href={ROUTES.productionOnly} className="mt-3 shrink-0 md:mt-0">看板だけのご依頼について</MoreLink>
+          </div>
+        </Band>
+
+        <FaqSection items={FAQS} title="取り付けの、よくあるご質問" location="installation-faq" className="bg-secondary" />
 
         <PageCta
           title="施工込みの概算、写真を送るだけでお出しします。"

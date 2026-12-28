@@ -7,12 +7,13 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
+import { PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { Band, MoreLink } from "@/components/service/blocks"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, signTypePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
-import { PhotoCard } from "@/components/site/photo-card"
 import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
@@ -138,93 +139,45 @@ export default function ProductionOnlyPage() {
         />
 
         {/* こんな方に */}
-        <section aria-labelledby="who-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="who-heading" title="こんなご依頼が増えています" lead="施工費を抑えたい方から、プロの製作外注まで。" />
-            <div className="cards-2 mt-10 md:mt-12">
-              {WHO.map((w) => (
-                <PhotoCard key={w.title} image={w.img} title={w.title}>
-                  {w.desc}
-                </PhotoCard>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Band labelledBy="who-heading">
+          <SectionHeading id="who-heading" title="看板だけの注文、こんな方が多いです" lead="取り付けの費用を抑えたいお店の方から、同じ看板の仕事をしている方まで。1枚からお受けします。" />
+          <PhotoColumns cols={2} className="mt-8 md:mt-10" items={WHO.map((w) => ({ id: w.title, title: w.title, text: w.desc, image: w.img }))} />
+        </Band>
 
         {/* 同梱物 */}
-        <section aria-labelledby="included-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
-              <div>
-                <h2 id="included-heading" className="text-2xl font-black text-primary md:text-4xl"><Jp>箱を開けたら、取り付けられる。</Jp></h2>
-                <p className="mt-4 leading-relaxed text-muted-foreground">
-                  製作のみのご依頼でも、取り付けに必要なものは一式同梱してお届けします。ご注文時に壁の素材をお知らせいただければ、それに合った金具を選びます。
-                </p>
-                <ul className="mt-6 space-y-3">
-                  {INCLUDED.map((i, n) => (
-                    <li key={i.title} className="flex gap-3 rounded-2xl bg-card p-4 ring-1 ring-border">
-                      <span className="w-7 shrink-0 text-lg font-black leading-6 text-accent">{String(n + 1).padStart(2, "0")}</span>
-                      <div>
-                        <p className="font-bold text-primary">{i.title}</p>
-                        <p className="mt-0.5 text-sm text-muted-foreground">{i.desc}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                {INCLUDED.map((i, n) => (
-                  <div key={i.title} className="relative aspect-square overflow-hidden rounded-2xl bg-muted">
-                    <Image src={i.img.src} alt={i.img.alt} fill sizes="(min-width: 1024px) 280px, 50vw" className="object-cover" />
-                    <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-xs font-bold text-primary-foreground">
-                      {String(n + 1).padStart(2, "0")} {i.tag}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <Band labelledBy="included-heading" tone="tint">
+          <SectionHeading id="included-heading" title="箱を開けたら、そのまま取り付けられます" lead="取り付けに必要なものは、一緒に箱に入れてお届けします。注文のときに壁の材質を教えていただければ、合う金具をこちらで選びます。" />
+          <PhotoColumns cols={2} className="mt-8 md:mt-10" items={INCLUDED.map((i) => ({ id: i.title, title: i.title, text: i.desc, image: i.img }))} />
+        </Band>
 
-        {/* 取付難易度 */}
-        <section id="difficulty" aria-labelledby="difficulty-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading
-              id="difficulty-heading"
-              title="看板の種類別・取り付けの難易度"
-              lead="★1つなら道具なしでOK。★3つは施工のご依頼をおすすめします。"
-            />
-            <div className="mt-10 overflow-x-auto rounded-2xl bg-card ring-1 ring-border md:mt-12">
-              <table className="w-full min-w-[720px] text-sm">
-                <thead>
-                  <tr className="border-b border-border text-left text-sm text-muted-foreground">
-                    <th className="px-5 py-4 font-bold">看板の種類</th>
-                    <th className="px-5 py-4 font-bold">難易度</th>
-                    <th className="px-5 py-4 font-bold">必要な道具</th>
-                    <th className="px-5 py-4 font-bold">作業時間</th>
-                    <th className="px-5 py-4 font-bold">ご自身での取付</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DIFFICULTY.map((d) => (
-                    <tr key={d.name} className="border-b border-border last:border-0">
-                      <td className="px-5 py-4 font-bold text-primary">
-                        <Link href={signTypePath(d.slug)} className="underline-offset-4 hover:underline">{d.name}</Link>
-                      </td>
-                      <td className="px-5 py-4 text-accent">{d.level}</td>
-                      <td className="px-5 py-4 text-muted-foreground">{d.tools}</td>
-                      <td className="px-5 py-4 text-muted-foreground">{d.time}</td>
-                      <td className="px-5 py-4 font-bold text-primary">{d.diy}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-4 text-sm text-muted-foreground">
-              ※取り付け中に迷ったら、LINEで写真を送ってください。その場でアドバイスします。難しければ、後から施工だけ追加でご依頼いただけます。
-            </p>
-          </div>
-        </section>
+        {/* 自分で付けられるか */}
+        <Band id="difficulty" labelledBy="difficulty-heading">
+          <SectionHeading id="difficulty-heading" title="この看板、自分で付けられる？" lead="星の数がむずかしさです。星1つなら、道具がなくても大丈夫。星3つの看板は、取り付けまで頼むのがおすすめです。" />
+          <ul className="mt-8 divide-y divide-border border-y border-border md:mt-10">
+            {DIFFICULTY.map((d) => (
+              <li key={d.name}>
+                <Link href={signTypePath(d.slug)} className="group grid gap-x-8 gap-y-1.5 py-5 md:grid-cols-[minmax(0,1.3fr)_7rem_minmax(0,1.5fr)_1.5rem] md:items-center">
+                  <span className="text-[17px] font-black leading-snug text-primary group-hover:underline group-hover:underline-offset-4 md:text-lg">
+                    <Jp>{d.name}</Jp>
+                  </span>
+                  <span className="text-xl leading-none text-accent" aria-label={`むずかしさ 星${(d.level.match(/★/g) ?? []).length}つ（3つ中）`}>
+                    {d.level}
+                  </span>
+                  <span className="block">
+                    <span className="block text-[17px] font-bold leading-snug text-primary">{d.diy}</span>
+                    <span className="mt-0.5 block text-[15px] leading-[1.7] text-foreground md:text-base">
+                      {d.time}／{d.tools}
+                    </span>
+                  </span>
+                  <ArrowRight className="hidden h-6 w-6 text-accent md:block" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-base leading-[1.85] text-foreground">
+            取り付けの途中でまよったら、LINEで写真を送ってください。その場でお答えします。むずかしければ、あとから取り付けだけ頼むこともできます。
+          </p>
+        </Band>
 
         <PhotoCtaBand
           title="製作のみの概算も、写真と希望を送るだけ"
@@ -234,52 +187,36 @@ export default function ProductionOnlyPage() {
         />
 
         {/* 価格例 */}
-        <section aria-labelledby="examples-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="examples-heading" title="製作のみの価格例" lead="税込・取付金具込みの目安です。各看板のページでサイズ別の概算をシミュレーションできます。" />
-            <div className="cards-2 mt-10 md:mt-12">
-              {EXAMPLES.map((e) => (
-                <Link key={e.name} href={signTypePath(e.slug)} className="group overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow hover:shadow-lg">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                    <Image src={e.img} alt={e.name} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                  </div>
-                  <div className="p-5">
-                    <p className="font-bold text-primary">{e.name}</p>
-                    <p className="mt-2 text-2xl font-black text-primary">{e.price}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">{e.note}</p>
-                    <p className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary">
-                      概算シミュレーションへ <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Band labelledBy="examples-heading" tone="tint">
+          <SectionHeading id="examples-heading" title="看板だけなら、このくらいの金額です" lead="税込で、取り付けの金具も含んだ目安です。それぞれのページで、大きさを変えて計算できます。" />
+          <PhotoColumns
+            cols={2}
+            className="mt-8 md:mt-10"
+            items={EXAMPLES.map((e) => ({ id: e.name, title: e.price, sub: e.name, text: e.note, image: { src: e.img, alt: e.name }, href: `${signTypePath(e.slug)}#estimate`, linkLabel: "大きさを変えて計算する" }))}
+          />
+        </Band>
 
-        {/* 製作現場 */}
-        <section aria-labelledby="factory-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="factory-heading" title="製作の現場から" lead="立体文字の組み立てからLED配線、幕の印刷、フレームの溶接まで。" />
-            <ul className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 md:mt-12 md:gap-5">
-              {GALLERY.map((g) => (
-                <li key={g.src} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                  <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 300px, 50vw" className="object-cover" />
-                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-xs font-bold text-primary-foreground">{g.tag}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 rounded-2xl bg-secondary p-6 text-center">
-              <p className="font-bold text-primary">取り付けもお任せいただけます</p>
-              <p className="mt-1 text-sm text-muted-foreground">全国47都道府県、施工費33,000円〜。製作と施工をまとめると窓口がひとつで済みます。</p>
-              <Link href={ROUTES.installation} className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline">
-                全国施工について <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+        {/* 製作の様子 */}
+        <Band labelledBy="factory-heading">
+          <SectionHeading id="factory-heading" title="1枚ずつ、手をかけて作っています" lead="文字の組み立てからLEDの配線、幕の印刷、枠の溶接まで行います。" />
+          <ul className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:gap-5">
+            {GALLERY.map((g) => (
+              <li key={g.src} className="relative aspect-[3/2] overflow-hidden rounded-xl bg-muted md:rounded-2xl">
+                <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1280px) 600px, 48vw" className="object-cover" />
+                <span className="absolute left-2 top-2 rounded-full bg-primary px-3 py-0.5 text-[15px] font-bold text-primary-foreground md:left-3 md:top-3 md:px-3.5 md:py-1">{g.tag}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 rounded-3xl bg-secondary p-6 md:mt-12 md:flex md:items-center md:justify-between md:gap-10 md:p-9">
+            <div>
+              <h2 className="text-xl font-black leading-snug text-primary md:text-2xl">取り付けも、まとめて頼めます</h2>
+              <p className="mt-2 text-base leading-[1.8] text-foreground">全国47都道府県、取り付けの作業は33,000円〜。やりとりする相手は1つで済みます。</p>
             </div>
+            <MoreLink href={ROUTES.installation} className="mt-3 shrink-0 md:mt-0">全国の取り付けについて</MoreLink>
           </div>
-        </section>
+        </Band>
 
-        <FaqSection items={FAQS} lead="製作のみのご依頼についてよく寄せられる質問にお答えします" />
+        <FaqSection items={FAQS} title="看板だけのご注文、よくあるご質問" location="production-faq" className="bg-secondary" />
 
         <PageCta
           title="製作のみのお見積もり、お気軽にどうぞ。"

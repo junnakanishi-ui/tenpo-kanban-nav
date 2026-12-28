@@ -1,21 +1,19 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
-import { LineButton } from "@/components/site/line-button"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
+import { PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { Band, RuledColumns } from "@/components/service/blocks"
+import { ChatExample } from "@/components/explain/chat-example"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { photoGuideTips } from "@/data/photoGuideTips"
-import { SITE_CONTACT } from "@/data/site-contact"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES } from "@/lib/routes"
 import { visual } from "@/lib/visual"
-import { PhotoCard } from "@/components/site/photo-card"
 import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
@@ -63,7 +61,7 @@ const FAQS: FaqItem[] = [
     id: "line",
     question: "LINEで送るのとフォームで送るのは何が違いますか？",
     answer:
-      "どちらも同じ担当者が対応します。スマホの写真をそのまま送れるLINEが手軽でおすすめです。フォームは詳しい内容を書いて送りたい方や、ギガファイル便でロゴデータなどを添付したい方に向いています。",
+      "どちらも同じ担当者が対応します。どちらでも写真を送れます。スマホの写真をそのまま送れるLINEがいちばん手軽です。フォームは、くわしい内容を書いて送りたい方や、メールで返事がほしい方に向いています。写真は5枚まで付けられます。",
   },
   {
     id: "reply",
@@ -109,128 +107,73 @@ export default function PhotoConsultPage() {
           location="photo-consult"
         />
 
-        {/* 3ステップ */}
-        <section aria-labelledby="steps-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="steps-heading" title="相談は3ステップ、所要時間は3分" />
-            <ol className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
-              {STEPS.map((s) => (
-                <li key={s.n} className="flex">
-                  <PhotoCard image={s.img} title={s.title} badge={`STEP ${s.n}`} sizes="(min-width: 768px) 33vw, 100vw" className="w-full">
-                    {s.desc}
-                  </PhotoCard>
-                </li>
-              ))}
-            </ol>
+        {/* やりとりの例 */}
+        <Band labelledBy="steps-heading">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+            <div className="lg:col-span-7">
+              <SectionHeading id="steps-heading" title="写真1枚と、ひとことで大丈夫です" lead="「ここに付けたい」「だいたいいくら？」だけで通じます。看板の種類や大きさは、こちらからご提案します。" />
+              <ol className="mt-7 space-y-6 md:mt-9 md:space-y-7">
+                {STEPS.map((s, i) => (
+                  <li key={s.n} className="grid grid-cols-[7rem_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted md:rounded-2xl">
+                      <Image src={s.img.src} alt={s.img.alt} fill sizes="(min-width: 640px) 208px, 112px" className="object-cover" />
+                    </div>
+                    <div>
+                      <h3 className="flex items-start gap-2.5 text-lg font-black leading-snug text-primary md:text-xl">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-lg leading-none tracking-normal text-accent-foreground">{i + 1}</span>
+                        <span className="pt-0.5">
+                          <Jp>{s.title}</Jp>
+                        </span>
+                      </h3>
+                      <p className="mt-2 text-base leading-[1.8] text-foreground">{s.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <ChatExample className="mx-auto w-full max-w-md lg:col-span-5" />
           </div>
-        </section>
+        </Band>
 
         {/* 撮り方 */}
-        <section id="how-to-shoot" aria-labelledby="shoot-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading
-              id="shoot-heading"
-              title="この3枚があれば、ほぼ正確に概算できます"
-              lead="スマホで十分です。明るい時間帯に、なるべく正面から撮ってください。"
-            />
-            <ol className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
-              {photoGuideTips.map((tip, i) => (
-                <li key={tip.title} className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
-                  <div className="relative aspect-[4/3] bg-muted">
-                    <Image src={tip.img} alt={tip.alt} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
-                    <span className="absolute left-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent text-sm font-black text-accent-foreground shadow-md">{i + 1}</span>
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-bold text-primary"><Jp>{tip.title}</Jp></h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{tip.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-8 rounded-2xl bg-card p-6 ring-1 ring-border md:p-8">
-              <p className="font-bold text-primary">あるとさらにスムーズ（なくてもOK）</p>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {EXTRA.map((e) => (
-                  <li key={e.title} className="rounded-xl bg-muted/60 p-4">
-                    <p className="text-sm font-bold text-primary">{e.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{e.desc}</p>
+        <Band id="how-to-shoot" labelledBy="shoot-heading" tone="tint">
+          <SectionHeading id="shoot-heading" title="この3枚があると、金額がほぼ決まります" lead="スマホで十分です。明るい時間に、なるべく正面から撮ってください。1枚しかなくても送っていただいて大丈夫です。" />
+          <PhotoColumns className="mt-8 md:mt-10" items={photoGuideTips.map((t, i) => ({ id: t.title, title: t.title, badge: `${i + 1}枚目`, text: t.desc, image: { src: t.img, alt: t.alt } }))} />
+          <div className="mt-12 md:mt-16">
+            <h3 className="text-[1.375rem] font-black leading-snug text-primary md:text-[1.75rem]">
+              <Jp>あるともっと早いもの（なくても大丈夫）</Jp>
+            </h3>
+            <RuledColumns className="mt-6" groups={EXTRA.map((e) => ({ title: e.title, text: e.desc }))} />
+          </div>
+        </Band>
+
+        {/* 届くもの */}
+        <Band labelledBy="get-heading">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-14">
+            <div className="lg:sticky lg:top-28 lg:col-span-6">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-muted md:rounded-3xl">
+                <Image src="/images/sign-types/channel-letter/flow-ar.jpg" alt="お店の写真に看板をはめ込んだ、できあがりの画像を見ているところ" fill sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 94vw" className="object-cover" />
+              </div>
+            </div>
+            <div className="lg:col-span-6">
+              <h2 id="get-heading" className="text-[1.625rem] font-black leading-[1.4] text-primary md:text-[2rem]">
+                <Jp>翌営業日までに、ここまでお返しします</Jp>
+              </h2>
+              <ul className="mt-5 divide-y divide-border border-y border-border">
+                {YOU_GET.map((y) => (
+                  <li key={y.title} className="py-5">
+                    <h3 className="text-lg font-black leading-snug text-primary md:text-xl">
+                      <Jp>{y.title}</Jp>
+                    </h3>
+                    <p className="mt-1.5 text-base leading-[1.85] text-foreground">{y.desc}</p>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-        </section>
+        </Band>
 
-        {/* 届くもの */}
-        <section aria-labelledby="get-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                  <Image src="/images/sign-types/channel-letter/flow-design.jpg" alt="モニターで看板のデザイン案を作成する様子" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
-                </div>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                  <Image src="/images/sign-types/channel-letter/flow-ar.jpg" alt="タブレットで店舗に看板を合成した完成イメージを確認する様子" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
-                </div>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                  <Image src="/images/sign-types/storefront-banner/flow-design.jpg" alt="手描きのラフとモニターに表示した店頭幕のデザイン案" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
-                </div>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                  <Image src="/images/sign-types/window-sign/flow-consult.jpg" alt="タブレットを見ながら看板のサイズを検討する店舗スタッフ" fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
-                </div>
-              </div>
-              <div>
-                <h2 id="get-heading" className="text-2xl font-black text-primary md:text-4xl"><Jp>翌営業日までに届くもの</Jp></h2>
-                <ul className="mt-6 space-y-3">
-                  {YOU_GET.map((y) => (
-                    <li key={y.title} className="rounded-2xl bg-card p-4 ring-1 ring-border">
-                      <p className="font-bold text-primary">{y.title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{y.desc}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 送る方法 */}
-        <section id="send" aria-labelledby="send-heading" className="bg-primary">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="send-heading" title="写真を送る方法を選んでください" lead="どちらも同じ担当者が対応します。24時間受付。" dark />
-            <div className="mx-auto mt-10 grid max-w-4xl gap-5 md:mt-12 md:grid-cols-2">
-              <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <h3 className="text-lg font-black text-primary"><Jp>LINEで送る（おすすめ）</Jp></h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  友だち追加して、写真と一言を送るだけ。スマホの写真をそのまま送れるので一番手軽です。やりとりもLINEで完結します。
-                </p>
-                <div className="mt-5">
-                  <LineButton label="LINEで写真を送る" location="photo-consult-send" className="w-full" />
-                </div>
-                <p className="mt-2 text-center text-sm text-muted-foreground">{SITE_CONTACT.hours.lineForm}</p>
-              </div>
-              <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <h3 className="text-lg font-black text-primary"><Jp>フォームで送る</Jp></h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  詳しい内容を書いて送りたい方に。写真やロゴデータはギガファイル便のURLを貼り付けて添付できます。メールでお返事します。
-                </p>
-                <Link
-                  href={ROUTES.contact}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform hover:-translate-y-0.5"
-                >
-                  問い合わせフォームへ
-                  <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                </Link>
-                <p className="mt-2 text-center text-sm text-muted-foreground">所要時間 約2分・添付はギガファイル便URLで</p>
-              </div>
-            </div>
-            <p className="mt-6 text-center text-sm text-primary-foreground/90">
-              お電話でも承ります：{SITE_CONTACT.telDisplay}（{SITE_CONTACT.hours.tel}）
-            </p>
-          </div>
-        </section>
-
-        <FaqSection items={FAQS} lead="写真相談についてよく寄せられる質問にお答えします" />
+        <FaqSection items={FAQS} title="写真での相談、よくあるご質問" location="photo-consult-faq" className="bg-secondary" />
 
         <PageCta
           title="まずは写真を1枚、送ってみてください。"

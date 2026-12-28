@@ -1,19 +1,18 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
+import { PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { Band, CheckLines, InlineLink, MoreLink, PhotoMosaic } from "@/components/service/blocks"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { DESIGN_FEES } from "@/data/installation-fees"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
-import { PhotoCard } from "@/components/site/photo-card"
 import { Jp } from "@/components/site/jp"
 import { FlowSteps } from "@/components/site/flow-steps"
 
@@ -113,64 +112,31 @@ export default function DesignPage() {
           location="design"
         />
 
-        <section id="plans" aria-labelledby="plans-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="plans-heading" title="デザイン費の4プラン" lead="税込の目安です。看板の製作・施工と一式でご依頼いただく場合の料金です。" />
-            <ul className="cards-2 mt-10 md:mt-12">
-              {PLANS.map((p, i) => (
-                <li key={p.label} className={`flex flex-col rounded-2xl p-6 ${i === 1 ? "bg-primary text-primary-foreground" : "bg-card ring-1 ring-border"}`}>
-                  <p className={`text-xs font-bold tracking-widest ${i === 1 ? "text-accent" : "text-accent"}`}>PLAN {i + 1}</p>
-                  <h3 className={`mt-2 text-lg font-black leading-snug ${i === 1 ? "" : "text-primary"}`}><Jp>{p.label}</Jp></h3>
-                  <p className={`mt-2 text-2xl font-black ${i === 1 ? "text-accent" : "text-primary"}`}>{p.value}</p>
-                  <p className={`mt-3 flex-1 text-sm leading-relaxed ${i === 1 ? "text-primary-foreground/90" : "text-muted-foreground"}`}>{p.desc}</p>
-                  <p className={`mt-4 text-xs font-bold ${i === 1 ? "text-primary-foreground/90" : "text-muted-foreground"}`}>例：{p.example}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Band id="plans" labelledBy="plans-heading">
+          <SectionHeading id="plans-heading" title="デザインを頼むと、いくら？" lead="どこまで任せたいかで変わります。看板づくりと一緒に頼む場合の目安です（税込）。印刷用のデータがあれば0円です。" />
+          <ul className="mt-8 divide-y divide-border border-y border-border md:mt-10">
+            {PLANS.map((p) => (
+              <li key={p.label} className="grid gap-x-10 gap-y-2 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:py-7">
+                <div>
+                  <h3 className="text-xl font-black leading-snug text-primary md:text-[1.375rem]">
+                    <Jp>{p.label}</Jp>
+                  </h3>
+                  <p className="mt-2 text-base leading-[1.85] text-foreground">{p.desc}</p>
+                  <p className="mt-1 text-base leading-[1.85] text-foreground">
+                    <span className="font-bold text-primary">たとえば　</span>
+                    {p.example}
+                  </p>
+                </div>
+                <p className="text-[1.75rem] font-black leading-tight text-primary md:text-right md:text-[2rem]">{p.value}</p>
+              </li>
+            ))}
+          </ul>
+        </Band>
 
-        <section aria-labelledby="decide-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="decide-heading" title="看板デザインで決めること" lead="おしゃれさよりも先に、通りを歩く人に「何の店か」「入っていいか」が伝わること。4つの要素を集客目線で設計します。" />
-            <div className="cards-2 mt-10 md:mt-12">
-              {DECIDE.map((d, i) => (
-                <PhotoCard key={d.title} image={d.img} title={d.title} badge={String(i + 1).padStart(2, "0")}>
-                  {d.desc}
-                </PhotoCard>
-              ))}
-            </div>
-            <p className="mt-6 text-center text-sm text-muted-foreground">
-              考え方の詳細は
-              <Link href={guidePath("sign-design-tips")} className="mx-1 font-bold text-primary underline decoration-accent underline-offset-4">
-                目を引く看板デザインのコツ
-              </Link>
-              、
-              <Link href={guidePath("sign-colors")} className="mx-1 font-bold text-primary underline decoration-accent underline-offset-4">
-                看板の配色
-              </Link>
-              、
-              <Link href={guidePath("sign-fonts")} className="mx-1 font-bold text-primary underline decoration-accent underline-offset-4">
-                看板のフォント
-              </Link>
-              の記事で解説しています。
-            </p>
-          </div>
-        </section>
-
-        <section aria-labelledby="gallery-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="gallery-heading" title="デザインの事例" lead="「この雰囲気で」とお伝えいただければ、同じテイストでご提案します。" />
-            <ul className="mosaic mt-10 md:mt-12">
-              {GALLERY.map((g) => (
-                <li key={g.src} className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                  <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 300px, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-xs font-bold text-primary-foreground">{g.tag}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Band labelledBy="gallery-heading" tone="tint">
+          <SectionHeading id="gallery-heading" title="「この感じで」だけで、伝わります" lead="気に入ったものがあれば教えてください。同じ雰囲気で、お店に合わせてご提案します。" />
+          <PhotoMosaic items={GALLERY} className="mt-8 md:mt-10" />
+        </Band>
 
         <PhotoCtaBand
           title="店舗の写真と「こんな雰囲気で」の一言で、デザイン案をお作りします"
@@ -179,44 +145,45 @@ export default function DesignPage() {
           st="看板のデザイン相談"
         />
 
-        <section aria-labelledby="flow-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="flow-heading" title="デザインから設置までの流れ" />
-            <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
-          </div>
-        </section>
+        <Band labelledBy="decide-heading">
+          <SectionHeading id="decide-heading" title="おしゃれより先に、伝わること" lead="通りを歩く人に「何の店か」「入っていいのか」が伝わるように、4つのことを順番に決めていきます。" />
+          <PhotoColumns cols={2} className="mt-8 md:mt-10" items={DECIDE.map((d) => ({ id: d.title, title: d.title, text: d.desc, image: d.img }))} />
+          <p className="mt-9 text-base leading-[1.85] text-foreground">
+            もっと知りたい方は、
+            <InlineLink href={guidePath("sign-design-tips")}>目を引く看板デザインのコツ</InlineLink>・
+            <InlineLink href={guidePath("sign-colors")}>看板の配色</InlineLink>・
+            <InlineLink href={guidePath("sign-fonts")}>看板のフォント</InlineLink>
+            の記事もどうぞ。
+          </p>
+        </Band>
 
-        <section aria-labelledby="data-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-muted">
-                <Image src={`${ST}/storefront-banner/whatis-print.jpg`} alt="入稿データから看板を印刷する様子" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
-              </div>
-              <div>
-                <h2 id="data-heading" className="text-2xl font-black text-primary md:text-3xl"><Jp>ご自身のデータで製作する場合</Jp></h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">デザインデータをお持ちなら、デザイン費は不要です。製作前にこちらでデータを確認し、解像度や色の問題があればご連絡します。</p>
-                <ul className="mt-5 space-y-2.5">
-                  {DATA_OK.map((d) => (
-                    <li key={d} className="flex items-start gap-2 text-sm text-foreground">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                      {d}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href={guidePath("print-data-guide")} className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-bold text-primary ring-1 ring-border hover:bg-secondary">
-                    入稿ガイドを読む <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                  <Link href={ROUTES.productionOnly} className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-bold text-primary ring-1 ring-border hover:bg-secondary">
-                    製作のみのご依頼 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
+        <Band labelledBy="flow-heading" tone="tint">
+          <SectionHeading id="flow-heading" title="デザインが決まるまでの流れ" lead="お店の写真に看板をはめ込んだ「できあがりの画像」を見てから決められるので、思っていたのと違う、がありません。" />
+          <FlowSteps steps={FLOW} className="mt-8 md:mt-10" />
+        </Band>
+
+        <Band labelledBy="data-heading">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-muted md:rounded-3xl lg:col-span-6">
+              <Image src={`${ST}/storefront-banner/whatis-print.jpg`} alt="お客様のデータから看板を印刷しているところ" fill sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 94vw" className="object-cover" />
+            </div>
+            <div className="lg:col-span-6">
+              <h2 id="data-heading" className="text-[1.625rem] font-black leading-[1.4] text-primary md:text-[2rem]">
+                <Jp>自分で作ったデータでも、看板にできます</Jp>
+              </h2>
+              <p className="mt-4 text-base leading-[1.9] text-foreground">
+                データがあれば、デザインの費用はかかりません。作る前にこちらで確認して、画像の粗さや色に問題があればお知らせします。
+              </p>
+              <CheckLines items={DATA_OK} className="mt-5" />
+              <div className="mt-5 flex flex-col gap-x-7 sm:flex-row">
+                <MoreLink href={guidePath("print-data-guide")}>データの作り方を読む</MoreLink>
+                <MoreLink href={ROUTES.productionOnly}>看板だけのご依頼</MoreLink>
               </div>
             </div>
           </div>
-        </section>
+        </Band>
 
-        <FaqSection items={FAQS} lead="看板デザインについてよく寄せられる質問にお答えします" />
+        <FaqSection items={FAQS} title="デザインの、よくあるご質問" location="design-faq" className="bg-secondary" />
 
         <PageCta
           title="店舗の写真と、載せたい文言を送ってください。"

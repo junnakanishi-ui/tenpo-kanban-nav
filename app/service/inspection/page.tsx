@@ -1,19 +1,17 @@
 import type { Metadata } from "next"
-import Image from "next/image"
-import Link from "next/link"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { SectionHeading, SplitSection } from "@/components/site/section-heading"
+import { PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { Band, FeeLines, InlineLink, RuledColumns } from "@/components/service/blocks"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { INSPECTION_FEES } from "@/data/service-fees"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
-import { PhotoCard } from "@/components/site/photo-card"
-import { Jp } from "@/components/site/jp"
 import { FlowSteps } from "@/components/site/flow-steps"
 
 const HERO = visual("hero-inspection")
@@ -144,68 +142,20 @@ export default function InspectionPage() {
           location="inspection"
         />
 
-        <section aria-labelledby="why-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="why-heading" title="看板の点検が必要な3つの理由" lead="看板は設置して終わりではありません。所有者には安全に保つ責任があり、多くの自治体が定期点検を求めています。" />
-            <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
-              {WHY.map((w, i) => (
-                <PhotoCard key={w.title} image={w.img} title={w.title} badge={`REASON ${String(i + 1).padStart(2, "0")}`} sizes="(min-width: 768px) 33vw, 100vw">
-                  {w.desc}
-                </PhotoCard>
-              ))}
-            </div>
-            <p className="mt-6 text-center text-sm text-muted-foreground">
-              条例の内容や点検義務の詳細は
-              <Link href={guidePath("sign-inspection-guide")} className="mx-1 font-bold text-primary underline decoration-accent underline-offset-4">
-                看板の点検義務と安全点検ガイド
-              </Link>
-              で解説しています。
-            </p>
-          </div>
-        </section>
+        <Band labelledBy="why-heading">
+          <SectionHeading id="why-heading" title="なぜ、看板の点検がいるの？" lead="看板は付けたら終わりではありません。もし落ちて人にけがをさせると、お店やビルの持ち主の責任になります。" />
+          <PhotoColumns className="mt-8 md:mt-10" items={WHY.map((w) => ({ id: w.title, title: w.title, text: w.desc, image: w.img }))} />
+          <p className="mt-8 text-base leading-[1.85] text-foreground">
+            点検が義務になる看板や、条例の内容は
+            <InlineLink href={guidePath("sign-inspection-guide")}>看板の点検義務と安全点検ガイド</InlineLink>
+            でくわしく説明しています。
+          </p>
+        </Band>
 
-        <section aria-labelledby="check-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="check-heading" title="点検で確認すること" lead="外からの見た目だけでなく、取付部・電気系統・法令面まで確認して報告書にまとめます。" />
-            <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
-              {CHECKLIST.map((c, i) => (
-                <div key={c.area} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <h3 className="flex items-baseline gap-2 font-black text-primary">
-                    <Jp><span className="text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-                    {c.area}</Jp>
-                  </h3>
-                  <ul className="mt-4 space-y-2">
-                    {c.items.map((it) => (
-                      <li key={it} className="flex items-start gap-2 text-sm text-foreground">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="target-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="target-heading" title="特に点検をおすすめする看板" lead="設置から5年以上経っている、強風の後に音がする、夜に一部が点かない。ひとつでも当てはまれば点検のタイミングです。" />
-            <ul className="cards-2 mt-10 md:mt-12">
-              {TARGETS.map((t) => (
-                <li key={t.name} className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
-                  <div className="relative aspect-[4/3] bg-muted">
-                    <Image src={t.img} alt={t.name} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-black text-primary"><Jp>{t.name}</Jp></h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.risk}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Band labelledBy="target-heading" tone="tint">
+          <SectionHeading id="target-heading" title="この看板は、早めに見てください" lead="付けてから5年以上たつ、強い風のあとに音がする、夜に一部が点かない。1つでも当てはまれば、点検の時期です。" />
+          <PhotoColumns cols={2} className="mt-8 md:mt-10" items={TARGETS.map((t) => ({ id: t.name, title: t.name, text: t.risk, image: { src: t.img, alt: t.name } }))} />
+        </Band>
 
         <PhotoCtaBand
           title="看板の写真を送るだけで、点検の要否と費用をお答えします"
@@ -214,44 +164,32 @@ export default function InspectionPage() {
           st="看板の点検"
         />
 
-        <section id="fees" aria-labelledby="fees-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="fees-heading" title="点検費用の目安" lead="税込の目安です。写真をお送りいただければ、高所作業車の要否を含めて事前に確定します。" />
-            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
-              {INSPECTION_FEES.map((f) => (
-                <div key={f.label} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <p className="text-xs font-bold text-muted-foreground">{f.label}</p>
-                  <p className="mt-1 text-xl font-black text-primary">{f.value}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-4 text-sm text-muted-foreground">※点検後に修理・撤去をご依頼いただいた場合、点検費用は差し引いてご案内します。※離島・一部山間部は交通費が別途かかる場合があります。</p>
-          </div>
-        </section>
+        <Band labelledBy="check-heading">
+          <SectionHeading id="check-heading" title="点検では、ここまで見ます" lead="外から見た様子だけでなく、壁に留めている部分や電気の配線、許可の期限まで確かめて、写真付きの報告書にまとめます。" />
+          <RuledColumns className="mt-8 md:mt-10" groups={CHECKLIST.map((c) => ({ title: c.area, items: c.items }))} />
+        </Band>
 
-        <section aria-labelledby="flow-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="flow-heading" title="点検の流れ" lead="ご相談から報告書のお渡しまで、通常1〜2週間です。" />
-            <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
-          </div>
-        </section>
+        <Band id="fees" labelledBy="fees-heading" tone="tint">
+          <SplitSection id="fees-heading" title="点検にかかる費用" lead="税込の目安です。写真を送っていただければ、作業車が必要かどうかも含めて、先に金額をお伝えします。">
+            <FeeLines rows={INSPECTION_FEES} />
+            <p className="mt-4 text-[15px] leading-[1.8] text-foreground">点検のあとに修理や撤去を頼まれた場合は、点検の費用を差し引きます。離島や一部の山間部は、交通費が別にかかることがあります。</p>
+          </SplitSection>
+        </Band>
 
-        <section aria-labelledby="after-heading" className="bg-secondary">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="after-heading" title="点検のあとも、ワンストップで" lead="修理・LED交換・撤去・作り替えまで、同じ窓口でそのまま進められます。" />
-            <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
-              {AFTER.map((o) => (
-                <li key={o.title} className="flex">
-                  <PhotoCard image={o.img} title={o.title} href={o.href} linkLabel={o.label} sizes="(min-width: 768px) 33vw, 100vw" className="w-full">
-                    {o.desc}
-                  </PhotoCard>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Band labelledBy="flow-heading">
+          <SectionHeading id="flow-heading" title="点検の流れ" lead="ご相談から報告書のお渡しまで、ふつう1〜2週間です。" />
+          <FlowSteps steps={FLOW} className="mt-8 md:mt-10" />
+        </Band>
 
-        <FaqSection items={FAQS} lead="看板点検についてよく寄せられる質問にお答えします" />
+        <Band labelledBy="after-heading" tone="tint">
+          <SectionHeading id="after-heading" title="悪いところが見つかっても、そのまま任せられます" lead="修理・LEDの交換・撤去・作り替えまで、同じ窓口で進められます。" />
+          <PhotoColumns
+            className="mt-8 md:mt-10"
+            items={AFTER.map((o) => ({ id: o.title, title: o.title, text: o.desc, image: o.img, href: o.href, linkLabel: o.label }))}
+          />
+        </Band>
+
+        <FaqSection items={FAQS} title="看板の点検、よくあるご質問" location="inspection-faq" />
 
         <PageCta
           title="看板の写真を1枚、送ってください。"

@@ -2,24 +2,26 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
-import { PhotoCard } from "@/components/site/photo-card"
+import { SectionHeading, SplitSection } from "@/components/site/section-heading"
+import { PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { PriceRows } from "@/components/price/price-rows"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { AREAS, AREA_SLUGS, REGION_NOTES, getArea } from "@/data/areas"
 import { INSTALLATION_FEES } from "@/data/installation-fees"
-import { PRICE_ROWS } from "@/data/price-guide"
+import { PRICE_ROWS, getPriceRow } from "@/data/price-guide"
 import { signTypes } from "@/data/signTypes"
 import { industries } from "@/data/industries"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, areaPath, industryPath, signTypePath } from "@/lib/routes"
 import { REGION_VISUAL_SLOTS } from "@/data/area-region-visuals"
 import { visual, type VisualSlotId } from "@/lib/visual"
-import { Jp } from "@/components/site/jp"
+import { Jp, jp } from "@/components/site/jp"
 
 export const dynamicParams = false
 
@@ -58,7 +60,6 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
   const regionPhoto = visual(REGION_VISUAL_SLOTS[a.region])
   const neighbors = AREAS.filter((x) => x.region === a.region && x.slug !== a.slug)
   const popular = PRICE_ROWS.filter((r) => ["plate-sign", "projecting-sign", "stand-sign", "channel-letter", "window-sign", "freestanding-sign"].includes(r.slug))
-  const typeBySlug = Object.fromEntries(signTypes.map((s) => [s.slug, s]))
 
   const faqs: FaqItem[] = [
     { id: "area", question: `${a.name}のどの地域でも来てもらえますか？`, answer: `はい。${a.cities.join("・")}をはじめ${a.name}全域に対応しています。${a.base}が窓口となり、地域の協力職人が現地へ伺います。離島・山間部は交通費・運搬費が別途かかる場合がありますので、住所と写真をお送りください。` },
@@ -100,88 +101,69 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
         {/* 地域の特徴 */}
         <section aria-labelledby="local-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="grid gap-8 lg:grid-cols-2">
-              <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <h2 id="local-heading" className="text-2xl font-black text-primary md:text-3xl">
-                  <Jp>{a.name}での対応について</Jp>
-                </h2>
-                <p className="mt-4 leading-relaxed text-muted-foreground">{a.note}</p>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  主な対応エリア：{a.cities.join("、")} ほか{a.name}全域
-                </p>
+            <div className="grid items-center gap-7 lg:grid-cols-12 lg:gap-14">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-muted md:rounded-3xl lg:col-span-6">
+                <Image src={regionPhoto.src} alt={regionPhoto.alt} fill sizes="(min-width: 1280px) 600px, (min-width: 1024px) 48vw, 94vw" className="object-cover" />
               </div>
-              <div className="overflow-hidden rounded-3xl bg-secondary sm:grid sm:grid-cols-5">
-                <div className="relative aspect-[16/9] bg-muted sm:col-span-2 sm:aspect-auto sm:min-h-full">
-                  <Image src={regionPhoto.src} alt={regionPhoto.alt} fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 40vw, 100vw" className="object-cover" />
+              <div className="lg:col-span-6">
+                <h2 id="local-heading" className="text-[1.625rem] font-black leading-[1.4] text-primary md:text-[2rem]">
+                  <Jp>{`${a.name}での看板づくり`}</Jp>
+                </h2>
+                <p className="mt-4 text-base leading-[1.9] text-foreground md:text-[17px]">{a.note}</p>
+                <div className="mt-6 border-l-4 border-accent pl-5">
+                  <h3 className="text-lg font-black leading-snug text-primary md:text-xl">
+                    <Jp>{`${a.region}の気候に合わせた注意点`}</Jp>
+                  </h3>
+                  <p className="mt-2 text-base font-bold leading-[1.75] text-primary">{region.climate}</p>
+                  <p className="mt-1 text-base leading-[1.85] text-foreground">{region.advice}</p>
                 </div>
-                <div className="p-6 sm:col-span-3 md:p-8">
-                  <h3 className="mt-3 text-xl font-black text-primary"><Jp>{a.region}の気候と看板づくりの注意点</Jp></h3>
-                  <p className="mt-2 text-sm font-bold text-primary">{region.climate}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{region.advice}</p>
-                </div>
+                <p className="mt-6 text-base leading-[1.85] text-foreground">
+                  <span className="font-bold text-primary">伺える地域　</span>
+                  {a.cities.join("、")} ほか{a.name}全域
+                </p>
               </div>
             </div>
           </div>
         </section>
 
         {/* サービス */}
-        <section aria-labelledby="service-heading" className="bg-muted/50">
+        <section aria-labelledby="service-heading" className="bg-secondary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="service-heading" title={`${a.name}で承っていること`} lead="新しい看板の製作から、今ある看板の点検・修理・撤去まで。窓口はひとつです。" />
-            <ul className="cards-2 mt-10 md:mt-12">
-              {SERVICES.map((s) => (
-                <li key={s.title}>
-                  <PhotoCard image={visual(s.slot)} title={s.title} href={s.href} className="h-full">
-                    {s.desc}
-                  </PhotoCard>
-                </li>
-              ))}
-            </ul>
+            <SectionHeading id="service-heading" title={`${a.name}でお手伝いできること`} lead="新しい看板づくりから、今ある看板の点検・修理・撤去まで。相談する先は1つで済みます。" />
+            <PhotoColumns
+              cols={2}
+              className="mt-8 md:mt-10"
+              items={SERVICES.map((s) => ({ id: s.slot, title: s.title, text: s.desc, image: visual(s.slot), href: s.href }))}
+            />
           </div>
         </section>
 
         {/* 料金 */}
         <section aria-labelledby="price-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="price-heading" title={`${a.name}で人気の看板と価格の目安`} lead="製作費は全国共通、施工費も全国一律の目安です。税込。" />
-            <div className="mt-10 overflow-x-auto rounded-2xl bg-card ring-1 ring-border md:mt-12">
-              <table className="w-full min-w-[640px] text-sm">
-                <thead>
-                  <tr className="border-b border-border text-left text-sm text-muted-foreground">
-                    <th className="px-5 py-4 font-bold">看板の種類</th>
-                    <th className="px-5 py-4 font-bold">製作費（製作のみ）</th>
-                    <th className="px-5 py-4 font-bold">施工込みの目安</th>
-                    <th className="px-5 py-4 font-bold"></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {popular.map((r) => (
-                    <tr key={r.slug} className="border-b border-border last:border-0">
-                      <td className="px-5 py-4 font-bold text-primary">{r.name}</td>
-                      <td className="px-5 py-4 text-foreground">{r.production}</td>
-                      <td className="px-5 py-4 font-black text-primary">{r.withInstall}</td>
-                      <td className="px-5 py-4 text-right">
-                        <Link href={signTypePath(r.slug)} className="whitespace-nowrap text-xs font-bold text-primary underline-offset-4 hover:underline">
-                          詳しく →
-                        </Link>
-                      </td>
-                    </tr>
+            <SectionHeading
+              id="price-heading"
+              title={`${a.name}で人気の看板と、金額の目安`}
+              lead="看板の値段は全国どこでも同じです。取り付けの金額も、全国共通の目安でお見積もりします（すべて税込）。"
+              action={
+                <Link href={ROUTES.price} className="inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-primary underline underline-offset-4 hover:text-accent">
+                  12種類の料金を見る
+                  <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+                </Link>
+              }
+            />
+            <PriceRows rows={popular} className="mt-8 md:mt-10" />
+            <div className="mt-12 md:mt-16">
+              <SplitSection id="fee-heading" title="取り付けにかかる費用" lead="かかるものは、お見積もりのときに最初にすべてお見せします。あとから増えることはありません。" sticky={false}>
+                <dl className="divide-y divide-border border-y border-border">
+                  {INSTALLATION_FEES.map((f) => (
+                    <div key={f.label} className="grid gap-x-8 gap-y-0.5 py-3.5 sm:grid-cols-[2fr_3fr] sm:items-baseline">
+                      <dt className="jp text-base text-foreground">{jp(f.label)}</dt>
+                      <dd className="jp text-[17px] font-black text-primary sm:text-right">{jp(f.value)}</dd>
+                    </div>
                   ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {INSTALLATION_FEES.map((f) => (
-                <div key={f.label} className="rounded-2xl bg-card p-4 ring-1 ring-border">
-                  <p className="text-xs font-bold text-muted-foreground">{f.label}</p>
-                  <p className="mt-1 text-lg font-black text-primary">{f.value}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 text-center">
-              <Link href={ROUTES.price} className="text-sm font-bold text-primary underline-offset-4 hover:underline">
-                すべての看板の料金目安を見る →
-              </Link>
+                </dl>
+              </SplitSection>
             </div>
           </div>
         </section>
@@ -194,28 +176,27 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
         />
 
         {/* 看板の種類 */}
-        <section aria-labelledby="types-heading" className="bg-muted/50">
+        <section aria-labelledby="types-heading" className="bg-secondary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="types-heading" title="看板の種類から選ぶ" lead="価格・事例・サイズの選び方を、種類ごとに詳しく解説しています。" />
-            <ul className="tiles-3 mt-10 md:mt-12">
-              {signTypes.filter((s) => s.ready).map((s) => (
+            <SectionHeading id="types-heading" title="看板の種類から選ぶ" lead="写真・値段・大きさの選び方を、種類ごとにまとめています。" />
+            <ul className="tiles-3 mt-8 md:mt-10">
+              {signTypes.map((s) => (
                 <li key={s.slug}>
-                  <Link href={signTypePath(s.slug)} className="group block overflow-hidden rounded-2xl bg-card ring-1 ring-border">
-                    <div className="relative aspect-[4/3] bg-muted">
-                      <Image src={s.img} alt={s.alt} fill sizes="(min-width: 768px) 300px, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <Link href={signTypePath(s.slug)} className="group block">
+                    <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-muted md:rounded-2xl">
+                      <Image src={s.img} alt={s.alt} fill sizes="(min-width: 1280px) 390px, (min-width: 768px) 31vw, 46vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                     </div>
-                    <div className="p-3">
-                      <p className="text-sm font-black text-primary">{s.name}</p>
-                      <p className="mt-0.5 text-sm text-accent">{s.price}</p>
-                    </div>
+                    <p className="mt-2.5 text-base font-black leading-snug text-primary group-hover:underline group-hover:underline-offset-4 md:text-lg">{s.name}</p>
+                    <p className="mt-0.5 text-[15px] font-bold text-accent md:text-base">{getPriceRow(s.slug)?.from ?? s.price}</p>
                   </Link>
                 </li>
               ))}
             </ul>
-            <ul className="mt-6 flex flex-wrap justify-center gap-2">
+            <h3 className="mt-12 text-xl font-black leading-snug text-primary md:mt-16 md:text-2xl">業種から選ぶ</h3>
+            <ul className="mt-4 flex flex-wrap gap-2.5">
               {industries.map((i) => (
                 <li key={i.slug}>
-                  <Link href={industryPath(i.slug)} className="inline-flex rounded-full bg-card px-4 py-2 text-xs font-bold text-primary ring-1 ring-border hover:bg-secondary">
+                  <Link href={industryPath(i.slug)} className="inline-flex min-h-11 items-center rounded-full bg-card px-5 text-[15px] font-bold text-primary ring-1 ring-border transition-colors hover:bg-primary hover:text-primary-foreground md:text-base">
                     {i.name}の看板
                   </Link>
                 </li>
@@ -224,27 +205,29 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           </div>
         </section>
 
-        <FaqSection items={faqs} lead={`${a.name}でのご依頼についてよく寄せられる質問にお答えします`} />
+        <FaqSection items={faqs} title={`${a.name}でのご依頼、よくあるご質問`} location={`area-faq:${a.slug}`} />
 
         {/* 近隣 */}
-        <section aria-labelledby="neighbor-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-10 md:px-6 md:py-14">
-            <h2 id="neighbor-heading" className="text-center eyebrow">
-              <Jp>{a.region}のほかの対応エリア</Jp>
-            </h2>
-            <ul className="mt-4 flex flex-wrap justify-center gap-2">
+        <section aria-labelledby="neighbor-heading" className="bg-secondary">
+          <div className="mx-auto max-w-content px-4 py-12 md:px-6 md:py-16">
+            <SectionHeading
+              id="neighbor-heading"
+              title={`${a.region}のほかの地域`}
+              action={
+                <Link href={ROUTES.area} className="inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-primary underline underline-offset-4 hover:text-accent">
+                  全国47都道府県を見る
+                  <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+                </Link>
+              }
+            />
+            <ul className="mt-5 flex flex-wrap gap-2.5 md:mt-6">
               {neighbors.map((n) => (
                 <li key={n.slug}>
-                  <Link href={areaPath(n.slug)} className="inline-flex rounded-full bg-card px-4 py-2 text-sm font-bold text-primary ring-1 ring-border hover:bg-secondary">
+                  <Link href={areaPath(n.slug)} className="inline-flex min-h-11 items-center rounded-full bg-card px-5 text-base font-bold text-primary ring-1 ring-border transition-colors hover:bg-primary hover:text-primary-foreground">
                     {n.name}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href={ROUTES.area} className="inline-flex rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground">
-                  全国の対応エリア一覧
-                </Link>
-              </li>
             </ul>
           </div>
         </section>

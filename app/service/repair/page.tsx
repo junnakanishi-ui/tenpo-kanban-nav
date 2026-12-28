@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
@@ -7,7 +6,9 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { SectionHeading, SplitSection } from "@/components/site/section-heading"
+import { PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { Band, CheckLines, FeeLines, InlineLink, MoreLink } from "@/components/service/blocks"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { REPAIR_FEES } from "@/data/service-fees"
 import { pageMetadata } from "@/lib/seo"
@@ -127,53 +128,30 @@ export default function RepairPage() {
           location="repair"
         />
 
-        <section aria-labelledby="symptom-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="symptom-heading" title="症状から探す、原因と修理の目安" lead="よくある不具合と対処法です。写真があれば、ほとんどの症状はその場で原因を見立てられます。" />
-            <div className="mt-10 overflow-x-auto rounded-2xl bg-card ring-1 ring-border md:mt-12">
-              <table className="w-full min-w-[720px] text-sm">
-                <thead>
-                  <tr className="border-b border-border text-left text-sm text-muted-foreground">
-                    <th className="px-5 py-4 font-bold">症状</th>
-                    <th className="px-5 py-4 font-bold">よくある原因</th>
-                    <th className="px-5 py-4 font-bold">対処</th>
-                    <th className="px-5 py-4 font-bold">費用目安</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {SYMPTOMS.map((s) => (
-                    <tr key={s.symptom} className="border-b border-border last:border-0">
-                      <td className="px-5 py-4 font-bold text-primary">{s.symptom}</td>
-                      <td className="px-5 py-4 text-muted-foreground">{s.cause}</td>
-                      <td className="px-5 py-4 text-foreground">{s.fix}</td>
-                      <td className="px-5 py-4 font-black text-primary">{s.fee}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-4 text-sm text-muted-foreground">※税込の目安。高所作業車が必要な場合は33,000〜66,000円が加わります。</p>
-          </div>
-        </section>
-
-        <section aria-labelledby="menu-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="menu-heading" title="修理・リニューアルのメニュー" />
-            <ul className="cards-2 mt-10 md:mt-12">
-              {MENU.map((m) => (
-                <li key={m.title} className="flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-border">
-                  <div className="relative aspect-[4/3] bg-muted">
-                    <Image src={m.img.src} alt={m.img.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="font-black text-primary"><Jp>{m.title}</Jp></h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{m.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Band labelledBy="symptom-heading">
+          <SectionHeading id="symptom-heading" title="いま、どんな症状ですか？" lead="近いものを探してみてください。写真を送っていただければ、ほとんどの症状は見ただけで原因の見当がつきます。" />
+          <ul className="mt-8 divide-y divide-border border-y border-border md:mt-10">
+            {SYMPTOMS.map((s) => (
+              <li key={s.symptom} className="grid gap-x-10 gap-y-2 py-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:py-7">
+                <div>
+                  <h3 className="text-xl font-black leading-snug text-primary md:text-[1.375rem]">
+                    <Jp>{s.symptom}</Jp>
+                  </h3>
+                  <p className="mt-2 text-base leading-[1.8] text-foreground">
+                    <span className="font-bold text-primary">よくある原因　</span>
+                    {s.cause}
+                  </p>
+                  <p className="mt-0.5 text-base leading-[1.8] text-foreground">
+                    <span className="font-bold text-primary">直し方　</span>
+                    {s.fix}
+                  </p>
+                </div>
+                <p className="text-[1.375rem] font-black leading-snug text-primary md:text-right md:text-2xl">{s.fee}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-[15px] leading-[1.8] text-foreground">税込の目安です。高い場所で作業車を使うときは、33,000〜66,000円が加わります。</p>
+        </Band>
 
         <PhotoCtaBand
           title="不具合の写真を送るだけで、原因と修理費の目安をお答えします"
@@ -182,69 +160,55 @@ export default function RepairPage() {
           st="看板の修理・LED交換"
         />
 
-        <section id="fees" aria-labelledby="fees-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="fees-heading" title="修理費用の目安" lead="税込の目安です。部材費を含みます。写真をお送りいただければ、事前に確定します。" />
-            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
-              {REPAIR_FEES.map((f) => (
-                <div key={f.label} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <p className="text-xs font-bold text-muted-foreground">{f.label}</p>
-                  <p className="mt-1 text-xl font-black text-primary">{f.value}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-4 text-sm text-muted-foreground">
-              電気代の計算やLED化の効果は
-              <Link href={guidePath("led-sign-electricity")} className="mx-1 font-bold text-primary underline decoration-accent underline-offset-4">
-                電飾看板の電気代とLED化
-              </Link>
-              の記事で解説しています。
-            </p>
-          </div>
-        </section>
+        <Band labelledBy="menu-heading">
+          <SectionHeading id="menu-heading" title="全部作り直さなくても、直せます" lead="枠や箱がしっかりしていれば、傷んだところだけの交換で済みます。" />
+          <PhotoColumns cols={2} className="mt-8 md:mt-10" items={MENU.map((m) => ({ id: m.title, title: m.title, text: m.desc, image: m.img }))} />
+        </Band>
 
-        <section aria-labelledby="judge-heading" className="bg-secondary">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="judge-heading" title="修理と作り替え、どちらが得か" lead="写真を見れば判断できます。迷ったら両方の見積もりをお出しします。" />
-            <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
-              {JUDGE.map((j) => (
-                <div key={j.title} className={`rounded-3xl p-6 md:p-8 ${j.tone === "primary" ? "bg-primary text-primary-foreground" : "bg-card ring-1 ring-border"}`}>
-                  <h3 className={`text-xl font-black ${j.tone === "primary" ? "" : "text-primary"}`}><Jp>{j.title}</Jp></h3>
-                  <ul className="mt-4 space-y-2.5">
-                    {j.items.map((it) => (
-                      <li key={it} className={`flex items-start gap-2 text-sm ${j.tone === "primary" ? "text-primary-foreground/90" : "text-foreground"}`}>
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                  {j.tone === "primary" && (
-                    <Link href={ROUTES.signTypes} className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-accent-foreground">
-                      新しい看板の種類と価格を見る <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        <Band labelledBy="judge-heading" tone="tint">
+          <SectionHeading id="judge-heading" title="直すのと作り替え、どちらが得？" lead="写真を見れば判断できます。まよったら、両方の見積もりをお出しします。" />
+          <div className="mt-8 grid gap-5 md:mt-10 md:grid-cols-2">
+            {JUDGE.map((j) => {
+              const dark = j.tone === "primary"
+              return (
+                <div key={j.title} className={`rounded-3xl p-6 md:p-9 ${dark ? "bg-primary text-primary-foreground" : "bg-card ring-1 ring-border"}`}>
+                  <h3 className={`text-[1.375rem] font-black leading-snug md:text-2xl ${dark ? "" : "text-primary"}`}>
+                    <Jp>{j.title}</Jp>
+                  </h3>
+                  <CheckLines items={j.items} dark={dark} className="mt-5" />
+                  {dark && (
+                    <Link href={ROUTES.signTypes} className="mt-7 inline-flex min-h-[3.25rem] items-center gap-2 rounded-full bg-accent px-6 text-base font-bold text-accent-foreground transition-transform hover:-translate-y-0.5">
+                      新しい看板の種類と価格を見る
+                      <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden="true" />
                     </Link>
                   )}
                 </div>
-              ))}
-            </div>
+              )
+            })}
           </div>
-        </section>
+        </Band>
 
-        <section aria-labelledby="flow-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="flow-heading" title="修理の流れ" lead="ご相談から修理完了まで、通常1〜2週間。部材の取り寄せが必要な場合はご案内します。" />
-            <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href={ROUTES.inspection} className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-bold text-primary ring-1 ring-border hover:bg-secondary">
-                まず点検してほしい方へ <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href={ROUTES.removal} className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-bold text-primary ring-1 ring-border hover:bg-secondary">
-                撤去したい方へ <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
+        <Band id="fees" labelledBy="fees-heading">
+          <SplitSection id="fees-heading" title="修理にかかる費用" lead="税込の目安で、部品代も含みます。写真を送っていただければ、作業の前に金額が決まります。">
+            <FeeLines rows={REPAIR_FEES} />
+            <p className="mt-4 text-[15px] leading-[1.8] text-foreground">
+              LEDに替えたときの電気代の違いは
+              <InlineLink href={guidePath("led-sign-electricity")}>電飾看板の電気代とLED化</InlineLink>
+              で計算できます。
+            </p>
+          </SplitSection>
+        </Band>
+
+        <Band labelledBy="flow-heading" tone="tint">
+          <SectionHeading id="flow-heading" title="修理の流れ" lead="ご相談から修理が終わるまで、ふつう1〜2週間です。部品の取り寄せが必要なときは、先にお伝えします。" />
+          <FlowSteps steps={FLOW} className="mt-8 md:mt-10" />
+          <div className="mt-6 flex flex-col gap-x-7 gap-y-1 sm:flex-row md:mt-8">
+            <MoreLink href={ROUTES.inspection}>まず点検してほしい方へ</MoreLink>
+            <MoreLink href={ROUTES.removal}>外したい方へ</MoreLink>
           </div>
-        </section>
+        </Band>
 
-        <FaqSection items={FAQS} lead="看板の修理についてよく寄せられる質問にお答えします" />
+        <FaqSection items={FAQS} title="看板の修理、よくあるご質問" location="repair-faq" />
 
         <PageCta
           title="不具合の写真を1枚、送ってください。"

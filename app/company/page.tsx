@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import { ArrowRight, ArrowUpRight, Phone } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
@@ -11,7 +10,6 @@ import {
   GROUP_SITES,
   RELATED_SITES,
 } from "@/data/company"
-import { SITE_CONTACT } from "@/data/site-contact"
 import { pageMetadata } from "@/lib/seo"
 import { visual } from "@/lib/visual"
 import { PhotoCard } from "@/components/site/photo-card"
