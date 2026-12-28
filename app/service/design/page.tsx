@@ -59,10 +59,10 @@ const GALLERY = [
   { src: `${ST}/channel-letter/gallery-orvena-lit.jpg`, alt: "黒壁に白く光るカフェの店名", tag: "カフェ" },
   { src: `${ST}/projecting-sign/gallery-cafe-yellow.jpg`, alt: "黄色が目を引くカフェの突き出し看板", tag: "配色" },
   { src: `${ST}/storefront-banner/gallery-ramen-isshin.jpg`, alt: "筆文字のラーメン店の店頭幕", tag: "筆文字" },
-  { src: `${ST}/stand-sign/design-nail.jpg`, alt: "ネイルサロンのメニューを載せたスタンド看板", tag: "メニュー" },
+  { src: `${ST}/stand-sign/scene-nail.jpg`, alt: "ネイルサロンのメニューを載せたスタンド看板", tag: "メニュー" },
   { src: `${ST}/window-sign/gallery-dental.jpg`, alt: "歯科医院の診療時間を入れたウィンドウサイン", tag: "クリニック" },
   { src: `${ST}/channel-letter/gallery-yuimaru-dental.jpg`, alt: "カラフルな文字の歯科医院の看板", tag: "親しみ" },
-  { src: `${ST}/stand-sign/design-happyhour.jpg`, alt: "ハッピーアワーを告知するスタンド看板", tag: "販促" },
+  { src: `${ST}/stand-sign/scene-happyhour.jpg`, alt: "ハッピーアワーを告知するスタンド看板", tag: "販促" },
   { src: `${ST}/freestanding-sign/gallery-pole-yellow.jpg`, alt: "黄色に白い文字の、よく目立つポール看板", tag: "ロードサイド" },
 ]
 

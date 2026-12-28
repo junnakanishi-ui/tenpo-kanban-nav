@@ -109,14 +109,14 @@ export const STAND_SIGN_LP: SignTypeLP = {
         title: "面板の貼り替えで内容を変えられる",
         description:
           "アルミ複合板の面板にシートを貼っているので、メニュー改定やキャンペーンの際は面板だけ作り直せばOK。本体は長く使えます。",
-        image: { src: `${IMG}/var-fruits.jpg`, alt: "果物店のフルカラー面板をセットしたスタンド看板" },
+        image: { src: `${IMG}/scene-swap.jpg`, alt: "枠はそのままで、中の板だけを「夏限定 かき氷」から「冬限定 おしるこ」に入れ替えたスタンド看板" },
       },
       {
         id: "night",
         title: "電飾タイプなら夜も集客",
         description:
           "LED電飾スタンドは夜の歩道でひときわ目立ちます。消費電力は1日数円程度。居酒屋・バー・整骨院・薬局など夜間営業や帯の長い業種に。",
-        image: { src: `${IMG}/var-led-lounge.jpg`, alt: "青い面板が光るラウンジの電飾スタンド看板" },
+        image: { src: `${IMG}/scene-musashi.jpg`, alt: "夜の店先で光る居酒屋の電飾スタンド看板。料理の写真6枚と営業時間、「当ビル5F」が読める" },
       },
     ],
     note: "本体だけが必要な方（ポスターを差し替えて使う方・手書き黒板で使う方）は、当社運営の看板通販サインシティがネット最安に挑戦中です。このページ下部からご覧いただけます。",
@@ -140,7 +140,7 @@ export const STAND_SIGN_LP: SignTypeLP = {
         name: "LED電飾スタンド看板",
         description:
           "内側のLEDで面板が光るタイプ。夜の歩道で圧倒的に目立ちます。乳半アクリルに電飾用シートを貼った面板をセット。",
-        image: { src: `${IMG}/var-led-sushi.jpg`, alt: "焼鳥店（真打ねぎま商店）の電飾スタンド看板。ロゴと「ねぎま10円」の告知が光っている" },
+        image: { src: `${IMG}/scene-ochazuke.jpg`, alt: "夜の店先で光る、お茶漬けの店の電飾スタンド看板。料理の写真と店名が明るく見える" },
         badge: "夜の集客に",
         priceHint: "本体 41,305円〜／面板込み 約55,000円〜",
         bullets: ["屋外用・防雨", "電気代は1日数円", "両面発光"],
@@ -177,7 +177,7 @@ export const STAND_SIGN_LP: SignTypeLP = {
         name: "倒れにくいスタンド看板",
         description:
           "重いベースやスイング機構で風に倒れにくいタイプ。「コロバン」「たおれん君」など。風の強い路面店・海沿い・ビル風の場所に。",
-        image: { src: `${IMG}/var-led-brewing.jpg`, alt: "ベース付きのクラフトビール店の電飾スタンド看板" },
+        image: { src: `${IMG}/scene-koritori.jpg`, alt: "足元に水の重りを入れて倒れにくくした、整体院のスタンド看板" },
         priceHint: "本体 28,160円〜",
         bullets: ["ビル風・海沿い", "注水式・スイング式", "大型面板にも"],
       },
@@ -197,7 +197,7 @@ export const STAND_SIGN_LP: SignTypeLP = {
         defaultId: "a1-single",
         groups: [
           { id: "unlit", label: "光らない", text: "昼が中心のお店に。軽くて出し入れも簡単", defaultId: "a1-single", image: { src: `${IMG}/var-a-white.jpg`, alt: "折りたためるA型のスタンド看板" } },
-          { id: "lit", label: "夜に光る", text: "中にLED。暗くなってからも営業するお店に", defaultId: "led-a1", image: { src: `${IMG}/var-led-brewing.jpg`, alt: "中のLEDで光るスタンド看板" } },
+          { id: "lit", label: "夜に光る", text: "中にLED。暗くなってからも営業するお店に", defaultId: "led-a1", image: { src: `${IMG}/scene-chacha.jpg`, alt: "中のLEDで光るスタンド看板" } },
         ],
         options: [
           { id: "a2-single", group: "unlit", label: "小さめ・片面", value: "A型 A2 片面", desc: "42×59cm（A2）。せまい入口に", price: 14500, figure: { form: "aframe", w: 420, h: 594 } },
@@ -249,30 +249,30 @@ export const STAND_SIGN_LP: SignTypeLP = {
     items: [
       {
         id: "ex1",
-        title: "居酒屋／A型 A1 両面＋メニュー写真入りデザイン",
-        spec: "本体（黒枠）＋両面オリジナル面板・おすすめ3品の写真と価格",
+        title: "バー・居酒屋／A型 A1 両面＋写真入りデザイン",
+        spec: "黒い枠の本体＋両面の板。ビールの写真と「何杯飲んでも190円」を大きく",
         production: "33,000円＋デザイン 13,200円",
         total: "約46,000円（送料別）",
-        image: { src: `${IMG}/design-musashi.jpg`, alt: "居酒屋のスタンド看板デザイン例" },
+        image: { src: `${IMG}/scene-happyhour.jpg`, alt: "夜の店先に置いた、黄色地に「Happy Hour」のA型スタンド看板" },
         tags: ["A型両面", "写真入り"],
       },
       {
         id: "ex2",
         title: "鍼灸整骨院／LED電飾スタンド 両面＋文字デザイン",
-        spec: "受付時間・症状・予約電話番号を大きく、夜も光る電飾タイプ",
+        spec: "痛みの場所を絵で見せて、電話番号を大きく。夜も光る電飾タイプ",
         production: "57,000円＋デザイン 5,500円",
         total: "約62,500円（送料別）",
-        image: { src: `${IMG}/design-shinkyu.jpg`, alt: "鍼灸整骨院のスタンド看板デザイン例" },
+        image: { src: `${IMG}/scene-shinkyu.jpg`, alt: "肩こり・腰痛・頭痛・ひざ痛を絵で見せた、鍼灸整骨院の電飾スタンド看板" },
         tags: ["電飾", "文字デザイン"],
       },
       {
         id: "ex3",
-        title: "不動産店／A型 B1 両面＋物件写真レイアウト",
-        spec: "「賃貸・売買」の帯＋物件写真を差し替えられるポケット付き面板",
+        title: "不動産店／A型 B1 両面＋写真入りデザイン",
+        spec: "「相談無料」「査定無料」と社名・電話番号を、青空の写真の上に",
         production: "42,000円＋デザイン 13,200円",
         total: "約55,000円（送料別）",
-        image: { src: `${IMG}/design-housenavi.jpg`, alt: "不動産店のスタンド看板デザイン例" },
-        tags: ["B1両面", "差し替え"],
+        image: { src: `${IMG}/scene-sanno.jpg`, alt: "「相談無料」「査定無料」を大きく入れた、不動産店の黒いA型スタンド看板" },
+        tags: ["B1両面", "写真入り"],
       },
     ],
   },
@@ -285,28 +285,28 @@ export const STAND_SIGN_LP: SignTypeLP = {
         title: "サイズはA1が基準。歩道が狭ければA2、目立たせるならB1",
         description:
           "A1（W594×H841mm）は3〜5m先から文字が読める標準サイズ。歩道が1.5m以下ならA2、車道からも見せたいならB1や大型電飾。文字は最低でも高さ30mm以上、見出しは80mm以上を目安に。",
-        image: { src: `${IMG}/design-chacha.jpg`, alt: "A1サイズのスタンド看板デザイン例" },
+        image: { src: `${IMG}/scene-sizes.jpg`, alt: "左から、A2（42×59cm）・A1（59×84cm）・B1（73×103cm）のスタンド看板を並べたところ" },
       },
       {
         id: "sides",
         title: "人が両方向から来るなら両面",
         description:
           "商店街や駅前の通りは両面が基本。片側からしか人が来ない路地や、壁に寄せて置く場合は片面で十分です。両面は裏表で内容を変えて「表：メニュー／裏：求人」のような使い方も。",
-        image: { src: `${IMG}/design-sanno.jpg`, alt: "両面仕様のスタンド看板デザイン例" },
+        image: { src: `${IMG}/scene-sides.jpg`, alt: "表は「本日のランチ」、裏は「スタッフ募集中」と、表と裏で内容を変えたスタンド看板" },
       },
       {
         id: "wind",
         title: "風対策はウエイト・注水台・倒れにくいタイプ",
         description:
           "A型看板は中段のバーにウエイト（砂袋・水袋）を掛けるだけでかなり安定します。ビル風や海沿いなど風の強い場所は、重いベースやスイング機構の「倒れにくいスタンド看板」を選んでください。",
-        image: { src: `${IMG}/var-led-brewing.jpg`, alt: "重いベースで安定させた電飾スタンド看板（クラフトビール店）" },
+        image: { src: `${IMG}/scene-weight.jpg`, alt: "A型スタンド看板の足元に、水を入れて使う青い重りを置いたところ" },
       },
       {
         id: "panel",
         title: "面板は“貼り替え前提”で作る",
         description:
           "面板はアルミ複合板にインクジェット出力シートをラミネート加工して貼り込みます。屋外で3〜5年持ち、内容を変えたいときは面板だけ作り直せばOK。QRコードを入れておけば、予約・SNS・メニューに直接飛ばせます。",
-        image: { src: `${IMG}/design-rindo.jpg`, alt: "QRコード入りのスタンド看板面板デザイン例" },
+        image: { src: `${IMG}/var-fruits.jpg`, alt: "写真とQRコードを印刷した板をセットした、果物店のスタンド看板" },
       },
     ],
   },
@@ -329,7 +329,7 @@ export const STAND_SIGN_LP: SignTypeLP = {
         industry: "飲食店・居酒屋",
         catch: "おすすめ3品と価格で決める",
         description: "全メニューではなく、売りたい3品を写真と価格で。「17時〜生ビール半額」など時間限定の一言を添えると入店が増えます。",
-        image: { src: `${IMG}/design-ochazuke.jpg`, alt: "飲食店のスタンド看板デザイン例" },
+        image: { src: `${IMG}/scene-chacha.jpg`, alt: "料理の写真と「当ビル8F」「年中無休」を入れた、和食店の電飾スタンド看板" },
         href: "/industries/restaurant",
       },
       {
@@ -337,7 +337,7 @@ export const STAND_SIGN_LP: SignTypeLP = {
         industry: "整体・整骨院・鍼灸院",
         catch: "症状を言葉にして足を止める",
         description: "「肩こり・腰痛」「交通事故治療」など症状をキーワードで。受付時間と予約方法を明記して、仕事帰りの来院を取り込みます。",
-        image: { src: `${IMG}/design-koritori.jpg`, alt: "整体院のスタンド看板デザイン例" },
+        image: { src: `${IMG}/scene-rindo.jpg`, alt: "受付時間の表と電話番号を入れた、鍼灸整骨院のスタンド看板" },
         href: "/industries/osteopathic-clinic",
       },
       {
@@ -345,7 +345,7 @@ export const STAND_SIGN_LP: SignTypeLP = {
         industry: "エステ・ネイル・美容",
         catch: "メニューと料金、初回特典",
         description: "料金が分からない不安を解消するのがいちばん。メニュー別の料金と初回特典、予約QRコードを入れます。",
-        image: { src: `${IMG}/design-esthe.jpg`, alt: "エステサロンのスタンド看板デザイン例" },
+        image: { src: `${IMG}/scene-esthe.jpg`, alt: "施術の写真とメニュー、QRコードを入れたエステサロンのスタンド看板" },
         href: "/industries/beauty-salon",
       },
       {
@@ -353,7 +353,7 @@ export const STAND_SIGN_LP: SignTypeLP = {
         industry: "ネイルサロン（2階・空中階）",
         catch: "1階の歩道で“上の店”を知らせる",
         description: "空中階の店舗は、1階入口のスタンド看板が実質的なメイン看板。施術写真と「2F」の案内、当日予約の可否を大きく。",
-        image: { src: `${IMG}/design-nail.jpg`, alt: "ネイルサロンのスタンド看板デザイン例" },
+        image: { src: `${IMG}/scene-nail.jpg`, alt: "メニューと料金、ネイルの写真を入れたネイルサロンのスタンド看板" },
         href: "/industries/beauty-salon",
       },
       {
@@ -361,7 +361,7 @@ export const STAND_SIGN_LP: SignTypeLP = {
         industry: "不動産・住まい",
         catch: "物件情報を差し替えられる面板に",
         description: "「賃貸・売買」の帯をオリジナル印刷し、物件情報はクリアポケットで差し替え。更新のたびに作り直す必要がありません。",
-        image: { src: `${IMG}/design-sumai.jpg`, alt: "不動産店のスタンド看板デザイン例" },
+        image: { src: `${IMG}/scene-housenavi.jpg`, alt: "「仲介手数料無料 0円」を大きく入れた、不動産店のスタンド看板" },
         href: "/industries/real-estate",
       },
       {
@@ -369,7 +369,7 @@ export const STAND_SIGN_LP: SignTypeLP = {
         industry: "バー・夜の飲食",
         catch: "電飾で“営業中”を伝える",
         description: "暗い路地では光っていることが最大の訴求。ハッピーアワーやチャージ料金を明記し、初めての人の不安をなくします。",
-        image: { src: `${IMG}/design-happyhour.jpg`, alt: "バーのスタンド看板デザイン例" },
+        image: { src: `${IMG}/scene-bar1.jpg`, alt: "店名とチャージ料金、「地下1階」が夜道で光るバーの電飾スタンド看板" },
         href: "/industries/restaurant",
       },
     ],

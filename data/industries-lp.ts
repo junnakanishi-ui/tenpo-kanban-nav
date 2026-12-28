@@ -130,7 +130,7 @@ export const INDUSTRY_LPS: IndustryLP[] = [
       { src: `${ST}/storefront-banner/gallery-hair-salon.jpg`, alt: "美容室の店頭幕", caption: "幕で入口の存在感を。ロゴと営業時間だけでも十分", tag: "店頭幕" },
       { src: `${ST}/channel-letter/gallery-vio-relax.jpg`, alt: "リラクゼーションサロンのチャンネル文字", caption: "リラクゼーションサロン。柔らかい書体のチャンネル文字", tag: "チャンネル文字" },
       { src: `${ST}/storefront-banner/gallery-barber.jpg`, alt: "理容室の店頭幕", caption: "緑の幕に白いハサミとくし。理容室だとひと目でわかる", tag: "店頭幕" },
-      { src: `${ST}/stand-sign/design-nail.jpg`, alt: "ネイルサロンのスタンド看板デザイン", caption: "ネイルサロンの面板デザイン。メニュー・料金・QRコードを1枚に", tag: "スタンド看板" },
+      { src: `${ST}/stand-sign/scene-nail.jpg`, alt: "メニューと料金、ネイルの写真を入れたネイルサロンのスタンド看板", caption: "店先のスタンド看板。メニューと料金が見えると、初めてでも入りやすい", tag: "スタンド看板" },
     ],
     copy: [
       { title: "店名サイン・突き出し看板", lines: ["hair salon ○○", "nail & eyelash", "○○ 2F（階段の矢印つき）", "private salon"] },
@@ -195,7 +195,7 @@ export const INDUSTRY_LPS: IndustryLP[] = [
       { src: `${ST}/channel-letter/gallery-ayumi-seikotsu.jpg`, alt: "壁に付けた整骨院の立体文字", caption: "厚みのある金属の文字を、上からライトで照らした整骨院", tag: "チャンネル文字" },
       { src: `${ST}/storefront-banner/case-karadalab.jpg`, alt: "整体院の大きな店頭幕", caption: "施術の写真と電話番号を大きく入れた横長の幕。角の壁がそのまま看板に", tag: "店頭幕" },
       { src: `${ST}/window-sign/case-minato-seitai.jpg`, alt: "整体院のウィンドウサインの事例", caption: "施術写真の印刷シートで“中の様子”を見せて安心感を", tag: "ウィンドウサイン" },
-      { src: `${ST}/stand-sign/design-shinkyu.jpg`, alt: "鍼灸院のスタンド看板デザイン", caption: "鍼灸整骨院の面板デザイン。症状・受付時間・電話番号を1枚に", tag: "スタンド看板" },
+      { src: `${ST}/stand-sign/scene-shinkyu.jpg`, alt: "肩こり・腰痛・頭痛・ひざ痛を絵で見せた、鍼灸整骨院のスタンド看板", caption: "痛みの場所を絵で見せるスタンド看板。電話番号も大きく", tag: "スタンド看板" },
       { src: `${ST}/projecting-sign/gallery-seitai.jpg`, alt: "整体院の丸い突き出し看板", caption: "白と水色の丸い突き出し看板。波と手のマークでやさしい印象に", tag: "突き出し看板" },
     ],
     copy: [
@@ -248,7 +248,7 @@ export const INDUSTRY_LPS: IndustryLP[] = [
       { title: "待合室が外から丸見え", desc: "すりガラス調のウィンドウフィルムでプライバシーを守りつつ、医院名と診療時間を表示できます。" },
     ],
     recommended: [
-      { slug: "stainless-letter", role: "信頼感のある医院名サイン", reason: "金属の質感で上品に。エントランスの壁面にステンレス切文字が歯科・クリニックの定番。", price: "46,860円〜", image: { src: `${ST}/channel-letter/gallery-starfield-clinic.jpg`, alt: "白い壁に付けた、金属の質感のクリニックの立体文字" } },
+      { slug: "stainless-letter", role: "信頼感のある医院名サイン", reason: "金属の質感で上品に。エントランスの壁面にステンレス切文字が歯科・クリニックの定番。", price: "46,860円〜", image: { src: `${ST}/stainless-letter/scene-clinic.jpg`, alt: "木の壁に付けた、クリニックのステンレスの立体文字" } },
       { slug: "acrylic-sign", role: "清潔感のある院名プレート", reason: "透明アクリルに医院名と診療科目。入口脇の表札タイプに最適。", price: "約1.5万円〜", image: { src: `${ST}/acrylic-sign.jpg`, alt: "入口の横に付けた、クリニックの透明なアクリル看板" } },
       { slug: "window-sign", role: "診療科目・時間の表示と目隠し", reason: "ガラス面に診療時間、待合室はすりガラス調。費用対効果が最も高い。", price: "3,300円〜/m²" },
       { slug: "freestanding-sign", role: "駐車場・道路からの誘導", reason: "車で来院する患者さんのために。医院名・診療科目・P入口を1本で。", price: "45,210円〜" },
@@ -321,8 +321,8 @@ export const INDUSTRY_LPS: IndustryLP[] = [
     ],
     gallery: [
       { src: `${ST}/window-sign/gallery-fudosan.jpg`, alt: "不動産店のウィンドウサイン", caption: "黄色の帯で「賃貸・売買」。物件掲示スペースを残したレイアウト", tag: "ウィンドウサイン" },
-      { src: `${ST}/stand-sign/design-housenavi.jpg`, alt: "不動産店のスタンド看板デザイン", caption: "物件写真を差し替えられるスタンド看板の面板デザイン", tag: "スタンド看板" },
-      { src: `${ST}/stand-sign/design-sumai.jpg`, alt: "住まいの相談窓口のスタンド看板デザイン", caption: "「住まいの相談」を前面に出した面板デザイン", tag: "スタンド看板" },
+      { src: `${ST}/stand-sign/scene-housenavi.jpg`, alt: "「仲介手数料無料 0円」を大きく入れた、不動産店のスタンド看板", caption: "いちばんの売りを大きく。「仲介手数料無料」のスタンド看板", tag: "スタンド看板" },
+      { src: `${ST}/stand-sign/scene-sumai.jpg`, alt: "「住まいの無料相談会 実施中」と時間・場所を入れたスタンド看板", caption: "展示場に置いた、相談会のスタンド看板。時間と場所を大きく", tag: "スタンド看板" },
       { src: "/images/explain/scene/pole-parking.jpg", alt: "駐車場に立てた小型のポール看板", caption: "管理する駐車場の案内に。1本から作れて、注意書きも入れられる", tag: "自立看板" },
       { src: `${ST}/plate-sign/hero/hero-05-realestate.jpg`, alt: "不動産店の壁に付けたプレート看板", caption: "正面のプレート看板。店名の下に「売買・賃貸・相談」を並べて", tag: "プレート看板" },
       { src: "/images/explain/scene/nobori-house.jpg", alt: "住宅の前に立てた現地見学会ののぼり旗", caption: "「現地見学会」「分譲中」ののぼり。車で来る人にも会場がすぐわかる", tag: "のぼり旗" },
@@ -644,7 +644,7 @@ export const INDUSTRY_LPS: IndustryLP[] = [
       { src: `${ST}/channel-letter/gallery-shizuku.jpg`, alt: "木の壁に取り付けた割烹の店名文字", caption: "木壁に映える和の店名文字。落ち着いた割烹・和食居酒屋に", tag: "チャンネル文字" },
       { src: `${ST}/stand-sign/var-chalk-izakaya.jpg`, alt: "本日のおすすめを書いた手書きの黒板", caption: "手書きの黒板に今日のおすすめと生ビールの値段。開店前に書き換えるだけ", tag: "スタンド看板" },
       { src: `${ST}/storefront-banner/gallery-torimaru.jpg`, alt: "焼鳥店の店頭幕", caption: "焼鳥店の幕。「炭火焼鳥」を大きく入れて、夜はライトで照らす", tag: "店頭幕" },
-      { src: `${ST}/stand-sign/design-happyhour.jpg`, alt: "ハッピーアワーのスタンド看板デザイン", caption: "「17-19時 ハッピーアワー」の面板デザイン。価格で入店を決めてもらう", tag: "スタンド看板" },
+      { src: `${ST}/stand-sign/scene-happyhour.jpg`, alt: "夜の店先に置いた、「Happy Hour」のスタンド看板", caption: "「17〜19時 ハッピーアワー」のスタンド看板。値段で入店を決めてもらう", tag: "スタンド看板" },
       { src: `${ST}/projecting-sign/gallery-teppan.jpg`, alt: "鉄板焼き店の突き出し看板", caption: "鉄板焼き店の突き出し看板。深い赤に明るい文字で大人の雰囲気", tag: "突き出し看板" },
     ],
     copy: [
@@ -841,7 +841,7 @@ export const INDUSTRY_LPS: IndustryLP[] = [
       { src: `${ST}/stand-sign/var-led-lounge.jpg`, alt: "ラウンジの電飾スタンド看板", caption: "ラウンジの電飾スタンド。階段の入口に置いて、ここにあると知らせる", tag: "スタンド看板" },
       { src: `${ST}/projecting-sign/gallery-bar.jpg`, alt: "バーの丸い突き出し看板", caption: "グラスの絵とやわらかい光。「BAR」とわかれば初めてでも入りやすい", tag: "突き出し看板" },
       { src: `${ST}/channel-letter/light-back.jpg`, alt: "壁をやわらかく照らすバックライトのチャンネル文字", caption: "バックライト（背面発光）で壁をほんのり照らす。スナック・ラウンジの入口に", tag: "チャンネル文字" },
-      { src: `${ST}/stand-sign/design-happyhour.jpg`, alt: "ハッピーアワーのスタンド看板デザイン", caption: "「ハッピーアワー」の面板デザイン。料金が見えると初めてでも入れる", tag: "スタンド看板" },
+      { src: `${ST}/stand-sign/scene-happyhour.jpg`, alt: "夜の店先に置いた、「Happy Hour」のスタンド看板", caption: "「ハッピーアワー」のスタンド看板。料金が見えると初めてでも入れる", tag: "スタンド看板" },
       { src: `${ST}/channel-letter/gallery-elnoa-backlit.jpg`, alt: "細身の文字をバックライトで光らせたチャンネル文字", caption: "細身の文字をバックライトで。上質さを演出する光り方", tag: "チャンネル文字" },
       { src: `${ST}/stand-sign/var-led-brewing.jpg`, alt: "ビアバーの電飾スタンド看板", caption: "クラフトビールのバーの電飾スタンド。メニューと価格を明るく", tag: "スタンド看板" },
     ],
