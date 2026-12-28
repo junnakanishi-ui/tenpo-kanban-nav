@@ -90,7 +90,7 @@ W0,W1=-3.05,0.25   # window x
 D0,D1=1.35,2.3     # door x
 Z0,Z1=0.62,2.42    # window z
 FASCIA=3.11        # fascia center z
-def build(time='day',fascia=True,interior=True):
+def build(time='day',fascia=True,interior=True,stock=True):
     night=time!='day'
     # ---- light
     if night:
@@ -146,11 +146,11 @@ def build(time='day',fascia=True,interior=True):
         for zz in (1.05,1.5,1.95):   # back shelves
             box((3.3,0.34,0.035),(-1.35,y0+3.15,zz),sh)
             x=-2.9
-            while x<0.15: loaf(x,y0+3.1,zz+0.075,rnd.uniform(0.09,0.15),rnd.uniform(0.06,0.085),rnd.choice(br),rnd.uniform(-25,25)); x+=rnd.uniform(0.2,0.3)
+            while stock and x<0.15: loaf(x,y0+3.1,zz+0.075,rnd.uniform(0.09,0.15),rnd.uniform(0.06,0.085),rnd.choice(br),rnd.uniform(-25,25)); x+=rnd.uniform(0.2,0.3)
         # display table by the window
         box((3.0,0.62,0.04),(-1.4,y0+0.62,0.86),sh,0.004); box((2.9,0.5,0.8),(-1.4,y0+0.65,0.42),mat('ctr','#54402e',0.7))
         x=-2.75; tr=mat('tray','#d9c7a5',0.8); bk=mat('bask','#a97b45',0.85,noise=(60,0.2,0.6,0.004))
-        while x<0.0:
+        while stock and x<0.0:
             box((0.36,0.42,0.05),(x,y0+0.6,0.905),bk,0.012)
             for a in range(3):
                 for b_ in range(2): loaf(x-0.1+a*0.1,y0+0.5+b_*0.19,0.965,0.075 if a%2 else 0.062,0.05,br[(a+int(x*3))%3],rnd.uniform(-40,40))

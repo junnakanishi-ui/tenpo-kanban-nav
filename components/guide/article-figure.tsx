@@ -7,6 +7,8 @@ import { dresserItems } from "@/components/explain/dresser-items"
 import { SignMap } from "@/components/explain/sign-map"
 import { ColorSamples } from "@/components/guide/color-samples"
 import { FontSamples } from "@/components/guide/font-samples"
+import { PairFigure } from "@/components/guide/pair-figure"
+import { SpotFigure } from "@/components/guide/spot-figure"
 import { getAnatomy, getDressSign } from "@/data/sign-explain"
 import { signTypePath } from "@/lib/routes"
 import type { FigureName } from "@/lib/markdown"
@@ -19,11 +21,15 @@ import type { FigureName } from "@/lib/markdown"
  * [[colors]] … 背景の色×文字の色の見本
  * [[fonts]] … 書体の見本（立体文字の写真）
  * [[dresser]] / [[dresser:slug,slug]] / [[dresser:slug,slug:night]] … 看板の着せ替え
+ * [[spots:名前]] … 1枚の絵の上に番号を置いて、どこに何が付くか（data/article-figures.ts）
+ * [[pair:名前]] … 2枚を並べて見くらべる（data/article-figures.ts）
  */
 export function ArticleFigure({ name, slugs, night, location }: { name: FigureName; slugs: string[]; night: boolean; location: string }) {
   if (name === "map") return <SignMap className="my-10" />
   if (name === "colors") return <ColorSamples />
   if (name === "fonts") return <FontSamples />
+  if (name === "spots") return <SpotFigure name={slugs[0]} />
+  if (name === "pair") return <PairFigure name={slugs[0]} />
   if (name === "look") {
     return (
       <div className="mt-6">

@@ -1,4 +1,4 @@
-import { ROUTES } from "@/lib/routes"
+import { guidePath, ROUTES } from "@/lib/routes"
 
 /**
  * どのページの人も気にする「はじめての疑問」。質問に、まずひとことで答える。
@@ -34,7 +34,7 @@ export const FIRST_QUESTIONS: FirstQuestion[] = [
     q: "どのくらいで届きますか？",
     short: "早いもので、最短5営業日。",
     detail: "店頭幕やのぼりは5営業日前後、プレート看板は7〜10営業日、光る看板は3〜5週間が目安です。オープンの日が決まっている方は、先に教えてください。間に合う看板からご提案します。",
-    link: { label: "相談から取り付けまでの流れ", href: ROUTES.flow },
+    link: { label: "種類別の納期と、間に合わせる方法", href: guidePath("sign-lead-time") },
   },
   {
     id: "undecided",

@@ -12,7 +12,7 @@
 | `explain/ec/*.webp` | 通販の商品（アルミ複合板、カッティングシート、マグネット、のぼりのポール、既製の案内板、照明） | サインシティへの案内 |
 | `explain/font/*.webp` | 書体のちがう立体文字6種類 | 記事の書体の見本 |
 | `explain/hint/*.webp` | 見積もり計算の選択肢の説明（穴あけ、角丸、取り付け方など） | 料金計算 |
-| `explain/scene/*.jpg` | のぼり11種類、駐車場の看板、スタンドプレート、縦の幕、野立て看板、車のマグネット | 業種ページ、看板ページ、記事 |
+| `explain/scene/*.jpg` | のぼり11種類、駐車場の看板、スタンドプレート、縦の幕、野立て看板、車のマグネット、駐車場の見取り図（`parking-map`）とフェンスの6枚（`parking-fence`）、居抜きの看板（`inuki-old`・`inuki-swap`・`inuki-fit`）、開店の日（`open-day`） | 業種ページ、看板ページ、記事 |
 | `sign-types/stand-sign/scene-*.jpg` | スタンド看板を店先に置いた場面。`sizes`（大きさ比べ）`sides`（表と裏）`swap`（板の入れ替え）`weight`（水の重り） | スタンド看板ページ、業種ページ、記事 |
 | `sign-types/projecting-sign/scene-*.jpg`・`plate-sign/scene-juku.jpg` | 手元の写真の看板面だけを作り替えたもの（不動産店・学習塾） | 業種ページ |
 | `sign-types/stainless-letter/scene-clinic.jpg` | クリニックのステンレス文字 | 業種ページ、診断 |
@@ -33,7 +33,7 @@
 3. 看板の印刷面を作る（HTMLで文字と絵を組んで画像にする。`art/` に出る）
 
    ```bash
-   node art.cjs && node art3.cjs && node art4.cjs && node art5.cjs && node art6.cjs && node art7.cjs && ./venv/bin/python art_stand.py
+   node art.cjs && node art3.cjs && node art4.cjs && node art5.cjs && node art6.cjs && node art7.cjs && node art8.cjs && ./venv/bin/python art_stand.py
    ```
 
 4. 場面を描く。まず `d` を付けた下描き（20〜30秒）で確かめ、よければ本番（1枚3〜7分）
@@ -43,9 +43,11 @@
    ./venv/bin/python scenes/n_nobori.py lunch
    ```
 
-   たくさん描くときは、1行に1つずつ書いたファイルを `./queue.sh 名前 ファイル` に渡す。描いている途中で下描きだけ先に見たいときは `./drafts.sh "scenes/… d"`。
+   たくさん描くときは、1行に1つずつ書いたファイルを `./queue.sh 名前 ファイル` に渡す。描いている途中で下描きだけ先に見たいときは `./drafts.sh "scenes/… d"`、別の本番を割り込ませるときは `./first.sh 名前 "scenes/…"`（描いている途中のものを止めて、終わったら自動で再開する）。
 
 5. サイト用に書き出す：`./venv/bin/python to_webp.py`（本番が無いものは下描きを使い、`missing` に出す。3Dは灰色がかるので、ここで明るさと色を整える）
+
+着せ替え（`explain/dress/`）と並べて見せる画像は、同じ店・同じ明るさにする（`to_webp.py` で明るさを変えずに書き出す）。1枚の絵に番号を置く図（駐車場）は `data/article-figures.ts` に番号の位置を％で書く。
 
 写真の看板面だけを作り替えるときは `compose_photo.py`（四隅の座標を測って、印刷面を貼る。元の写真の明るさのむらを掛けるので浮かない）。
 

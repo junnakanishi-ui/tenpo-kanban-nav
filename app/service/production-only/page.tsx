@@ -44,7 +44,7 @@ const INCLUDED = [
 const DIFFICULTY = [
   { name: "のぼり旗・店頭幕・スタンド看板", level: "★☆☆", tools: "道具不要（ロープ・結束バンド付属）", time: "10〜30分", diy: "◎ どなたでも", slug: "storefront-banner" },
   { name: "ウィンドウサイン（〜1m²）", level: "★☆☆", tools: "付属の水貼りキット", time: "30分〜1時間", diy: "◎ 初めてでもOK", slug: "window-sign" },
-  { name: "プレート看板（〜W1200）", level: "★★☆", tools: "電動ドリル・水平器・脚立", time: "1時間前後", diy: "○ DIY経験があれば", slug: "plate-sign" },
+  { name: "プレート看板（〜幅120cm）", level: "★★☆", tools: "電動ドリル・水平器・脚立", time: "1時間前後", diy: "○ DIY経験があれば", slug: "plate-sign" },
   { name: "カルプ文字・アクリル看板", level: "★★☆", tools: "原寸テンプレート・ドリル・両面テープ", time: "1〜2時間", diy: "○ 2人作業がおすすめ", slug: "karup-letter" },
   { name: "ステンレス切文字", level: "★★☆", tools: "原寸テンプレート・ドリル・スタッド接着剤", time: "1〜2時間", diy: "○ 下地確認が必要", slug: "stainless-letter" },
   { name: "突き出し看板", level: "★★★", tools: "壁面アンカー・高所作業", time: "半日", diy: "△ 施工をおすすめ", slug: "projecting-sign" },
@@ -53,10 +53,10 @@ const DIFFICULTY = [
 ]
 
 const EXAMPLES = [
-  { name: "カルプ文字 英字6文字（H200mm・白）", price: "39,160円〜", note: "原寸テンプレート・両面テープ・ビス付き", slug: "karup-letter", img: "/images/sign-types/channel-letter/var-karup.jpg" },
-  { name: "ステンレス切文字 英字6文字（H200mm・HL）", price: "46,860円〜", note: "原寸テンプレート・スタッドボルト付き", slug: "stainless-letter", img: "/images/sign-types/channel-letter/var-stainless.jpg" },
-  { name: "突き出し看板 φ600 LED（印刷込み）", price: "59,950円〜", note: "取付ブラケット・アンカー付き", slug: "projecting-sign", img: "/images/sign-types/projecting-sign/gallery-hair-cube.jpg" },
-  { name: "店頭幕 W900×H1800（印刷込み）", price: "10,010円〜", note: "ハトメ・ロープ付き", slug: "storefront-banner", img: "/images/price-ranges/budget-small.jpg" },
+  { name: "カルプ文字 英字6文字（高さ20cm・白）", price: "39,160円〜", note: "原寸テンプレート・両面テープ・ビス付き", slug: "karup-letter", img: "/images/sign-types/channel-letter/var-karup.jpg" },
+  { name: "ステンレス切文字 英字6文字（高さ20cm・HL）", price: "46,860円〜", note: "原寸テンプレート・スタッドボルト付き", slug: "stainless-letter", img: "/images/sign-types/channel-letter/var-stainless.jpg" },
+  { name: "突き出し看板 直径60cm LED（印刷込み）", price: "59,950円〜", note: "取付ブラケット・アンカー付き", slug: "projecting-sign", img: "/images/sign-types/projecting-sign/gallery-hair-cube.jpg" },
+  { name: "店頭幕 横90×縦180cm（印刷込み）", price: "10,010円〜", note: "ハトメ・ロープ付き", slug: "storefront-banner", img: "/images/price-ranges/budget-small.jpg" },
 ]
 
 const GALLERY = [
@@ -133,7 +133,7 @@ export default function ProductionOnlyPage() {
           badges={["1枚・1文字から製作OK", "取付金具・テンプレート・説明書付き", "送料 全国一律1,870円〜"]}
           facts={[
             { label: "カルプ文字 6文字", value: "39,160円〜" },
-            { label: "店頭幕 W900×H1800", value: "10,010円〜" },
+            { label: "店頭幕 横90×縦180cm", value: "10,010円〜" },
             { label: "突き出し看板 LED", value: "45,650円〜" },
           ]}
           primary={{ label: "製作のみで見積もりを依頼", href: contactHref({ choice: "製作のみ" }) }}

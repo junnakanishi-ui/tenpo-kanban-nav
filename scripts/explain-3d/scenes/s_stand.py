@@ -5,7 +5,7 @@ ART=lambda n: os.path.join(R,'art',n+'.png'); key=sys.argv[1]; dr=len(sys.argv)>
 # 型, 面の幅, 面の高さ, 枠の色, 場面
 SET={
  'musashi':('led',0.60,1.19,'#1d1e20','izakaya'),'chacha':('led',0.45,1.26,'#b9bcc0','izakaya'),'ochazuke':('led',0.60,1.19,'#1d1e20','izakaya'),
- 'rindo':('led',0.50,1.15,'#c3c6ca','office'),'esthe':('led',0.56,1.16,'#a9adb2','office'),'shinkyu':('led',0.60,1.19,'#a9adb2','office'),
+ 'rindo':('led',0.50,1.15,'#c3c6ca','office'),'esthe':('led',0.56,1.16,'#a9adb2','office'),'shinkyu':('led',0.60,1.19,'#a9adb2','office'),'shinkyu2':('led',0.60,1.19,'#a9adb2','office'),
  'koritori':('a',0.60,1.19,'#f1f2f3','office'),'housenavi':('t',0.60,1.20,'#c3c6ca','office'),'sanno':('a',0.60,1.20,'#1d1e20','office'),
  'bar1':('led',0.50,1.20,'#1d1e20','izakaya'),'weight':('a',0.594,0.836,'#1d1e20','shop2'),
  'sizes':('a',0.594,0.841,'#1d1e20','office'),'sides':('a',0.594,0.836,'#1d1e20','shop2'),'swap':('a',0.594,0.836,'#1d1e20','shop2'),
@@ -71,7 +71,7 @@ else:
     world(hdr='pedestrian_overpass_1k.hdr',strength=0.95,rot=200,cam_color='#c4e0f6'); sun((50,0,-30),3.3,1.6,'#fff0d8')
     pave=tiles('pave','#bdb6ab','#aaa398','#908a80',w=0.3,h=0.3,offset=0.0,msize=0.006)
     if bg=='office':
-        ac={'esthe':'#8b9a86','rindo':'#6a4a34','shinkyu':'#2c8a55','koritori':'#c9432f','housenavi':'#2f7fb0','sanno':'#23408e','nail':'#b5697b','sizes':'#8a6a48'}[key]
+        ac={'esthe':'#8b9a86','rindo':'#6a4a34','shinkyu':'#2c8a55','shinkyu2':'#2c8a55','koritori':'#c9432f','housenavi':'#2f7fb0','sanno':'#23408e','nail':'#b5697b','sizes':'#8a6a48'}[key]
         box((30,12,0.14),(0,2.0,-0.07),pave); wl=mat('w','#ece8e0',0.9,noise=(14,0.04,0.3,0.003)); [box((x1-x0,0.3,z1-z0),((x0+x1)/2,2.15,(z0+z1)/2),wl) for x0,x1,z0,z1 in((-7,-3.33,0,2.55),(-0.77,0.67,0,2.55),(3.23,7,0,2.55),(-7,7,2.55,4.6),(-3.33,-0.77,0,0.45))]; blk=mat('bk2','#2a2d31',0.4,0.3); box((14,0.10,0.56),(0,1.97,3.05),mat('acc',ac,0.5))
         ww=[wood('ww%d'%i,c,d,0.9,'x',0.6,0.3) for i,(c,d) in enumerate((('#a87b4e','#7c5733'),('#b4875a','#85603b'),('#9c7045','#734f2d')))]
         for i in range(17): box((1.30,0.03,0.150),(-0.10,1.985,0.08+i*0.155),ww[(i*2)%3],0.004)

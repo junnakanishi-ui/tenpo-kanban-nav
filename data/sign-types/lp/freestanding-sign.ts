@@ -129,7 +129,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
           "アルミポールに表示板を付けた最もコンパクトなタイプ。駐車場の区画案内・EV充電・施設の案内など。置き型ベースなら基礎工事不要。",
         image: { src: "/images/explain/scene/pole-parking.jpg", alt: "駐車場に立てた小型のポール看板" },
         priceHint: "45,210円〜",
-        bullets: ["W300×H600前後", "基礎不要タイプも", "駐車場・案内用"],
+        bullets: ["横30×縦60cm前後", "基礎不要タイプも", "駐車場・案内用"],
       },
       {
         id: "pole-sign",
@@ -148,7 +148,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
           "複数の支柱で横長の大きな板を支えるタイプ。情報量を載せやすく、工場・車販売店・大型店の敷地案内に。",
         image: { src: `${IMG}/gallery-carshop.jpg`, alt: "駐車場に立つ、複数の柱で支える大きな看板" },
         priceHint: "製作 16.5万円〜",
-        bullets: ["W1800〜3600", "情報量が多い", "片面・両面"],
+        bullets: ["幅180〜360cm", "情報量が多い", "片面・両面"],
       },
       {
         id: "tower",
@@ -158,7 +158,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         image: { src: `${IMG}/gallery-tower-black.jpg`, alt: "黒い箱型のタワーサイン" },
         badge: "デザイン性◎",
         priceHint: "製作 33万円〜",
-        bullets: ["W600×H2400前後", "内照・非電飾", "複数テナント表示も"],
+        bullets: ["横60×縦240cm前後", "内照・非電飾", "複数テナント表示も"],
       },
       {
         id: "base",
@@ -194,12 +194,12 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         defaultId: "pole-sign",
         cols: 3,
         options: [
-          { id: "pole-sign", label: "1本足の看板", value: "ポールサイン 1本柱 W900×H1200 両面（高さ3m）", desc: "90×120cm・両面。高さ3m", tag: "定番", price: 250000, figure: { form: "pole", w: 900, h: 1200 } },
-          { id: "field-2", label: "2本足の看板", value: "野立て看板 2本足 W1800×H900 片面", desc: "180×90cm・片面。道路ぞいに", price: 165000, figure: { form: "field", w: 1800, h: 900 } },
-          { id: "field-3", label: "大型の3本足", value: "大型野立て看板 3本足 W2700×H2800 片面", desc: "270×280cm・片面。遠くの車からも", price: 396000, installPrice: 55000, figure: { form: "field", w: 2700, h: 2800 } },
-          { id: "tower", label: "塔のような箱型", value: "タワーサイン 箱型 W600×H2400 両面", desc: "60×240cm・両面。すっきりした見た目", price: 330000, figure: { form: "tower", w: 600, h: 2400 } },
-          { id: "base", label: "置くだけの看板", value: "置き型自立看板 W600×H1200 両面（基礎不要）", desc: "60×120cm・両面。穴を掘りません", price: 88000, installPrice: 38500, figure: { form: "base", w: 600, h: 1200 } },
-          { id: "pole-small", label: "小さな1本足", value: "小型ポール看板 W300×H600", desc: "30×60cm。標識のような形", price: 45210, installPrice: 55000, figure: { form: "post", w: 300, h: 600 } },
+          { id: "pole-sign", label: "1本足の看板", value: "ポールサイン 1本柱 横90×縦120cm 両面（高さ3m）", desc: "90×120cm・両面。高さ3m", tag: "定番", price: 250000, figure: { form: "pole", w: 900, h: 1200 } },
+          { id: "field-2", label: "2本足の看板", value: "野立て看板 2本足 横180×縦90cm 片面", desc: "180×90cm・片面。道路ぞいに", price: 165000, figure: { form: "field", w: 1800, h: 900 } },
+          { id: "field-3", label: "大型の3本足", value: "大型野立て看板 3本足 横270×縦280cm 片面", desc: "270×280cm・片面。遠くの車からも", price: 396000, installPrice: 55000, figure: { form: "field", w: 2700, h: 2800 } },
+          { id: "tower", label: "塔のような箱型", value: "タワーサイン 箱型 横60×縦240cm 両面", desc: "60×240cm・両面。すっきりした見た目", price: 330000, figure: { form: "tower", w: 600, h: 2400 } },
+          { id: "base", label: "置くだけの看板", value: "置き型自立看板 横60×縦120cm 両面（基礎不要）", desc: "60×120cm・両面。穴を掘りません", price: 88000, installPrice: 38500, figure: { form: "base", w: 600, h: 1200 } },
+          { id: "pole-small", label: "小さな1本足", value: "小型ポール看板 横30×縦60cm", desc: "30×60cm。標識のような形", price: 45210, installPrice: 55000, figure: { form: "post", w: 300, h: 600 } },
         ],
       },
       {
@@ -239,12 +239,12 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
     lead: "製作費と、基礎工事込みの施工費の目安です。すべて税込。LED内照式は製作費が約1.5倍になります。",
     columns: ["種類・サイズ", "製作費（非電飾）", "施工費（基礎込み）", "合計目安"],
     rows: [
-      { label: "小型ポール看板 W300×H600", values: ["45,210円〜", "55,000円〜", "約10万円〜"] },
-      { label: "置き型自立看板 W600×H1200 両面", values: ["88,000円〜", "38,500円〜（アンカー固定）", "約12.7万円〜"] },
-      { label: "野立て看板 W1800×H900 2本足", values: ["165,000円〜", "110,000円〜", "約27.5万円〜"] },
-      { label: "ポールサイン W900×H1200 両面 H3m", values: ["250,000円〜", "110,000円〜", "約36万円〜"], highlight: true },
-      { label: "タワーサイン W600×H2400 両面", values: ["330,000円〜", "110,000円〜", "約44万円〜"] },
-      { label: "大型野立て看板 W2700×H2800 3本足", values: ["396,000円〜", "55,000円〜（基礎別）", "約45万円〜"] },
+      { label: "小型ポール看板 横30×縦60cm", values: ["45,210円〜", "55,000円〜", "約10万円〜"] },
+      { label: "置き型自立看板 横60×縦120cm 両面", values: ["88,000円〜", "38,500円〜（アンカー固定）", "約12.7万円〜"] },
+      { label: "野立て看板 横180×縦90cm 2本足", values: ["165,000円〜", "110,000円〜", "約27.5万円〜"] },
+      { label: "ポールサイン 横90×縦120cm 両面（高さ3m）", values: ["250,000円〜", "110,000円〜", "約36万円〜"], highlight: true },
+      { label: "タワーサイン 横60×縦240cm 両面", values: ["330,000円〜", "110,000円〜", "約44万円〜"] },
+      { label: "大型野立て看板 横270×縦280cm 3本足", values: ["396,000円〜", "55,000円〜（基礎別）", "約45万円〜"] },
     ],
     notes: [
       "施工費には職人2名・掘削・コンクリート基礎・諸経費を含みます。大型はクレーン（33,000円〜）が別途かかる場合があります。",
@@ -259,7 +259,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
       {
         id: "ex1",
         title: "歯科医院／ポールサイン 両面 LED内照（施工込み）",
-        spec: "W900×H1200 両面・高さ3m・オレンジに白い医院名",
+        spec: "横90×縦120cm 両面・高さ3m・オレンジに白い医院名",
         production: "375,000円＋デザイン 8,800円",
         install: "110,000円〜",
         total: "約49万円〜",
@@ -269,7 +269,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
       {
         id: "ex2",
         title: "工場・事務所／野立て看板 2本足 非電飾（施工込み）",
-        spec: "W1800×H900 片面・社名ロゴと「搬入口はこちら →」・スポットライト2台",
+        spec: "横180×縦90cm 片面・社名ロゴと「搬入口はこちら →」・スポットライト2台",
         production: "165,000円＋スポット 25,454円",
         install: "110,000円〜",
         total: "約30万円〜",
@@ -279,7 +279,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
       {
         id: "ex3",
         title: "ロードサイド店／大型野立て看板 3本足（製作＋建て込み）",
-        spec: "W2700×H2800 片面・支柱3本・フルカラー印刷の表示面",
+        spec: "横270×縦280cm 片面・支柱3本・フルカラー印刷の表示面",
         production: "396,000円",
         install: "55,000円〜（基礎は別途）",
         total: "約45万円〜",
@@ -455,7 +455,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
       id: "led",
       question: "電飾にすると電気代や工事はどうなりますか？",
       answer:
-        "LED内照式の電気代は、W900×H1200両面で1日10時間点灯しても月に数百円程度です。電源は建物から地中配管で引くのが一般的で、電気工事店の手配も含めてお見積もりします。明暗センサーやタイマーで自動点灯にできます。",
+        "LED内照式の電気代は、横90×縦120cm両面で1日10時間点灯しても月に数百円程度です。電源は建物から地中配管で引くのが一般的で、電気工事店の手配も含めてお見積もりします。明暗センサーやタイマーで自動点灯にできます。",
     },
     {
       id: "production-only",

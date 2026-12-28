@@ -12,7 +12,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
   meta: {
     title: "突き出し看板（袖看板）｜価格・サイズの選び方・製作・全国施工｜店舗看板ナビ",
     description:
-      "突き出し看板（袖看板）のデザイン・製作・全国施工。丸型・角型・LED電飾タイプの価格目安（φ300 約2.5万円〜、人気のφ900 LED 約7.4万円〜）、サイズの選び方、施工込みの費用例、許可・取付の注意点まで。製作のみOK、写真を送るだけで概算をご案内します。",
+      "突き出し看板（袖看板）のデザイン・製作・全国施工。丸型・角型・LED電飾タイプの価格目安（直径30cm 約2.5万円〜、人気の直径90cm LED 約7.4万円〜）、サイズの選び方、施工込みの費用例、許可・取付の注意点まで。製作のみOK、写真を送るだけで概算をご案内します。",
   },
   hero: {
     title: "通りの向こうから、\nお店が見つかる。",
@@ -27,7 +27,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
     facts: [
       { label: "価格目安（製作）", value: "2.5万円〜" },
       { label: "納期目安", value: "印刷込み 5〜10営業日" },
-      { label: "人気サイズ", value: "φ600〜900mm" },
+      { label: "人気サイズ", value: "直径60〜90cm" },
     ],
   },
   gallery: {
@@ -126,27 +126,27 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
         },
       },
     ],
-    note: "突き出し看板のサイズ表記「φ（ファイ）」は直径を指します。φ600なら直径60cmの丸型です。角型は「450角」のように一辺の長さで表します。",
+    note: "カタログにある「φ600」は直径60cmの丸型、「450角」は一辺45cmの角型という意味です。このサイトでは、すべてcmで書いています。",
   },
   variations: {
     title: "タイプから選ぶ",
-    lead: "形・光る／光らない・素材で価格と印象が変わります。迷ったら「丸型LED φ600〜900」が多くのお店で選ばれる定番です。",
+    lead: "形・光る／光らない・素材で価格と印象が変わります。迷ったら「丸型LED 直径60〜90cm」が多くのお店で選ばれる定番です。",
     items: [
       {
         id: "round-nonlit",
         name: "丸型（非電飾）",
         description: "スチールまたはステンレスの丸型本体に、デザインを印刷したシートを貼って仕上げる基本タイプ。日中の視認性重視・コスト重視のお店に。",
         image: { src: `${IMG}/product-steel-studio.jpg`, alt: "壁に付けた、光らない薄い丸型の突き出し看板" },
-        priceHint: "製作 25,190円〜（φ300）",
+        priceHint: "製作 25,190円〜（直径30cm）",
         bullets: ["サビに強いステンレス製も選べる", "両面デザイン印刷込み", "日中営業のお店に"],
       },
       {
         id: "round-led",
         name: "丸型 LED電飾",
-        description: "内側のLEDで面板が発光する人気タイプ。夜間営業の飲食店・バー・サロンは迷わずこちら。φ900サイズは当社人気No.1です。",
+        description: "内側のLEDで面板が発光する人気タイプ。夜間営業の飲食店・バー・サロンは迷わずこちら。直径90cmサイズは当社人気No.1です。",
         image: { src: `${IMG}/gallery-hair-cube.jpg`, alt: "中のLEDで光る、美容室の丸い突き出し看板" },
         badge: "人気No.1",
-        priceHint: "製作 45,650円〜（φ440）／74,250円〜（φ900）",
+        priceHint: "製作 45,650円〜（直径44cm）／74,250円〜（直径90cm）",
         bullets: ["LED内蔵・省電力", "両面発光", "夜営業のお店の定番"],
       },
       {
@@ -168,9 +168,9 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
       {
         id: "slim-led",
         name: "薄型 LED",
-        description: "厚みを抑えたスリムな電飾タイプ。歩道が狭い立地や、張り出し幅を抑えたい場所に。φ600でも圧迫感がありません。",
+        description: "厚みを抑えたスリムな電飾タイプ。歩道が狭い立地や、張り出し幅を抑えたい場所に。直径60cmでも圧迫感がありません。",
         image: { src: `${IMG}/gallery-seitai.jpg`, alt: "壁に付けた、薄い丸型の突き出し看板" },
-        priceHint: "製作 46,090円〜（φ600薄型）",
+        priceHint: "製作 46,090円〜（直径60cm薄型）",
         bullets: ["張り出し幅を抑えられる", "軽量で取付しやすい", "モダンな印象"],
       },
       {
@@ -200,13 +200,13 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
           { id: "unlit", label: "光らない", text: "昼が中心のお店に。費用を抑えられます", defaultId: "r450", image: { src: `${IMG}/product-steel-studio.jpg`, alt: "光らない、薄い丸型の突き出し看板" } },
         ],
         options: [
-          { id: "r440led", group: "lit", label: "丸・直径44cm", value: "φ440 丸型 LED", desc: "小さめでも夜に目立つ", price: 45650, figure: { form: "round", w: 440, h: 440, lit: true } },
-          { id: "r600slim", group: "lit", label: "丸・直径60cm（薄型）", value: "φ600 薄型 LED", desc: "出っぱりを抑えたいときに", price: 46090, figure: { form: "round", w: 600, h: 600, lit: true } },
-          { id: "r600led", group: "lit", label: "丸・直径60cm", value: "φ600 丸型 LED", desc: "小さなお店に", tag: "定番", price: 59950, figure: { form: "round", w: 600, h: 600, lit: true } },
-          { id: "r900led", group: "lit", label: "丸・直径90cm", value: "φ900 丸型 LED", desc: "商店街や2階以上に", price: 74250, figure: { form: "round", w: 900, h: 900, lit: true } },
+          { id: "r440led", group: "lit", label: "丸・直径44cm", value: "直径44cm 丸型 LED", desc: "小さめでも夜に目立つ", price: 45650, figure: { form: "round", w: 440, h: 440, lit: true } },
+          { id: "r600slim", group: "lit", label: "丸・直径60cm（薄型）", value: "直径60cm 薄型 LED", desc: "出っぱりを抑えたいときに", price: 46090, figure: { form: "round", w: 600, h: 600, lit: true } },
+          { id: "r600led", group: "lit", label: "丸・直径60cm", value: "直径60cm 丸型 LED", desc: "小さなお店に", tag: "定番", price: 59950, figure: { form: "round", w: 600, h: 600, lit: true } },
+          { id: "r900led", group: "lit", label: "丸・直径90cm", value: "直径90cm 丸型 LED", desc: "商店街や2階以上に", price: 74250, figure: { form: "round", w: 900, h: 900, lit: true } },
           { id: "s900led", group: "lit", label: "四角・90×90cm", value: "900角 角型 LED", desc: "文字を多めに入れたいときに", price: 90200, figure: { form: "square", w: 900, h: 900, lit: true } },
-          { id: "r300", group: "unlit", label: "丸・直径30cm", value: "φ300 丸型（非電飾）", desc: "小さな入口や表札がわりに", price: 25190, figure: { form: "round", w: 300, h: 300 } },
-          { id: "r450", group: "unlit", label: "丸・直径45cm", value: "φ450 丸型（非電飾）", desc: "路地や小さなお店に", price: 38610, figure: { form: "round", w: 450, h: 450 } },
+          { id: "r300", group: "unlit", label: "丸・直径30cm", value: "直径30cm 丸型（非電飾）", desc: "小さな入口や表札がわりに", price: 25190, figure: { form: "round", w: 300, h: 300 } },
+          { id: "r450", group: "unlit", label: "丸・直径45cm", value: "直径45cm 丸型（非電飾）", desc: "路地や小さなお店に", price: 38610, figure: { form: "round", w: 450, h: 450 } },
           { id: "s450", group: "unlit", label: "四角・45×45cm", value: "450角 角型（非電飾）", desc: "医院やオフィスに", price: 32230, figure: { form: "square", w: 450, h: 450 } },
         ],
       },
@@ -232,10 +232,10 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
     lead: "本体＋両面デザイン印刷込みの製作価格（税込）の目安です。",
     columns: ["サイズ", "製作価格（税込）", "おすすめの設置場所"],
     rows: [
-      { label: "丸型 φ300", values: ["25,190円〜", "小さな入口・2階の案内・表札代わり"] },
-      { label: "丸型 φ450／LED φ440", values: ["38,610円〜／LED 45,650円〜", "路地・商店街の小型店舗"] },
-      { label: "丸型 φ600（薄型／LED）", values: ["46,090円〜／LED 59,950円〜", "小規模店舗の定番サイズ"], highlight: true },
-      { label: "丸型 φ900（非電飾／LED）", values: ["91,850円〜／LED 74,250円〜", "商店街・2階以上・幹線道路沿い"], highlight: true },
+      { label: "丸型 直径30cm", values: ["25,190円〜", "小さな入口・2階の案内・表札代わり"] },
+      { label: "丸型 直径45cm／LED 直径44cm", values: ["38,610円〜／LED 45,650円〜", "路地・商店街の小型店舗"] },
+      { label: "丸型 直径60cm（薄型／LED）", values: ["46,090円〜／LED 59,950円〜", "小規模店舗の定番サイズ"], highlight: true },
+      { label: "丸型 直径90cm（非電飾／LED）", values: ["91,850円〜／LED 74,250円〜", "商店街・2階以上・幹線道路沿い"], highlight: true },
       { label: "角型 300角", values: ["26,730円〜", "小型店舗・オフィス"] },
       { label: "角型 450角", values: ["32,230〜54,450円", "クリニック・ジム・サロン"] },
       { label: "角型 620〜650角", values: ["40,590〜65,890円", "飲食店・小売店"] },
@@ -254,7 +254,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
     items: [
       {
         id: "ex1",
-        title: "居酒屋／φ600 LED丸型",
+        title: "居酒屋／直径60cm LED丸型",
         spec: "1階路面店・壁面取付・ロゴ入りデザイン制作",
         production: "59,950円＋デザイン 13,200円",
         install: "38,500円〜",
@@ -264,7 +264,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
       },
       {
         id: "ex2",
-        title: "美容室／φ900 LED丸型（人気No.1）",
+        title: "美容室／直径90cm LED丸型（人気No.1）",
         spec: "2階店舗・高所作業車使用・デザイン制作込み",
         production: "115,500円（デザイン込み）",
         install: "66,000円〜（高所作業車含む）",
@@ -291,7 +291,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
         id: "size",
         title: "サイズは「見てほしい距離」で決める",
         description:
-          "小規模店・路地裏ならφ450〜600、商店街や2階以上の店舗はφ750〜900、幹線道路沿いで車に見せたいならφ1000以上が目安。迷ったらワンサイズ大きめが正解です。小さすぎて読めない看板は“ない”のと同じになってしまいます。",
+          "小規模店・路地裏なら直径45〜60cm、商店街や2階以上の店舗は直径75〜90cm、幹線道路沿いで車に見せたいなら直径1m以上が目安。迷ったらワンサイズ大きめが正解です。小さすぎて読めない看板は“ない”のと同じになってしまいます。",
         image: { src: `${IMG}/spec-size.jpg`, alt: "直径の寸法を示したカフェの丸型突き出し看板" },
       },
       {
@@ -351,7 +351,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
         id: "seitai",
         industry: "整体院・整骨院",
         catch: "「整体」の2文字で通行人を止める",
-        description: "業種名を大きく、症状のキーワードを小さく。通勤路にあるお店ほど効果を発揮します。",
+        description: "業種名を大きく、受付時間を小さく添えて。通勤路にある院ほど効果を発揮します。",
         image: { src: `${IMG}/gallery-seitai.jpg`, alt: "整体院の丸型突き出し看板" },
         href: "/industries/osteopathic-clinic",
       },
@@ -399,7 +399,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
     diyOk: {
       title: "ご自身で取付できるケース",
       items: [
-        "木造・軽量鉄骨の壁面に、φ450以下の軽量タイプ（非電飾）を付ける",
+        "木造・軽量鉄骨の壁面に、直径45cm以下の軽量タイプ（非電飾）を付ける",
         "脚立で届く高さで、歩道や道路の上に張り出さない",
         "取付金具・アンカー類は本体に付属（取付説明書もお送りします）",
         "帆布・ブラケット看板はビス4本で固定できます",
@@ -422,7 +422,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
       id: "size",
       question: "サイズはどう決めればいいですか？",
       answer:
-        "「どこから見てほしいか」で決めます。路地や小規模店ならφ450〜600、商店街・2階以上の店舗ならφ750〜900、幹線道路沿いならφ1000以上が目安です。設置場所の写真と通りの様子をお送りいただければ、最適なサイズをご提案します。",
+        "「どこから見てほしいか」で決めます。路地や小規模店なら直径45〜60cm、商店街・2階以上の店舗なら直径75〜90cm、幹線道路沿いなら直径1m以上が目安です。設置場所の写真と通りの様子をお送りいただければ、最適なサイズをご提案します。",
     },
     {
       id: "upper-floor",
@@ -440,7 +440,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
       id: "led-power",
       question: "LEDタイプの電源・電気代はどのくらいですか？",
       answer:
-        "本体からコードを出して店内または屋外コンセントに接続します。配線を壁の中に通す場合や新しく電源を設ける場合は電気工事士による工事が必要で、施工時に合わせて対応します。消費電力はφ600で20W前後、電気代は1日10時間点灯で月数百円程度です。",
+        "本体からコードを出して店内または屋外コンセントに接続します。配線を壁の中に通す場合や新しく電源を設ける場合は電気工事士による工事が必要で、施工時に合わせて対応します。消費電力は直径60cmで20W前後、電気代は1日10時間点灯で月数百円程度です。",
     },
     {
       id: "production-only",

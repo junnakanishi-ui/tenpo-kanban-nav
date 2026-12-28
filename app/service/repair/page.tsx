@@ -43,7 +43,7 @@ const SYMPTOMS = [
 const MENU = [
   // LED交換はヒーローと同じ写真にならないよう画像スロットを使う
   { title: "LED交換・LED化", desc: "不点灯のLEDモジュール・電源ユニットの交換。蛍光灯の内照式看板はLEDバーライトに替えると消費電力が1/2〜1/3になり、交換の手間も減ります。", img: visual("repair-menu-led") },
-  { title: "面板・シートの張り替え", desc: "看板の枠や箱はそのまま、表示面だけを新しく。店名変更・メニュー変更・デザイン刷新を低コストで実現します。", img: { src: `${ST}/window-sign/whatis-cutting.jpg`, alt: "カッティングシートで切り出した新しい表示文字" } },
+  { title: "面板・シートの張り替え", desc: "看板の枠や箱はそのまま、表示面だけを新しく。店名変更・メニュー変更・デザイン刷新を低コストで実現します。", img: { src: "/images/explain/scene/inuki-fit.jpg", alt: "電飾看板の箱に、新しい店名の面をはめているところ" } },
   { title: "取付部の補修・再固定", desc: "緩んだアンカーの打ち替え、サビたブラケットの交換、落下防止ワイヤーの追加。点検とセットで安心を。", img: { src: `${ST}/channel-letter/install-anchor.jpg`, alt: "手袋をした手で看板をアンカーに固定する作業" } },
   { title: "塗り替え・部分リニューアル", desc: "自立看板の支柱やポールの防錆塗装、枠の塗り替え。立体文字の一部交換、色の変更にも対応します。", img: { src: `${ST}/freestanding-sign/make-welding.jpg`, alt: "看板の鋼材フレームを溶接する職人" } },
 ]

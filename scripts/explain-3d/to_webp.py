@@ -1,8 +1,7 @@
 # usage: to_webp.py [draft]  — out/*.png を public/images/explain に webp で書き出す
 import sys,os
 from PIL import Image
-HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
-OUT=os.path.join(HERE,'..','..','public','images','explain')
+OUT='/home/user/tenpo-kanban-nav/public/images/explain'
 M={'none':'none','set':'set','plate':'plate-sign','acrylic':'acrylic-sign','karup':'karup-letter','stainless':'stainless-letter','channel':'channel-letter','led':'led-sign','projecting':'projecting-sign','banner':'storefront-banner','window':'window-sign','stand':'stand-sign','nobori':'original-nobori','pylon':'freestanding-sign'}
 os.makedirs(OUT+'/dress',exist_ok=True); os.makedirs(OUT+'/anatomy',exist_ok=True)
 n=0;miss=[]
@@ -39,16 +38,26 @@ def grade(im,g=1.2,sat=1.1,con=0.10):
     l=(x*[0.299,0.587,0.114]).sum(2,keepdims=True); x=l+(x-l)*sat
     return Image.fromarray((x.clip(0,1)*255+0.5).astype(np.uint8))
 os.makedirs(OUT+'/scene',exist_ok=True)
-SC={'lunch':'nobori-lunch','ramen':'nobori-ramen','juku':'nobori-juku','school':'nobori-school','house':'nobori-house','seitai':'nobori-seitai','ready':'nobori-ready','event':'nobori-event','large':'nobori-large','both':'nobori-both','mini':'nobori-mini','pole':'pole-parking','splate':'stand-plate','tate':'banner-tate','yard':'yard-factory'}
+SC={'lunch':'nobori-lunch','ramen':'nobori-ramen','juku':'nobori-juku','school':'nobori-school','house':'nobori-house','seitai':'nobori-seitai','ready':'nobori-ready','event':'nobori-event','large':'nobori-large','both':'nobori-both','mini':'nobori-mini','pole':'pole-parking','splate':'stand-plate','tate':'banner-tate','yard':'yard-factory','fence':'parking-fence','park':'parking-map'}
 for k,nm in SC.items():
     f=next((c for c in (f'out/n-{k}.png',f'out/n-{k}-d.png') if os.path.exists(c)),None)
-    if f: grade(Image.open(f)).save(f'{OUT}/scene/{nm}.jpg',quality=88,optimize=True,progressive=True); n+=1; 
+    if f:
+        im=Image.open(f)
+        if k=='park': u=im.height/1200; im=im.crop((0,round(170*u),im.width,round(1070*u)))   # 空と歩道の余白を詰めて16:9に
+        grade(im).save(f'{OUT}/scene/{nm}.jpg',quality=88,optimize=True,progressive=True); n+=1
     if not os.path.exists(f'out/n-{k}.png'): miss.append('n-'+k)
-ST=os.path.join(HERE,'..','..','public','images','sign-types')
-for k in ('musashi','ochazuke','koritori','housenavi','nail','happyhour','shinkyu','chacha','sanno','rindo','esthe','sumai','sizes','sides','swap','bar1','weight'):
+for k,nm in {'open':'open-day','inuki-old':'inuki-old','inuki-swap':'inuki-swap','inuki-fit':'inuki-fit'}.items():   # 着せ替えと並べて見せるので、明るさは変えない
+    f=next((c for c in (f'out/n-{k}.png',f'out/n-{k}-d.png') if os.path.exists(c)),None)
+    if f: Image.open(f).convert('RGB').save(f'{OUT}/scene/{nm}.jpg',quality=88,optimize=True,progressive=True); n+=1
+    if not os.path.exists(f'out/n-{k}.png'): miss.append('n-'+k)
+ST='/home/user/tenpo-kanban-nav/public/images/sign-types'
+for k in ('musashi','ochazuke','koritori','housenavi','nail','happyhour','chacha','sanno','rindo','esthe','sumai','sizes','sides','swap','bar1','weight'):
     f=next((c for c in (f'out/s-{k}.png',f'out/s-{k}-d.png') if os.path.exists(c)),None); nt=k in('bar1','musashi','ochazuke','chacha','happyhour')
     if f: grade(Image.open(f),1.16 if not nt else 1.28,1.12,0.10).save(f'{ST}/stand-sign/scene-{k}.jpg',quality=88,optimize=True,progressive=True); n+=1
     if not os.path.exists(f'out/s-{k}.png'): miss.append('s-'+k)
+f=next((c for c in ('out/s-shinkyu2.png','out/s-shinkyu2-d.png') if os.path.exists(c)),None)
+if f: grade(Image.open(f),1.16,1.12,0.10).save(f'{ST}/stand-sign/scene-seikotsu.jpg',quality=88,optimize=True,progressive=True); n+=1
+if not os.path.exists('out/s-shinkyu2.png'): miss.append('s-shinkyu2')
 f=next(c for c in ('out/s-clinic.png','out/s-clinic-d.png') if os.path.exists(c)); grade(Image.open(f),1.18,1.08,0.10).save(f'{ST}/stainless-letter/scene-clinic.jpg',quality=88,optimize=True,progressive=True); n+=1
 if not os.path.exists('out/s-clinic.png'): miss.append('s-clinic')
 Image.open('out/e-magnet.png').convert('RGB').save(f'{OUT}/scene/magnet-car.jpg',quality=88,optimize=True,progressive=True)

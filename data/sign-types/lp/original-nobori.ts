@@ -11,7 +11,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
   meta: {
     title: "オリジナルのぼり旗 製作｜1枚1,562円〜・10枚以上693〜880円｜デザイン・ポール・立て台まで｜店舗看板ナビ",
     description:
-      "フルカラーのオリジナルのぼり旗を1枚から製作。1枚1,562円〜、10枚以上なら1枚693〜880円（税込・ポンジ W600×H1800）。デザイン制作、ポール・注水式立て台、既製のぼりまで。飲食店・整骨院・学習塾・不動産・キッチンカーの文言アイデアも。写真と載せたい文言を送るだけでデザイン案をご提案。",
+      "フルカラーのオリジナルのぼり旗を1枚から製作。1枚1,562円〜、10枚以上なら1枚693〜880円（税込・ポンジ 横60×縦180cm）。デザイン制作、ポール・注水式立て台、既製のぼりまで。飲食店・整骨院・学習塾・不動産・キッチンカーの文言アイデアも。写真と載せたい文言を送るだけでデザイン案をご提案。",
   },
   hero: {
     title: "1枚から、フルカラーで。\n“いま”を伝える販促サイン。",
@@ -92,7 +92,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
   whatIs: {
     title: "オリジナルのぼり旗とは？",
     lead:
-      "ポンジ（ポリエステル）の布に、お店のオリジナルデザインをフルカラーで印刷したのぼり旗です。規格サイズはW600×H1800mm。ポールに通して注水式の立て台に差すだけで、工事なしで店頭や駐車場に立てられます。既製デザインでは伝えられない「店名・限定メニュー・キャンペーン」を、1枚からお作りします。",
+      "ポンジ（ポリエステル）の布に、お店のオリジナルデザインをフルカラーで印刷したのぼり旗です。規格サイズは横60×縦180cm。ポールに通して注水式の立て台に差すだけで、工事なしで店頭や駐車場に立てられます。既製デザインでは伝えられない「店名・限定メニュー・キャンペーン」を、1枚からお作りします。",
     features: [
       {
         id: "cheap-fast",
@@ -126,11 +126,11 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         id: "standard",
         name: "オリジナルのぼり（ポンジ・規格サイズ）",
         description:
-          "W600×H1800mmの規格サイズにフルカラー印刷。薄手で風になびきやすく、裏からも文字が透けて読めます。もっとも多く選ばれる定番仕様。",
+          "横60×縦180cmの規格サイズにフルカラー印刷。薄手で風になびきやすく、裏からも文字が透けて読めます。もっとも多く選ばれる定番仕様。",
         image: { src: "/images/explain/dress/original-nobori-day.webp", alt: "店先に立てた、標準サイズ（60×180cm）ののぼり旗" },
         badge: "定番",
         priceHint: "1枚 1,562円〜／10枚以上 693〜880円",
-        bullets: ["W600×H1800", "ヒートカット・左チチ", "5〜7営業日"],
+        bullets: ["横60×縦180cm", "ヒートカット・左チチ", "5〜7営業日"],
       },
       {
         id: "double",
@@ -143,18 +143,18 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
       },
       {
         id: "large",
-        name: "大のぼり（W900×H2700）",
+        name: "大のぼり（横90×縦270cm）",
         description:
           "規格の約2倍の大きさ。ロードサイドや広い駐車場、イベント会場で遠くから目を引きます。専用の5mポールと重めの立て台をセットで。",
         image: { src: "/images/explain/scene/nobori-large.jpg", alt: "標準サイズのとなりに立てた、大きなのぼり旗" },
         priceHint: "1枚 約3,500円〜",
-        bullets: ["W900×H2700", "ロードサイド・イベント", "5mポール"],
+        bullets: ["横90×縦270cm", "ロードサイド・イベント", "5mポール"],
       },
       {
         id: "mini",
         name: "ミニのぼり（卓上・レジ前）",
         description:
-          "W100×H300前後の小さなのぼり。レジ横やテーブルに置いて、新メニューやキャンペーンの“最後の一押し”に。",
+          "横10×縦30cm前後の小さなのぼり。レジ横やテーブルに置いて、新メニューやキャンペーンの“最後の一押し”に。",
         image: { src: "/images/explain/scene/nobori-mini.jpg", alt: "レジの横に置いた、「おすすめ」と「新商品」の小さなのぼり" },
         priceHint: "1枚 約600円〜",
         bullets: ["卓上スタンド付き", "レジ前・テーブル", "10枚〜がお得"],
@@ -211,9 +211,9 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         mode: "extra",
         defaultId: "std",
         options: [
-          { id: "std", label: "ふつうの大きさ", value: "規格 W600×H1800", desc: "60×180cm", tag: "定番", factor: 1, figure: { form: "flag", w: 600, h: 1800 } },
-          { id: "large", label: "大きいのぼり", value: "大のぼり W900×H2700", desc: "90×270cm。大通り沿いやイベントに", factor: 2.2, figure: { form: "flag", w: 900, h: 2700 } },
-          { id: "mini", label: "卓上ミニのぼり", value: "ミニのぼり W100×H300", desc: "10×30cm。レジの横に", factor: 0.4, figure: { form: "miniflag", w: 100, h: 300 } },
+          { id: "std", label: "ふつうの大きさ", value: "規格 横60×縦180cm", desc: "60×180cm", tag: "定番", factor: 1, figure: { form: "flag", w: 600, h: 1800 } },
+          { id: "large", label: "大きいのぼり", value: "大のぼり 横90×縦270cm", desc: "90×270cm。大通り沿いやイベントに", factor: 2.2, figure: { form: "flag", w: 900, h: 2700 } },
+          { id: "mini", label: "卓上ミニのぼり", value: "ミニのぼり 横10×縦30cm", desc: "10×30cm。レジの横に", factor: 0.4, figure: { form: "miniflag", w: 100, h: 300 } },
         ],
       },
       {
@@ -242,7 +242,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
     ],
   },
   priceTable: {
-    title: "枚数別 価格早見表（ポンジ・W600×H1800・税込）",
+    title: "枚数別 価格早見表（ポンジ・横60×縦180cm・税込）",
     lead: "同一デザインの枚数ごとの1枚あたり単価です。10枚を超えると1枚1,000円を切ります。",
     columns: ["枚数", "1枚あたり", "合計目安", "こんな使い方"],
     rows: [
@@ -287,7 +287,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
       {
         id: "ex3",
         title: "整体院 3店舗／「肩こり腰痛」のぼり 10枚＋大のぼり 2枚",
-        spec: "規格10枚（同一デザイン）＋大のぼりW900×H2700 2枚・入稿データあり",
+        spec: "規格10枚（同一デザイン）＋大のぼり 横90×縦270cm 2枚・入稿データあり",
         production: "規格 8,800円＋大のぼり 約6,900円",
         total: "約15,700円（送料別）",
         image: { src: "/images/explain/scene/nobori-seitai.jpg", alt: "整体院の前に並べたのぼり旗" },
@@ -334,7 +334,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
     lead: "“今”を伝える短い言葉が、のぼりではいちばん強い。業種別の定番から選んで、お店らしい一言を足してください。",
     groups: [
       { industry: "飲食店・キッチンカー", lines: ["ランチ営業中", "テイクアウトできます", "焼きたて・揚げたて", "本日限定 ○○"] },
-      { industry: "整骨院・治療院", lines: ["交通事故治療", "肩こり・腰痛", "新規受付中", "予約なしOK"] },
+      { industry: "整骨院・治療院", lines: ["整骨院", "土曜も受付", "ご予約受付中", "駐車場あり"] },
       { industry: "学習塾・スクール", lines: ["生徒募集中", "無料体験 受付中", "春期講習", "個別指導"] },
       { industry: "不動産・サービス", lines: ["賃貸・売買", "見学会 開催中", "買取強化中", "大売出し・SALE"] },
     ],
@@ -360,9 +360,9 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
       },
       {
         id: "osteopathic",
-        industry: "整骨院・治療院",
-        catch: "「交通事故治療」「新規受付中」",
-        description: "症状をキーワードで。緑や青で清潔感を出し、「予約なしOK」「土日も営業」で来院のハードルを下げます。複数店舗なら10枚以上でさらにお得。",
+        industry: "整体院・整骨院",
+        catch: "「当日予約OK」「土曜も受付」",
+        description: "緑や青で清潔感を出し、「当日予約OK」「土曜も受付」で入りやすく。整骨院は看板に書ける言葉に決まりがあるので、文言は作る前にいっしょに確認します。複数の院なら10枚以上でさらにお得。",
         image: { src: "/images/explain/scene/nobori-seitai.jpg", alt: "整体院の前に並んだ「肩こり腰痛」「当日予約OK」ののぼり旗" },
         href: "/industries/osteopathic-clinic",
       },

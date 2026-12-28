@@ -11,7 +11,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
   meta: {
     title: "店頭幕・日よけ幕（ターポリン）｜価格・サイズ・デザイン・製作・取付｜店舗看板ナビ",
     description:
-      "店頭幕・日よけ幕・横断幕のデザイン・製作・全国取付。防炎ターポリン製、縦型W900×H1800 10,010円〜、横型H900×W3600 19,470円〜の価格表、サイズの選び方、ハトメ・ロープ・棒袋などの加工、業種別の文言アイデアまで。製作のみOK、最短5営業日。",
+      "店頭幕・日よけ幕・横断幕のデザイン・製作・全国取付。防炎ターポリン製、縦型 横90×縦180cm 10,010円〜、横型 横360×縦90cm 19,470円〜の価格表、サイズの選び方、ハトメ・ロープ・棒袋などの加工、業種別の文言アイデアまで。製作のみOK、最短5営業日。",
   },
   hero: {
     title: "一枚で、\nお店の雰囲気が変わる。",
@@ -26,7 +26,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
     facts: [
       { label: "価格目安（製作）", value: "7,040円〜" },
       { label: "納期目安", value: "最短5営業日" },
-      { label: "人気サイズ", value: "W900×H1800（縦型）" },
+      { label: "人気サイズ", value: "横90×縦180cm（縦型）" },
     ],
   },
   gallery: {
@@ -98,7 +98,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
         id: "big",
         title: "大きな面積で“伝わる”",
         description:
-          "W900×H1800の縦型なら人の背丈ほどの大きさ。料理の写真やキャンペーンの文言を大きく載せられ、通行人の目に自然に入ります。看板というより“動くポスター”のような集客ツールです。",
+          "横90×縦180cmの縦型なら人の背丈ほどの大きさ。料理の写真やキャンペーンの文言を大きく載せられ、通行人の目に自然に入ります。看板というより“動くポスター”のような集客ツールです。",
         image: { src: `${IMG}/var-yoko.jpg`, alt: "夜の居酒屋の軒先に掲げた大きな店頭幕" },
       },
       {
@@ -120,7 +120,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
   },
   variations: {
     title: "タイプから選ぶ",
-    lead: "設置場所の形で選びます。入口の横なら縦型、軒下やフェンスなら横型。迷ったら縦型W900×H1800が一番人気です。",
+    lead: "設置場所の形で選びます。入口の横なら縦型、軒下やフェンスなら横型。迷ったら縦型 横90×縦180cmが一番人気です。",
     items: [
       {
         id: "tate",
@@ -128,7 +128,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
         description: "入口の横や柱に張る縦長の幕。人の背丈サイズで目に入りやすく、両脇に2枚並べると店構えが一気に“お店らしく”なります。",
         image: { src: "/images/explain/scene/banner-tate.jpg", alt: "窓と入口のあいだの壁に張った、縦長の店頭幕" },
         badge: "一番人気",
-        priceHint: "7,040円〜（W600×H1800）／10,010円〜（W900×H1800）",
+        priceHint: "7,040円〜（横60×縦180cm）／10,010円〜（横90×縦180cm）",
         bullets: ["入口横・柱に", "2枚セットで店構えに", "最も使いやすい定番"],
       },
       {
@@ -136,7 +136,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
         name: "横型店頭幕",
         description: "軒下や壁面の横長スペースに張る幕。店名＋業種＋メニューなど情報量を多く載せたい場合や、ファサード看板の代わりにも使えます。",
         image: { src: `${IMG}/gallery-maruhachi.jpg`, alt: "居酒屋の軒下に張った横型店頭幕" },
-        priceHint: "13,090円〜（H900×W2400）",
+        priceHint: "13,090円〜（横240×縦90cm）",
         bullets: ["軒下・壁面に", "店名看板の代わりにも", "情報量が多い場合に"],
       },
       {
@@ -160,7 +160,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
         name: "横断幕・懸垂幕",
         description: "ベランダやビルの壁面、フェンスに張る大型の幕。オープン告知やセール、求人、イベントの告知に。ビル壁面は施工もお任せください。",
         image: { src: `${IMG}/spec-balcony.jpg`, alt: "2階のベランダの手すりに張った、生徒募集の横断幕" },
-        priceHint: "19,470円〜（H900×W3600）",
+        priceHint: "19,470円〜（横360×縦90cm）",
         bullets: ["オープン・セール告知", "ベランダ・フェンスに", "大型サイズ対応"],
       },
       {
@@ -190,14 +190,14 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
           { id: "yoko", label: "横長", text: "軒下や壁に、店名を大きく", defaultId: "y3000", image: { src: `${IMG}/gallery-maruhachi.jpg`, alt: "居酒屋の軒下に張った横長の幕" } },
         ],
         options: [
-          { id: "t600", group: "tate", label: "60×180cm", value: "縦型 W600×H1800", desc: "細い柱や、せまい入口の横に", price: 7040, figure: { form: "banner", w: 600, h: 1800 } },
-          { id: "t900", group: "tate", label: "90×180cm", value: "縦型 W900×H1800", desc: "入口の横に", tag: "定番", price: 10010, figure: { form: "banner", w: 900, h: 1800 } },
-          { id: "y2400", group: "yoko", label: "240×90cm", value: "横型 H900×W2400", desc: "小さな軒下に", price: 13090, figure: { form: "banner", w: 2400, h: 900 } },
-          { id: "y3000", group: "yoko", label: "300×90cm", value: "横型 H900×W3000", desc: "ふつうの間口に", tag: "定番", price: 16280, figure: { form: "banner", w: 3000, h: 900 } },
-          { id: "y3600", group: "yoko", label: "360×90cm", value: "横型 H900×W3600", desc: "広い軒下や壁に", price: 19470, figure: { form: "banner", w: 3600, h: 900 } },
-          { id: "y1200x2400", group: "yoko", label: "240×120cm", value: "横型 H1200×W2400", desc: "写真を大きく見せる", price: 17270, figure: { form: "banner", w: 2400, h: 1200 } },
-          { id: "y1200x3000", group: "yoko", label: "300×120cm", value: "横型 H1200×W3000", desc: "文字を多めに入れる", price: 21670, figure: { form: "banner", w: 3000, h: 1200 } },
-          { id: "y1200x3600", group: "yoko", label: "360×120cm", value: "横型 H1200×W3600", desc: "お店の正面を広く使う", price: 25850, figure: { form: "banner", w: 3600, h: 1200 } },
+          { id: "t600", group: "tate", label: "60×180cm", value: "縦型 横60×縦180cm", desc: "細い柱や、せまい入口の横に", price: 7040, figure: { form: "banner", w: 600, h: 1800 } },
+          { id: "t900", group: "tate", label: "90×180cm", value: "縦型 横90×縦180cm", desc: "入口の横に", tag: "定番", price: 10010, figure: { form: "banner", w: 900, h: 1800 } },
+          { id: "y2400", group: "yoko", label: "240×90cm", value: "横型 横240×縦90cm", desc: "小さな軒下に", price: 13090, figure: { form: "banner", w: 2400, h: 900 } },
+          { id: "y3000", group: "yoko", label: "300×90cm", value: "横型 横300×縦90cm", desc: "ふつうの間口に", tag: "定番", price: 16280, figure: { form: "banner", w: 3000, h: 900 } },
+          { id: "y3600", group: "yoko", label: "360×90cm", value: "横型 横360×縦90cm", desc: "広い軒下や壁に", price: 19470, figure: { form: "banner", w: 3600, h: 900 } },
+          { id: "y1200x2400", group: "yoko", label: "240×120cm", value: "横型 横240×縦120cm", desc: "写真を大きく見せる", price: 17270, figure: { form: "banner", w: 2400, h: 1200 } },
+          { id: "y1200x3000", group: "yoko", label: "300×120cm", value: "横型 横300×縦120cm", desc: "文字を多めに入れる", price: 21670, figure: { form: "banner", w: 3000, h: 1200 } },
+          { id: "y1200x3600", group: "yoko", label: "360×120cm", value: "横型 横360×縦120cm", desc: "お店の正面を広く使う", price: 25850, figure: { form: "banner", w: 3600, h: 1200 } },
         ],
       },
       {
@@ -248,15 +248,15 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
     lead: "防炎ターポリン・フルカラー印刷・ウェルダー＋ハトメ加工込みの製作価格（税込）です。",
     columns: ["サイズ（mm）", "製作価格（税込）", "向いている場所"],
     rows: [
-      { label: "縦型 W600×H1800", values: ["7,040円", "細い柱・狭い入口横"] },
-      { label: "縦型 W900×H1800", values: ["10,010円", "入口横の定番サイズ"], highlight: true },
-      { label: "横型 H900×W2400", values: ["13,090円", "小さな軒下"] },
-      { label: "横型 H900×W3000", values: ["16,280円", "標準的な間口"] },
-      { label: "横型 H900×W3600", values: ["19,470円", "広い軒下・壁面"], highlight: true },
-      { label: "横型 H1200×W1800", values: ["13,090円", "正方形に近い壁面"] },
-      { label: "横型 H1200×W2400", values: ["17,270円", "写真を大きく見せたい"] },
-      { label: "横型 H1200×W3000", values: ["21,670円", "情報量の多いデザイン"] },
-      { label: "横型 H1200×W3600", values: ["25,850円", "大型・ファサード看板代わり"] },
+      { label: "縦型 横60×縦180cm", values: ["7,040円", "細い柱・狭い入口横"] },
+      { label: "縦型 横90×縦180cm", values: ["10,010円", "入口横の定番サイズ"], highlight: true },
+      { label: "横型 横240×縦90cm", values: ["13,090円", "小さな軒下"] },
+      { label: "横型 横300×縦90cm", values: ["16,280円", "標準的な間口"] },
+      { label: "横型 横360×縦90cm", values: ["19,470円", "広い軒下・壁面"], highlight: true },
+      { label: "横型 横180×縦120cm", values: ["13,090円", "正方形に近い壁面"] },
+      { label: "横型 横240×縦120cm", values: ["17,270円", "写真を大きく見せたい"] },
+      { label: "横型 横300×縦120cm", values: ["21,670円", "情報量の多いデザイン"] },
+      { label: "横型 横360×縦120cm", values: ["25,850円", "大型・ファサード看板代わり"] },
     ],
     notes: [
       "上記以外のサイズもmm単位でオーダーできます。",
@@ -270,7 +270,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
     items: [
       {
         id: "ex1",
-        title: "ラーメン店／縦型W900×H1800×2枚（製作のみ）",
+        title: "ラーメン店／縦型 横90×縦180cm×2枚（製作のみ）",
         spec: "入口両脇に2枚・写真入りデザイン制作・お客様取付",
         production: "20,020円＋デザイン 8,000円",
         total: "約30,000円（送料込み）",
@@ -279,7 +279,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
       },
       {
         id: "ex2",
-        title: "整体院／横型H900×W3600（取付込み）",
+        title: "整体院／横型 横360×縦90cm（取付込み）",
         spec: "軒下に横型1枚・文字と写真のデザイン制作・取付施工",
         production: "19,470円＋デザイン 8,000円",
         install: "38,500円〜",
@@ -289,7 +289,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
       },
       {
         id: "ex3",
-        title: "学習塾／季節講習の横型H900×W2400（データ入稿）",
+        title: "学習塾／季節講習の横型 横240×縦90cm（データ入稿）",
         spec: "入稿データあり・毎シーズン張り替え用",
         production: "13,090円",
         total: "約15,000円（送料込み）",
@@ -306,7 +306,7 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
         id: "size",
         title: "サイズは“人の身長”を基準に",
         description:
-          "縦型W900×H1800は、ちょうど人の背丈ほど。入口横に立つ人と同じ大きさの幕があるとイメージしてください。横型は軒下の幅から左右10〜20cmずつ余裕をとったサイズが目安。取付場所の幅・高さをメジャーで測り、写真と一緒にお送りください。",
+          "縦型 横90×縦180cmは、ちょうど人の背丈ほど。入口横に立つ人と同じ大きさの幕があるとイメージしてください。横型は軒下の幅から左右10〜20cmずつ余裕をとったサイズが目安。取付場所の幅・高さをメジャーで測り、写真と一緒にお送りください。",
         image: { src: `${IMG}/spec-size.jpg`, alt: "人の身長と比較した店頭幕の大きさの目安" },
       },
       {
@@ -357,8 +357,8 @@ export const STOREFRONT_BANNER_LP: SignTypeLP = {
       {
         id: "seitai",
         industry: "整体院・整骨院",
-        catch: "悩みのキーワードで足を止める",
-        description: "「肩こり」「腰痛」「交通事故治療」など症状の言葉を大きく。初回料金を入れると来院のハードルが下がります。",
+        catch: "場所と受付時間を、大きく見せる",
+        description: "院名・階数・電話番号・受付時間を大きく。整体院なら「肩こり・腰のお悩みに」のひと言も目に留まります。整骨院は書ける言葉に決まりがあるので、作る前に確認します。",
         image: { src: `${IMG}/case-hogushi.jpg`, alt: "整体院の店頭幕" },
         href: "/industries/osteopathic-clinic",
       },

@@ -12,7 +12,7 @@ import { jp } from "@/components/site/jp"
 export type Heading = { id: string; text: string; level: 2 | 3 }
 
 /** 本文に差し込める図（components/guide/article-figure.tsx） */
-export type FigureName = "map" | "look" | "anatomy" | "dresser" | "colors" | "fonts"
+export type FigureName = "map" | "look" | "anatomy" | "dresser" | "colors" | "fonts" | "spots" | "pair"
 
 type Block =
   | { type: "h2"; id: string; text: string }
@@ -28,7 +28,7 @@ type Block =
   | { type: "figure"; name: FigureName; slugs: string[]; night: boolean }
   | { type: "hr" }
 
-const FIGURE_RE = /^\[\[(map|look|anatomy|dresser|colors|fonts)(?::([\w-]+(?:,[\w-]+)*))?(:night)?\]\]$/
+const FIGURE_RE = /^\[\[(map|look|anatomy|dresser|colors|fonts|spots|pair)(?::([\w-]+(?:,[\w-]+)*))?(:night)?\]\]$/
 const IMG_RE = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/
 
 export function parseMarkdown(body: string): Block[] {

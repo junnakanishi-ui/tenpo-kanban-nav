@@ -315,7 +315,7 @@ export const WINDOW_SIGN_LP: SignTypeLP = {
     groups: [
       { industry: "飲食店", lines: ["OPEN 11:00-22:00", "ランチ営業中", "テイクアウトできます", "全席禁煙／個室あり"] },
       { industry: "美容室・サロン", lines: ["hair salon ○○ 2F", "ご予約はこちら ▶ QRコード", "当日予約OK", "cut / color / perm"] },
-      { industry: "クリニック・整骨院", lines: ["診療時間 9:00-13:00／15:00-19:00", "予約優先", "土曜も診療", "交通事故治療 対応"] },
+      { industry: "クリニック・整骨院", lines: ["診療時間 9:00-13:00／15:00-19:00", "予約優先", "土曜も診療", "駐車場あり"] },
       { industry: "オフィス・不動産", lines: ["○○税理士事務所", "賃貸・売買 ご相談無料", "お部屋探しはこちら", "MEETING ROOM"] },
     ],
   },
@@ -342,8 +342,8 @@ export const WINDOW_SIGN_LP: SignTypeLP = {
       {
         id: "seitai",
         industry: "整体院・整骨院",
-        catch: "症状のキーワードで足を止める",
-        description: "「肩こり・腰痛」「交通事故治療」など症状を大きく。施術写真の印刷シートで“中の様子”を見せると安心感が生まれます。",
+        catch: "受付時間と、中の様子を見せる",
+        description: "院名と受付時間を大きく。すりガラス調のシートで目隠しをしながら、施術写真で“中の様子”を見せると安心感が生まれます。",
         image: { src: `${IMG}/case-minato-seitai.jpg`, alt: "整体院のウィンドウサイン" },
         href: "/industries/osteopathic-clinic",
       },

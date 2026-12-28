@@ -57,14 +57,14 @@ export type SizeKey =
 export type SizeInfo = { key: SizeKey; label: string; w: number; h: number }
 
 export const ACRYLIC_SIZES: SizeInfo[] = [
-  { key: "200x200", label: "200×200mm", w: 200, h: 200 },
-  { key: "300x200", label: "300×200mm", w: 300, h: 200 },
-  { key: "300x300", label: "300×300mm", w: 300, h: 300 },
-  { key: "300x450", label: "300×450mm", w: 300, h: 450 },
-  { key: "400x200", label: "400×200mm", w: 400, h: 200 },
-  { key: "400x400", label: "400×400mm", w: 400, h: 400 },
-  { key: "500x500", label: "500×500mm", w: 500, h: 500 },
-  { key: "600x600", label: "600×600mm", w: 600, h: 600 },
+  { key: "200x200", label: "20×20cm", w: 200, h: 200 },
+  { key: "300x200", label: "30×20cm", w: 300, h: 200 },
+  { key: "300x300", label: "30×30cm", w: 300, h: 300 },
+  { key: "300x450", label: "30×45cm", w: 300, h: 450 },
+  { key: "400x200", label: "40×20cm", w: 400, h: 200 },
+  { key: "400x400", label: "40×40cm", w: 400, h: 400 },
+  { key: "500x500", label: "50×50cm", w: 500, h: 500 },
+  { key: "600x600", label: "60×60cm", w: 600, h: 600 },
 ]
 
 export const AVAILABLE_SIZES: Record<AcrylicType, SizeKey[]> = {

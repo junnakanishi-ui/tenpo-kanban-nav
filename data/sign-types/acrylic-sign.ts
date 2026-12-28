@@ -151,16 +151,16 @@ export type PriceListRow = {
 }
 
 export const ACRYLIC_PRICE_LIST_SMALL: PriceListRow[] = [
-  { size: "200×200mm", use: "小型表札・室名札", transparent: "9,680円", whiteBlack: "—" },
-  { size: "300×200mm", use: "会社表札・受付サイン", transparent: "10,043円", whiteBlack: "9,922円" },
-  { size: "300×300mm", use: "店舗入口サイン", transparent: "10,648円", whiteBlack: "10,406円" },
+  { size: "20×20cm", use: "小型表札・室名札", transparent: "9,680円", whiteBlack: "—" },
+  { size: "30×20cm", use: "会社表札・受付サイン", transparent: "10,043円", whiteBlack: "9,922円" },
+  { size: "30×30cm", use: "店舗入口サイン", transparent: "10,648円", whiteBlack: "10,406円" },
 ]
 
 export const ACRYLIC_PRICE_LIST_MEDIUM: PriceListRow[] = [
-  { size: "300×450mm", use: "入口横の縦長サイン", transparent: "11,253円", whiteBlack: "11,253円" },
-  { size: "400×400mm", use: "正方形の店舗ロゴ看板", transparent: "11,495円", whiteBlack: "11,616円" },
-  { size: "500×500mm", use: "存在感のある入口サイン", transparent: "14,883円", whiteBlack: "13,068円" },
-  { size: "600×600mm", use: "店舗・事務所の顔になる看板", transparent: "15,609円", whiteBlack: "14,036円" },
+  { size: "30×45cm", use: "入口横の縦長サイン", transparent: "11,253円", whiteBlack: "11,253円" },
+  { size: "40×40cm", use: "正方形の店舗ロゴ看板", transparent: "11,495円", whiteBlack: "11,616円" },
+  { size: "50×50cm", use: "存在感のある入口サイン", transparent: "14,883円", whiteBlack: "13,068円" },
+  { size: "60×60cm", use: "店舗・事務所の顔になる看板", transparent: "15,609円", whiteBlack: "14,036円" },
 ]
 
 export const ACRYLIC_PRICE_LIST_NOTE =
@@ -182,7 +182,7 @@ export type VsPlateRow = {
 export const ACRYLIC_VS_PLATE_ROWS: VsPlateRow[] = [
   { axis: "得意な用途", acrylic: "店舗表札・会社サイン・受付", plate: "店舗看板・案内看板・大型看板" },
   { axis: "見た目", acrylic: "透明感・高級感・清潔感", plate: "実用的・視認性・デザイン自由度" },
-  { axis: "サイズ", acrylic: "小型〜中型(〜600×600)", plate: "小型〜大型まで対応" },
+  { axis: "サイズ", acrylic: "小型〜中型(〜60×60cm)", plate: "小型〜大型まで対応" },
   { axis: "価格", acrylic: "プレートよりやや高め", plate: "コスパが良い", winner: "plate" },
   { axis: "屋外使用", acrylic: "可能（大型・強風環境は要相談）", plate: "屋外看板の定番", winner: "plate" },
   { axis: "立体感", acrylic: "浮かし金具で演出しやすい", plate: "基本は平面", winner: "acrylic" },
@@ -343,7 +343,7 @@ export const ACRYLIC_CONSTRUCTION = {
     title: "自分で取付しやすいケース",
     items: [
       "屋内設置",
-      "小型サイズ（300×300mm程度まで）",
+      "小型サイズ（30×30cm程度まで）",
       "低い位置への設置",
       "壁面が平滑（クロス・ベニヤ・平らな塗装壁）",
       "両面テープやビス止めで対応できる",
@@ -408,7 +408,7 @@ export const ACRYLIC_FAQS: FaqItem[] = [
     id: "q6",
     question: "大きいアクリル看板も作れますか？",
     answer:
-      "製作自体はご相談可能ですが、アクリル看板は小型〜中型（〜600×600mm程度）の表札・入口サインに向いています。それ以上の大型で目立たせたい場合は、アルミ複合板プレート看板の方がコスト・施工性の面でおすすめです。",
+      "製作自体はご相談可能ですが、アクリル看板は小型〜中型（〜60×60cm程度）の表札・入口サインに向いています。それ以上の大型で目立たせたい場合は、アルミ複合板プレート看板の方がコスト・施工性の面でおすすめです。",
   },
   {
     id: "q7",

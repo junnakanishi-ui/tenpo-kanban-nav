@@ -24,7 +24,7 @@ const STAINLESS_FAQS: FaqItem[] = [
     id: "min-size",
     question: "製作できる最小サイズ・文字幅は？",
     answer:
-      "文字高はH15mm以上、最も細い線幅は2mm以上（ボルト出しは3.4mm以上）が目安です。書体により変わります。",
+      "文字の高さは1.5cm以上、いちばん細い線は2mm以上（ボルト出しは3.4mm以上）が目安です。書体により変わります。",
   },
   {
     id: "no-logo-data",

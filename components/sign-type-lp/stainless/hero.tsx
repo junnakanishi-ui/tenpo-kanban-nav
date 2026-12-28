@@ -17,7 +17,7 @@ export function Hero() {
         alt: "モダンな建物ファサードに取り付けられたヘアライン仕上げのステンレス切文字看板。金属の質感が高級感を演出する店舗サインの事例",
       }}
       facts={[
-        { label: "価格目安（製作のみ）", value: price?.production ?? "46,860円〜（6文字・H200）" },
+        { label: "価格目安（製作のみ）", value: price?.production ?? "46,860円〜（6文字・高さ20cm）" },
         { label: "施工込みの目安", value: price?.withInstall ?? "約8.5万円〜" },
         { label: "納期目安", value: price?.leadTime ?? "2〜3週間" },
       ]}

@@ -55,8 +55,8 @@
     "aspect": "4:3",
     "priority": "B",
     "alt": "オープン初日、新しい看板とのぼり・お祝いの花を並べたパン屋の店先で最初のお客様を迎える店主",
-    "fallback": "/images/sign-types/storefront-banner/gallery-grand-open.jpg",
-    "fallbackAlt": "「祝グランドオープン」の横断幕とお祝いの花を飾った雑貨店の店先",
+    "fallback": "/images/sign-types/storefront-banner/whatis-install.jpg",
+    "fallbackAlt": "脚立に乗った2人の職人が、食堂の入口に紺色の店頭幕を取り付けているところ",
     "prompt": "Opening day of a small Japanese bakery: a new warm-wood fascia sign with carved letters \"麦の音 BAKERY\", two congratulatory flower stands at the entrance, a red \"OPEN\" nobori flag and an A-frame menu board. The young owner in an apron welcomes the first customers at the door. Morning sunlight, slightly low angle."
   },
   "guide-cat-maintenance": {

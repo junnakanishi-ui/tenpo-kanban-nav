@@ -7,14 +7,14 @@ import { LineButton } from "@/components/site/line-button"
 import { contactHref } from "@/lib/contact-href"
 
 const SPEC_ROWS = [
-  { label: "文字高の目安", value: "H15mm以上（価格表はH80以下〜H500の6段階）" },
-  { label: "最小線幅", value: "最も細い箇所で2mm以上（ボルト出しの場合は3.4mm以上）" },
-  { label: "板厚", value: "3mm / 5mm（両面テープ式は3mmのみ）" },
+  { label: "文字の高さ", value: "1.5cm以上（価格の目安は8cm以下〜50cmの6段階）" },
+  { label: "いちばん細い線", value: "2mm以上（裏に付けたボルトで留めるときは3.4mm以上）" },
+  { label: "文字の厚み", value: "3mmか5mm（両面テープで貼るときは3mmだけ）" },
   {
-    label: "最大サイズの目安",
-    value: "板厚0.8〜5mmで1500×3000mmまで製作可。500角を超える大型文字は箱文字を推奨",
+    label: "作れる大きさ",
+    value: "横300×縦150cmの板に収まるまで。1文字が50cmを超えるときは、軽くて丈夫な箱型の文字をおすすめします",
   },
-  { label: "書体", value: "角ゴシックが基準。書体・文字内容により製作可否・価格が変わります" },
+  { label: "書体", value: "好きな書体で作れます（価格の目安は、太さのそろったゴシック体のもの）" },
 ] as const
 
 export function SpecRangeSection() {
@@ -37,7 +37,7 @@ export function SpecRangeSection() {
                 <dt className="text-base font-bold text-accent">{row.label}</dt>
                 <dd className="text-base font-bold leading-[1.8] text-primary md:text-[17px]">
                   {row.value}
-                  {row.label === "最大サイズの目安" && (
+                  {row.label === "作れる大きさ" && (
                     <CtaLink
                       href={contactHref({ st: "ステンレス切文字" })}
                       location="lp-spec:stainless-letter"

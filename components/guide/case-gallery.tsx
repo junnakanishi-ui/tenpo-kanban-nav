@@ -38,7 +38,7 @@ const STAINLESS_CASES: Omit<CaseItem, "slug">[] = [
 const STAND_CASES: Omit<CaseItem, "slug">[] = [
   { src: `${ST}/stand-sign/case-fukuju.jpg`, alt: "中華料理店の入口脇に置いた電飾スタンド看板。店名・営業時間・料理の写真が入っている", tag: "中華料理店", caption: "店名・営業時間・料理写真を1台に。入口の脇で通行人の目線に入る" },
   { src: `${ST}/stand-sign/var-led-pharmacy.jpg`, alt: "「薬」の大きな文字と処方せん受付の案内を入れた薬局の電飾スタンド看板", tag: "薬局・電飾", caption: "大きな「薬」の一文字と処方せん受付。遠くからでも何の店かが伝わる" },
-  { src: `${ST}/stand-sign/var-led-seikotsu.jpg`, alt: "黄色地に症状・受付時間・駐車場の案内を入れた整骨院の電飾スタンド看板", tag: "整骨院", caption: "症状・受付時間・駐車場の案内まで。黄色地で歩道からよく目立つ" },
+  { src: `${ST}/stand-sign/scene-seikotsu.jpg`, alt: "受付時間の表と「夜20時まで受付」を大きく入れた、鍼灸整骨院の電飾スタンド看板", tag: "整骨院", caption: "受付時間の表と「夜20時まで受付」を大きく。仕事帰りの人の目に留まる" },
   { src: `${ST}/stand-sign/var-led-sushi.jpg`, alt: "焼鳥店の電飾スタンド看板。ねぎまの価格と2階への案内が入っている", tag: "焼鳥店・電飾", caption: "看板メニューの価格を大きく。2階の店へ誘導する案内入り" },
   { src: `${ST}/stand-sign/var-led-cafe.jpg`, alt: "店内の写真を全面に入れたカフェバーの電飾スタンド看板", tag: "カフェバー・夜", caption: "店内写真を全面に。夜は光る写真で店の雰囲気がそのまま伝わる" },
   { src: `${ST}/stand-sign/var-a-salon.jpg`, alt: "黒いフレームのA型看板に美容サロンのロゴを大きく入れた事例", tag: "美容室・A型", caption: "黒枠のA型にロゴを大きく。シンプルでもお店の世界観が伝わる" },

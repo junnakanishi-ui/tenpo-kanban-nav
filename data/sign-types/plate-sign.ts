@@ -469,7 +469,7 @@ export const PLATE_SIGN_PRICE_LIST: PriceListCategoryConfig[] = [
   {
     id: "large",
     title: "大型 - 店舗正面・会社入口向け",
-    description: "1820mm幅・サブロク版を含む標準規格",
+    description: "お店の正面や会社の入口に。幅182cmの板をそのまま使います",
     iconName: "squareHalf",
     items: [
       {
@@ -491,11 +491,11 @@ export const PLATE_SIGN_PRICE_LIST: PriceListCategoryConfig[] = [
         height: 910,
         priceOnly: 12800,
         priceWithInstall: 42800,
-        use: "サブロク版・コスパ最強の標準規格",
+        use: "もとの板1枚ぶん。いちばんお得な大きさ",
         badge: "standard",
       },
     ],
-    note: "**サブロク版（1820×910）について：** 看板業界の標準原板規格（3×6尺=サブロク）で、加工歩留まりが良いため1820×600より安くなります。サイズに余裕があればこの規格が断然おすすめです。 ※ サブロク = 看板用アルミ複合板の標準サイズ。製作工場で原板から切り出す際にロスが少なく、コスパに優れます。",
+    note: "**横182×縦91cmが、横182×縦60cmより安い理由：** 材料のもとの板（通称「サブロク板」）が、ちょうどこの大きさだからです。切る手間も切れ端も出ないので、ひと回り小さいものより安く作れます。場所に余裕があれば、この大きさがいちばんお得です。",
   },
   {
     id: "xl",
@@ -630,9 +630,9 @@ export const SIGN_COMPARISON_TABLE: ComparisonRow[] = [
   {
     category: "サイズ自由度",
     plate: "◎◎ 分割看板で実質無制限",
-    acrylic: "△ 600×600まで",
+    acrylic: "△ 60×60cmくらいまで",
     culp: "○ 文字単位で対応",
-    stainless: "○ H80〜H500",
+    stainless: "○ 高さ8〜50cm",
     plateRank: "best",
   },
   {

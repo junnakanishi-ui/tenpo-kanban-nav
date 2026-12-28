@@ -1157,7 +1157,7 @@ Top-down view of a workbench where a shop owner makes a DIY sign: white cutting-
 - 場所：知りたいことから探す：開業・店舗運営（カテゴリページのヒーローにも使用）
 - 比率：4:3（目安 1600×1200px）／優先度：B
 - 保存先：`public/images/visual/guide-cat-opening.jpg`
-- 現在の代替写真：`/images/sign-types/storefront-banner/gallery-grand-open.jpg`
+- 現在の代替写真：`/images/sign-types/storefront-banner/whatis-install.jpg`
 - alt（生成後）：オープン初日、新しい看板とのぼり・お祝いの花を並べたパン屋の店先で最初のお客様を迎える店主
 
 ```

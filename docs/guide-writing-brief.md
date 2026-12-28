@@ -20,7 +20,7 @@
 - metaTitle：<title>。末尾は必ず「｜店舗看板ナビ」。60文字以内目安。
 - description：120〜160文字。主キーワード・補助キーワードを自然に含め、記事を読むメリットと「製作のみOK・全国施工」を一言。
 - keywords：狙うキーワード配列（表示されない）。
-- publishedAt："2026-12-16"（今回分はすべてこれ）。
+- publishedAt：公開する日（例 "2026-12-28"）。直したときは updatedAt を足す。
 - hero：下記「使える画像」から選ぶ。alt は内容を具体的に。
 - summary：3〜4項目。「この記事でわかること」。
 - body：Markdown サブセット（下記）。本文 3,000〜4,500 文字（表・箇条書き含む）。H2 を 5〜8 個。
@@ -37,12 +37,13 @@
 - `## 見出し` / `### 小見出し`
 - 段落（1行＝1段落。行内改行はしない）
 - `- 箇条書き` / `1. 番号付き`
-- 表：`| 列 | 列 |` ＋ 2行目に `| --- | --- |`
+- 表：`| 列 | 列 |` ＋ 2行目に `| --- | --- |`。3列以上の表は、スマホでは「1行＝1枚のカード」に変わる。くらべたい物（やり方・看板の種類）を**行**に置くと、カードになっても読みやすい（列に置くと、合計がばらばらになる）
 - `> **ポイント**：〜` 引用はポイント枠として表示される
 - `**太字**`、`[リンク文言](/sign-types/plate-sign)`（内部リンクは相対パス、ECは `https://www.trade-sign.com/...` の絶対URL）
 - 画像：`![alt](/images/...jpg "キャプション")` を 2〜4 枚。パスは「使える画像」から。
 - `[[cta]]`：相談CTAカードを挿入（本文の真ん中あたりに 1 回）
 - `[[ec]]`：EC送客ボックスを挿入（ec を指定した記事で、資材の話の直後に 1 回。入れなければ本文末尾に自動表示）
+- 図を差し込む記号（知らない人には文章より先に図を見せる）：`[[map]]`（店のどこに何が付くか）、`[[dresser]]`（同じ店に看板を付け替え）、`[[look:led-sign]]`（その看板が付いた店）、`[[anatomy:led-sign]]`（つくりの図）、`[[colors]]`、`[[fonts]]`、`[[spots:parking]]`（1枚の絵に番号を置いて説明）、`[[pair:inuki]]`（2枚を見くらべる）。spots と pair の中身は `data/article-figures.ts` に足す
 - テンプレートリテラル内なので、バッククォート `\`` と `${` は使わない。画像パスは `${ST}/...` の形で変数を使ってよい（ST = "/images/sign-types"）。
 
 ## 記事の構成テンプレート
@@ -56,7 +57,7 @@
 
 ## 事実シート（税込目安・この値だけ使う）
 ### 製作費
-- プレート看板（アルミ複合板）：6,800円〜。W1820×H600 で約1.2万円〜。施工込み約3.7万円〜。耐用年数 屋外5〜10年
+- プレート看板（アルミ複合板）：6,800円〜。横182×縦60cm で約1.4万円〜（取り付け込み約4.4万円〜）。いちばん小さいものの取り付け込みは約3.7万円〜。耐用年数 屋外5〜10年
 - アクリル看板：約1.5万円〜（表札サイズ）。施工込み約5万円〜
 - カルプ文字：6文字・H200 で 39,160円〜。施工込み約7.8万円〜
 - ステンレス切文字：6文字・H200 で 46,860円〜。施工込み約8.5万円〜
@@ -82,8 +83,12 @@
 - 相談・見積もり無料。写真を送れば翌営業日までに提案と概算。LINE・フォーム 24時間受付、電話 平日9:00〜18:00（番号は書かない。コンポーネントが表示する）
 - 運営：株式会社トレード（1990年創業、看板通販サインシティ運営、東証上場グリーンクロスグループ）。拠点：名古屋・東京・千葉・大阪・福岡・札幌
 - 既製品・資材は「看板通販サインシティ」（https://www.trade-sign.com/）へ。ネット最安値に挑戦中、1点から購入可
+### 通販の価格（サインシティの商品ページで 2026-12-28 に確認。税込。書くときは「2026年12月時点」と添える）
+- 駐車場用の商品 約2,500点（/parkingsign/）。デザイン済みの板は約1,000種類で、電話番号や区画番号の入れ替えができる：横30×縦7.5cm 1,100円、横30×縦45cm 3,190円、横45×縦60cm 5,500円、横60×縦91cm 7,920円
+- 満車・空車の札が付いた看板（横91×縦60cm）12,870円〜、駐車場ののぼり 1,562円〜、路面に貼る番号 633円〜、路面表示のシート 3,520円〜
 ### 一般知識（書いてよい範囲）
 - 屋外広告物：屋外広告物法に基づき各都道府県・政令市・中核市などが条例を定める。一定の大きさ（多くの自治体で表示面積の合計が一定㎡を超える場合）や高さ（地上4mを超えるなど）で許可申請が必要。禁止区域・許可区域の区分がある。許可には手数料と更新がある。一定規模以上の看板は設置後に有資格者（屋外広告士等）による定期点検・報告を求める自治体が増えている。2015年の札幌の看板落下事故以降、安全点検の義務化が進んだ。
+- 整骨院・接骨院・鍼灸院の看板の文言：広告できる内容が法律（柔道整復師法24条、あはき法7条）で限られる。書けるのは院名、場所、電話番号、受付時間、休診日、ほねつぎ・接骨／はり・きゅう、予約制、夜間や休日の施術、出張、駐車場など。**症状名・料金・「交通事故治療」「各種保険取扱い」は文例にしない**（違反の例に挙げる自治体がある。2026-12-28 に全ページの文例から外した）。整体院は対象外だが「治療」「治る」は使えない。医療機関は医療広告ガイドライン。歯科で看板に出せる科名は、歯科・小児歯科・矯正歯科・歯科口腔外科。
 - 道路使用許可：道路上に作業車・足場を置く施工は警察署への道路使用許可が必要。突き出し看板が道路上空に出る場合は道路占用許可が必要な場合がある。
 - 減価償却：看板は「構築物」（野立て・ポール看板など土地に設置：金属製20年、その他10年）、「器具及び備品」（スタンド看板・ネオン等 3年、看板・ネオンサイン・気球は3年）、建物附属設備（建物に固定するもの）に分類されるのが一般的。10万円未満は消耗品費で一括経費、10万円以上20万円未満は一括償却資産（3年）、青色申告の中小企業は30万円未満を少額減価償却資産として一括損金（年300万円まで）。実際の処理は税理士に確認を。勘定科目は「広告宣伝費」（短期の販促物・のぼり等）、「消耗品費」、「工具器具備品」「構築物」「建物附属設備」など。
 - 看板の耐用年数（実用）：アルミ複合板 5〜10年、カッティングシート 屋外3〜7年（長期耐候品は7〜10年）、インクジェット出力シート 3〜5年（ラミネートで延長）、ターポリン 2〜3年、のぼり 3〜6か月、LEDモジュール 4〜6万時間、蛍光灯 1〜2年、FFシート 10年前後、ステンレス 20年以上
@@ -113,18 +118,18 @@
 - 店頭幕：${ST}/storefront-banner/ hero.jpg, gallery-ramen-isshin.jpg, gallery-yakiniku.jpg, gallery-grand-open.jpg, gallery-bakery.jpg, gallery-karaage.jpg, spec-grommet.jpg, spec-rope.jpg, spec-mesh.jpg, spec-size.jpg, var-noren.jpg, whatis-print.jpg, whatis-install.jpg, consult.jpg, flow-design.jpg, case-kitchen-car.jpg, gallery-crepe-car.jpg
 - ウィンドウサイン：${ST}/window-sign/ hero.jpg, gallery-fudosan.jpg, gallery-dental.jpg, gallery-juku.jpg, gallery-nail.jpg, gallery-ramen.jpg, gallery-zeirishi.jpg, var-frosted-office.jpg, var-hair-salon.jpg, install-measure.jpg, install-open.jpg, whatis-cutting.jpg, whatis-tools.jpg, flow-consult.jpg
 - のぼり：${ST}/original-nobori/ case-crepe-wagon.jpg, case-kakigori-car.jpg（ソフトクリーム・かき氷ののぼり）, case-kitchen-car-event.jpg（韓国料理）。case-event-park.jpg（のぼりはほとんど写っていない）と case-green-banners.jpg（もみほぐしの緑の布幕）は、のぼりの説明には使わない
-- 作った画像（のぼり・駐車場・工場など）：/images/explain/scene/ nobori-lunch.jpg, nobori-ramen.jpg, nobori-juku.jpg, nobori-school.jpg, nobori-house.jpg, nobori-seitai.jpg, nobori-ready.jpg, nobori-event.jpg, nobori-large.jpg, nobori-both.jpg, nobori-mini.jpg, pole-parking.jpg, stand-plate.jpg, banner-tate.jpg, yard-factory.jpg, magnet-car.jpg
+- 作った画像（のぼり・駐車場・工場など）：/images/explain/scene/ nobori-lunch.jpg, nobori-ramen.jpg, nobori-juku.jpg, nobori-school.jpg, nobori-house.jpg, nobori-seitai.jpg, nobori-ready.jpg, nobori-event.jpg, nobori-large.jpg, nobori-both.jpg, nobori-mini.jpg, pole-parking.jpg, stand-plate.jpg, banner-tate.jpg, yard-factory.jpg, magnet-car.jpg, parking-map.jpg（歯科医院の駐車場の見取り図）, parking-fence.jpg（フェンスに付けた駐車場の看板6枚）, inuki-old.jpg（前の店の色あせた看板が残る空き店舗）, inuki-swap.jpg（面を外してLEDが見える電飾看板と、立てかけた新しい面）, inuki-fit.jpg（新しい面を箱にはめているところ）, open-day.jpg（開店の日の幕・のぼり・スタンド看板）
 - 自立看板：${ST}/freestanding-sign/ hero.jpg, gallery-clinic-large.jpg, gallery-dental-road.jpg, gallery-factory.jpg, gallery-pole-yellow.jpg, gallery-pole-yellow-night.jpg, gallery-apartment.jpg, gallery-laundry.jpg, const-foundation.jpg, const-crane.jpg, const-anchor.jpg, const-excavator.jpg, make-welding.jpg, make-led.jpg
 - ステンレス切文字：${ST}/stainless-letter/ hero.jpg, case-01.jpg〜case-06.jpg, finish-hairline.jpg, finish-mirror.jpg, finish-paint.jpg, mounting-bolt.jpg, mounting-tape.jpg
 - 写真ガイド：/images/photo-guide/ 配下（ls で確認）
 
 ## 記事一覧（slug → カテゴリ）
-basics: types-of-signs, sign-materials, sign-size-guide, sign-in-english, led-sign-basics, facade-design
+basics: types-of-signs, sign-materials, sign-size-guide, sign-in-english, led-sign-basics, facade-design, parking-signs
 cost: sign-cost, sign-estimate-guide, useful-life-and-depreciation, sign-removal-cost, led-sign-electricity, how-to-choose-sign-company
 design: sign-design-tips, sign-fonts, sign-colors, sign-copywriting, print-data-guide, nobori-design-tips, chalkboard-sign-tips
 rules: outdoor-advertisement-ordinance, road-use-permit, tenant-sign-rules, sign-inspection-guide
 diy-materials: diy-sign, aluminum-composite-panel, cutting-sheet-how-to, nobori-size-guide, nobori-pole-stand, a-frame-sign-guide, open-close-sign, magnet-sheet-guide
-opening: restaurant-opening-checklist, kitchen-car-signs, clinic-opening-signs, salon-opening-signs, sign-marketing, sign-for-second-floor
+opening: restaurant-opening-checklist, kitchen-car-signs, clinic-opening-signs, salon-opening-signs, sign-marketing, sign-for-second-floor, inuki-store-signs, sign-lead-time
 maintenance: sign-lifespan, sign-typhoon-safety, sign-repair-guide, sign-removal-flow
 
 ## 各記事の仕様（slug／タイトル方向性／主キーワード／ヒーロー画像／EC／関連）

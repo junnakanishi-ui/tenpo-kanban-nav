@@ -15,7 +15,7 @@ export function Hero() {
       breadcrumbs={[{ label: "看板の種類", href: ROUTES.signTypes }, { label: "カルプ文字" }]}
       image={KARUP_HERO.heroImage}
       facts={[
-        { label: "価格目安（製作のみ）", value: price?.production ?? "39,160円〜（6文字・H200）" },
+        { label: "価格目安（製作のみ）", value: price?.production ?? "39,160円〜（6文字・高さ20cm）" },
         { label: "施工込みの目安", value: price?.withInstall ?? "約7.8万円〜" },
         { label: "納期目安", value: price?.leadTime ?? "10〜14営業日" },
       ]}

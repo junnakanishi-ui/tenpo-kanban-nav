@@ -93,7 +93,7 @@ export function MountingSection() {
         </dl>
 
         <p className="mt-7 border-l-4 border-accent pl-4 text-base leading-[1.85] text-foreground">
-          両面テープ式は板厚3mm・文字高H150以下に限定され、スペーサー加工は不可です。屋外・大型・重量物には不向きのため、該当する場合はボルト出しをお選びください。
+          両面テープで貼る方法は、厚み3mm・文字の高さ15cm以下のときだけ使えます（壁から浮かせる加工はできません）。屋外・大型・重量物には不向きのため、該当する場合はボルト出しをお選びください。
         </p>
       </div>
     </section>

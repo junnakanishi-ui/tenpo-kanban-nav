@@ -48,7 +48,7 @@ const HOW = [
 ]
 
 const FEE_BY_TYPE = [
-  { name: "プレート看板（壁面）", fee: "38,500円〜", note: "職人1名＋諸経費。W1800までの壁面取付", slug: "plate-sign" },
+  { name: "プレート看板（壁面）", fee: "38,500円〜", note: "職人1名＋諸経費。幅180cmまでの壁面取付", slug: "plate-sign" },
   { name: "ウィンドウサイン（貼り施工）", fee: "38,500円〜", note: "清掃・位置出し・水貼り。既存シート剥がしは別途", slug: "window-sign" },
   { name: "店頭幕・日よけ幕", fee: "38,500円〜", note: "ロープ・結束バンド固定。フック取付含む", slug: "storefront-banner" },
   { name: "カルプ文字・ステンレス切文字", fee: "38,500円〜", note: "原寸テンプレートで位置出し。6文字程度", slug: "karup-letter" },

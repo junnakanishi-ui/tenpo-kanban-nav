@@ -16,7 +16,7 @@ export const LED_SIGN_LP: SignTypeLP = {
   meta: {
     title: "電飾看板・LED看板｜価格・電気代・種類・製作・全国施工｜店舗看板ナビ",
     description:
-      "電飾看板（内照式・LED看板）のデザイン・製作・全国施工。壁面内照式（W1800×H600 約15万円〜）・LED突き出し・電飾スタンド・チャンネル文字・LEDネオン・外照式の価格目安、電気代（月約200円〜）、蛍光灯からのLED化（33,000円〜）まで解説。製作のみOK、写真を送るだけで概算をご案内します。",
+      "電飾看板（内照式・LED看板）のデザイン・製作・全国施工。壁面内照式（横180×縦60cm 約15万円〜）・LED突き出し・電飾スタンド・チャンネル文字・LEDネオン・外照式の価格目安、電気代（月約200円〜）、蛍光灯からのLED化（33,000円〜）まで解説。製作のみOK、写真を送るだけで概算をご案内します。",
   },
   hero: {
     title: "暗くなってからが、本番。\n夜の集客を取りこぼさない。",
@@ -146,7 +146,7 @@ export const LED_SIGN_LP: SignTypeLP = {
           alt: "製作中の壁面内照式看板の本体。黒い箱型のフレームの中にLEDモジュールが並ぶ",
         },
         badge: "基本形",
-        priceHint: "製作 W1800×H600 約15万円〜／W900×H450 約8万円〜",
+        priceHint: "製作 横180×縦60cm 約15万円〜／横90×縦45cm 約8万円〜",
         bullets: ["面全体がフルカラーで光る", "FFシートは大型でも軽く継ぎ目なし", "店名＋業種＋メニューまで載せられる"],
       },
       {
@@ -159,7 +159,7 @@ export const LED_SIGN_LP: SignTypeLP = {
           alt: "夜の繁華街で光る、バーガー店の突き出し看板",
         },
         badge: "夜営業の定番",
-        priceHint: "製作 φ600 59,950円〜",
+        priceHint: "製作 直径60cm 59,950円〜",
         bullets: ["通りの向こうから見つかる", "両面発光", "2階以上の店舗に効果大"],
       },
       {
@@ -183,7 +183,7 @@ export const LED_SIGN_LP: SignTypeLP = {
           src: `${CL}/light-front.jpg`,
           alt: "黒い外壁で白く光る正面発光のLEDチャンネル文字（カフェの店名）",
         },
-        priceHint: "製作 H200×6文字 約14万円〜",
+        priceHint: "製作 高さ20cm×6文字 約14万円〜",
         bullets: ["文字そのものが光る", "高級感No.1", "正面発光・バックライトを選べる"],
       },
       {
@@ -226,11 +226,11 @@ export const LED_SIGN_LP: SignTypeLP = {
         defaultId: "wall-l",
         cols: 3,
         options: [
-          { id: "wall-l", label: "壁に付ける箱型・大", value: "壁面内照式 W1800×H600", desc: "180×60cm。お店の正面に", tag: "定番", price: 150000, image: { src: "/images/explain/dress/led-sign-night.webp", alt: "お店の正面で光る、横長の箱型の看板" } },
-          { id: "wall-s", label: "壁に付ける箱型・小", value: "小型内照式 W900×H450", desc: "90×45cm。小さな間口に", price: 80000, image: { src: "/images/explain/anatomy/led-sign.webp", alt: "中にLEDが入った、小さめの箱型の看板" } },
-          { id: "proj", label: "横に突き出す丸型", value: "LED突き出し φ600", desc: "直径60cm。通りの向こうからも見つかる", price: 59950, image: { src: `${PJ}/gallery-bar.jpg`, alt: "夜の路地で光るバーの丸い突き出し看板" } },
+          { id: "wall-l", label: "壁に付ける箱型・大", value: "壁面内照式 横180×縦60cm", desc: "180×60cm。お店の正面に", tag: "定番", price: 150000, image: { src: "/images/explain/dress/led-sign-night.webp", alt: "お店の正面で光る、横長の箱型の看板" } },
+          { id: "wall-s", label: "壁に付ける箱型・小", value: "小型内照式 横90×縦45cm", desc: "90×45cm。小さな間口に", price: 80000, image: { src: "/images/explain/anatomy/led-sign.webp", alt: "中にLEDが入った、小さめの箱型の看板" } },
+          { id: "proj", label: "横に突き出す丸型", value: "LED突き出し 直径60cm", desc: "直径60cm。通りの向こうからも見つかる", price: 59950, image: { src: `${PJ}/gallery-bar.jpg`, alt: "夜の路地で光るバーの丸い突き出し看板" } },
           { id: "stand", label: "置くだけのスタンド型", value: "電飾スタンド看板", desc: "工事いらず。コンセントにつなぐだけ", price: 30000, image: { src: `${ST}/var-led-brewing.jpg`, alt: "ビールの写真が光るスタンド看板" } },
-          { id: "channel", label: "文字が光るタイプ", value: "チャンネル文字 H200×6文字", desc: "高さ20cm・6文字の金額", price: 140000, image: { src: `${CL}/gallery-elnoa-backlit.jpg`, alt: "壁に光がにじむ、文字の形の看板" } },
+          { id: "channel", label: "文字が光るタイプ", value: "チャンネル文字 高さ20cm×6文字", desc: "高さ20cm・6文字の金額", price: 140000, image: { src: `${CL}/gallery-elnoa-backlit.jpg`, alt: "壁に光がにじむ、文字の形の看板" } },
           { id: "spot", label: "ライトを足す", value: "外照式LEDスポット 1灯", desc: "今ある看板を外から照らす。1灯の金額", price: 15000, image: { src: `${CL}/luco-spot.jpg`, alt: "看板の上に付けたスポットライト" } },
         ],
       },
@@ -255,11 +255,11 @@ export const LED_SIGN_LP: SignTypeLP = {
     lead: "本体・LED・面板印刷込みの製作価格（税込）の目安です。取付施工・電源工事は別途。",
     columns: ["タイプ", "製作価格（税込）", "おすすめの使い方"],
     rows: [
-      { label: "壁面内照式 W900×H450", values: ["約8万円〜", "小さな間口・入口上の店名看板"] },
-      { label: "壁面内照式 W1800×H600", values: ["約15万円〜", "正面看板の定番サイズ"], highlight: true },
-      { label: "LED突き出し φ600", values: ["59,950円〜", "通りから見つけてもらう・2階以上の店舗"], highlight: true },
+      { label: "壁面内照式 横90×縦45cm", values: ["約8万円〜", "小さな間口・入口上の店名看板"] },
+      { label: "壁面内照式 横180×縦60cm", values: ["約15万円〜", "正面看板の定番サイズ"], highlight: true },
+      { label: "LED突き出し 直径60cm", values: ["59,950円〜", "通りから見つけてもらう・2階以上の店舗"], highlight: true },
       { label: "電飾スタンド看板", values: ["約3万円〜", "工事不要・メニューや料金の訴求"] },
-      { label: "チャンネル文字 H200×6文字", values: ["約14万円〜", "ブランド重視の店名サイン"] },
+      { label: "チャンネル文字 高さ20cm×6文字", values: ["約14万円〜", "ブランド重視の店名サイン"] },
       { label: "外照式LEDスポット 1灯", values: ["約1.5万円〜（取付別）", "既存看板の夜間対策"] },
       { label: "LEDネオン", values: ["サイズ・文字数でお見積もり", "装飾サイン・店内フォトスポット"] },
       { label: "蛍光灯内照式のLED化", values: ["33,000円〜", "今ある電飾看板の省エネ・延命"], note: "本体・面板はそのまま" },
@@ -276,7 +276,7 @@ export const LED_SIGN_LP: SignTypeLP = {
     items: [
       {
         id: "ex1",
-        title: "飲食店／壁面内照式 W1800×H600（施工込み）",
+        title: "飲食店／壁面内照式 横180×縦60cm（施工込み）",
         spec: "1階路面店・正面壁面・FFシート面板・入稿データあり",
         production: "約150,000円",
         install: "38,500円〜（施工費33,000円＋諸経費5,500円）",
@@ -286,7 +286,7 @@ export const LED_SIGN_LP: SignTypeLP = {
       },
       {
         id: "ex2",
-        title: "クリニック／小型内照式 W900×H450＋LED突き出し φ600（2階・施工込み）",
+        title: "クリニック／小型内照式 横90×縦45cm＋LED突き出し 直径60cm（2階・施工込み）",
         spec: "2階テナント・入口上の院名看板＋通り向けの突き出し・高所作業車使用",
         production: "約80,000円＋59,950円",
         install: "約71,500円〜（高所作業車含む）",
@@ -313,7 +313,7 @@ export const LED_SIGN_LP: SignTypeLP = {
         id: "size",
         title: "サイズは「見てほしい距離」と「壁の幅」で決める",
         description:
-          "正面の壁面内照式は、間口の幅に近いサイズが基本です。読める文字高の目安は、10mでH40mm、20mでH80mm、30mでH120mm。W1800×H600なら店名をH300前後で入れられ、通りの反対側からも読めます。入口上の小型（W900×H450）は“ここが入口”を示す用途に向いています。",
+          "正面の壁面内照式は、間口の幅に近いサイズが基本です。読める文字高の目安は、10mで高さ4cm、20mで高さ8cm、30mで高さ12cm。横180×縦60cmなら店名を高さ30cm前後で入れられ、通りの反対側からも読めます。入口上の小型（横90×縦45cm）は“ここが入口”を示す用途に向いています。",
         image: { src: `${CL}/luco-day.jpg`, alt: "昼間のカフェのファサードに付いた店名サイン。間口の幅に対する看板サイズの目安" },
       },
       {
@@ -344,7 +344,7 @@ export const LED_SIGN_LP: SignTypeLP = {
     lead: "面全体が光る電飾看板は、店名だけでなく“何の店か・いつ開いているか”まで伝えられます。業種別の定番フレーズをまとめました。",
     groups: [
       { industry: "飲食店・居酒屋", lines: ["炭火焼鳥と地酒 ○○", "ランチ 11:30-14:00／ディナー 17:00-23:00", "2F ↑ 階段を上がってすぐ", "深夜2時まで営業"] },
-      { industry: "クリニック・薬局", lines: ["○○内科・小児科 夜間診療 〜20:00", "処方せん受付 ○○薬局", "○○歯科 土日も診療", "○○整骨院 肩こり・腰痛・交通事故"] },
+      { industry: "クリニック・薬局", lines: ["○○内科・小児科 夜間診療 〜20:00", "処方せん受付 ○○薬局", "○○歯科 土日も診療", "○○整骨院 夜20時まで受付"] },
       { industry: "美容室・サロン", lines: ["HAIR & SALON ○○ 2F", "CUT・COLOR・PERM", "当日予約OK", "nail & eyelash ○○"] },
       { industry: "バー・カフェ", lines: ["BAR ○○ OPEN 18:00", "COFFEE & BAKE", "CRAFT BEER TAPROOM", "一人飲み歓迎"] },
     ],
@@ -381,8 +381,8 @@ export const LED_SIGN_LP: SignTypeLP = {
         id: "seitai",
         industry: "整体院・整骨院",
         catch: "帰宅ラッシュの通行人に届く",
-        description: "仕事帰りの時間帯が勝負の整骨院は、LED突き出し＋電飾スタンドの組み合わせが鉄板。症状のキーワードと受付時間を光らせます。",
-        image: { src: `${ST}/var-led-seikotsu.jpg`, alt: "受付時間と症状の案内を入れた整骨院のオレンジ色の電飾スタンド看板" },
+        description: "仕事帰りの時間帯が勝負の整骨院は、LED突き出し＋電飾スタンドの組み合わせが鉄板。院名と受付時間を光らせます。",
+        image: { src: `${ST}/scene-seikotsu.jpg`, alt: "受付時間の表と「夜20時まで受付」を大きく入れた、鍼灸整骨院の電飾スタンド看板" },
         href: "/industries/osteopathic-clinic",
       },
       {
@@ -411,7 +411,7 @@ export const LED_SIGN_LP: SignTypeLP = {
       { axis: "光り方", values: ["◎ 面板全体が光る", "◎ 文字そのものが光る", "○ 外から照らす"], winner: 0 },
       { axis: "表現できる情報", values: ["◎ 文字・写真・メニューまで", "△ 店名・ロゴ中心", "○ 既存看板のまま"], winner: 0 },
       { axis: "高級感", values: ["○ 標準的", "◎ 立体＋発光", "○ 看板次第"], winner: 1 },
-      { axis: "価格目安", values: ["約8〜15万円（W900〜1800）", "約14万円〜（H200×6文字）", "1灯 約1.5万円〜"], winner: 2 },
+      { axis: "価格目安", values: ["約8〜15万円（幅90〜180cm）", "約14万円〜（高さ20cm×6文字）", "1灯 約1.5万円〜"], winner: 2 },
       { axis: "既存看板への追加", values: ["△ 面板交換か本体交換", "△ 新規製作", "◎ 後付けできる"], winner: 2 },
       { axis: "向いている店", values: ["飲食・クリニック・小売", "サロン・レストラン・企業", "既存看板を活かしたい店"] },
     ],
@@ -454,7 +454,7 @@ export const LED_SIGN_LP: SignTypeLP = {
       id: "price",
       question: "電飾看板の価格の目安は？",
       answer:
-        "壁面の内照式で W900×H450 約8万円〜、W1800×H600 約15万円〜（製作・税込）が目安です。LED突き出しはφ600で59,950円〜、電飾スタンドは約3万円〜、チャンネル文字はH200×6文字で約14万円〜。取付施工は33,000円〜＋諸経費5,500円〜で、電源工事は別途となります。写真をお送りいただければ翌営業日までに概算をご案内します。",
+        "壁面の内照式で 横90×縦45cm 約8万円〜、横180×縦60cm 約15万円〜（製作・税込）が目安です。LED突き出しは直径60cmで59,950円〜、電飾スタンドは約3万円〜、チャンネル文字は高さ20cm×6文字で約14万円〜。取付施工は33,000円〜＋諸経費5,500円〜で、電源工事は別途となります。写真をお送りいただければ翌営業日までに概算をご案内します。",
     },
     {
       id: "electricity",
