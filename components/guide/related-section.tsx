@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "@/components/site/link"
 import { ArrowRight } from "lucide-react"
 import type { GuideArticle, GuideServiceLink } from "@/data/guides/types"
+import { getPriceRow } from "@/data/price-guide"
 import { signTypes } from "@/data/signTypes"
 import { industries } from "@/data/industries"
 import { ROUTES, guidePath, industryPath, signTypePath } from "@/lib/routes"
@@ -91,7 +92,7 @@ export function RelatedSignTypes({ slugs }: { slugs: string[] }) {
                 {t.name}
                 <ArrowRight className="h-[18px] w-[18px] shrink-0 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </span>
-              <span className="mt-0.5 block text-base font-bold text-primary">{t.price}</span>
+              <span className="mt-0.5 block text-lg font-black text-primary">{getPriceRow(t.slug)?.from}</span>
               <span className="mt-1 block text-[15px] leading-[1.75] text-foreground md:text-base">{t.desc}</span>
             </Link>
           </li>

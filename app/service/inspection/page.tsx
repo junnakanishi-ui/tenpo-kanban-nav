@@ -32,7 +32,7 @@ const WHY = [
   {
     img: visual("inspect-why-fall"),
     title: "落下事故は“ある日突然”起きる",
-    desc: "突き出し看板のブラケットのサビ、電飾看板の面板の割れ、アンカーの緩み。外から見えない劣化が10年前後で限界を迎え、強風の日に落下します。被害者が出れば所有者の責任です。",
+    desc: "突き出し看板のブラケットのサビ、電飾看板の表の面の割れ、アンカーの緩み。外から見えない劣化が10年前後で限界を迎え、強風の日に落下します。被害者が出れば所有者の責任です。",
   },
   {
     img: visual("inspect-why-law"),
@@ -48,14 +48,14 @@ const WHY = [
 
 const CHECKLIST = [
   { area: "取付部・構造", items: ["アンカー・ボルトの緩み、抜け", "ブラケット・支柱のサビ、腐食、変形", "溶接部のひび割れ", "壁面・下地の劣化、雨水の浸入跡"] },
-  { area: "看板本体・表示面", items: ["アクリル・FFシートの割れ、ゆるみ", "面板のたわみ、外れかけ", "シートの剥がれ、浮き、退色", "文字・パーツの脱落、接着の劣化"] },
+  { area: "看板本体・表示面", items: ["アクリル・FFシートの割れ、ゆるみ", "表の面のたわみ、外れかけ", "シートの剥がれ、浮き、退色", "文字・パーツの脱落、接着の劣化"] },
   { area: "電気設備", items: ["LED・蛍光灯の不点灯、ちらつき", "電源・配線の被覆の劣化、水の浸入", "漏電ブレーカーの作動確認", "タイマー・点灯回路の動作"] },
   { area: "周辺環境・法令", items: ["道路・隣地へのはみ出し", "許可の有効期限、表示の有無", "通行人・車両への安全距離", "台風・積雪への耐性"] },
 ]
 
 const TARGETS = [
   { name: "突き出し看板・袖看板", risk: "最も落下事故が多い。ブラケットの腐食とアンカーの緩みが典型", img: `${ST}/projecting-sign/install-highwork.jpg` },
-  { name: "電飾看板・チャンネル文字", risk: "面板の割れ・配線の劣化・不点灯。感電や火災のリスクも", img: `${ST}/channel-letter/make-wiring.jpg` },
+  { name: "電飾看板・チャンネル文字", risk: "表の面の割れ・配線の劣化・不点灯。感電や火災のリスクも", img: `${ST}/channel-letter/make-wiring.jpg` },
   { name: "自立看板・ポールサイン", risk: "基礎の沈下、支柱のサビ、強風での倒壊。高さ4m超は特に注意", img: `${ST}/freestanding-sign/const-anchor.jpg` },
   { name: "パラペット・壁面の大型看板", risk: "枠のサビ、パネルの浮き。高所のため外からでは劣化が見えない", img: `${ST}/channel-letter/install-crane.jpg` },
 ]
@@ -69,7 +69,7 @@ const FLOW = [
 ]
 
 const AFTER = [
-  { img: visual("repair-menu-led"), title: "修理・LED交換", desc: "緩みの増し締め、ブラケット交換、不点灯のLED・電源交換、面板の張り替え。", href: ROUTES.repair, label: "修理・リニューアルを見る" },
+  { img: visual("repair-menu-led"), title: "修理・LED交換", desc: "緩みの増し締め、ブラケット交換、不点灯のLED・電源交換、表の面の張り替え。", href: ROUTES.repair, label: "修理・リニューアルを見る" },
   { img: visual("inspect-after-removal"), title: "撤去・処分", desc: "危険な看板、使っていない看板は撤去・処分。壁の補修まで対応します。", href: ROUTES.removal, label: "看板撤去を見る" },
   { img: { src: `${ST}/channel-letter/gallery-orvena-lit.jpg`, alt: "LEDで店名が明るく光る、作り替えた店舗の看板（夜）" }, title: "作り替え・新設", desc: "寿命を迎えた看板は、最新のLED仕様で作り替え。製作から施工まで一式で。", href: ROUTES.signTypes, label: "看板の種類と価格を見る" },
 ]

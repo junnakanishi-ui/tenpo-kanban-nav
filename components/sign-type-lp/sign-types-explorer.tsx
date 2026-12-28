@@ -27,7 +27,7 @@ export function SignTypesExplorer() {
   const filtered = useMemo(() => {
     return signTypes.filter((s) => {
       const useOk = selectedUse === "all" || s.useCategories.includes(selectedUse)
-      const priceOk = selectedPrice === "all" || s.priceCategory === selectedPrice
+      const priceOk = selectedPrice === "all" || s.budgets.includes(selectedPrice)
       return useOk && priceOk
     })
   }, [selectedUse, selectedPrice])
@@ -104,7 +104,7 @@ function FilterButton({ active, onClick, label }: { active: boolean; onClick: ()
 
 /** スマホは写真を左に置いた行、それより広い画面は写真を上に大きく */
 function SignCard({ sign }: { sign: SignType }) {
-  const price = getPriceRow(sign.slug)?.from ?? sign.price
+  const price = getPriceRow(sign.slug)?.from
   return (
     <Link href={sign.href} className="group grid grid-cols-[8rem_minmax(0,1fr)] items-start gap-4 sm:block">
       <span className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-muted sm:aspect-[3/2] sm:rounded-2xl">
@@ -121,7 +121,7 @@ function SignCard({ sign }: { sign: SignType }) {
           <Jp>{sign.name}</Jp>
           <ArrowRight className="hidden h-5 w-5 shrink-0 text-accent sm:block" aria-hidden="true" />
         </span>
-        <span className="mt-0.5 block text-[17px] font-black leading-snug text-accent md:text-lg">{price}</span>
+        {price && <span className="mt-0.5 block text-[17px] font-black leading-snug text-accent md:text-lg">{price}</span>}
         <span className="mt-1.5 block text-[15px] leading-[1.7] text-foreground md:text-base">{sign.desc}</span>
         <span className="mt-1.5 hidden text-[15px] leading-[1.7] text-foreground sm:block">
           <span className="font-bold text-primary">使いみち　</span>

@@ -232,6 +232,7 @@ export function ContactForm({ defaultValues }: Props) {
             {sim.design && <SimRow label="デザイン" value={sim.design} />}
             {sim.material && <SimRow label={sim.charHeight ? 'もとの色' : '板の色'} value={sim.material} />}
             {sim.charHeight && <SimRow label="文字の高さ" value={`${sim.charHeight / 10}cm`} />}
+            {sim.charType && <SimRow label="文字の種類" value={sim.charType} />}
             {sim.charCount && <SimRow label="文字の数" value={`${sim.charCount}文字`} />}
             {sim.thickness && <SimRow label="厚み" value={sim.thickness} />}
             {sim.mounting && <SimRow label="付け方" value={sim.mounting} />}

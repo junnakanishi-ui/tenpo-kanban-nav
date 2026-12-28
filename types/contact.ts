@@ -71,6 +71,7 @@ export type ContactFormValues = {
     mount?: string             // 取付金具
     charHeight?: number        // 文字高(mm) ※カルプ文字
     charCount?: number         // 文字数 ※カルプ文字
+    charType?: string          // 文字の種類（ローマ字・数字／漢字・かな） ※カルプ文字
     mounting?: string          // 加工 ※ステンレス切文字
     size?: string              // 文字サイズ ※ステンレス切文字
     spacer?: string            // スペーサー ※ステンレス切文字

@@ -82,7 +82,7 @@ const STEPS = [
 const LEAD_TIMES = [
   { slug: "original-nobori", name: "オリジナルのぼり旗", lead: "5〜7営業日", install: "工事はいりません" },
   { slug: "storefront-banner", name: "店頭幕・日よけ幕", lead: "最短5営業日", install: "製作後 1〜2週間で施工" },
-  { slug: "stand-sign", name: "スタンド看板", lead: "既製品 最短当日／面板込み 5〜7営業日", install: "工事はいりません" },
+  { slug: "stand-sign", name: "スタンド看板", lead: "既製品 最短当日／印刷した板つき 5〜7営業日", install: "工事はいりません" },
   { slug: "window-sign", name: "ウィンドウサイン", lead: "3〜7営業日", install: "製作後 1〜2週間で施工" },
   { slug: "plate-sign", name: "プレート看板", lead: "7〜10営業日", install: "製作後 1〜2週間で施工" },
   { slug: "acrylic-sign", name: "アクリル看板", lead: "10〜14営業日", install: "製作後 1〜2週間で施工" },

@@ -33,7 +33,7 @@
 3. 看板の印刷面を作る（HTMLで文字と絵を組んで画像にする。`art/` に出る）
 
    ```bash
-   node art.cjs && node art3.cjs && node art4.cjs && node art5.cjs && node art6.cjs && node art7.cjs && node art8.cjs && ./venv/bin/python art_stand.py
+   node art.cjs && node art3.cjs && node art4.cjs && node art5.cjs && node art6.cjs && node art7.cjs && node art8.cjs && node art9.cjs && ./venv/bin/python art_stand.py
    ```
 
 4. 場面を描く。まず `d` を付けた下描き（20〜30秒）で確かめ、よければ本番（1枚3〜7分）

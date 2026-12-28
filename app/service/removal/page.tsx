@@ -35,7 +35,7 @@ const CASES = [
   { img: visual("removal-case-closing"), title: "閉店・移転で看板を外したい", desc: "テナントの退去日までに撤去と壁の補修を完了。管理会社への報告用に撤去前後の写真をお渡しします。" },
   { img: visual("removal-case-restore"), title: "テナント退去の原状回復", desc: "「看板は借主が撤去」が契約の原則。突き出し看板のブラケットや配線まで撤去し、ビス穴を埋めて引き渡せる状態に。" },
   { img: visual("removal-case-renewal"), title: "リニューアルで新しい看板に替えたい", desc: "撤去と新設を同じ日に施工すれば、高所作業車も職人の出張も1回分。看板のない期間もありません。" },
-  { img: visual("removal-case-danger"), title: "古い看板が危険・使っていない", desc: "サビ・ぐらつき・面板の割れがある看板は落下事故の原因。使っていない看板は早めの撤去が安全で、維持費もかかりません。" },
+  { img: visual("removal-case-danger"), title: "古い看板が危険・使っていない", desc: "サビ・ぐらつき・表の面の割れがある看板は落下事故の原因。使っていない看板は早めの撤去が安全で、維持費もかかりません。" },
 ]
 
 const FEE_BY_TYPE = [

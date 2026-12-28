@@ -45,7 +45,7 @@ const RULES: Record<string, Rule> = {
     places: ["wall", "road"],
     purposes: ["name", "promo"],
     minBudget: 1,
-    reason: { wall: "壁面に店名を出す定番。製作6,800円〜、施工込みでも4万円前後から", name: "店名・業種・営業時間を一枚で伝えられる", road: "駐車場の入口や壁面の案内板にも" },
+    reason: { wall: "壁面に店名を出す定番。製作7,480円〜、取り付けまで頼んでも4万円台から", name: "店名・業種・営業時間を一枚で伝えられる", road: "駐車場の入口や壁面の案内板にも" },
   },
   "acrylic-sign": {
     places: ["wall", "glass"],
@@ -99,7 +99,7 @@ const RULES: Record<string, Rule> = {
     places: ["wall", "front"],
     purposes: ["promo", "name"],
     minBudget: 1,
-    reason: { wall: "壁面やひさしにロープで固定。7,040円〜と工事不要", promo: "オープン告知・季節限定の訴求に", front: "店先の存在感を一気に上げる" },
+    reason: { wall: "壁面やひさしにロープで固定。7,040円〜と工事不要", promo: "オープン告知・季節限定のお知らせに", front: "店先の存在感を一気に上げる" },
   },
   "original-nobori": {
     places: ["front", "road"],
@@ -252,7 +252,7 @@ export function DiagnosisQuiz() {
                     </span>
                   </span>
                   <span className="mt-4 block text-xl font-black leading-snug md:text-[1.375rem]">{s.name}</span>
-                  <span className="mt-1 block text-lg font-black text-accent">{getPriceRow(s.slug)?.from ?? s.price}</span>
+                  <span className="mt-1 block text-lg font-black text-accent">{getPriceRow(s.slug)?.from}</span>
                   <span className="mt-1.5 block text-base leading-[1.8] text-primary-foreground/95"><Jp>{reason}</Jp></span>
                   <span className="mt-2.5 inline-flex items-center gap-1.5 text-base font-bold underline underline-offset-4">
                     価格と写真を見る

@@ -6,7 +6,7 @@ const PARTS = [
   {
     title: "看板をつくる費用",
     price: "1,562円〜",
-    text: "材料と印刷・加工の代金です。大きさと種類で決まります。いちばん選ばれるプレート看板は6,800円〜です。",
+    text: "材料と印刷・加工の代金です。大きさと種類で決まります。いちばん選ばれるプレート看板は7,480円〜です。",
     zero: null,
     img: { src: "/images/sign-types/channel-letter/make-wiring.jpg", alt: "工場で看板を組み立てているスタッフ" },
   },

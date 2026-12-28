@@ -4,7 +4,20 @@ import { useMemo, useState } from "react"
 import Image from "next/image"
 import { DESIGN_OPTIONS, INSTALL_FEE_DEFAULT, toTaxIncluded } from "@/data/pricing-rules"
 import { KARUP_COLOR_IMAGES, KARUP_FINISH_SHOWCASE } from "@/data/sign-types/karup-letter"
-import { calcKarup, KARUP_COLORS, KARUP_FINISHES, KARUP_SIM_NOTES, type Finish, type KarupColor, type Thickness } from "@/data/simulators/karup-letter"
+import {
+  calcKarup,
+  KARUP_CHAR_TYPES,
+  KARUP_COLORS,
+  KARUP_FINISHES,
+  KARUP_HEIGHT_MAX,
+  KARUP_HEIGHT_MIN,
+  KARUP_SIM_NOTES,
+  type Finish,
+  type KarupCalcInput,
+  type KarupCharType,
+  type KarupColor,
+  type Thickness,
+} from "@/data/simulators/karup-letter"
 import { encodeKarupParams } from "@/lib/simulator-params"
 import { DesignStep, type DesignState } from "@/components/sign-type-lp/simulator/design-step"
 import { SizeScale } from "@/components/sign-type-lp/simulator/size-scale"
@@ -26,9 +39,9 @@ const COLOR_TEXT: Record<KarupColor, string> = {
   black: "つや消し。落ち着いた高級感",
 }
 
-const FINISH_LABEL: Record<Finish, { label: string; text: string }> = {
+const FINISH_LABEL: Record<Finish, { label: string; text: string; tag?: string }> = {
+  sheet: { label: "表に色を貼る（シート）", text: "表の面だけ好きな色に。色数が豊富", tag: "定番" },
   raw: { label: "そのまま（素地）", text: "白か黒のまま。いちばん手頃" },
-  sheet: { label: "表に色を貼る（シート）", text: "表の面だけ好きな色に。色数が豊富" },
   paint: { label: "横まで塗る（塗装）", text: "表も横も好きな色。高級感が出る" },
 }
 
@@ -37,28 +50,32 @@ const HEIGHTS = [100, 150, 200, 300, 400, 500] as const
 export function PriceSimulator() {
   const [color, setColor] = useState<KarupColor>("white")
   const [charHeight, setCharHeight] = useState(200)
-  const [charCount, setCharCount] = useState(3)
+  const [charType, setCharType] = useState<KarupCharType>("english")
+  const [charCount, setCharCount] = useState(6)
   const [thickness, setThickness] = useState<Thickness>("20mm")
-  const [finish, setFinish] = useState<Finish>("raw")
+  const [finish, setFinish] = useState<Finish>("sheet")
   const [design, setDesign] = useState<DesignState>({ value: DESIGN_OPTIONS[0].value, cost: DESIGN_OPTIONS[0].cost })
   const [choice, setChoice] = useState<Choice>("only")
 
-  const base = { charHeight, charCount, thickness, designCost: design.cost, withInstall: choice === "install" }
-  const result = useMemo(() => calcKarup({ ...base, finish }), [charHeight, charCount, thickness, finish, design, choice]) // eslint-disable-line react-hooks/exhaustive-deps
-  /** 「そのまま」とくらべた、仕上げの追加料金（税込） */
-  const finishExtra = (f: Finish) => {
-    const diff = calcKarup({ ...base, finish: f }).onlyTotalInTax - calcKarup({ ...base, finish: "raw" }).onlyTotalInTax
-    return diff > 0 ? `＋${yen(diff)}` : undefined
+  const input: KarupCalcInput = { color, charType, charHeight, charCount, thickness, finish, designCost: design.cost }
+  const result = useMemo(() => calcKarup(input), [color, charType, charHeight, charCount, thickness, finish, design]) // eslint-disable-line react-hooks/exhaustive-deps
+  /** もとにする選び方とくらべた差額（税込）。「＋¥1,320」「−¥8,800」の形で返す */
+  const diffFrom = (from: Partial<KarupCalcInput>, to: Partial<KarupCalcInput>) => {
+    const diff = calcKarup({ ...input, ...to }).onlyTotalInTax - calcKarup({ ...input, ...from }).onlyTotalInTax
+    return diff === 0 ? undefined : `${diff > 0 ? "＋" : "−"}${yen(Math.abs(diff))}`
   }
 
   const colorName = KARUP_COLORS.find((c) => c.id === color)?.name ?? ""
+  const charTypeName = KARUP_CHAR_TYPES.find((c) => c.id === charType)?.name ?? ""
   const finishName = KARUP_FINISHES.find((f) => f.id === finish)?.name ?? ""
   const amount = choice === "install" ? result.installTotalInTax : result.onlyTotalInTax
+  const from = design.cost > 0 || finish === "paint"
   const href = `/contact?${encodeKarupParams({
     signType: "カルプ文字",
     material: colorName,
     charHeight,
     charCount,
+    charType: charTypeName,
     thickness,
     finish: finishName,
     design: design.value,
@@ -68,13 +85,14 @@ export function PriceSimulator() {
 
   return (
     <SimulatorShell
-      total={`${yen(amount)}${choice === "install" ? "〜" : ""}`}
+      total={`${yen(amount)}${choice === "install" || from ? "〜" : ""}`}
       result={
         <ResultPanel
           location="sim-karup"
           rows={[
             { label: "もとの色", value: colorName },
-            { label: "文字の高さ", value: `${charHeight}mm` },
+            { label: "文字の高さ", value: `${charHeight / 10}cm` },
+            { label: "文字の種類", value: charTypeName },
             { label: "文字の数", value: `${charCount}文字` },
             { label: "文字の厚み", value: thickness },
             { label: "仕上げ", value: finishName },
@@ -85,7 +103,7 @@ export function PriceSimulator() {
           only={result.onlyTotalInTax}
           install={result.installTotalInTax}
           installFee={toTaxIncluded(INSTALL_FEE_DEFAULT)}
-          onlyFrom={design.cost > 0}
+          onlyFrom={from}
           href={href}
           notes={KARUP_SIM_NOTES}
         />
@@ -96,7 +114,7 @@ export function PriceSimulator() {
           name="karup-color"
           legend="もとの色"
           cols={2}
-          options={KARUP_COLORS.map((c) => ({ value: c.id, label: c.name, text: COLOR_TEXT[c.id], image: { src: KARUP_COLOR_IMAGES[c.id].imagePath, alt: KARUP_COLOR_IMAGES[c.id].imageAlt } }))}
+          options={KARUP_COLORS.map((c) => ({ value: c.id, label: c.name, text: COLOR_TEXT[c.id], extra: diffFrom({ color: "white" }, { color: c.id }), image: { src: KARUP_COLOR_IMAGES[c.id].imagePath, alt: KARUP_COLOR_IMAGES[c.id].imageAlt } }))}
           value={color}
           onChange={setColor}
         />
@@ -117,19 +135,31 @@ export function PriceSimulator() {
           </span>
           <input
             type="range"
-            min={50}
-            max={600}
-            step={10}
+            min={KARUP_HEIGHT_MIN}
+            max={KARUP_HEIGHT_MAX}
+            step={50}
             value={charHeight}
             onChange={(e) => setCharHeight(Number(e.target.value))}
             className="mt-2 h-8 w-full cursor-pointer accent-[#0F2742]"
-            aria-label="文字の高さ（5cmから60cm）"
+            aria-label="文字の高さ（10cmから90cm）"
           />
           <span className="flex justify-between text-[15px] text-foreground">
-            <span>5cm</span>
-            <span>60cm</span>
+            <span>10cm</span>
+            <span>90cm</span>
           </span>
         </label>
+        <SubLabel>文字の種類</SubLabel>
+        <ChipOptions<KarupCharType>
+          name="karup-char-type"
+          legend="文字の種類"
+          cols={2}
+          options={[
+            { value: "english", label: "ローマ字・数字", text: "CAFE、SALON 24 など" },
+            { value: "kanji", label: "漢字・かな", text: "両方まざる店名は、こちらで計算", extra: diffFrom({ charType: "english" }, { charType: "kanji" }) },
+          ]}
+          value={charType}
+          onChange={setCharType}
+        />
         <SubLabel>文字の数</SubLabel>
         <CountInput label="文字の数" value={charCount} unit="文字" onChange={setCharCount} />
         <SizeScale h={charHeight} letters={charCount} />
@@ -158,12 +188,12 @@ export function PriceSimulator() {
           legend="仕上げ"
           options={KARUP_FINISHES.map((f) => {
             const photo = KARUP_FINISH_SHOWCASE.find((s) => s.id === f.id)
-            return { value: f.id, ...FINISH_LABEL[f.id], extra: finishExtra(f.id), image: photo ? { src: photo.imagePath, alt: photo.imageAlt } : undefined }
+            return { value: f.id, ...FINISH_LABEL[f.id], extra: f.id === "paint" ? "＋お見積もり" : diffFrom({ finish: "sheet" }, { finish: f.id }), image: photo ? { src: photo.imagePath, alt: photo.imageAlt } : undefined }
           })}
           value={finish}
           onChange={setFinish}
         />
-        <Note>追加料金は、いま選んでいる大きさと文字数で計算しています。</Note>
+        <Note>差額は、いま選んでいる大きさと文字数で計算しています。横まで塗る仕上げは、色と形で追加の金額が変わるので、見積もりでお知らせします。</Note>
       </Step>
 
       <DesignStep value={design} onChange={setDesign} />

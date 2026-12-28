@@ -79,6 +79,7 @@ function simulatorLines(values: ContactFormValues): string[] {
   if (sim.mount) lines.push(`取付金具: ${sim.mount}`)
   if (sim.finish) lines.push(`仕上げ: ${sim.finish}`)
   if (sim.charHeight) lines.push(`文字高: ${sim.charHeight}mm`)
+  if (sim.charType) lines.push(`文字の種類: ${sim.charType}`)
   if (sim.charCount) lines.push(`文字数: ${sim.charCount}文字`)
   if (sim.light) lines.push(`照明: ${sim.light}`)
   if (sim.options) lines.push(`選択内容: ${sim.options}`)

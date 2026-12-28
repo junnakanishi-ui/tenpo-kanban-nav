@@ -18,7 +18,6 @@ import { DesignStep, type DesignState } from "@/components/sign-type-lp/simulato
 import { SizeScale } from "@/components/sign-type-lp/simulator/size-scale"
 import {
   ChipOptions,
-  extraFee,
   Note,
   PhotoCheck,
   PhotoOptions,
@@ -56,8 +55,9 @@ export function PriceSimulator() {
   const price = useMemo(() => {
     const plain = getAcrylicPrice(type, thickness, size, false) ?? 0
     const cut = getAcrylicPrice(type, thickness, size, true) ?? 0
-    const ex = (bevel ? cut : plain) + design.cost
-    return { only: toTaxIncluded(ex), install: toTaxIncluded(ex + INSTALL_FEE_DEFAULT), bevelFee: cut - plain }
+    // 板の値段は税込、デザイン費と取り付け費は税抜で持っている
+    const only = (bevel ? cut : plain) + toTaxIncluded(design.cost)
+    return { only, install: only + toTaxIncluded(INSTALL_FEE_DEFAULT), bevelFee: cut - plain }
   }, [type, thickness, size, bevel, design])
 
   const info = ACRYLIC_SIZES.find((s) => s.key === size) ?? ACRYLIC_SIZES[0]
@@ -143,7 +143,7 @@ export function PriceSimulator() {
             value: "bevel",
             label: "ふちを斜めに削る（面取り）",
             text: "ガラスのようにふちが光り、ぐっと上質に見えます",
-            extra: extraFee(price.bevelFee),
+            extra: price.bevelFee > 0 ? `＋${yen(price.bevelFee)}` : undefined,
             image: { src: `${IMG}/spec/spec-bevel.jpg`, alt: "ふちを斜めに削って、ガラスのように光るアクリル板の角" },
           }}
           checked={bevel}

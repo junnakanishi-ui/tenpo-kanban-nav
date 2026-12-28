@@ -123,6 +123,7 @@ export function encodeKarupParams(data: SimulatorData): string {
   if (data.material) params.set('color', data.material)
   if (typeof data.charHeight === 'number') params.set('h', String(data.charHeight))
   if (typeof data.charCount === 'number') params.set('cnt', String(data.charCount))
+  if (data.charType) params.set('ctype', data.charType)
   if (data.thickness) params.set('thk', data.thickness)
   if (data.finish) params.set('fin', data.finish)
   if (data.design) params.set('design', data.design)
@@ -152,6 +153,7 @@ export function decodeKarupParams(
     material: color,
     charHeight: toNum(get('h')),
     charCount: toNum(get('cnt')),
+    charType: get('ctype'),
     thickness: get('thk'),
     finish: get('fin'),
     design: get('design'),

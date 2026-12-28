@@ -26,7 +26,7 @@ import { SectionHeading } from "@/components/site/section-heading"
 export const metadata: Metadata = pageMetadata({
   title: "カルプ文字（立体文字）｜デザイン・製作・全国施工｜店舗看板ナビ",
   description:
-    "カルプ文字（立体文字）のデザイン・製作・全国施工まで対応。軽量でコスパが良く、店舗ファサード・オフィス受付・内装サインに人気。文字高・厚み・仕上げを選ぶだけで概算がわかる料金シミュレーター付き。製作のみ・施工込みどちらもご相談可能。",
+    "カルプ文字（立体文字）のデザイン・製作・全国施工まで対応。軽量でコスパが良く、お店の正面・オフィスの受付・店内の文字に人気。文字の高さ・厚み・仕上げを選ぶだけで概算がわかる料金シミュレーター付き。製作のみ・施工込みどちらもご相談可能。",
   path: signTypePath("karup-letter"),
   image: "/images/sign-types/karup-letter.jpg",
   imageAlt: "カルプ文字（立体文字）の施工例",

@@ -27,7 +27,7 @@ const PLATE_ORDER = ["yakitori", "ramen", "realestate", "sushi", "bakery", "waga
 
 /** ステンレス切文字 LP の事例写真（components/sign-type-lp/stainless/case-section.tsx と同じ写真） */
 const STAINLESS_CASES: Omit<CaseItem, "slug">[] = [
-  { src: `${ST}/stainless-letter/case-02.jpg`, alt: "白い外壁に青とオレンジの2色塗装で仕上げたステンレス切文字「SHOP」", tag: "店舗ファサード", caption: "2色塗装の切文字。外壁の色に合わせて、ロゴの色をそのまま再現" },
+  { src: `${ST}/stainless-letter/case-02.jpg`, alt: "白い外壁に青とオレンジの2色塗装で仕上げたステンレス切文字「SHOP」", tag: "お店の正面", caption: "2色塗装の切文字。外壁の色に合わせて、ロゴの色をそのまま再現" },
   { src: `${ST}/stainless-letter/case-03.jpg`, alt: "黒い箱曲げベースにヘアライン仕上げのステンレス切文字「OFFICE」を載せた事例", tag: "オフィス", caption: "ヘアライン仕上げ＋黒いベース。オフィスの入口に重厚感を" },
   { src: `${ST}/stainless-letter/case-04.jpg`, alt: "サロンの入口横の壁に黒い塗装仕上げのステンレス切文字「SALON」", tag: "サロン", caption: "小さめの黒文字で上品に。ドア横の限られた壁面にも" },
   { src: `${ST}/stainless-letter/case-06.jpg`, alt: "塗装とヘアライン仕上げを組み合わせたステンレス切文字「BRAND」", tag: "ショップ", caption: "黒塗装とヘアラインの組み合わせ。素材感で“本物感”を出す" },

@@ -1,3 +1,5 @@
+import type { SizeKey } from "@/data/simulators/acrylic-sign"
+
 export type WhatIsFeature = {
   id: string
   title: string
@@ -143,28 +145,24 @@ export const ACRYLIC_SPEC_GUIDE: SpecGuideItem[] = [
   },
 ]
 
-export type PriceListRow = {
-  size: string
-  use: string
-  transparent: string
-  whiteBlack: string
-}
+/** 大きさごとの価格表。金額はここに書かず、料金計算と同じ data/simulators/acrylic-sign.ts から出す（厚み3mm・面取りなし） */
+export type PriceListRow = { key: SizeKey; use: string }
 
 export const ACRYLIC_PRICE_LIST_SMALL: PriceListRow[] = [
-  { size: "20×20cm", use: "小型表札・室名札", transparent: "9,680円", whiteBlack: "—" },
-  { size: "30×20cm", use: "会社表札・受付サイン", transparent: "10,043円", whiteBlack: "9,922円" },
-  { size: "30×30cm", use: "店舗入口サイン", transparent: "10,648円", whiteBlack: "10,406円" },
+  { key: "200x200", use: "小さな表札・室名札" },
+  { key: "300x200", use: "会社の表札・受付のサイン" },
+  { key: "300x300", use: "お店の入口のサイン" },
 ]
 
 export const ACRYLIC_PRICE_LIST_MEDIUM: PriceListRow[] = [
-  { size: "30×45cm", use: "入口横の縦長サイン", transparent: "11,253円", whiteBlack: "11,253円" },
-  { size: "40×40cm", use: "正方形の店舗ロゴ看板", transparent: "11,495円", whiteBlack: "11,616円" },
-  { size: "50×50cm", use: "存在感のある入口サイン", transparent: "14,883円", whiteBlack: "13,068円" },
-  { size: "60×60cm", use: "店舗・事務所の顔になる看板", transparent: "15,609円", whiteBlack: "14,036円" },
+  { key: "300x450", use: "入口の横に付ける、縦長のサイン" },
+  { key: "400x400", use: "正方形のお店のロゴ看板" },
+  { key: "500x500", use: "存在感のある入口のサイン" },
+  { key: "600x600", use: "お店や事務所の顔になる看板" },
 ]
 
 export const ACRYLIC_PRICE_LIST_NOTE =
-  "上記は3mm厚・通常仕上げ（面取りなし）の本体概算（税込）です。5mm厚・面取り・取付金具・送料・施工費は別途。白/黒アクリルはカッティングシート2色までの目安です。"
+  "厚み3mm・ふちの加工なしで、看板だけを作るときの金額です（税込）。厚み5mm、ふちを斜めに削る加工、取り付けの金具、送料、取り付け費は別にかかります。白と黒は、文字の色が2色までの目安です。"
 
 export const ACRYLIC_THICKNESS_GUIDE = [
   { thickness: "3mm", desc: "軽量でコストを抑えやすい。屋内・小型看板向き。" },
@@ -181,7 +179,7 @@ export type VsPlateRow = {
 
 export const ACRYLIC_VS_PLATE_ROWS: VsPlateRow[] = [
   { axis: "得意な用途", acrylic: "店舗表札・会社サイン・受付", plate: "店舗看板・案内看板・大型看板" },
-  { axis: "見た目", acrylic: "透明感・高級感・清潔感", plate: "実用的・視認性・デザイン自由度" },
+  { axis: "見た目", acrylic: "透明感・高級感・清潔感", plate: "実用的・見やすい・自由なデザイン" },
   { axis: "サイズ", acrylic: "小型〜中型(〜60×60cm)", plate: "小型〜大型まで対応" },
   { axis: "価格", acrylic: "プレートよりやや高め", plate: "コスパが良い", winner: "plate" },
   { axis: "屋外使用", acrylic: "可能（大型・強風環境は要相談）", plate: "屋外看板の定番", winner: "plate" },
@@ -203,7 +201,7 @@ export const ACRYLIC_VS_PLATE_CONCLUSION = {
     points: [
       "大きく目立たせたい",
       "屋外でコスパよく店舗看板を作りたい",
-      "飲食店・不動産・大きめのファサード看板",
+      "飲食店・不動産・大きめの正面看板",
     ],
     href: "/sign-types/plate-sign",
     linkLabel: "プレート看板の詳細を見る",
@@ -396,7 +394,7 @@ export const ACRYLIC_FAQS: FaqItem[] = [
     id: "q4",
     question: "デザインデータがなくても依頼できますか？",
     answer:
-      "はい、可能です。店舗名・ロゴイメージ・希望の雰囲気・参考画像などをもとに、デザイン作成からご相談いただけます。デザイン作成は別途+¥10,000〜となります。",
+      "はい、可能です。店舗名・ロゴイメージ・希望の雰囲気・参考画像などをもとに、デザイン作成からご相談いただけます。文字とロゴの配置なら5,500円〜（税込）です。",
   },
   {
     id: "q5",
@@ -408,7 +406,7 @@ export const ACRYLIC_FAQS: FaqItem[] = [
     id: "q6",
     question: "大きいアクリル看板も作れますか？",
     answer:
-      "製作自体はご相談可能ですが、アクリル看板は小型〜中型（〜60×60cm程度）の表札・入口サインに向いています。それ以上の大型で目立たせたい場合は、アルミ複合板プレート看板の方がコスト・施工性の面でおすすめです。",
+      "製作自体はご相談可能ですが、アクリル看板は小型〜中型（〜60×60cm程度）の表札・入口サインに向いています。それ以上の大型で目立たせたい場合は、アルミ複合板のプレート看板のほうが、費用も取り付けやすさもおすすめです。",
   },
   {
     id: "q7",

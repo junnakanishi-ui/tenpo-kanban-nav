@@ -1,10 +1,14 @@
 import type { ReactNode } from "react"
 import type { PriceListCategoryConfig } from "@/data/sign-types/plate-sign"
 import { Jp } from "@/components/site/jp"
+import { calcSimulator } from "@/lib/price-simulator/calc"
 
 const BADGE = { popular: "人気", standard: "定番" } as const
 
 const yen = (v: number) => `${v.toLocaleString()}円`
+
+/** 料金計算とまったく同じ出し方で、板だけの金額と取り付け込みの金額（税込）を出す */
+const priceOf = (width: number, height: number) => calcSimulator({ width, height, qty: 1, designCost: 0, lightCost: 0, finishCost: 0 })
 
 /** データ側の **強調** を太字にする */
 function renderNote(text: string): ReactNode {
@@ -40,11 +44,13 @@ export function PriceCategory({ category }: { category: PriceListCategoryConfig 
             </tr>
           </thead>
           <tbody>
-            {category.items.map((item) => (
+            {category.items.map((item) => {
+              const sum = priceOf(item.width, item.height)
+              return (
               <tr key={`${item.width}-${item.height}`} className="border-b border-border align-top last:border-b-0">
                 <th scope="row" className="px-3 py-4 md:px-6">
                   <span className="block text-base font-black leading-snug text-primary md:text-[17px]">
-                    {item.width.toLocaleString()}×{item.height.toLocaleString()}mm
+                    横{Math.round(item.width / 10)}×縦{Math.round(item.height / 10)}cm
                     {item.badge && (
                       <span className="ml-2 inline-block rounded bg-accent px-2 py-0.5 align-[0.1em] text-[15px] font-bold leading-normal text-accent-foreground">
                         {BADGE[item.badge]}
@@ -53,10 +59,11 @@ export function PriceCategory({ category }: { category: PriceListCategoryConfig 
                   </span>
                   <span className="mt-0.5 block text-[15px] font-normal leading-[1.6] text-foreground">{item.use}</span>
                 </th>
-                <td className={`${price} font-black text-primary`}>{yen(item.priceOnly)}</td>
-                <td className={`${price} font-bold text-foreground`}>{item.priceWithInstall === "consult" ? "ご相談" : `${yen(item.priceWithInstall)}〜`}</td>
+                <td className={`${price} font-black text-primary`}>{yen(sum.onlyTotalInTax)}</td>
+                <td className={`${price} font-bold text-foreground`}>{yen(sum.installTotalInTax)}〜</td>
               </tr>
-            ))}
+              )
+            })}
           </tbody>
         </table>
         {category.note && <p className="border-t border-border bg-secondary px-4 py-4 text-[15px] leading-[1.8] text-foreground md:px-6">{renderNote(category.note)}</p>}

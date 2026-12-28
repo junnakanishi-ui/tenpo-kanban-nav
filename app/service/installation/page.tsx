@@ -66,7 +66,7 @@ const FLOW = [
 ]
 
 const OPTIONS = [
-  { img: visual("install-option-highwork"), title: "高所作業車・足場", desc: "2階以上の突き出し看板や大型ファサードは高所作業車（33,000〜66,000円）を手配。足場が必要な場合も見積もりに含めます。" },
+  { img: visual("install-option-highwork"), title: "高所作業車・足場", desc: "2階以上の突き出し看板や大きな正面看板は、高所作業車（33,000〜66,000円）を手配。足場が必要な場合も見積もりに含めます。" },
   { img: visual("install-option-permit"), title: "各種申請の代行", desc: "道路使用許可・屋外広告物許可・工作物確認申請の書類作成と提出を代行（33,000円〜）。要否の判断は無料です。" },
   { img: visual("install-option-electric"), title: "既存看板の撤去・電源工事", desc: "古い看板の撤去・処分（33,000円〜）、LED看板の電源工事（電気工事店を手配）まで一式で対応します。" },
 ]

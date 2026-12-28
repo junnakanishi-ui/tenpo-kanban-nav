@@ -41,7 +41,7 @@ export const SPOT_FIGURES: Record<string, SpotFigureData> = {
       {
         name: "矢印の看板",
         role: "お店の前まで来た人を、駐車場へ案内します。壁に付ける板で十分です。",
-        spec: "幅90〜180cm。6,800円〜",
+        spec: "幅60〜180cm。7,480円〜",
         link: { label: "プレート看板の価格", href: signTypePath("plate-sign") },
         pin: { x: 24.3, y: 50.3 },
       },

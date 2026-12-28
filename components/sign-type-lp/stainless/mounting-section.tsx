@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/site/section-heading"
 const MOUNTING_IMAGES: Record<StainlessMounting, { src: string; alt: string }> = {
   ボルト出し: {
     src: "/images/sign-types/stainless-letter/mounting-bolt.jpg",
-    alt: "スタッドボルトで壁面から浮かせて取り付けたステンレス切文字。屋外ファサードの強度と立体感を示す事例",
+    alt: "スタッドボルトで壁面から浮かせて取り付けたステンレス切文字。お店の正面で、丈夫さと立体感がわかる例",
   },
   両面テープ: {
     src: "/images/sign-types/stainless-letter/mounting-tape.jpg",

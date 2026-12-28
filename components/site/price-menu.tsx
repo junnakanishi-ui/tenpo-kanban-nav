@@ -16,7 +16,7 @@ export function PriceMenu({ location = "home" }: { location?: string }) {
         <SplitSection
           id="price-menu-heading"
           title="看板の値段、ざっくりこのくらい"
-          lead="製作だけなら数千円から。取り付けまで頼んでも、3万円台から始められます。大きさと付ける場所で変わるので、正確な金額は写真を見てお出しします。"
+          lead="製作だけなら数千円から。取り付けまで頼んでも、4万円台から始められます。大きさと付ける場所で変わるので、正確な金額は写真を見てお出しします。"
           aside={
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <CtaLink

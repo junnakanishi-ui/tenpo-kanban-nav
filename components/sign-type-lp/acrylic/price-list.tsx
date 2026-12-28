@@ -4,10 +4,17 @@ import {
   ACRYLIC_PRICE_LIST_SMALL,
   ACRYLIC_THICKNESS_GUIDE,
 } from "@/data/sign-types/acrylic-sign"
+import { ACRYLIC_SIZES, getAcrylicPrice, type AcrylicType, type SizeKey } from "@/data/simulators/acrylic-sign"
 import { Jp } from "@/components/site/jp"
 import { SectionHeading } from "@/components/site/section-heading"
 
 type Row = (typeof ACRYLIC_PRICE_LIST_SMALL)[number]
+
+/** 料金計算と同じ元データから、厚み3mm・面取りなしの金額（税込）を出す */
+const priceOf = (type: AcrylicType, key: SizeKey) => {
+  const n = getAcrylicPrice(type, "3mm", key, false)
+  return n == null ? "—" : `${n.toLocaleString()}円`
+}
 
 function PriceTable({ title, rows }: { title: string; rows: readonly Row[] }) {
   return (
@@ -24,13 +31,13 @@ function PriceTable({ title, rows }: { title: string; rows: readonly Row[] }) {
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.size} className="border-b border-border align-top last:border-b-0">
+              <tr key={row.key} className="border-b border-border align-top last:border-b-0">
                 <th scope="row" className="px-3 py-3.5 md:px-6 md:py-4">
-                  <span className="block text-base font-black text-primary md:text-[17px]">{row.size}</span>
+                  <span className="block text-base font-black text-primary md:text-[17px]">{ACRYLIC_SIZES.find((s) => s.key === row.key)?.label}</span>
                   <span className="mt-0.5 block text-[15px] font-normal leading-[1.6] text-foreground">{row.use}</span>
                 </th>
-                <td className="whitespace-nowrap px-3 py-3.5 text-base font-bold text-primary md:px-6 md:py-4 md:text-[17px]">{row.transparent}</td>
-                <td className="whitespace-nowrap px-3 py-3.5 text-base font-bold text-primary md:px-6 md:py-4 md:text-[17px]">{row.whiteBlack}</td>
+                <td className="whitespace-nowrap px-3 py-3.5 text-base font-bold text-primary md:px-6 md:py-4 md:text-[17px]">{priceOf("transparent", row.key)}</td>
+                <td className="whitespace-nowrap px-3 py-3.5 text-base font-bold text-primary md:px-6 md:py-4 md:text-[17px]">{priceOf("white", row.key)}</td>
               </tr>
             ))}
           </tbody>

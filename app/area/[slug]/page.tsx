@@ -50,7 +50,7 @@ const SERVICES: { slot: VisualSlotId; title: string; desc: string; href: string 
   { slot: "area-service-production-only", title: "製作のみ（全国発送）", desc: "取付金具・原寸テンプレート・説明書を同梱して発送。ご自身や地元の工務店での取り付けに。", href: ROUTES.productionOnly },
   { slot: "area-service-installation", title: "製作＋施工", desc: "地域の協力職人が取り付けに伺います。高所作業車・申請代行・電気工事まで一式で。", href: ROUTES.installation },
   { slot: "area-service-inspection", title: "看板の点検", desc: "落下事故と条例違反を防ぐ安全点検。写真付き報告書と自治体提出書類の作成。", href: ROUTES.inspection },
-  { slot: "area-service-removal", title: "看板の撤去・修理", desc: "閉店・移転の撤去と原状回復、LED交換や面板の張り替え。他社製の看板もOK。", href: ROUTES.removal },
+  { slot: "area-service-removal", title: "看板の撤去・修理", desc: "閉店・移転の撤去と原状回復、LED交換や表の面の張り替え。他社製の看板もOK。", href: ROUTES.removal },
 ]
 
 export default async function AreaPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -188,7 +188,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
                       <Image src={s.img} alt={s.alt} fill sizes="(min-width: 1280px) 390px, (min-width: 768px) 31vw, 46vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                     </div>
                     <p className="mt-2.5 text-base font-black leading-snug text-primary group-hover:underline group-hover:underline-offset-4 md:text-lg">{s.name}</p>
-                    <p className="mt-0.5 text-[15px] font-bold text-accent md:text-base">{getPriceRow(s.slug)?.from ?? s.price}</p>
+                    <p className="mt-0.5 text-[15px] font-bold text-accent md:text-base">{getPriceRow(s.slug)?.from}</p>
                   </Link>
                 </li>
               ))}

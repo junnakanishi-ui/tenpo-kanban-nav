@@ -15,8 +15,8 @@ export function Hero() {
       breadcrumbs={[{ label: "看板の種類", href: ROUTES.signTypes }, { label: "アクリル看板" }]}
       image={ACRYLIC_HERO.heroImage}
       facts={[
-        { label: "価格目安（製作のみ）", value: price?.production ?? "約1.5万円〜" },
-        { label: "施工込みの目安", value: price?.withInstall ?? "約5万円〜" },
+        { label: "価格目安（製作のみ）", value: price?.production ?? "9,020円〜" },
+        { label: "施工込みの目安", value: price?.withInstall ?? "約4.8万円〜" },
         { label: "納期目安", value: price?.leadTime ?? "10〜14営業日" },
       ]}
       primary={{ label: "30秒で概算価格を見る", href: "#simulator" }}

@@ -93,7 +93,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
   whatIs: {
     title: "突き出し看板とは？",
     lead:
-      "突き出し看板（袖看板）は、建物の壁面に直角に取り付けて、通りに向かって張り出す看板です。正面の看板（ファサードサイン）が「お店の前に来た人」に向けたものだとすれば、突き出し看板は「通りを歩いている人・走っている車」に向けた看板。丸型・角型のパネルタイプが主流で、夜間営業のお店にはLEDで光る内照式が人気です。",
+      "突き出し看板（袖看板）は、建物の壁面に直角に取り付けて、通りに向かって張り出す看板です。正面の看板が「お店の前に来た人」に向けたものだとすれば、突き出し看板は「通りを歩いている人・走っている車」に向けた看板。丸型・角型のパネルタイプが主流で、夜間営業のお店にはLEDで光る内照式が人気です。",
     features: [
       {
         id: "sightline",
@@ -134,8 +134,8 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
     items: [
       {
         id: "round-nonlit",
-        name: "丸型（非電飾）",
-        description: "スチールまたはステンレスの丸型本体に、デザインを印刷したシートを貼って仕上げる基本タイプ。日中の視認性重視・コスト重視のお店に。",
+        name: "丸型（光らないタイプ）",
+        description: "スチールまたはステンレスの丸型本体に、デザインを印刷したシートを貼って仕上げる基本タイプ。昼の見やすさ重視・コスト重視のお店に。",
         image: { src: `${IMG}/product-steel-studio.jpg`, alt: "壁に付けた、光らない薄い丸型の突き出し看板" },
         priceHint: "製作 25,190円〜（直径30cm）",
         bullets: ["サビに強いステンレス製も選べる", "両面デザイン印刷込み", "日中営業のお店に"],
@@ -143,7 +143,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
       {
         id: "round-led",
         name: "丸型 LED電飾",
-        description: "内側のLEDで面板が発光する人気タイプ。夜間営業の飲食店・バー・サロンは迷わずこちら。直径90cmサイズは当社人気No.1です。",
+        description: "中のLEDで面全体が光る人気タイプ。夜間営業の飲食店・バー・サロンは迷わずこちら。直径90cmサイズは当社人気No.1です。",
         image: { src: `${IMG}/gallery-hair-cube.jpg`, alt: "中のLEDで光る、美容室の丸い突き出し看板" },
         badge: "人気No.1",
         priceHint: "製作 45,650円〜（直径44cm）／74,250円〜（直径90cm）",
@@ -151,7 +151,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
       },
       {
         id: "square-nonlit",
-        name: "角型（非電飾）",
+        name: "角型（光らないタイプ）",
         description: "四角いパネルタイプ。ロゴや文字情報を整然と載せやすく、クリニック・オフィス・ジムなどスッキリ見せたい業種に向いています。",
         image: { src: `${IMG}/gallery-noahs-caffe.jpg`, alt: "黒い角型の突き出し看板を付けたカフェ" },
         priceHint: "製作 26,730円〜（300角）",
@@ -160,9 +160,9 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
       {
         id: "square-led",
         name: "角型 LED電飾",
-        description: "角型の内照式。面板全体が明るく光るので、写真やイラストを使ったにぎやかなデザインもきれいに見えます。",
+        description: "四角くて、中から光るタイプ。面全体が明るく光るので、写真やイラストを使ったにぎやかなデザインもきれいに見えます。",
         image: { src: `${IMG}/gallery-cafe-yellow.jpg`, alt: "中のLEDで光る、カフェの四角い突き出し看板" },
-        priceHint: "製作 54,450円〜（450角）",
+        priceHint: "製作 54,450円〜（45×45cm）",
         bullets: ["フルカラー印刷が映える", "飲食・サロン・小売に", "900角の大型も対応"],
       },
       {
@@ -205,9 +205,9 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
           { id: "r600led", group: "lit", label: "丸・直径60cm", value: "直径60cm 丸型 LED", desc: "小さなお店に", tag: "定番", price: 59950, figure: { form: "round", w: 600, h: 600, lit: true } },
           { id: "r900led", group: "lit", label: "丸・直径90cm", value: "直径90cm 丸型 LED", desc: "商店街や2階以上に", price: 74250, figure: { form: "round", w: 900, h: 900, lit: true } },
           { id: "s900led", group: "lit", label: "四角・90×90cm", value: "900角 角型 LED", desc: "文字を多めに入れたいときに", price: 90200, figure: { form: "square", w: 900, h: 900, lit: true } },
-          { id: "r300", group: "unlit", label: "丸・直径30cm", value: "直径30cm 丸型（非電飾）", desc: "小さな入口や表札がわりに", price: 25190, figure: { form: "round", w: 300, h: 300 } },
-          { id: "r450", group: "unlit", label: "丸・直径45cm", value: "直径45cm 丸型（非電飾）", desc: "路地や小さなお店に", price: 38610, figure: { form: "round", w: 450, h: 450 } },
-          { id: "s450", group: "unlit", label: "四角・45×45cm", value: "450角 角型（非電飾）", desc: "医院やオフィスに", price: 32230, figure: { form: "square", w: 450, h: 450 } },
+          { id: "r300", group: "unlit", label: "丸・直径30cm", value: "直径30cm 丸型（光らないタイプ）", desc: "小さな入口や表札がわりに", price: 25190, figure: { form: "round", w: 300, h: 300 } },
+          { id: "r450", group: "unlit", label: "丸・直径45cm", value: "直径45cm 丸型（光らないタイプ）", desc: "路地や小さなお店に", price: 38610, figure: { form: "round", w: 450, h: 450 } },
+          { id: "s450", group: "unlit", label: "四角・45×45cm", value: "45×45cm 角型（光らないタイプ）", desc: "医院やオフィスに", price: 32230, figure: { form: "square", w: 450, h: 450 } },
         ],
       },
       designStep([
@@ -235,15 +235,15 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
       { label: "丸型 直径30cm", values: ["25,190円〜", "小さな入口・2階の案内・表札代わり"] },
       { label: "丸型 直径45cm／LED 直径44cm", values: ["38,610円〜／LED 45,650円〜", "路地・商店街の小型店舗"] },
       { label: "丸型 直径60cm（薄型／LED）", values: ["46,090円〜／LED 59,950円〜", "小規模店舗の定番サイズ"], highlight: true },
-      { label: "丸型 直径90cm（非電飾／LED）", values: ["91,850円〜／LED 74,250円〜", "商店街・2階以上・幹線道路沿い"], highlight: true },
-      { label: "角型 300角", values: ["26,730円〜", "小型店舗・オフィス"] },
-      { label: "角型 450角", values: ["32,230〜54,450円", "クリニック・ジム・サロン"] },
-      { label: "角型 620〜650角", values: ["40,590〜65,890円", "飲食店・小売店"] },
-      { label: "角型 900角", values: ["83,710〜90,200円", "大型店舗・情報量の多いデザイン"] },
+      { label: "丸型 直径90cm（光らないタイプ／LED）", values: ["91,850円〜／LED 74,250円〜", "商店街・2階以上・幹線道路沿い"], highlight: true },
+      { label: "角型 30×30cm", values: ["26,730円〜", "小型店舗・オフィス"] },
+      { label: "角型 45×45cm", values: ["32,230〜54,450円", "クリニック・ジム・サロン"] },
+      { label: "角型 62〜65cm角", values: ["40,590〜65,890円", "飲食店・小売店"] },
+      { label: "角型 90×90cm", values: ["83,710〜90,200円", "大型店舗・情報量の多いデザイン"] },
       { label: "帆布・ブラケット看板", values: ["13,200円〜", "カフェ・雑貨店・古民家風店舗"] },
     ],
     notes: [
-      "角型の価格幅は非電飾〜LED電飾の範囲です。",
+      "角型の価格幅は光らないタイプからLEDまでの範囲です。",
       "デザイン制作費（5,500円〜）・送料・取付施工費は別途です。",
       "当社通販サイトの販売価格をもとにした目安です。仕様により変動します。",
     ],
@@ -258,7 +258,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
         spec: "1階路面店・壁面取付・ロゴ入りデザイン制作",
         production: "59,950円＋デザイン 13,200円",
         install: "38,500円〜",
-        total: "約111,000円〜",
+        total: "約112,000円〜",
         image: { src: `${IMG}/gallery-yakitori-night.jpg`, alt: "夜に光る焼き鳥店の丸い突き出し看板" },
         tags: ["1階", "LED", "施工込み"],
       },
@@ -266,20 +266,20 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
         id: "ex2",
         title: "美容室／直径90cm LED丸型（人気No.1）",
         spec: "2階店舗・高所作業車使用・デザイン制作込み",
-        production: "115,500円（デザイン込み）",
-        install: "66,000円〜（高所作業車含む）",
-        total: "181,500円〜",
+        production: "74,250円＋デザイン 13,200円",
+        install: "71,500円〜（高所作業車含む）",
+        total: "約159,000円〜",
         image: { src: `${IMG}/gallery-aube-hair.jpg`, alt: "美容室の丸型突き出し看板" },
         tags: ["2階", "LED", "施工込み"],
       },
       {
         id: "ex3",
-        title: "クリニック／450角 非電飾（製作のみ）",
+        title: "クリニック／45×45cmの角型（光らないタイプ・製作のみ）",
         spec: "入稿データあり・お客様側で取付",
         production: "32,230円",
         total: "約34,000円〜（送料込み）",
         image: { src: `${IMG}/gallery-koizumi-clinic.jpg`, alt: "クリニックの白い角型突き出し看板" },
-        tags: ["製作のみ", "非電飾"],
+        tags: ["製作のみ", "光らないタイプ"],
       },
     ],
   },
@@ -305,14 +305,14 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
         id: "led",
         title: "夜に営業するなら、LEDは“元が取れる”",
         description:
-          "17時以降に営業するお店は、非電飾だと暗くなった途端に看板が見えなくなります。LEDタイプは非電飾との差額が1.5〜3万円ほど。電気代は月数百円程度なので、夜のお客様が数組増えれば十分に回収できます。",
+          "17時以降に営業するお店は、光らないタイプだと暗くなった途端に看板が見えなくなります。直径60cmなら、光らないタイプとの差額は約1.4万円です。電気代は月数百円程度なので、夜のお客様が数組増えれば十分に回収できます。",
         image: { src: `${IMG}/gallery-bar-mimoza.jpg`, alt: "夜に光るバーの角型突き出し看板" },
       },
       {
         id: "design",
-        title: "面板デザインのコツ：情報は3つまで",
+        title: "デザインのコツ：情報は3つまで",
         description:
-          "突き出し看板は面積が小さく、見る人は歩きながら・運転しながら一瞬で読みます。載せるのは「店名」「業種（またはロゴ）」「ひとこと（2F／OPEN／営業時間など）」の3つまで。文字は太く、背景とのコントラストを強く。",
+          "突き出し看板は面積が小さく、見る人は歩きながら・運転しながら一瞬で読みます。載せるのは「店名」「業種（またはロゴ）」「ひとこと（2F／OPEN／営業時間など）」の3つまで。文字は太く、背景とは明るさの差をはっきりと。",
         image: { src: `${IMG}/gallery-falb-burger.jpg`, alt: "店名と業種だけをシンプルに載せたバーガー店の角型突き出し看板" },
       },
     ],
@@ -374,7 +374,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
         id: "bar",
         industry: "バー・夜営業の店",
         catch: "夜の街で埋もれない",
-        description: "周囲の看板が多い繁華街では、面板のコントラストと発光が決め手。黒地に白文字のシンプルなデザインが映えます。",
+        description: "周囲の看板が多い繁華街では、文字と背景の明るさの差と、光ることが決め手。黒地に白文字のシンプルなデザインが映えます。",
         image: { src: `${IMG}/gallery-bar.jpg`, alt: "バーの丸型突き出し看板" },
       },
     ],
@@ -382,11 +382,11 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
   comparison: {
     title: "突き出し看板・正面看板・スタンド看板の違い",
     lead: "役割が違うので「どれか」ではなく「組み合わせ」が基本。それぞれの得意分野を整理しました。",
-    headers: ["突き出し看板", "正面（ファサード）看板", "スタンド看板"],
+    headers: ["突き出し看板", "正面の看板", "スタンド看板"],
     rows: [
       { axis: "誰に見せるか", values: ["通りを歩く人・走る車", "店の正面に来た人", "店先まで来た人"], winner: 0 },
       { axis: "2階以上の店舗", values: ["◎ 最も効果的", "△ 見上げないと見えない", "○ 1階入口に置く"], winner: 0 },
-      { axis: "夜間の視認性", values: ["◎ LED内照式で発光", "○ 照明の追加が必要", "○ 電飾タイプあり"], winner: 0 },
+      { axis: "夜の見えやすさ", values: ["◎ LED内照式で発光", "○ 照明の追加が必要", "○ 電飾タイプあり"], winner: 0 },
       { axis: "情報量", values: ["△ 店名＋ひとこと", "◎ 店名・業種・メニュー", "◎ メニュー・価格も"], winner: 1 },
       { axis: "価格目安", values: ["2.5万〜11万円", "3万〜20万円", "0.7万〜6万円"] },
       { axis: "取付工事", values: ["壁面にブラケット固定", "壁面固定", "不要（置くだけ）"], winner: 2 },
@@ -399,7 +399,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
     diyOk: {
       title: "ご自身で取付できるケース",
       items: [
-        "木造・軽量鉄骨の壁面に、直径45cm以下の軽量タイプ（非電飾）を付ける",
+        "木造・軽量鉄骨の壁面に、直径45cm以下の軽量タイプ（光らないタイプ）を付ける",
         "脚立で届く高さで、歩道や道路の上に張り出さない",
         "取付金具・アンカー類は本体に付属（取付説明書もお送りします）",
         "帆布・ブラケット看板はビス4本で固定できます",
@@ -446,7 +446,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
       id: "production-only",
       question: "製作だけ頼んで、自分で取り付けてもいいですか？",
       answer:
-        "もちろんです。製作のみのご注文は大歓迎で、全国に発送します。取付金具・取付説明書を同梱しますので、軽量な非電飾タイプであればご自身や地元の工務店様で取り付けていただけます。",
+        "もちろんです。製作のみのご注文は大歓迎で、全国に発送します。取付金具・取付説明書を同梱しますので、軽くて光らないタイプであればご自身や地元の工務店様で取り付けていただけます。",
     },
     {
       id: "lead-time",
@@ -456,9 +456,9 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
     },
     {
       id: "replace",
-      question: "今ある突き出し看板の面板だけ交換できますか？",
+      question: "今ある突き出し看板の、表の面だけ交換できますか？",
       answer:
-        "可能です。既存の本体サイズ（直径・厚み）と写真をお送りいただければ、面板のみの製作・交換施工をご案内します。本体が古い場合は本体ごとの交換もご提案します。",
+        "できます。今の看板の大きさ（直径・厚み）と写真をお送りいただければ、表の面だけの製作と交換をご案内します。本体が古い場合は、本体ごとの交換もご提案します。",
     },
   ],
   ec: {

@@ -43,7 +43,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         src: `${IMG}/gallery-pole-yellow-night.jpg`,
         alt: "夜に内照で光る黄色のポール看板",
         tag: "ポールサイン・夜",
-        caption: "LED内照なら夜のロードサイドで最も目立つ。黄色は遠くからの視認性◎",
+        caption: "LED内照なら夜のロードサイドで最も目立つ。黄色は遠くからもよく見える",
       },
       {
         src: `${IMG}/gallery-dental-road.jpg`,
@@ -112,7 +112,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         id: "night",
         title: "LED内照やスポットライトで夜も目印に",
         description:
-          "内照式はアクリル表示面の中からLEDで光らせます。非電飾の板にスポットライトを当てる方法なら、コストを抑えて夜間対応ができます。",
+          "内照式はアクリル表示面の中からLEDで光らせます。光らない板にスポットライトを当てる方法なら、コストを抑えて夜間対応ができます。",
         image: { src: `${IMG}/make-led.jpg`, alt: "自立看板に組み込むLEDモジュール" },
       },
     ],
@@ -158,7 +158,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         image: { src: `${IMG}/gallery-tower-black.jpg`, alt: "黒い箱型のタワーサイン" },
         badge: "デザイン性◎",
         priceHint: "製作 33万円〜",
-        bullets: ["横60×縦240cm前後", "内照・非電飾", "複数テナント表示も"],
+        bullets: ["横60×縦240cm前後", "光るタイプも、光らないタイプも", "複数テナント表示も"],
       },
       {
         id: "base",
@@ -211,8 +211,8 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
         perOrder: true,
         defaultId: "unlit",
         options: [
-          { id: "unlit", label: "照明なし", value: "非電飾", desc: "昼が中心のお店に", factor: 1, image: { src: `${IMG}/gallery-pole-yellow.jpg`, alt: "昼の青空の下に立つ黄色い自立看板" } },
-          { id: "spot", label: "外から照らす", value: "LEDスポットライト 2台", desc: "ライト2台で看板を照らす", factor: 1, price: 25454, image: { src: "/images/explain/hint/arm.webp", alt: "看板に取り付けたライトで板を照らしているところ" } },
+          { id: "unlit", label: "照明なし", value: "照明なし", desc: "昼が中心のお店に", factor: 1, image: { src: `${IMG}/gallery-pole-yellow.jpg`, alt: "昼の青空の下に立つ黄色い自立看板" } },
+          { id: "spot", label: "外から照らす", value: "LEDスポットライト 2台", desc: "ライト2台で看板を照らす", factor: 1, price: 30000, image: { src: "/images/explain/hint/arm.webp", alt: "看板に取り付けたライトで板を照らしているところ" } },
           { id: "led", label: "中から光らせる", value: "LED内照式", desc: "いちばん目立つ。遠くからも読める", factor: 1.5, image: { src: `${IMG}/gallery-pole-yellow-night.jpg`, alt: "夜、中のLEDで光る黄色い自立看板" } },
         ],
       },
@@ -237,7 +237,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
   priceTable: {
     title: "種類別 価格早見表",
     lead: "製作費と、基礎工事込みの施工費の目安です。すべて税込。LED内照式は製作費が約1.5倍になります。",
-    columns: ["種類・サイズ", "製作費（非電飾）", "施工費（基礎込み）", "合計目安"],
+    columns: ["種類・サイズ", "製作費（光らないタイプ）", "施工費（基礎込み）", "合計目安"],
     rows: [
       { label: "小型ポール看板 横30×縦60cm", values: ["45,210円〜", "55,000円〜", "約10万円〜"] },
       { label: "置き型自立看板 横60×縦120cm 両面", values: ["88,000円〜", "38,500円〜（アンカー固定）", "約12.7万円〜"] },
@@ -268,13 +268,13 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
       },
       {
         id: "ex2",
-        title: "工場・事務所／野立て看板 2本足 非電飾（施工込み）",
+        title: "工場・事務所／野立て看板 2本足（光らないタイプ・施工込み）",
         spec: "横180×縦90cm 片面・社名ロゴと「搬入口はこちら →」・スポットライト2台",
-        production: "165,000円＋スポット 25,454円",
+        production: "165,000円＋ライト2台 30,000円",
         install: "110,000円〜",
-        total: "約30万円〜",
+        total: "約30.5万円〜",
         image: { src: "/images/explain/scene/yard-factory.jpg", alt: "工場の入口に立つ2本足の看板。社名と「搬入口はこちら」の矢印" },
-        tags: ["非電飾", "スポットライト"],
+        tags: ["光らないタイプ", "スポットライト"],
       },
       {
         id: "ex3",
@@ -294,9 +294,9 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
     items: [
       {
         id: "height",
-        title: "車から読めるサイズ：文字高は距離の1/250が目安",
+        title: "車から読めるサイズ：文字の高さは距離の1/250が目安",
         description:
-          "時速40kmの車が看板を認識してから曲がるまで約50m必要。50m先から読ませるなら文字高は200mm以上、店名は300mm以上が目安です。表示板の下端は駐車車両に隠れない高さ（地上1.5m以上）に。",
+          "時速40kmの車が看板を認識してから曲がるまで約50m必要。50m先から読ませるなら文字の高さは20cm以上、店名は30cm以上が目安です。表示板の下端は駐車車両に隠れない高さ（地上1.5m以上）に。",
         image: { src: `${IMG}/gallery-pole-yellow.jpg`, alt: "道路から見える高さに設置されたポール看板" },
       },
       {
@@ -388,8 +388,8 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
     lead: "建物の前に敷地があるなら自立看板、歩行者中心なら壁面・突き出し看板。両方あると最強です。",
     headers: ["自立看板", "壁面プレート看板", "突き出し看板"],
     rows: [
-      { axis: "価格目安", values: ["10万円〜", "6,800円〜", "2.5万円〜"], winner: 2 },
-      { axis: "車からの視認性", values: ["◎ 建物より手前で見える", "○ 建物の向きに依存", "○ 道路と平行なら◎"], winner: 0 },
+      { axis: "価格目安", values: ["10万円〜", "7,480円〜", "2.5万円〜"], winner: 2 },
+      { axis: "車からの見えやすさ", values: ["◎ 建物より手前で見える", "○ 建物の向きに依存", "○ 道路と平行なら◎"], winner: 0 },
       { axis: "情報量", values: ["◎ 大きな表示面", "◎", "△ 店名・ロゴ程度"], winner: 0 },
       { axis: "工事", values: ["基礎工事・申請が必要", "壁面固定", "壁面固定・高所作業"] },
       { axis: "向いている店舗", values: ["駐車場あり・ロードサイド", "全店舗", "繁華街・雑居ビル"] },

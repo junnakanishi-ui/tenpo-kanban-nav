@@ -19,7 +19,7 @@ const plans: {
   {
     img: "home-service-production",
     title: "作るだけ頼む",
-    price: "プレート看板なら 6,800円〜",
+    price: "プレート看板なら 7,480円〜",
     desc: "看板だけを作って、お店や工務店さんにお届けします。付けてくれる人が決まっている方に。",
     points: ["いちばん安く済む", "全国どこへでも発送", "1枚からでも歓迎"],
     href: ROUTES.productionOnly,
@@ -37,7 +37,7 @@ const plans: {
   {
     img: "home-service-full",
     title: "取り付けまで任せる",
-    price: "プレート看板なら 約3.7万円〜",
+    price: "プレート看板なら 約4.6万円〜",
     desc: "場所の確認から、デザイン、製作、取り付けまで。古い看板を外すところから頼めます。",
     points: ["全国47都道府県で対応", "高い場所・電気工事も", "窓口はずっと1つ"],
     href: ROUTES.installation,

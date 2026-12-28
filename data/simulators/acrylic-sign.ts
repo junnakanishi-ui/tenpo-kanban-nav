@@ -1,5 +1,6 @@
 // アクリル看板 価格シミュレーター用マスタデータ
-// 価格は本体概算（税抜ベースの掲載価格をそのまま採用）。
+// 価格は本体の概算で、**税込**（通販サインシティの G006025・G003978 と同じ金額。2026-12-28 に照合）。
+// 計算で消費税をもう一度掛けないこと。取り付け費・デザイン費（税抜）を足すときだけ toTaxIncluded を通す。
 // 透明アクリル＋UV印刷（裏白）/ 白アクリル＋カッティングシート / 黒アクリル（白と同価格）
 
 export type AcrylicType = "transparent" | "white" | "black"
@@ -87,24 +88,24 @@ type PriceTable = Record<Thickness, Partial<Record<SizeKey, PriceCell>>>
 
 const transparentPrices: PriceTable = {
   "5mm": {
-    "200x200": { normal: 9130, bevel: 11440 },
-    "300x200": { normal: 9460, bevel: 11770 },
-    "300x300": { normal: 9900, bevel: 12320 },
-    "300x450": { normal: 10780, bevel: 13200 },
-    "400x200": { normal: 9900, bevel: 12320 },
-    "400x400": { normal: 11330, bevel: 13860 },
-    "500x500": { normal: 15400, bevel: 18260 },
-    "600x600": { normal: 16280, bevel: 19140 },
+    "200x200": { normal: 10230, bevel: 12650 },
+    "300x200": { normal: 10780, bevel: 13310 },
+    "300x300": { normal: 11330, bevel: 13970 },
+    "300x450": { normal: 12430, bevel: 15070 },
+    "400x200": { normal: 11330, bevel: 13970 },
+    "400x400": { normal: 13090, bevel: 15840 },
+    "500x500": { normal: 17710, bevel: 20900 },
+    "600x600": { normal: 18810, bevel: 21890 },
   },
   "3mm": {
-    "200x200": { normal: 8800, bevel: 11110 },
-    "300x200": { normal: 9130, bevel: 11440 },
-    "300x300": { normal: 9680, bevel: 11990 },
-    "300x450": { normal: 10230, bevel: 12650 },
-    "400x200": { normal: 9460, bevel: 11770 },
-    "400x400": { normal: 10450, bevel: 12870 },
-    "500x500": { normal: 13530, bevel: 16170 },
-    "600x600": { normal: 14190, bevel: 16940 },
+    "200x200": { normal: 9900, bevel: 12320 },
+    "300x200": { normal: 10450, bevel: 12980 },
+    "300x300": { normal: 11110, bevel: 13530 },
+    "300x450": { normal: 11770, bevel: 14410 },
+    "400x200": { normal: 10890, bevel: 13420 },
+    "400x400": { normal: 12100, bevel: 14740 },
+    "500x500": { normal: 15510, bevel: 18480 },
+    "600x600": { normal: 16390, bevel: 19360 },
   },
 }
 

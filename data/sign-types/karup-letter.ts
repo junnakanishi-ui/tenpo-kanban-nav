@@ -12,13 +12,13 @@ export const KARUP_HERO = {
   title: "軽くて立体的、コスパも良い。\n“浮き文字”で店名を魅せる。",
   /** 見出し直下の短い説明 */
   summary:
-    "カルプ文字は、発泡素材を切り出した軽い立体文字看板。金属の切文字より軽く・安く、壁に貼って取り付けられます。デザイン・製作から全国の取付施工まで対応。",
+    "カルプ文字は、かたい発泡素材を切り抜いた、軽い立体文字の看板。金属の切文字より軽く・安く、壁に貼って取り付けられます。デザイン・製作から全国の取付施工まで対応。",
   /** ヒーロー直下の導入文 */
   subtitle:
-    "カルプ文字は、発泡素材を立体的に切り出した軽量の立体文字看板です。金属の切文字より軽く・安く、両面テープやボンドで壁面に取り付けられるため、店舗ファサード・オフィス受付・内装サインで人気。デザイン・製作から全国の取付施工まで対応します。",
+    "カルプ文字は、発泡素材を立体的に切り出した軽量の立体文字看板です。金属の切文字より軽く・安く、両面テープやボンドで壁に取り付けられるため、お店の正面・オフィスの受付・店内の壁の文字として人気。デザイン・製作から全国の取り付けまで対応します。",
   heroImage: {
     src: "/images/sign-types/karup-letter/hero/hero-main.jpg",
-    alt: "店舗ファサードの壁面に取り付けられた白いカルプ立体文字。軽量で立体感のある店舗看板の事例",
+    alt: "お店の正面の壁に取り付けた、白いカルプの立体文字",
   },
 }
 
@@ -26,9 +26,9 @@ export const KARUP_HERO = {
 export const KARUP_WHAT_IS_FEATURES: WhatIsFeature[] = [
   {
     id: "dimensional",
-    title: "立体感で視認性アップ",
+    title: "立体感で目に入りやすい",
     description:
-      "平面の看板と違い、厚みのある立体文字は影が生まれ、遠くからでも視認しやすくなります。お店の名前やロゴを印象的に見せられます。",
+      "平面の看板と違い、厚みのある立体文字は影が生まれ、遠くからでも読みやすくなります。お店の名前やロゴを印象的に見せられます。",
     imagePath: "/images/sign-types/karup-letter/what-is/what-is-01-dimensional.jpg",
     imageAlt: "厚みのある立体カルプ文字に影が落ち、立体感が際立つ店舗看板のクローズアップ",
   },
@@ -36,13 +36,13 @@ export const KARUP_WHAT_IS_FEATURES: WhatIsFeature[] = [
     id: "lightweight",
     title: "軽量だから取付が簡単",
     description:
-      "発泡素材ベースなので金属文字よりずっと軽量。両面テープやボンドで壁面に直接取り付けられ、高所や大きな工事が不要なケースも多いです。",
+      "発泡素材なので、金属の文字よりずっと軽い。両面テープやボンドで壁に直接付けられ、大きな工事がいらないことも多いです。",
     imagePath: "/images/sign-types/karup-letter/what-is/what-is-02-lightweight.jpg",
     imageAlt: "軽量なカルプ文字を片手で持ち、壁面に取り付ける様子",
   },
   {
     id: "affordable",
-    title: "金属切文字よりコスパ良し",
+    title: "金属の切文字より、費用を抑えられる",
     description:
       "ステンレスなどの金属切文字に比べて材料費・加工費を抑えられます。立体文字の高級感は出しつつ、コストは抑えたい場面に最適です。",
     imagePath: "/images/sign-types/karup-letter/what-is/what-is-03-affordable.jpg",
@@ -51,11 +51,11 @@ export const KARUP_WHAT_IS_FEATURES: WhatIsFeature[] = [
 ]
 
 export const KARUP_WHAT_IS_LEAD =
-  "カルプ文字とは、「カルプ」と呼ばれる発泡素材（ウレタン樹脂などをアクリルや塩ビで挟んだ板）を、文字やロゴの形に立体的に切り出した立体文字看板です。カルプは“Calcium in Plastic”が語源で、軽量かつ加工しやすいのが特長。金属の切文字のような立体感・高級感を出しながら、軽くて安く、取り付けも簡単なことから、店舗のファサード看板、オフィスやクリニックの受付サイン、店内の装飾文字まで幅広く選ばれています。白カルプ・黒カルプの素地仕上げのほか、表面にカッティングシートを貼ったり塗装したりすることで、自由な色・質感に仕上げられます。"
+  "カルプ文字とは、「カルプ」と呼ばれる発泡素材（ウレタン樹脂などをアクリルや塩ビで挟んだ板）を、文字やロゴの形に立体的に切り出した立体文字看板です。カルプは“Calcium in Plastic”が語源で、軽量かつ加工しやすいのが特長。金属の切文字のような立体感・高級感を出しながら、軽くて安く、取り付けも簡単なことから、お店の正面の看板、オフィスやクリニックの受付、店内の飾り文字まで幅広く選ばれています。白や黒のカルプをそのまま使うほか、表面にカッティングシートを貼ったり塗装したりすることで、自由な色・質感に仕上げられます。"
 
-// 文字高の基準についての補足（競合も必須にしている重要情報）
+// 文字の高さの基準についての補足（競合も必須にしている重要情報）
 export const KARUP_HEIGHT_NOTE =
-  "カルプ文字の「文字高」は長辺が基準です。たとえば縦より横が長い文字の場合、横幅を文字高として計算します。"
+  "カルプ文字の金額は、「1文字の縦の大きさ（文字の高さ）」と「厚み」と「文字の数」で決まります。高さ20cmは、入口の上の店名によく選ばれる大きさです。"
 
 // 素材・仕上げ比較セクション（白/黒は KARUP_COLORS、仕上げは KARUP_FINISHES を流用しつつ、画像を追加）
 export type FinishShowItem = {
@@ -150,24 +150,14 @@ export const KARUP_SPEC_GUIDE: SpecGuideItem[] = [
   },
 ]
 
-// 価格早見表（文字高×厚み・素地・税込目安・1文字あたり）
-export type KarupPriceRow = {
-  height: string
-  t10: string
-  t20: string
-  t30: string
-}
-
-export const KARUP_PRICE_LIST: KarupPriceRow[] = [
-  { height: "100mm", t10: "1,848円", t20: "2,772円", t30: "3,696円" },
-  { height: "150mm", t10: "1,848円", t20: "2,772円", t30: "3,696円" },
-  { height: "200mm", t10: "2,200円", t20: "3,300円", t30: "4,400円" },
-  { height: "300mm", t10: "4,950円", t20: "7,425円", t30: "9,900円" },
-  { height: "400mm", t10: "8,800円", t20: "13,200円", t30: "17,600円" },
-]
+// 価格表（文字の高さ×厚み）。金額はここに書かず、料金計算と同じ calcKarup で出す（components/sign-type-lp/karup/price-list.tsx）
+/** 価格表に出す文字の高さ（mm） */
+export const KARUP_PRICE_HEIGHTS = [100, 200, 300, 400] as const
+/** 価格表で見せる文字の数。ヒーローや料金ページの「6文字・高さ20cmで39,160円〜」と同じ条件 */
+export const KARUP_PRICE_CHARS = 6
 
 export const KARUP_PRICE_LIST_NOTE =
-  "上記は素地仕上げ・1文字あたりの本体概算（税込）です。文字高は長辺基準。カッティングシート貼りは+30%、塗装は+45%、デザイン作成は別途+¥10,000〜、送料・取付金具・施工費は別途。文字高150mm以下は最低基本単価が適用されます。"
+  "白いカルプに好きな色のシートを貼って、ローマ字6文字を作るときの金額です（税込）。漢字・ひらがな・カタカナや黒いカルプは、少し高くなります。途中の大きさは、ひとつ上の大きさの金額です（高さ15cmなら20cmの金額）。デザイン（5,500円〜）・送料・取り付けは別にかかります。1文字だけなら、高さ10cm・厚み10mmで7,150円〜です。"
 
 // 他の立体文字との違い（3者比較）
 export type VsRow = {
@@ -179,15 +169,15 @@ export type VsRow = {
 }
 
 export const KARUP_VS_ROWS: VsRow[] = [
-  { axis: "価格", karup: "コスパが良い", stainless: "高め", acrylic: "中程度", winner: "karup" },
-  { axis: "重量", karup: "軽量", stainless: "重い", acrylic: "中程度", winner: "karup" },
+  { axis: "価格", karup: "抑えめ", stainless: "高め", acrylic: "中程度", winner: "karup" },
+  { axis: "重さ", karup: "軽い", stainless: "重い", acrylic: "中程度", winner: "karup" },
   { axis: "立体感", karup: "厚みを自由に選べる", stainless: "シャープで薄め", acrylic: "厚みは中程度" },
   { axis: "質感", karup: "マット〜光沢・塗装自由", stainless: "金属の高級感", acrylic: "透明感・光沢" },
-  { axis: "屋外耐久", karup: "表面アクリルで屋外可", stainless: "非常に高い", acrylic: "高い", winner: "stainless" },
-  { axis: "取付", karup: "両面テープ/ボンドで簡単", stainless: "ビス・溶接など要施工", acrylic: "ビス・接着", winner: "karup" },
+  { axis: "屋外での持ち", karup: "表面がアクリルなので屋外でも使える", stainless: "非常に高い", acrylic: "高い", winner: "stainless" },
+  { axis: "取り付け", karup: "両面テープやボンドで簡単", stainless: "壁に穴をあける工事が必要", acrylic: "ビス・接着", winner: "karup" },
   {
     axis: "向いている用途",
-    karup: "店舗ファサード・内装・コスパ重視",
+    karup: "お店の正面・店内・費用を抑えたいとき",
     stainless: "高級店・銘板・長期屋外",
     acrylic: "表札・受付・透明感重視",
   },
@@ -199,7 +189,7 @@ export const KARUP_VS_CONCLUSION = {
     points: [
       "立体感を出しつつコストを抑えたい",
       "軽量で取付を簡単にしたい",
-      "店舗ファサード・内装サイン・装飾文字",
+      "お店の正面・店内の壁・飾り文字に使いたい",
     ],
   },
   others: [
@@ -231,12 +221,12 @@ export type IndustryItem = {
 export const KARUP_INDUSTRIES: IndustryItem[] = [
   {
     id: "facade",
-    industry: "店舗ファサード",
+    industry: "お店の正面",
     catch: "店の顔を立体的に魅せる",
     description:
-      "店名やロゴを立体文字で壁面に。平面看板より目を引き、遠くからの視認性も高まります。",
+      "店名やロゴを立体文字で壁面に。平面看板より目を引き、遠くからも見つけやすくなります。",
     imagePath: "/images/sign-types/karup-letter/industries/industry-facade.jpg",
-    imageAlt: "店舗ファサードの壁面に取り付けられた立体カルプ文字の事例",
+    imageAlt: "お店の正面の壁に取り付けた、カルプの立体文字",
   },
   {
     id: "restaurant",
@@ -347,7 +337,7 @@ export const KARUP_CONSTRUCTION = {
       "大型・文字数が多い",
       "裏ピンで浮かせてきれいに固定したい",
       "壁面がタイル・石材・コンクリート",
-      "ファサードの顔として正確に揃えたい",
+      "お店の顔なので、まっすぐきれいに揃えたい",
     ],
     imagePath: "/images/sign-types/karup-letter/construction/construction-pro.jpg",
     imageAlt: "プロが裏ピンでカルプ立体文字を壁面に施工する様子",
@@ -372,7 +362,7 @@ export const KARUP_FAQS: FaqItem[] = [
     id: "q2",
     question: "厚みは何mmを選べばいいですか？",
     answer:
-      "屋内や小ぶりな文字には10mm、多くの店舗看板には標準的な20mm、遠くからの視認性や存在感を重視するなら30mmがおすすめです。厚いほど立体感と影が強くなります。迷う場合はご相談ください。",
+      "屋内や小ぶりな文字には10mm、多くの店舗看板には標準的な20mm、遠くからの見えやすさや存在感を重視するなら30mmがおすすめです。厚いほど立体感と影が強くなります。迷う場合はご相談ください。",
   },
   {
     id: "q3",
@@ -384,7 +374,7 @@ export const KARUP_FAQS: FaqItem[] = [
     id: "q4",
     question: "デザインデータがなくても依頼できますか？",
     answer:
-      "はい、可能です。店舗名・ロゴイメージ・希望の書体や雰囲気・参考画像などをもとに、デザイン作成からご相談いただけます。デザイン作成は別途+¥10,000〜となります。",
+      "はい、可能です。店舗名・ロゴイメージ・希望の書体や雰囲気・参考画像などをもとに、デザイン作成からご相談いただけます。文字とロゴの配置なら5,500円〜（税込）です。",
   },
   {
     id: "q5",

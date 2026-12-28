@@ -42,10 +42,10 @@ const PLANS = DESIGN_FEES.map((f, i) => ({
 }))
 
 const DECIDE = [
-  { img: visual("design-decide-color"), title: "配色", desc: "背景と文字の明度差で視認性を確保。業種のイメージ（和食＝黒×金、クリニック＝白×青、カフェ＝木目×白）に合わせます。" },
+  { img: visual("design-decide-color"), title: "配色", desc: "背景と文字の明るさの差で、読みやすく。業種のイメージ（和食＝黒×金、クリニック＝白×青、カフェ＝木目×白）に合わせます。" },
   { img: visual("design-decide-font"), title: "フォント", desc: "遠くから読める太めのゴシックを基本に、和食は筆文字、サロンはセリフ体など、お店の雰囲気で選びます。" },
   { img: visual("design-decide-copy"), title: "文言と情報の優先順位", desc: "業態名→店名→営業時間→電話番号の順に大きく。「何の店か」が3秒で伝わる構成にします。" },
-  { img: visual("design-decide-size"), title: "サイズと視認距離", desc: "文字高1cmで約4〜5m読める目安から、通りの幅と見る距離に合わせて文字サイズを決めます。" },
+  { img: visual("design-decide-size"), title: "大きさと、読める距離", desc: "文字の高さ1cmで約4〜5m読める目安から、通りの幅と見る距離に合わせて文字サイズを決めます。" },
 ]
 
 const FLOW = [

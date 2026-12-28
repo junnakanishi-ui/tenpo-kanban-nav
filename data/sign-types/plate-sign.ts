@@ -32,7 +32,7 @@ export const PLATE_SIGN_WHAT_IS_FEATURES: WhatIsFeature[] = [
       "設置場所に合わせて自由なサイズで製作可能。お店の壁面にぴったりサイズで作れます。",
     imagePath: "/images/sign-types/plate-sign/what-is/what-is-03-custom.jpg",
     imageAlt:
-      "美容室の店舗ファサードに合わせて作られた横長のプレート看板。オーダーサイズで設置場所にぴったり収まることを示す事例",
+      "美容室の正面に合わせて作られた横長のプレート看板。オーダーサイズで設置場所にぴったり収まることを示す事例",
   },
 ]
 
@@ -80,7 +80,7 @@ export const PLATE_SIGN_HERO_IMAGES: HeroFacadeImage[] = [
   {
     id: "salon",
     src: "/images/sign-types/plate-sign/hero/hero-04-salon.jpg",
-    alt: "hair atelier Tsumugiの横長プレート看板。美容室のファサードに設置",
+    alt: "hair atelier Tsumugiの横長プレート看板。美容室の正面に設置",
     size: "md",
   },
   {
@@ -257,11 +257,11 @@ export const PLATE_SIGN_WORK_EXAMPLES: WorkExample[] = [
     id: "salon",
     imagePath: "/images/sign-types/plate-sign/hero/hero-04-salon.jpg",
     imageAlt:
-      "hair atelier Tsumugiの横長プレート看板。美容室のファサードに設置",
+      "hair atelier Tsumugiの横長プレート看板。美容室の正面に設置",
     category: "salon",
     categoryLabel: "美容室",
     storeName: "hair atelier Tsumugi",
-    detail: "ガラスファサードに横長で配置",
+    detail: "ガラス張りの正面に横長で配置",
   },
   {
     id: "studio",
@@ -382,8 +382,6 @@ export type PriceListCategory = "small" | "medium" | "large" | "xl"
 export type PriceListItem = {
   width: number
   height: number
-  priceOnly: number
-  priceWithInstall: number | "consult"
   use: string
   badge?: "popular" | "standard"
 }
@@ -398,99 +396,76 @@ export type PriceListCategoryConfig = {
 }
 
 /**
- * サイズ・価格早見表データ。
- * 既存の PRICE_LIST（data/simulators/plate-sign.ts）と価格を一致させること。
- * 製作+施工価格の計算ルール：
- *   - 長辺1500&短辺1000以下：+30,000円（1名施工）
- *   - 長辺1820&短辺910以下：+30,000円（1名施工、サブロク含む）
- *   - 長辺2500&短辺1500以下：+60,000円（2名施工）
- *   - それ以上：要相談 ("consult")
+ * 大きさごとの価格表。金額はここに書かず、料金計算と同じ calcSimulator で出す（components/sign-type-lp/price-list）。
+ * 板の値段は data/simulators/plate-sign.ts、取り付け費は data/pricing-rules.ts を直せば、表も計算も一緒に変わる。
  */
 export const PLATE_SIGN_PRICE_LIST: PriceListCategoryConfig[] = [
   {
     id: "small",
-    title: "小型 - 店頭の補助看板・案内サイン向け",
-    description: "入口案内、駐車場番号、店内補助サインに最適",
+    title: "小さめ｜入口の案内や駐車場に",
+    description: "営業時間の案内、駐車場の番号、店内の表示に。",
     iconName: "arrowDownSquare",
     items: [
       {
         width: 600,
         height: 450,
-        priceOnly: 6800,
-        priceWithInstall: 36800,
         use: "入口の案内、駐車場番号、店内補助サイン",
       },
       {
         width: 910,
         height: 600,
-        priceOnly: 7900,
-        priceWithInstall: 37900,
         use: "入口看板、店頭スタンドの補助",
       },
       {
         width: 910,
         height: 910,
-        priceOnly: 10700,
-        priceWithInstall: 40700,
         use: "正方形の入口プレート、社名サイン",
       },
     ],
   },
   {
     id: "medium",
-    title: "中型 - 店舗看板の定番サイズ",
-    description: "店舗看板・社名プレートの定番サイズ",
+    title: "中くらい｜お店の看板の定番",
+    description: "入口の上や横に付ける、よく選ばれる大きさです。",
     iconName: "square",
     items: [
       {
         width: 1200,
         height: 450,
-        priceOnly: 9000,
-        priceWithInstall: 39000,
         use: "細長の店舗看板、エントランス上",
       },
       {
         width: 1200,
         height: 600,
-        priceOnly: 10500,
-        priceWithInstall: 40500,
         use: "一般的な店舗看板の定番サイズ",
         badge: "popular",
       },
       {
         width: 1200,
         height: 910,
-        priceOnly: 13300,
-        priceWithInstall: 43300,
-        use: "大きめの店舗看板、ファサード",
+        use: "大きめの店舗看板、お店の正面に",
       },
     ],
   },
   {
     id: "large",
-    title: "大型 - 店舗正面・会社入口向け",
-    description: "お店の正面や会社の入口に。幅182cmの板をそのまま使います",
+    title: "大きめ｜お店の正面や会社の入口に",
+    description: "幅182cmの板をそのまま使います。通りの向こうからも読めます。",
     iconName: "squareHalf",
     items: [
       {
         width: 1820,
         height: 450,
-        priceOnly: 11900,
-        priceWithInstall: 41900,
         use: "細長の大型サイン、フェンス看板",
       },
       {
         width: 1820,
         height: 600,
-        priceOnly: 13600,
-        priceWithInstall: 43600,
         use: "横長の店舗看板、駐車場入口",
       },
       {
         width: 1820,
         height: 910,
-        priceOnly: 12800,
-        priceWithInstall: 42800,
         use: "もとの板1枚ぶん。いちばんお得な大きさ",
         badge: "standard",
       },
@@ -499,40 +474,32 @@ export const PLATE_SIGN_PRICE_LIST: PriceListCategoryConfig[] = [
   },
   {
     id: "xl",
-    title: "超大型 - 会社・施設・倉庫向け",
-    description: "2000mm超の大型施設用看板",
+    title: "特大｜工場や倉庫、大きな施設に",
+    description: "幅2mを超える大きさ。車で走っている人からも見えます。",
     iconName: "squarePlus",
     items: [
       {
         width: 2000,
         height: 1000,
-        priceOnly: 18200,
-        priceWithInstall: "consult",
         use: "中規模会社の正面看板",
       },
       {
         width: 2440,
         height: 1220,
-        priceOnly: 25400,
-        priceWithInstall: "consult",
         use: "大型店舗・施設の入口看板",
       },
       {
         width: 4000,
         height: 1000,
-        priceOnly: 33000,
-        priceWithInstall: "consult",
         use: "大規模施設・倉庫の横長看板",
       },
       {
         width: 4880,
         height: 1220,
-        priceOnly: 45200,
-        priceWithInstall: "consult",
         use: "超大型施設・工場・物流倉庫",
       },
     ],
-    note: "**超大型サイズ（2000mm超）の施工費について：** 長辺・短辺の組み合わせで施工人員が変動するため、施工込みの正確な金額は個別お見積もりとなります。詳細はシミュレーターまたはお問い合わせよりご相談ください。",
+    note: "**幅2m以上の、取り付け費について：** 職人2名でうかがうときの目安です。足場や高所作業車が必要な場所は、その費用が別にかかります。取り付けたい場所の写真を送っていただければ、翌営業日までに目安をお返しします。",
   },
 ]
 
@@ -554,15 +521,15 @@ export const SIGN_COMPARISON_SEGMENTS: SegmentCardData[] = [
     title: "費用を抑えて、自由にデザイン",
     signName: "プレート看板",
     features: ["何枚か並べれば、とても大きな看板にもできます", "料理の写真やイラストも、そのまま入れられます", "表面に保護フィルムを貼るので屋外でも使えます"],
-    priceLabel: "¥6,800〜",
+    priceLabel: "7,480円〜",
     isFeatured: true,
   },
   {
     id: "acrylic",
     title: "透明感のある、上品な入口に",
     signName: "アクリル看板",
-    features: ["表札やロゴにぴったりの小さめサイズ（200〜600mm）", "金具で壁から浮かせると、ぐっと高級に見えます"],
-    priceLabel: "¥8,800〜",
+    features: ["表札やロゴにぴったりの小さめサイズ（20〜60cm）", "金具で壁から浮かせると、ぐっと高級に見えます"],
+    priceLabel: "9,020円〜",
     href: "/sign-types/acrylic-sign",
     isFeatured: false,
   },
@@ -571,7 +538,7 @@ export const SIGN_COMPARISON_SEGMENTS: SegmentCardData[] = [
     title: "店名を、立体の文字で",
     signName: "カルプ文字",
     features: ["軽いので、壁に負担をかけずに付けられます", "ライトを当てると影が出て、夜もよく目立ちます"],
-    priceLabel: "文字の数で変わります",
+    priceLabel: "6文字で 39,160円〜",
     href: "/sign-types/karup-letter",
     isFeatured: false,
   },
@@ -580,7 +547,7 @@ export const SIGN_COMPARISON_SEGMENTS: SegmentCardData[] = [
     title: "金属の質感で、長く使う",
     signName: "ステンレス切文字",
     features: ["店名・会社名・マンション名の銘板に", "小さな文字も作れて、年月がたつほど味が出ます"],
-    priceLabel: "¥3,630〜",
+    priceLabel: "6文字で 46,860円〜",
     href: "/sign-types/stainless-letter",
     isFeatured: false,
   },
@@ -597,50 +564,50 @@ export type ComparisonRow = {
 
 export const SIGN_COMPARISON_TABLE: ComparisonRow[] = [
   {
-    category: "最安価格",
-    plate: "¥6,800〜",
-    acrylic: "¥8,800〜",
-    culp: "文字数次第",
-    stainless: "¥3,630〜",
+    category: "いくらから（製作だけ）",
+    plate: "7,480円〜",
+    acrylic: "9,020円〜",
+    culp: "39,160円〜（6文字）",
+    stainless: "46,860円〜（6文字）",
     plateRank: "best",
   },
   {
-    category: "主な用途",
+    category: "向いている使い方",
     plate: "全業種の看板・案内",
     acrylic: "表札・店舗ロゴ",
     culp: "店舗名・装飾",
     stainless: "店舗名・マンション名",
   },
   {
-    category: "デザイン自由度",
-    plate: "◎ 写真・複雑デザインOK",
-    acrylic: "○ シンプル中心",
-    culp: "△ 文字のみ",
-    stainless: "△ 文字のみ",
+    category: "デザインの自由さ",
+    plate: "◎ 写真もイラストも入れられる",
+    acrylic: "○ すっきりしたデザイン向き",
+    culp: "△ 文字とロゴだけ",
+    stainless: "△ 文字とロゴだけ",
     plateRank: "best",
   },
   {
     category: "立体感",
     plate: "平面",
-    acrylic: "浮かしビスで少し",
+    acrylic: "金具で浮かせて少し",
     culp: "あり（厚みあり）",
     stainless: "あり（薄い金属板）",
     plateRank: "ok",
   },
   {
-    category: "サイズ自由度",
-    plate: "◎◎ 分割看板で実質無制限",
+    category: "大きさの自由さ",
+    plate: "◎ 並べて、いくらでも大きく",
     acrylic: "△ 60×60cmくらいまで",
-    culp: "○ 文字単位で対応",
+    culp: "○ 1文字ずつ、好きな大きさで",
     stainless: "○ 高さ8〜50cm",
     plateRank: "best",
   },
   {
-    category: "耐候性",
-    plate: "○ UVラミネートで長期",
-    acrylic: "○ 屋外OK",
-    culp: "○ 屋外OK",
-    stainless: "◎ 経年が味に",
+    category: "屋外での持ち",
+    plate: "○ 保護フィルムで長持ち",
+    acrylic: "○ 屋外で使える",
+    culp: "○ 屋外で使える",
+    stainless: "◎ 年月がたつほど味が出る",
     plateRank: "good",
   },
   {
@@ -648,14 +615,14 @@ export const SIGN_COMPARISON_TABLE: ComparisonRow[] = [
     plate: "○ 実用的",
     acrylic: "◎ 透明感",
     culp: "◎ 立体感",
-    stainless: "◎◎ 金属の質感",
+    stainless: "◎ 金属の質感",
     plateRank: "ok",
   },
   {
-    category: "製作のみ販売",
+    category: "製作だけの注文",
     plate: "○ 全国対応",
     acrylic: "○ 全国対応",
-    culp: "○ DIY設置も対応",
+    culp: "○ ご自身での取り付けもOK",
     stainless: "○ 全国対応",
     plateRank: "best",
   },

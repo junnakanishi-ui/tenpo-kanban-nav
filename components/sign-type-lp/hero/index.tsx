@@ -17,7 +17,7 @@ export function Hero() {
         <HeroCollage
           main={{
             src: "/images/sign-types/plate-sign/hero/hero-04-salon.jpg",
-            alt: "hair atelier Tsumugiの横長プレート看板。美容室のファサードに設置",
+            alt: "hair atelier Tsumugiの横長プレート看板。美容室の正面に設置",
             label: "美容室",
           }}
           subs={[
@@ -35,7 +35,7 @@ export function Hero() {
         />
       }
       facts={[
-        { label: "価格目安（製作のみ）", value: price?.production ?? "6,800円〜" },
+        { label: "価格目安（製作のみ）", value: price?.production ?? "7,480円〜" },
         { label: "製作実績", value: "年間7,000件以上" },
         { label: "デザイン実績", value: "年間2,000件以上" },
       ]}

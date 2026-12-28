@@ -260,7 +260,7 @@ export function Conclusions({ items, className = "" }: { items: Conclusion[]; cl
   )
 }
 
-/** 列の少ない価格表（文字高×厚み など）。スマホでも横に動かさずに読める大きさで出す */
+/** 列の少ない価格表（文字の高さ×厚み など）。スマホでも横に動かさずに読める大きさで出す */
 export function PriceMatrix({ columns, rows, className = "" }: { columns: readonly string[]; rows: readonly (readonly string[])[]; className?: string }) {
   return (
     <div className={`overflow-hidden rounded-3xl bg-card ring-1 ring-border ${className}`.trim()}>
@@ -319,7 +319,7 @@ export function RelatedSigns({ slugs, className = "bg-secondary" }: { slugs: rea
           items={items.map((t) => ({
             id: t.slug,
             title: t.name,
-            sub: getPriceRow(t.slug)?.from ?? t.price,
+            sub: getPriceRow(t.slug)?.from,
             text: t.desc,
             image: { src: t.img, alt: t.alt },
             href: t.href,
