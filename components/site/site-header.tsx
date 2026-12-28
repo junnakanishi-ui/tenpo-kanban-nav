@@ -66,7 +66,7 @@ export function SiteHeader() {
           </span>
           <span className="flex flex-col leading-none">
             <span className="whitespace-nowrap text-[17px] font-black tracking-[0.06em] text-primary lg:text-xl">店舗看板ナビ</span>
-            <span className="mt-1.5 hidden whitespace-nowrap text-[12px] font-bold tracking-[0.08em] text-foreground lg:block">
+            <span className="mt-1.5 hidden whitespace-nowrap text-xs font-bold tracking-[0.08em] text-foreground lg:block">
               看板の製作のみ・全国施工に対応
             </span>
           </span>
@@ -84,7 +84,7 @@ export function SiteHeader() {
             </span>
             <span className="flex flex-col leading-none">
               <span className="whitespace-nowrap text-[22px] font-black tracking-[0.04em] text-primary">{SITE_CONTACT.telDisplay}</span>
-              <span className="mt-1 whitespace-nowrap text-[12px] font-bold tracking-[0.06em] text-foreground">受付 {SITE_CONTACT.hours.tel}</span>
+              <span className="mt-1 whitespace-nowrap text-xs font-bold tracking-[0.06em] text-foreground">受付 {SITE_CONTACT.hours.tel}</span>
             </span>
           </a>
           <a
@@ -217,7 +217,7 @@ export function SiteHeader() {
                 <Link href={ROUTES.privacy}>プライバシーポリシー</Link>
               </li>
             </ul>
-            <p className="mt-4 text-xs text-muted-foreground">電話受付：{SITE_CONTACT.hours.tel}</p>
+            <p className="mt-4 text-sm text-muted-foreground">電話受付：{SITE_CONTACT.hours.tel}</p>
           </div>
         </div>
       )}

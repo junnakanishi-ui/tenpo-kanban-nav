@@ -70,10 +70,9 @@ export function VsOthersSection() {
     <section id="vs-others" aria-labelledby="vs-others-heading" className="bg-muted">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">COMPARISON</p>
           <h2
             id="vs-others-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>立体文字看板の選び方｜ステンレス・カルプ・アクリル切文字</Jp>
           </h2>

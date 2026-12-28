@@ -11,8 +11,7 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-heading" className="bg-secondary/60">
       <div className="mx-auto max-w-4xl px-4 py-14 md:px-6 md:py-20">
         <div className="text-center">
-          <p className="eyebrow">FAQ</p>
-          <h2 id="faq-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
+          <h2 id="faq-heading" className="text-balance text-2xl font-black text-primary md:text-4xl">
             よくある質問
           </h2>
           <p className="mt-4 leading-relaxed text-foreground">

@@ -10,7 +10,7 @@ export function LpSpecGuide({ lp }: { lp: SignTypeLP }) {
   return (
     <section id="spec-guide" aria-labelledby="spec-guide-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id="spec-guide-heading" eyebrow="SPEC GUIDE" title={title} lead={lead} />
+        <SectionHeading id="spec-guide-heading" title={title} lead={lead} />
         <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
           {items.map((item) => (
             <li key={item.id} className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">

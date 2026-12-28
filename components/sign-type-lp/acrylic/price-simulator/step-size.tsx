@@ -27,7 +27,7 @@ export function StepSize({ type, value, onChange }: Props) {
               type="button"
               onClick={() => onChange(size.key)}
               className={cn(
-                "rounded-lg border py-2 text-xs font-medium transition-all",
+                "rounded-lg border py-2 text-sm font-medium transition-all",
                 isActive
                   ? "border-2 border-[#0F2742] bg-[#EAF4FF] text-[#0F2742]"
                   : "border border-slate-200 bg-white text-muted-foreground hover:border-[#0F2742]"
@@ -38,7 +38,7 @@ export function StepSize({ type, value, onChange }: Props) {
           )
         })}
       </div>
-      <p className="mt-3 text-xs text-muted-foreground">
+      <p className="mt-3 text-sm text-muted-foreground">
         透明は200角〜／白・黒は300×200〜。表にないサイズも製作可
       </p>
     </StepCard>

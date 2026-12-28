@@ -117,7 +117,6 @@ export default function SignTypesHubPage() {
       <main>
         {/* ① ヒーロー */}
         <PageHero
-          eyebrow="SIGN TYPES"
           title={"店舗看板の種類一覧。\n11種類を用途と価格で比較。"}
           lead="プレート看板・アクリル看板・カルプ文字・店頭幕など、代表的な11種類を用途と価格帯で比べられます。はじめての方でも、設置場所と予算から絞り込めます。"
           intro={[
@@ -146,10 +145,9 @@ export default function SignTypesHubPage() {
         <section aria-labelledby="sign-types-explore-heading" className="bg-muted">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">EXPLORE</p>
               <h2
                 id="sign-types-explore-heading"
-                className="mt-3 text-2xl font-black text-primary md:text-4xl"
+                className="text-2xl font-black text-primary md:text-4xl"
               >
                 <Jp>用途・価格帯から看板を探す</Jp>
               </h2>
@@ -167,10 +165,9 @@ export default function SignTypesHubPage() {
         <section aria-labelledby="sign-types-guide-heading">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">HOW TO CHOOSE</p>
               <h2
                 id="sign-types-guide-heading"
-                className="mt-3 text-2xl font-black text-primary md:text-4xl"
+                className="text-2xl font-black text-primary md:text-4xl"
               >
                 <Jp>看板の選び方ガイド</Jp>
               </h2>
@@ -210,7 +207,7 @@ export default function SignTypesHubPage() {
               </table>
             </div>
 
-            <p className="mt-4 text-xs text-muted-foreground">
+            <p className="mt-4 text-sm text-muted-foreground">
               ※
               価格はサイズ・仕様・施工条件により変動する目安です。詳細な概算は各看板ページの価格シミュレーター、またはお問い合わせにてご確認ください。
             </p>
@@ -226,10 +223,9 @@ export default function SignTypesHubPage() {
             />
 
             <div className="text-center">
-              <p className="eyebrow">FAQ</p>
               <h2
                 id="sign-types-faq-heading"
-                className="mt-3 text-2xl font-black text-primary md:text-4xl"
+                className="text-2xl font-black text-primary md:text-4xl"
               >
                 <Jp>看板の種類に関するよくある質問</Jp>
               </h2>
@@ -264,41 +260,11 @@ export default function SignTypesHubPage() {
         </section>
 
         {/* ⑤ 最終CTA */}
-        <section id="final-cta" aria-labelledby="sign-types-final-cta-heading" className="bg-primary">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="eyebrow">CONTACT</p>
-              <h2
-                id="sign-types-final-cta-heading"
-                className="mt-3 text-balance text-2xl font-black text-primary-foreground md:text-4xl"
-              >
-                <Jp>どの看板が合うか、プロに相談しませんか？</Jp>
-              </h2>
-              <p className="mt-4 text-pretty leading-relaxed text-primary-foreground/90">
-                看板の種類選び・サイズ・価格まで、専門スタッフがまとめてご相談に応じます。電話・LINE・フォームからお気軽にどうぞ。
-              </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
-                <Link
-                  href={SITE_CONTACT.contactPath}
-                  className="inline-flex min-w-[230px] items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform hover:-translate-y-0.5"
-                >
-                  価格・施工で相談する
-                  <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                </Link>
-                <a
-                  href={SITE_CONTACT.telHref}
-                  className="inline-flex min-w-[230px] items-center justify-center gap-2 rounded-full bg-primary-foreground/10 px-7 py-3.5 text-sm font-bold text-primary-foreground ring-1 ring-primary-foreground/30 transition-colors hover:bg-primary-foreground/20"
-                >
-                  <Phone className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                  電話で相談する
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ⑥ ContactChannels */}
-        <ContactChannels />
+        <ContactChannels
+          title="どの看板が合うか、プロに相談しませんか？"
+          subtitle="看板の種類選び・サイズ・価格まで、専門スタッフがまとめてご相談に応じます。お店の写真を1枚送っていただくだけでも大丈夫です。"
+          location="sign-types"
+        />
       </main>
       <SiteFooter />
     </div>

@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta } from "@/components/site/page-cta"
 import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
@@ -27,7 +26,6 @@ export default function FaqPage() {
       <JsonLd data={faqLd(ALL_FAQS.map((f) => ({ q: f.question, a: f.answer })))} />
       <main>
         <PageHero
-          eyebrow="FAQ"
           title="よくあるご質問"
           lead="料金・製作のみ・全国施工・デザイン・納期・お支払いについて、よくいただくご質問にお答えします。"
           breadcrumbs={[{ label: "よくある質問" }]}
@@ -84,7 +82,6 @@ export default function FaqPage() {
           subtitle="LINE・フォームは24時間受付。写真を添えていただければ、より具体的にお答えできます。"
           location="faq"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

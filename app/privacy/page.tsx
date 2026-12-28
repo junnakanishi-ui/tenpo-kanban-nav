@@ -82,8 +82,7 @@ export default function PrivacyPage() {
         <section className="bg-background">
           <div className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
             <Breadcrumbs items={[{ label: "プライバシーポリシー" }]} className="mb-6" />
-            <p className="eyebrow">PRIVACY POLICY</p>
-            <h1 className="mt-3 text-2xl font-black text-primary md:text-4xl"><Jp>プライバシーポリシー</Jp></h1>
+            <h1 className="text-2xl font-black text-primary md:text-4xl"><Jp>プライバシーポリシー</Jp></h1>
             <p className="mt-4 leading-relaxed text-muted-foreground">
               {COMPANY_NAME}（以下「当社」）は、当社が運営する「店舗看板ナビ」においてお客様からお預かりする個人情報について、以下のとおり取り扱います。
             </p>
@@ -99,7 +98,7 @@ export default function PrivacyPage() {
                 </section>
               ))}
             </div>
-            <p className="mt-10 text-xs text-muted-foreground">制定日：2025年4月1日</p>
+            <p className="mt-10 text-sm text-muted-foreground">制定日：2025年4月1日</p>
           </div>
         </section>
       </main>

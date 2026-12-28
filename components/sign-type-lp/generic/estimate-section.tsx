@@ -7,7 +7,7 @@ export function LpEstimateSection({ lp }: { lp: SignTypeLP }) {
   return (
     <section id="estimate" aria-labelledby="estimate-heading" className="bg-primary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading dark id="estimate-heading" eyebrow="PRICE SIMULATOR" title={lp.estimate.title} lead={lp.estimate.lead} />
+        <SectionHeading dark id="estimate-heading" title={lp.estimate.title} lead={lp.estimate.lead} />
         <div className="mt-10 md:mt-12">
           <QuickEstimate config={lp.estimate} slug={lp.slug} />
         </div>

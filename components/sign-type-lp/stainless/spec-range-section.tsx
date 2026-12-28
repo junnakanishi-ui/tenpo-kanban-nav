@@ -23,10 +23,9 @@ export function SpecRangeSection() {
     <section id="specifications" aria-labelledby="specifications-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">SPECIFICATIONS</p>
           <h2
             id="specifications-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>製作可能なサイズとお手入れについて</Jp>
           </h2>
@@ -78,7 +77,7 @@ export function SpecRangeSection() {
                 </tbody>
               </table>
             </div>
-            <p className="border-t border-border px-5 py-3 text-xs leading-relaxed text-muted-foreground md:px-6">
+            <p className="border-t border-border px-5 py-3 text-sm leading-relaxed text-muted-foreground md:px-6">
               ※ 書体・文字内容・設置環境により製作可否・価格が変わります。詳細はお見積もり時にご確認ください。
             </p>
           </div>

@@ -22,9 +22,9 @@ export const SelectField = forwardRef<HTMLSelectElement, Props>(function SelectF
       <label htmlFor={inputId} className="block text-[15px] font-bold text-primary md:text-base">
         {label}
         {required ? (
-          <span className="ml-1.5 rounded bg-accent/15 px-1.5 py-0.5 text-[12px] font-bold text-accent">必須</span>
+          <span className="ml-1.5 rounded bg-accent/15 px-1.5 py-0.5 text-xs font-bold text-accent">必須</span>
         ) : (
-          <span className="ml-1.5 text-[12px] font-bold text-muted-foreground">任意</span>
+          <span className="ml-1.5 text-xs font-bold text-muted-foreground">任意</span>
         )}
       </label>
       <select
@@ -45,7 +45,7 @@ export const SelectField = forwardRef<HTMLSelectElement, Props>(function SelectF
         ))}
       </select>
       {hint && !error && (
-        <p id={`${inputId}-hint`} className="text-xs text-muted-foreground">
+        <p id={`${inputId}-hint`} className="text-sm text-muted-foreground">
           {hint}
         </p>
       )}

@@ -29,7 +29,7 @@ export function GuideCard({ article, large }: Props) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {cat && (
-          <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[12px] font-bold text-accent-foreground shadow-sm">
+          <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-xs font-bold text-accent-foreground shadow-sm">
             {cat.name}
           </span>
         )}

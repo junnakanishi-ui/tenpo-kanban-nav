@@ -4,7 +4,6 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta } from "@/components/site/page-cta"
 import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
@@ -29,7 +28,6 @@ export default function AreaHubPage() {
       <SiteHeader />
       <main>
         <PageHero
-          eyebrow="SERVICE AREA"
           title={"看板の製作・施工・撤去。\n全国47都道府県に対応。"}
           lead="製作のみなら全国へ発送。施工・点検・撤去は、地域の協力職人が伺います。都道府県を選ぶと、その地域での対応内容がわかります。"
           intro="製作のみなら全国へ発送、施工・点検・撤去は地域の協力職人が伺います。窓口は名古屋本社と東京・千葉・大阪・福岡・札幌の各拠点。都道府県を選ぶと、その地域での対応内容と気候に合わせた看板づくりの注意点をご覧いただけます。"
@@ -42,12 +40,12 @@ export default function AreaHubPage() {
 
         <section aria-labelledby="bases-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-            <SectionHeading id="bases-heading" eyebrow="BASES" title="自社拠点" lead="各拠点が窓口となり、グループ全国50拠点以上のネットワークと協力職人で全国をカバーします。" />
+            <SectionHeading id="bases-heading" title="自社拠点" lead="各拠点が窓口となり、グループ全国50拠点以上のネットワークと協力職人で全国をカバーします。" />
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {COMPANY_LOCATIONS.map((l) => (
                 <li key={l.name} className="rounded-2xl border-l-4 border-accent bg-card p-5 ring-1 ring-border">
                   <p className="font-black text-primary">{l.name}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">〒{l.zip} {l.address}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">〒{l.zip} {l.address}</p>
                 </li>
               ))}
             </ul>
@@ -77,7 +75,7 @@ export default function AreaHubPage() {
                           <Link href={areaPath(a.slug)} className="flex h-full items-center justify-between rounded-2xl bg-card px-5 py-4 ring-1 ring-border transition-colors hover:bg-secondary">
                             <div>
                               <p className="font-black text-primary">{a.name}</p>
-                              <p className="mt-0.5 text-xs text-muted-foreground">{a.cities.slice(0, 3).join("・")} ほか</p>
+                              <p className="mt-0.5 text-sm text-muted-foreground">{a.cities.slice(0, 3).join("・")} ほか</p>
                             </div>
                             <ArrowRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                           </Link>
@@ -96,7 +94,6 @@ export default function AreaHubPage() {
           subtitle="製作のみのご依頼も大歓迎。全国どこでも、同じ価格・同じ品質でご案内します。"
           location="area-hub"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

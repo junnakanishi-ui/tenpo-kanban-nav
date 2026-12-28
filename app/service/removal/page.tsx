@@ -4,7 +4,6 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
@@ -129,7 +128,6 @@ export default function RemovalPage() {
       />
       <main>
         <PageHero
-          eyebrow="SIGN REMOVAL"
           title={"看板の撤去、全国どこでも。\n処分から壁の補修まで一式。"}
           lead="閉店・移転・原状回復・リニューアルに伴う看板の撤去を、処分・電気工事・壁の補修まで一式で承ります。写真を送るだけで概算をご案内します。"
           intro="閉店・移転・テナント退去の原状回復、リニューアルに伴う撤去。壁面看板からLED電飾看板、高所の突き出し看板、基礎のある自立看板まで、撤去・処分・電気工事・補修を一式で承ります。写真を送るだけで、翌営業日までに撤去費の概算をご案内します。"
@@ -148,7 +146,7 @@ export default function RemovalPage() {
 
         <section aria-labelledby="cases-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="cases-heading" eyebrow="CASES" title="こんなときに、ご相談ください" />
+            <SectionHeading id="cases-heading" title="こんなときに、ご相談ください" />
             <div className="cards-2 mt-10 md:mt-12">
               {CASES.map((c, i) => (
                 <PhotoCard key={c.title} image={c.img} title={c.title} badge={`CASE ${String(i + 1).padStart(2, "0")}`}>
@@ -161,7 +159,7 @@ export default function RemovalPage() {
 
         <section id="fees" aria-labelledby="fees-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="fees-heading" eyebrow="REMOVAL FEES" title="撤去費用の目安" lead="税込の目安です。写真をお送りいただければ、高所作業車・電気工事・補修の要否を含めて事前に確定します。" />
+            <SectionHeading id="fees-heading" title="撤去費用の目安" lead="税込の目安です。写真をお送りいただければ、高所作業車・電気工事・補修の要否を含めて事前に確定します。" />
             <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
               {REMOVAL_FEES.map((f) => (
                 <div key={f.label} className="rounded-2xl bg-card p-5 ring-1 ring-border">
@@ -174,7 +172,7 @@ export default function RemovalPage() {
             <div className="mt-6 overflow-x-auto rounded-2xl bg-card ring-1 ring-border">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-xs text-muted-foreground">
+                  <tr className="border-b border-border text-left text-sm text-muted-foreground">
                     <th className="px-5 py-4 font-bold">看板の種類</th>
                     <th className="px-5 py-4 font-bold">撤去費（税込・処分費別）</th>
                     <th className="px-5 py-4 font-bold">内容・備考</th>
@@ -191,7 +189,7 @@ export default function RemovalPage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">
+            <p className="mt-4 text-sm text-muted-foreground">
               ※複数の看板を同時に撤去すると、作業費は1回分にまとまります。※費用の内訳と安くするコツは
               <Link href={guidePath("sign-removal-cost")} className="mx-1 font-bold text-primary underline decoration-accent underline-offset-4">
                 看板撤去の費用相場
@@ -212,8 +210,7 @@ export default function RemovalPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
               <div>
-                <p className="eyebrow">INCLUDED</p>
-                <h2 id="included-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl"><Jp>撤去作業に含まれるもの</Jp></h2>
+                <h2 id="included-heading" className="text-2xl font-black text-primary md:text-3xl"><Jp>撤去作業に含まれるもの</Jp></h2>
                 <ul className="mt-6 space-y-3">
                   {INCLUDED.map((i) => (
                     <li key={i} className="flex items-start gap-3 rounded-2xl bg-card p-4 ring-1 ring-border">
@@ -233,7 +230,7 @@ export default function RemovalPage() {
                 {GALLERY.map((g) => (
                   <li key={g.src} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                     <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1024px) 300px, 50vw" className="object-cover" />
-                    <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[12px] font-bold text-primary-foreground">{g.tag}</span>
+                    <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-xs font-bold text-primary-foreground">{g.tag}</span>
                   </li>
                 ))}
               </ul>
@@ -243,7 +240,7 @@ export default function RemovalPage() {
 
         <section aria-labelledby="flow-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="flow-heading" eyebrow="FLOW" title="撤去までの流れ" lead="ご相談から撤去完了まで、通常1〜2週間。退去日が迫っている場合はご相談ください。" />
+            <SectionHeading id="flow-heading" title="撤去までの流れ" lead="ご相談から撤去完了まで、通常1〜2週間。退去日が迫っている場合はご相談ください。" />
             <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
           </div>
         </section>
@@ -252,8 +249,7 @@ export default function RemovalPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
               <div>
-                <p className="eyebrow">RENEWAL</p>
-                <h2 id="renewal-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl"><Jp>撤去と新しい看板の取り付けを、同じ日に。</Jp></h2>
+                <h2 id="renewal-heading" className="text-2xl font-black text-primary md:text-3xl"><Jp>撤去と新しい看板の取り付けを、同じ日に。</Jp></h2>
                 <p className="mt-4 leading-relaxed text-muted-foreground">
                   古い看板を外して新しい看板を付けるなら、同日施工が最も経済的です。高所作業車と職人の出張が1回分で済み、看板がない日もありません。古い電飾看板をLED仕様のプレート看板やチャンネル文字に替えると、電気代も下がります。
                 </p>
@@ -268,7 +264,7 @@ export default function RemovalPage() {
               </div>
               <div>
                 <BeforeAfter before={visual("removal-renewal-before")} after={visual("removal-renewal-after")} beforeLabel="看板なし" afterLabel="看板を新設" />
-                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">同じ建物でも、看板と照明があるだけで「何の店か」「営業中か」が伝わり、通る人が足を止めます。</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">同じ建物でも、看板と照明があるだけで「何の店か」「営業中か」が伝わり、通る人が足を止めます。</p>
               </div>
             </div>
           </div>
@@ -279,12 +275,9 @@ export default function RemovalPage() {
         <PageCta
           title="撤去費の概算、写真を送るだけでお出しします。"
           subtitle="看板の全体と取付部の写真、設置住所、ご希望の時期をお送りください。翌営業日までに撤去費・処分費・補修費をまとめてご案内します。"
-          formLabel="撤去の見積もりを依頼"
-          lineLabel="LINEで看板の写真を送る"
           location="removal"
           st="看板の撤去"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

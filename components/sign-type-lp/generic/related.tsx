@@ -16,7 +16,6 @@ export function LpRelated({ lp }: { lp: SignTypeLP }) {
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading
           id="related-signs-heading"
-          eyebrow="RELATED"
           title="他の看板種類も気になる方へ"
           lead="店舗の用途や目的に応じて、最適な看板種類は変わります。組み合わせのご提案も可能です。"
         />

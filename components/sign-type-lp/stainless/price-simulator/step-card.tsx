@@ -17,7 +17,7 @@ export function StepCard({ title, hint, children, className }: StepCardProps) {
     >
       <div className="mb-4">
         <div className="text-[17px] font-medium text-primary">{title}</div>
-        {hint && <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{hint}</p>}
+        {hint && <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{hint}</p>}
       </div>
       {children}
     </div>

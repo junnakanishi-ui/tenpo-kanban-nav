@@ -316,7 +316,7 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNod
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-muted">
               <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 760px, 100vw" className="object-cover" />
             </div>
-            {b.caption && <figcaption className="mt-2 text-center text-xs text-muted-foreground">{b.caption}</figcaption>}
+            {b.caption && <figcaption className="mt-2 text-center text-sm text-muted-foreground">{b.caption}</figcaption>}
           </figure>
         )
       case "hr":

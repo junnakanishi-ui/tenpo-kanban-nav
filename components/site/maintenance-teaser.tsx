@@ -1,52 +1,57 @@
+import Image from "next/image"
 import Link from "next/link"
-import { PhotoCard } from "@/components/site/photo-card"
+import { ArrowRight } from "lucide-react"
 import { ROUTES } from "@/lib/routes"
 import { visual, type VisualSlotId } from "@/lib/visual"
 import { Jp } from "@/components/site/jp"
+import { SectionHeading } from "@/components/site/section-heading"
 
 const ITEMS: { img: VisualSlotId; title: string; desc: string; href: string }[] = [
-  { img: "home-more-design", title: "看板デザイン制作", desc: "デザイン費5,500円〜。設置写真への合成イメージで確認。", href: ROUTES.design },
-  { img: "home-more-inspection", title: "看板の点検", desc: "落下事故と条例違反を防ぐ安全点検。報告書作成も。", href: ROUTES.inspection },
-  { img: "home-more-repair", title: "修理・LED交換", desc: "点かない・色あせ・剥がれ。他社製の看板もOK。", href: ROUTES.repair },
-  { img: "home-more-removal", title: "看板の撤去", desc: "閉店・移転・原状回復。処分と補修まで一式で。", href: ROUTES.removal },
+  { img: "home-more-repair", title: "光らない・色あせた看板を直す", desc: "LEDへの交換、表の板やシートの張り替え。ほかの会社が付けた看板でも大丈夫です。", href: ROUTES.repair },
+  { img: "home-more-removal", title: "古い看板を外して、処分する", desc: "閉店・移転・退去のときに。壁の穴の補修までまとめて頼めます。33,000円〜。", href: ROUTES.removal },
+  { img: "home-more-inspection", title: "落ちないか、点検する", desc: "台風の前や、付けてから数年たったときに。写真つきの報告書をお渡しします。", href: ROUTES.inspection },
+  { img: "home-more-design", title: "デザインだけ頼む", desc: "文字だけなら5,500円〜。お店の写真に合わせて、仕上がりを見ながら決められます。", href: ROUTES.design },
 ]
 
-/** トップページ：新設以外のサービス（デザイン・点検・修理・撤去）への導線 */
+/** 新しく作る以外の相談（修理・撤去・点検・デザイン） */
 export function MaintenanceTeaser() {
   return (
-    <section aria-labelledby="maint-heading" className="bg-background">
-      <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">MORE SERVICES</p>
-          <h2 id="maint-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            <Jp>デザインから点検・修理・撤去まで、全国対応</Jp>
-          </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-foreground">
-            新しい看板だけでなく、今ある看板のお困りごとも。窓口はひとつ、47都道府県どこでも伺います。
-          </p>
-        </div>
-        <ul className="cards-2 mt-10">
-          {ITEMS.map((it) => (
-            <li key={it.href} className="flex">
-              <PhotoCard
-                image={visual(it.img)}
-                title={it.title}
-                href={it.href}
-                className="w-full"
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-              >
-                {it.desc}
-              </PhotoCard>
-            </li>
-          ))}
+    <section aria-labelledby="maint-heading" className="bg-secondary">
+      <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
+        <SectionHeading
+          id="maint-heading"
+          title="いまある看板のことも、どうぞ"
+          lead="直したい、外したい、落ちないか心配。新しく作る以外のご相談も、全国どこでも受けています。"
+          action={
+            <Link href={ROUTES.area} className="inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-primary underline underline-offset-4 hover:text-accent">
+              お住まいの地域の対応を見る
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          }
+        />
+        <ul className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-6">
+          {ITEMS.map((it) => {
+            const img = visual(it.img)
+            return (
+              <li key={it.href}>
+                <Link
+                  href={it.href}
+                  className="group grid h-full grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow hover:shadow-lg lg:grid-cols-[15rem_minmax(0,1fr)] md:rounded-3xl"
+                >
+                  <span className="relative block min-h-[8.5rem] overflow-hidden bg-muted lg:min-h-[12rem]">
+                    <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 240px, 120px" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  </span>
+                  <span className="flex flex-col justify-center p-4 md:p-6">
+                    <span className="text-lg font-black leading-snug text-primary group-hover:underline group-hover:underline-offset-4 md:text-xl">
+                      <Jp>{it.title}</Jp>
+                    </span>
+                    <span className="mt-2 text-base leading-[1.75] text-foreground">{it.desc}</span>
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
         </ul>
-        <p className="mt-6 text-center text-sm text-muted-foreground">
-          お住まいの地域の対応状況は
-          <Link href={ROUTES.area} className="mx-1 font-bold text-primary underline decoration-accent underline-offset-4">
-            対応エリア一覧
-          </Link>
-          からご確認ください。
-        </p>
       </div>
     </section>
   )

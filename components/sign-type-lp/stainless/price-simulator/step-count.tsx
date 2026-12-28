@@ -23,7 +23,7 @@ export function StepCount({ value, onChange }: Props) {
         onChange={(e) => handleChange(e.target.value)}
         className="w-full rounded-lg border border-border bg-card px-3.5 py-2.5 text-center text-2xl font-medium text-primary focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
       />
-      <p className="mt-2 text-center text-xs text-muted-foreground">1〜200文字</p>
+      <p className="mt-2 text-center text-sm text-muted-foreground">1〜200文字</p>
     </StepCard>
   )
 }

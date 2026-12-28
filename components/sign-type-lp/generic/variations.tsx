@@ -11,7 +11,7 @@ export function LpVariations({ lp }: { lp: SignTypeLP }) {
   return (
     <section id="variations" aria-labelledby="variations-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id="variations-heading" eyebrow="TYPES" title={title} lead={lead} />
+        <SectionHeading id="variations-heading" title={title} lead={lead} />
 
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
           {items.map((v) => (
@@ -36,7 +36,7 @@ export function LpVariations({ lp }: { lp: SignTypeLP }) {
                 {v.bullets && v.bullets.length > 0 && (
                   <ul className="mt-3 space-y-1">
                     {v.bullets.map((b) => (
-                      <li key={b} className="flex gap-1.5 text-xs leading-relaxed text-muted-foreground">
+                      <li key={b} className="flex gap-1.5 text-sm leading-relaxed text-muted-foreground">
                         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" strokeWidth={3} aria-hidden="true" />
                         <span>{b}</span>
                       </li>

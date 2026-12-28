@@ -26,7 +26,6 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
 type SectionProps = {
   items: FaqItem[]
   id?: string
-  eyebrow?: string
   title?: string
   lead?: string
   /** 構造化データを出力するか（ページ内で別途まとめて出す場合は false） */
@@ -36,7 +35,6 @@ type SectionProps = {
 export function FaqSection({
   items,
   id = "faq",
-  eyebrow = "FAQ",
   title = "よくあるご質問",
   lead,
   jsonLd = true,
@@ -45,7 +43,7 @@ export function FaqSection({
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id={`${id}-heading`} eyebrow={eyebrow} title={title} lead={lead} />
+        <SectionHeading id={`${id}-heading`} title={title} lead={lead} />
         <div className="mx-auto mt-10 max-w-4xl md:mt-12">
           <FaqAccordion items={items} />
         </div>

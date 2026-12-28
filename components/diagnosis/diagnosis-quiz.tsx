@@ -135,7 +135,7 @@ function OptionButton({ active, label, desc, onClick }: { active: boolean; label
     >
       <span>
         <span className="block font-bold text-primary">{label}</span>
-        {desc && <span className="mt-0.5 block text-xs text-muted-foreground">{desc}</span>}
+        {desc && <span className="mt-0.5 block text-sm text-muted-foreground">{desc}</span>}
       </span>
       {active && <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />}
     </button>
@@ -219,13 +219,12 @@ export function DiagnosisQuiz() {
             診断結果を見る
             <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
           </button>
-          {!ready && <p className="mt-2 text-center text-xs text-muted-foreground">3つの質問に答えると結果が表示されます</p>}
+          {!ready && <p className="mt-2 text-center text-sm text-muted-foreground">3つの質問に答えると結果が表示されます</p>}
         </fieldset>
       </div>
 
       {done && results.length > 0 && (
         <div id="diagnosis-result" className="mt-10 scroll-mt-24 rounded-3xl bg-primary p-6 text-primary-foreground md:p-10">
-          <p className="eyebrow">RESULT</p>
           <h3 className="mt-2 text-2xl font-black md:text-3xl">あなたのお店におすすめの看板</h3>
           <p className="mt-2 text-sm text-primary-foreground/90">{summary()}</p>
           <ol className="mt-6 grid gap-4 md:grid-cols-3">
@@ -263,7 +262,7 @@ export function DiagnosisQuiz() {
               もう一度診断する
             </button>
           </div>
-          <p className="mt-4 text-center text-xs text-primary-foreground/90">診断結果は目安です。写真を送っていただければ、建物に合わせて具体的にご提案します。</p>
+          <p className="mt-4 text-center text-sm text-primary-foreground/90">診断結果は目安です。写真を送っていただければ、建物に合わせて具体的にご提案します。</p>
         </div>
       )}
     </div>

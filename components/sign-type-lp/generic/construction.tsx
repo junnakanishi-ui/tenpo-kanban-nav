@@ -21,7 +21,7 @@ function ChecklistCard({
     <div className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
       <div className="relative aspect-[16/10]">
         <Image src={data.image.src} alt={data.image.alt} fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
-        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[12px] font-black tracking-wider ${badgeClassName}`}>
+        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-black tracking-wider ${badgeClassName}`}>
           {badge}
         </span>
       </div>
@@ -47,7 +47,7 @@ export function LpConstruction({ lp }: { lp: SignTypeLP }) {
   return (
     <section id="installation" aria-labelledby="installation-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id="installation-heading" eyebrow="INSTALLATION" title="取付・施工について" lead={lead} />
+        <SectionHeading id="installation-heading" title="取付・施工について" lead={lead} />
 
         <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
           <ChecklistCard data={diyOk} badge="DIY OK" badgeClassName="bg-accent text-accent-foreground" />
@@ -64,7 +64,7 @@ export function LpConstruction({ lp }: { lp: SignTypeLP }) {
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             ※北海道から沖縄まで、各地の提携職人ネットワークで対応します。離島・遠方は別途交通費をご案内します。
           </p>
         </div>

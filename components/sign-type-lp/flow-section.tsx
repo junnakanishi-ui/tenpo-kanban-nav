@@ -131,8 +131,7 @@ export default function FlowSection() {
     <section className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="text-center">
-          <p className="eyebrow">FLOW</p>
-          <h2 className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
+          <h2 className="text-balance text-2xl font-black text-primary md:text-4xl">
             お問い合わせから納品・施工までの流れ
           </h2>
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-muted-foreground">

@@ -14,7 +14,7 @@ export function StepCard({ stepNumber, title, subtitle, children }: StepCardProp
         </span>
         <div>
           <div className="text-[17px] font-medium text-[#0F2742]">{title}</div>
-          <div className="mt-0.5 text-[13px] text-muted-foreground">{subtitle}</div>
+          <div className="mt-0.5 text-sm text-muted-foreground">{subtitle}</div>
         </div>
       </div>
       {children}

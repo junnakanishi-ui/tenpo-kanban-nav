@@ -13,8 +13,6 @@ export const DEFAULT_HERO_BADGES = ["製作のみも大歓迎", "全国どこで
 type Cta = { label: string; href: string }
 
 export type PageHeroProps = {
-  /** 英字の小さなラベル（例：SIGN REMOVAL）。kicker があるときは表示しない */
-  eyebrow: string
   /** 大見出しの上に出す、ページの主題（例：ウィンドウサイン）。h1 の一部になる */
   kicker?: string
   /**
@@ -60,7 +58,6 @@ export type PageHeroProps = {
  * 最初の画面にボタンが入ることを優先して、説明は短く保つ。
  */
 export function PageHero({
-  eyebrow,
   kicker,
   title,
   lead,
@@ -114,7 +111,6 @@ export function PageHero({
           >
             {/* 見出し */}
             <div className={visual ? "lg:col-start-1 lg:row-start-1" : ""}>
-              {!kicker && <p className="eyebrow mb-3">{eyebrow}</p>}
               <FitTitle id="page-hero-heading" text={title} kicker={kicker} center={center} min={titleMin} />
             </div>
 
@@ -191,7 +187,7 @@ export function PageHero({
             <dl className="mt-8 grid divide-y divide-border overflow-hidden rounded-2xl bg-card ring-1 ring-border md:mt-10 md:auto-cols-fr md:grid-flow-col md:divide-x md:divide-y-0">
               {facts.map((f) => (
                 <div key={f.label} className="flex items-baseline justify-between gap-4 px-5 py-3.5 md:block md:px-7 md:py-5">
-                  <dt className="shrink-0 text-[13px] font-bold tracking-[0.08em] text-accent">{f.label}</dt>
+                  <dt className="shrink-0 text-xs font-bold tracking-[0.08em] text-accent">{f.label}</dt>
                   <dd className="jp text-right text-base font-black leading-snug text-primary md:mt-1.5 md:text-left md:text-xl">{jp(f.value)}</dd>
                 </div>
               ))}

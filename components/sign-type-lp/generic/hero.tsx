@@ -8,7 +8,6 @@ export function LpHero({ lp }: { lp: SignTypeLP }) {
 
   return (
     <PageHero
-      eyebrow={lp.nameEn}
       kicker={lp.name}
       title={lp.hero.title}
       lead={lp.hero.summary}

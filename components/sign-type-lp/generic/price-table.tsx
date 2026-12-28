@@ -8,7 +8,7 @@ export function LpPriceTable({ lp }: { lp: SignTypeLP }) {
   return (
     <section id="price" aria-labelledby="price-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id="price-heading" eyebrow="PRICE LIST" title={title} lead={lead} />
+        <SectionHeading id="price-heading" title={title} lead={lead} />
 
         <div className="mt-10 overflow-x-auto rounded-2xl bg-card p-3 ring-1 ring-border md:mt-12 md:p-5">
           <table className="w-full min-w-[520px] border-collapse text-left text-sm">
@@ -30,11 +30,11 @@ export function LpPriceTable({ lp }: { lp: SignTypeLP }) {
                   <td className="px-3 py-2.5 font-bold text-primary">
                     {row.label}
                     {row.highlight && (
-                      <span className="ml-2 rounded bg-accent px-1.5 py-0.5 text-[12px] font-bold text-accent-foreground">
+                      <span className="ml-2 rounded bg-accent px-1.5 py-0.5 text-xs font-bold text-accent-foreground">
                         人気
                       </span>
                     )}
-                    {row.note && <span className="block text-xs font-normal text-muted-foreground">{row.note}</span>}
+                    {row.note && <span className="block text-sm font-normal text-muted-foreground">{row.note}</span>}
                   </td>
                   {row.values.map((v, i) => (
                     <td key={i} className="px-3 py-2.5 text-primary">
@@ -48,7 +48,7 @@ export function LpPriceTable({ lp }: { lp: SignTypeLP }) {
         </div>
 
         {notes && notes.length > 0 && (
-          <ul className="mt-4 space-y-1 text-xs leading-relaxed text-muted-foreground">
+          <ul className="mt-4 space-y-1 text-sm leading-relaxed text-muted-foreground">
             {notes.map((n) => (
               <li key={n}>※{n}</li>
             ))}

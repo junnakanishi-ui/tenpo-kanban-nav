@@ -223,7 +223,6 @@ export function ContactForm({ defaultValues }: Props) {
       {/* シミュレーター結果カード */}
       {sim && (
         <div className="rounded-2xl bg-secondary p-5 ring-1 ring-primary/15 md:p-7">
-          <p className="eyebrow">SIMULATOR RESULT</p>
           <h3 className="mt-2 text-lg font-black text-primary">シミュレーターでお選びいただいた内容</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             この内容でお見積もりのご依頼を承ります。修正がある場合は下記の内容欄にご記入ください。
@@ -406,7 +405,7 @@ export function ContactForm({ defaultValues }: Props) {
         <p className="jp text-center text-sm font-bold text-primary">
           送信後、翌営業日までに担当者よりご連絡します。<wbr />しつこい営業電話はしません。
         </p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           ご入力いただいた情報は
           <a href="/privacy" className="underline hover:text-primary">
             プライバシーポリシー

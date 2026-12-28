@@ -30,7 +30,7 @@ export function StepFinish({ value, onChange }: Props) {
               )}
             >
               {f.badge && (
-                <span className="absolute -top-2 right-2.5 rounded-md bg-[#F59E0B] px-2.5 py-0.5 text-[12px] font-bold text-[#0F2742]">
+                <span className="absolute -top-2 right-2.5 rounded-md bg-[#F59E0B] px-2.5 py-0.5 text-xs font-bold text-[#0F2742]">
                   {f.badge}
                 </span>
               )}

@@ -9,7 +9,7 @@ export function LpGallery({ lp }: { lp: SignTypeLP }) {
   return (
     <section id="gallery" aria-labelledby="gallery-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id="gallery-heading" eyebrow="IDEA GALLERY" title={title} lead={lead} />
+        <SectionHeading id="gallery-heading" title={title} lead={lead} />
 
         <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-3 md:gap-5">
           {items.map((item, i) => {
@@ -32,7 +32,7 @@ export function LpGallery({ lp }: { lp: SignTypeLP }) {
                 </div>
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 pt-10 md:p-4">
                   {item.tag && (
-                    <span className="inline-block rounded bg-accent px-1.5 py-0.5 text-[12px] font-bold text-accent-foreground">
+                    <span className="inline-block rounded bg-accent px-1.5 py-0.5 text-xs font-bold text-accent-foreground">
                       {item.tag}
                     </span>
                   )}

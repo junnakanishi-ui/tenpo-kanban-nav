@@ -10,8 +10,7 @@ export function PriceRanges() {
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="eyebrow">PRICE RANGE</p>
-            <h2 id="price-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
+            <h2 id="price-heading" className="text-balance text-2xl font-black text-primary md:text-4xl">
               <Jp>価格帯から選ぶ</Jp>
             </h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">
@@ -57,7 +56,7 @@ export function PriceRanges() {
                     <h3 className="mt-2 text-2xl font-black text-primary md:text-3xl"><Jp>{plan.label}</Jp></h3>
                     <p className="mt-1 text-sm font-medium text-muted-foreground">{plan.range}</p>
                     <div className="mt-5 rounded-2xl bg-secondary/70 p-4">
-                      <p className="text-[12px] font-bold tracking-widest text-primary">この価格で選べる看板</p>
+                      <p className="text-xs font-bold tracking-widest text-primary">この価格で選べる看板</p>
                       <p className="mt-1.5 text-sm font-medium leading-relaxed text-foreground">{plan.types}</p>
                     </div>
                     <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{plan.note}</p>

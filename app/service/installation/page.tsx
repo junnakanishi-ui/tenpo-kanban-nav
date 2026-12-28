@@ -4,7 +4,6 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
@@ -148,7 +147,6 @@ export default function InstallationPage() {
       />
       <main>
         <PageHero
-          eyebrow="NATIONWIDE INSTALLATION"
           title={"看板の施工、全国どこでも。\n製作も取付も、窓口はひとつ。"}
           lead="北海道から沖縄まで、47都道府県の看板施工に対応しています。写真を送っていただければ、製作費と施工費をまとめてお見積もりします。"
           intro="北海道から沖縄まで、47都道府県の看板施工に対応しています。壁面のプレート看板からチャンネル文字、高所の突き出し看板、基礎工事が必要な自立看板まで。写真を送っていただければ、製作費と施工費をまとめて事前にご案内します。"
@@ -168,7 +166,6 @@ export default function InstallationPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading
               id="how-heading"
-              eyebrow="HOW IT WORKS"
               title="全国施工ができる理由"
               lead="1990年設立・看板通販サインシティを運営する株式会社トレードが、製作と施工をまとめて引き受けます。"
             />
@@ -193,7 +190,6 @@ export default function InstallationPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading
               id="fees-heading"
-              eyebrow="INSTALLATION FEES"
               title="施工費の目安"
               lead="税込の目安です。写真をお送りいただければ、追加費用の有無を含めて事前に確定します。"
             />
@@ -210,7 +206,7 @@ export default function InstallationPage() {
             <div className="mt-6 overflow-x-auto rounded-2xl bg-card ring-1 ring-border">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-xs text-muted-foreground">
+                  <tr className="border-b border-border text-left text-sm text-muted-foreground">
                     <th className="px-5 py-4 font-bold">看板の種類</th>
                     <th className="px-5 py-4 font-bold">施工費（税込）</th>
                     <th className="px-5 py-4 font-bold">内容・備考</th>
@@ -233,7 +229,7 @@ export default function InstallationPage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">
+            <p className="mt-4 text-sm text-muted-foreground">
               ※職人1名・半日〜1日の作業を想定した目安です。複数の看板を同時に施工すると、施工費は1回分にまとまります。※電源工事が必要な場合は電気工事店の手配を含めてお見積もりします。
             </p>
           </div>
@@ -249,7 +245,7 @@ export default function InstallationPage() {
         {/* 流れ */}
         <section aria-labelledby="flow-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="flow-heading" eyebrow="FLOW" title="施工までの流れ" lead="ご相談から施工完了まで、最短2〜3週間。オープン日が決まっている場合はお早めにご相談ください。" />
+            <SectionHeading id="flow-heading" title="施工までの流れ" lead="ご相談から施工完了まで、最短2〜3週間。オープン日が決まっている場合はお早めにご相談ください。" />
             <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
             <div className="mt-6 text-center">
               <Link href={ROUTES.flow} className="text-sm font-bold text-primary underline-offset-4 hover:underline">
@@ -262,12 +258,12 @@ export default function InstallationPage() {
         {/* 施工ギャラリー */}
         <section aria-labelledby="gallery-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="gallery-heading" eyebrow="WORKS" title="施工の現場から" lead="高所作業車・クレーン・基礎工事。どんな現場でも、安全第一で確実に取り付けます。" />
+            <SectionHeading id="gallery-heading" title="施工の現場から" lead="高所作業車・クレーン・基礎工事。どんな現場でも、安全第一で確実に取り付けます。" />
             <ul className="mosaic mt-10 md:mt-12">
               {GALLERY.map((g) => (
                 <li key={g.src} className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                   <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 300px, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[12px] font-bold text-primary-foreground">{g.tag}</span>
+                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-xs font-bold text-primary-foreground">{g.tag}</span>
                 </li>
               ))}
             </ul>
@@ -279,8 +275,7 @@ export default function InstallationPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
               <div>
-                <p className="eyebrow">AREA</p>
-                <h2 id="area-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl"><Jp>対応エリア：全国47都道府県</Jp></h2>
+                <h2 id="area-heading" className="text-2xl font-black text-primary md:text-3xl"><Jp>対応エリア：全国47都道府県</Jp></h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   名古屋本社・東京・千葉・大阪・福岡・札幌の拠点と、グループ全国50拠点以上のネットワークで対応します。
                 </p>
@@ -298,11 +293,10 @@ export default function InstallationPage() {
                     </div>
                   ))}
                 </dl>
-                <p className="mt-3 text-xs text-muted-foreground">※離島・一部山間部は交通費・運搬費が別途かかる場合があります。都道府県名をクリックすると、地域ごとの対応内容をご覧いただけます。</p>
+                <p className="mt-3 text-sm text-muted-foreground">※離島・一部山間部は交通費・運搬費が別途かかる場合があります。都道府県名をクリックすると、地域ごとの対応内容をご覧いただけます。</p>
               </div>
               <div>
-                <p className="eyebrow">OPTIONS</p>
-                <h2 className="mt-3 text-2xl font-black text-primary md:text-3xl"><Jp>高所・申請・撤去もまとめて</Jp></h2>
+                <h2 className="text-2xl font-black text-primary md:text-3xl"><Jp>高所・申請・撤去もまとめて</Jp></h2>
                 <ul className="mt-6 space-y-4">
                   {OPTIONS.map((o) => (
                     <li key={o.title} className="flex items-start gap-4 rounded-2xl bg-card p-3 ring-1 ring-border sm:p-4">
@@ -335,11 +329,9 @@ export default function InstallationPage() {
         <PageCta
           title="施工込みの概算、写真を送るだけでお出しします。"
           subtitle="設置場所の写真と、作りたい看板のイメージ（種類・サイズ・文言）をお送りください。製作費と施工費をまとめて翌営業日までにご案内します。"
-          formLabel="施工込みで見積もりを依頼"
           location="installation"
           choice="製作＋施工"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

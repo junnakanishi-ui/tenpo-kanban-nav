@@ -8,7 +8,7 @@ export function LpWhatIs({ lp }: { lp: SignTypeLP }) {
   return (
     <section id="what-is" aria-labelledby="what-is-heading" className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id="what-is-heading" eyebrow="WHAT IS" title={title} lead={lead} />
+        <SectionHeading id="what-is-heading" title={title} lead={lead} />
 
         <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
           {features.map((feature) => (

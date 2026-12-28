@@ -41,8 +41,7 @@ export function PriceList() {
     <section id="price-list" aria-labelledby="price-list-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">PRICE LIST</p>
-          <h2 id="price-list-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
+          <h2 id="price-list-heading" className="text-balance text-2xl font-black text-primary md:text-4xl">
             <Jp>サイズ・価格早見表</Jp>
           </h2>
         </div>
@@ -58,7 +57,7 @@ export function PriceList() {
             </div>
           ))}
         </div>
-        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{ACRYLIC_PRICE_LIST_NOTE}</p>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{ACRYLIC_PRICE_LIST_NOTE}</p>
       </div>
     </section>
   )

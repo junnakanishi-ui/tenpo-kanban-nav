@@ -8,7 +8,6 @@ const price = PRICE_ROWS.find((r) => r.slug === "karup-letter")
 export function Hero() {
   return (
     <PageHero
-      eyebrow={KARUP_HERO.label}
       kicker="カルプ文字"
       title={KARUP_HERO.title}
       lead={KARUP_HERO.summary}

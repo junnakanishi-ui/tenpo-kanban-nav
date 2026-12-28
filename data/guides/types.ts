@@ -19,6 +19,8 @@ export type GuideCategory = {
 }
 
 export type GuideEcLink = {
+  /** 商品名（「◯◯の購入はこちら」に使う短い名前） */
+  item: string
   label: string
   href: string
   note: string

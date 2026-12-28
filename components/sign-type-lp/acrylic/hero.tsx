@@ -8,7 +8,6 @@ const price = PRICE_ROWS.find((r) => r.slug === "acrylic-sign")
 export function Hero() {
   return (
     <PageHero
-      eyebrow={ACRYLIC_HERO.label}
       kicker="アクリル看板"
       title={ACRYLIC_HERO.title}
       lead={ACRYLIC_HERO.summary}

@@ -18,7 +18,7 @@ import { ConstructionSection } from "@/components/sign-type-lp/acrylic/construct
 import { FaqSection } from "@/components/sign-type-lp/acrylic/faq-section"
 import { RelatedLinksSection } from "@/components/sign-type-lp/acrylic/related-links-section"
 import { FinalCtaAcrylic } from "@/components/sign-type-lp/acrylic/final-cta-acrylic"
-import { ContactChannels } from "@/components/site/contact-channels"
+import { SignBasics } from "@/components/explain/sign-basics"
 import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
@@ -47,15 +47,15 @@ export default function AcrylicSignPage() {
       />
       <main>
         <Hero />
+        <SignBasics slug="acrylic-sign" />
         <WhatIsSection />
         <TypeComparison />
         <section id="simulator" aria-labelledby="acrylic-simulator-heading" className="bg-primary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">PRICE SIMULATOR</p>
               <h2
                 id="acrylic-simulator-heading"
-                className="mt-3 text-balance text-2xl font-black text-primary-foreground md:text-4xl"
+                className="text-balance text-2xl font-black text-primary-foreground md:text-4xl"
               >
                 <Jp>アクリル看板 料金シミュレーション</Jp>
               </h2>
@@ -76,9 +76,8 @@ export default function AcrylicSignPage() {
         <ConstructionSection />
         <FaqSection />
         <RelatedLinksSection />
-        <FinalCtaAcrylic />
         <LpRelatedGuides signType="acrylic-sign" className="bg-muted/50" />
-        <ContactChannels />
+        <FinalCtaAcrylic />
       </main>
       <SiteFooter />
     </div>

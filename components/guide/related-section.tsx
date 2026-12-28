@@ -92,7 +92,7 @@ export function RelatedSignTypes({ slugs }: { slugs: string[] }) {
               </div>
               <div className="flex min-w-0 flex-1 flex-col py-1">
                 <p className="font-black text-primary">{t.name}</p>
-                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{t.desc}</p>
+                <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
                 <p className="mt-auto pt-1 text-xs font-bold text-accent">{t.price}</p>
               </div>
             </Link>

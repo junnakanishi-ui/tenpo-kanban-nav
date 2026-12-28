@@ -18,7 +18,7 @@ import { ConstructionSection } from "@/components/sign-type-lp/karup/constructio
 import { FaqSection } from "@/components/sign-type-lp/karup/faq-section"
 import { RelatedLinksSection } from "@/components/sign-type-lp/karup/related-links-section"
 import { FinalCtaKarup } from "@/components/sign-type-lp/karup/final-cta-karup"
-import { ContactChannels } from "@/components/site/contact-channels"
+import { SignBasics } from "@/components/explain/sign-basics"
 import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
@@ -46,15 +46,15 @@ export default function KarupLetterPage() {
       />
       <main>
         <Hero />
+        <SignBasics slug="karup-letter" />
         <WhatIsSection />
         <MaterialFinishSection />
         <section id="simulator" aria-labelledby="karup-simulator-heading" className="bg-primary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">PRICE SIMULATOR</p>
               <h2
                 id="karup-simulator-heading"
-                className="mt-3 text-balance text-2xl font-black text-primary-foreground md:text-4xl"
+                className="text-balance text-2xl font-black text-primary-foreground md:text-4xl"
               >
                 <Jp>カルプ文字 料金シミュレーション</Jp>
               </h2>
@@ -75,9 +75,8 @@ export default function KarupLetterPage() {
         <ConstructionSection />
         <FaqSection />
         <RelatedLinksSection />
-        <FinalCtaKarup />
         <LpRelatedGuides signType="karup-letter" className="bg-muted/50" />
-        <ContactChannels />
+        <FinalCtaKarup />
       </main>
       <SiteFooter />
     </div>

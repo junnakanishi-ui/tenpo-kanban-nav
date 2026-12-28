@@ -5,7 +5,6 @@ import { notFound } from "next/navigation"
 import { CheckCircle2, Clock, RefreshCw } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { Breadcrumbs } from "@/components/site/breadcrumbs"
 import { jp, Jp } from "@/components/site/jp"
 import { PageCta, PhotoCtaBand } from "@/components/site/page-cta"
@@ -193,7 +192,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                   <div className="rounded-2xl bg-primary p-5 text-primary-foreground">
                     <p className="text-xs font-bold tracking-widest text-accent">CONSULT</p>
                     <p className="mt-2 text-base font-black leading-snug">写真を送るだけで、看板の提案と概算が届きます</p>
-                    <p className="mt-2 text-xs leading-relaxed text-primary-foreground/90">相談・見積もり無料。製作のみOK、施工は全国対応。翌営業日までに返信します。</p>
+                    <p className="mt-2 text-sm leading-relaxed text-primary-foreground/90">相談・見積もり無料。製作のみOK、施工は全国対応。翌営業日までに返信します。</p>
                     <div className="mt-4 flex flex-col gap-2">
                       <LineButton label="LINEで写真を送る" location={`side:${location}`} className="w-full" />
                       <Link
@@ -240,7 +239,6 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
           location={location}
           st={a.cta?.st}
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

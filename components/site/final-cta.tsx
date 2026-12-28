@@ -19,10 +19,9 @@ export function FinalCta() {
           />
           <div className="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <p className="eyebrow">GET STARTED</p>
               <h2
                 id="final-cta-heading"
-                className="mt-3 text-balance text-3xl font-black leading-tight md:text-5xl lg:text-[42px]"
+                className="text-balance text-3xl font-black leading-tight md:text-5xl lg:text-[42px]"
               >
                 <Jp>まずは30秒の看板診断から、
                 <br className="hidden md:block" />

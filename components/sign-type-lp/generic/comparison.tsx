@@ -9,7 +9,7 @@ export function LpComparison({ lp }: { lp: SignTypeLP }) {
   return (
     <section id="comparison" aria-labelledby="comparison-heading" className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id="comparison-heading" eyebrow="COMPARISON" title={title} lead={lead} />
+        <SectionHeading id="comparison-heading" title={title} lead={lead} />
 
         <div className="mt-10 overflow-x-auto rounded-2xl bg-card p-3 ring-1 ring-border md:mt-12 md:p-5">
           <table className="w-full min-w-[640px] border-collapse text-left text-sm">

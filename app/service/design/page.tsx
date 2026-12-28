@@ -4,7 +4,6 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
@@ -98,7 +97,6 @@ export default function DesignPage() {
       />
       <main>
         <PageHero
-          eyebrow="SIGN DESIGN"
           title={"集客目線の、看板デザイン。\n完成イメージを見て決める。"}
           lead="「きれい」より「3秒で何の店かわかる」を優先して設計します。店舗の写真に看板を合成した完成イメージで確認でき、デザイン費は5,500円〜。"
           intro="看板のデザインは「きれい」より「3秒で何の店かわかる」が先。配色・フォント・文言の優先順位を集客目線で設計し、店舗の写真に看板を合成した完成イメージでご確認いただきます。デザイン費は5,500円〜、ロゴがなくても大丈夫。デザインから製作・全国施工まで一式で対応します。"
@@ -117,7 +115,7 @@ export default function DesignPage() {
 
         <section id="plans" aria-labelledby="plans-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="plans-heading" eyebrow="PLANS" title="デザイン費の4プラン" lead="税込の目安です。看板の製作・施工と一式でご依頼いただく場合の料金です。" />
+            <SectionHeading id="plans-heading" title="デザイン費の4プラン" lead="税込の目安です。看板の製作・施工と一式でご依頼いただく場合の料金です。" />
             <ul className="cards-2 mt-10 md:mt-12">
               {PLANS.map((p, i) => (
                 <li key={p.label} className={`flex flex-col rounded-2xl p-6 ${i === 1 ? "bg-primary text-primary-foreground" : "bg-card ring-1 ring-border"}`}>
@@ -134,7 +132,7 @@ export default function DesignPage() {
 
         <section aria-labelledby="decide-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="decide-heading" eyebrow="WHAT WE DESIGN" title="看板デザインで決めること" lead="おしゃれさよりも先に、通りを歩く人に「何の店か」「入っていいか」が伝わること。4つの要素を集客目線で設計します。" />
+            <SectionHeading id="decide-heading" title="看板デザインで決めること" lead="おしゃれさよりも先に、通りを歩く人に「何の店か」「入っていいか」が伝わること。4つの要素を集客目線で設計します。" />
             <div className="cards-2 mt-10 md:mt-12">
               {DECIDE.map((d, i) => (
                 <PhotoCard key={d.title} image={d.img} title={d.title} badge={String(i + 1).padStart(2, "0")}>
@@ -162,12 +160,12 @@ export default function DesignPage() {
 
         <section aria-labelledby="gallery-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="gallery-heading" eyebrow="WORKS" title="デザインの事例" lead="「この雰囲気で」とお伝えいただければ、同じテイストでご提案します。" />
+            <SectionHeading id="gallery-heading" title="デザインの事例" lead="「この雰囲気で」とお伝えいただければ、同じテイストでご提案します。" />
             <ul className="mosaic mt-10 md:mt-12">
               {GALLERY.map((g) => (
                 <li key={g.src} className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                   <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 300px, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[12px] font-bold text-primary-foreground">{g.tag}</span>
+                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-xs font-bold text-primary-foreground">{g.tag}</span>
                 </li>
               ))}
             </ul>
@@ -183,7 +181,7 @@ export default function DesignPage() {
 
         <section aria-labelledby="flow-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="flow-heading" eyebrow="FLOW" title="デザインから設置までの流れ" />
+            <SectionHeading id="flow-heading" title="デザインから設置までの流れ" />
             <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
           </div>
         </section>
@@ -195,8 +193,7 @@ export default function DesignPage() {
                 <Image src={`${ST}/storefront-banner/whatis-print.jpg`} alt="入稿データから看板を印刷する様子" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
               </div>
               <div>
-                <p className="eyebrow">DATA</p>
-                <h2 id="data-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl"><Jp>ご自身のデータで製作する場合</Jp></h2>
+                <h2 id="data-heading" className="text-2xl font-black text-primary md:text-3xl"><Jp>ご自身のデータで製作する場合</Jp></h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">デザインデータをお持ちなら、デザイン費は不要です。製作前にこちらでデータを確認し、解像度や色の問題があればご連絡します。</p>
                 <ul className="mt-5 space-y-2.5">
                   {DATA_OK.map((d) => (
@@ -224,12 +221,9 @@ export default function DesignPage() {
         <PageCta
           title="店舗の写真と、載せたい文言を送ってください。"
           subtitle="看板の種類・サイズ・デザインの方向性と概算を翌営業日までにご提案します。相談は無料、合成イメージで完成形を見てから決められます。"
-          formLabel="デザインの相談をする"
-          lineLabel="LINEで写真と希望を送る"
           location="design"
           st="看板のデザイン相談"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

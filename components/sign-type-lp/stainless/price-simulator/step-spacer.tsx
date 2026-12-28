@@ -50,7 +50,7 @@ export function StepSpacer({ value, mounting, onChange }: Props) {
         </button>
       </div>
       {tapeLocked && (
-        <p className="mt-3 text-xs text-muted-foreground">
+        <p className="mt-3 text-sm text-muted-foreground">
           ※両面テープ式ではスペーサーは選択できません
         </p>
       )}

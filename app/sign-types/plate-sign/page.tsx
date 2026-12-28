@@ -4,6 +4,7 @@ import { signTypePath } from "@/lib/routes"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
+import { SignBasics } from "@/components/explain/sign-basics"
 import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { Hero } from "@/components/sign-type-lp/hero"
 import { WhatIsSection } from "@/components/sign-type-lp/what-is-section"
@@ -45,6 +46,7 @@ export default function PlateSignPage() {
       />
       <main>
         <Hero />
+        <SignBasics slug="plate-sign" />
 
         <WhatIsSection />
         <WorksGallery />
@@ -56,12 +58,9 @@ export default function PlateSignPage() {
         >
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">
-                PRICE SIMULATOR
-              </p>
               <h2
                 id="simulator-heading"
-                className="mt-3 text-balance text-2xl font-black text-primary-foreground md:text-4xl"
+                className="text-balance text-2xl font-black text-primary-foreground md:text-4xl"
               >
                 <Jp>プレート看板 料金シミュレーション</Jp>
               </h2>

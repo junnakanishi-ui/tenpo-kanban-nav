@@ -52,7 +52,7 @@ function FooterList({ title, links }: { title: string; links: FooterLink[] }) {
             {l.ready === false ? (
               <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground/50" aria-disabled="true">
                 {l.label}
-                <span className="rounded bg-muted px-1.5 py-0.5 text-[12px] font-bold text-muted-foreground/70">準備中</span>
+                <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-bold text-muted-foreground/70">準備中</span>
               </span>
             ) : l.external ? (
               <a
@@ -130,8 +130,8 @@ export function SiteFooter() {
                 お問い合わせフォーム
               </Link>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">電話受付：{SITE_CONTACT.hours.tel}</p>
-            <p className="text-xs text-muted-foreground">LINE・フォーム：{SITE_CONTACT.hours.lineForm}</p>
+            <p className="mt-4 text-sm text-muted-foreground">電話受付：{SITE_CONTACT.hours.tel}</p>
+            <p className="text-sm text-muted-foreground">LINE・フォーム：{SITE_CONTACT.hours.lineForm}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-8 lg:col-span-8 lg:grid-cols-4">

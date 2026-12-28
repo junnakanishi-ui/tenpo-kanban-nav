@@ -5,7 +5,6 @@ import { visualOr } from "@/lib/visual"
 import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta } from "@/components/site/page-cta"
 import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
@@ -28,7 +27,6 @@ export default function IndustriesHubPage() {
       <SiteHeader />
       <main>
         <PageHero
-          eyebrow="BY INDUSTRY"
           title="業種から、看板を選ぶ。"
           lead="同じ看板でも、業種によって“効く使い方”は違います。業種ごとの課題と、おすすめの組み合わせ・予算別プランをまとめました。"
           intro="同じ看板でも、業種によって“効く使い方”は違います。飲食店は業態名を、サロンは入りやすさを、クリニックは診療科目を。業種ごとの課題とおすすめの組み合わせ、予算別プラン、文言のアイデアをまとめました。"
@@ -40,7 +38,7 @@ export default function IndustriesHubPage() {
 
         <section aria-labelledby="list-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="list-heading" eyebrow="INDUSTRIES" title="あなたの業種を選んでください" lead="近い業種のページでも参考になります。見つからない場合はお問い合わせください。" />
+            <SectionHeading id="list-heading" title="あなたの業種を選んでください" lead="近い業種のページでも参考になります。見つからない場合はお問い合わせください。" />
             <ul className="cards-3 mt-10 md:mt-12">
               {industries.map((i) => {
                 const lp = INDUSTRY_LPS.find((l) => l.slug === i.slug)
@@ -69,7 +67,7 @@ export default function IndustriesHubPage() {
 
         <section aria-labelledby="common-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="common-heading" eyebrow="BASICS" title="どの業種にも共通する、看板の基本" />
+            <SectionHeading id="common-heading" title="どの業種にも共通する、看板の基本" />
             <div className="mt-10 grid gap-5 md:grid-cols-3 md:mt-12">
               {[
                 { title: "① 通りから“見つけてもらう”", desc: "壁面の正面看板は正面からしか見えません。歩く人には突き出し看板、車には自立看板が「ここにある」を伝えます。" },
@@ -95,7 +93,6 @@ export default function IndustriesHubPage() {
           subtitle="「飲食店で予算10万円」「2階の美容室」など、業種と状況がわかれば十分です。翌営業日までにご提案と概算をお返しします。"
           location="industries"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

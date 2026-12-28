@@ -30,7 +30,7 @@ export function StepHeight({ value, onChange }: Props) {
             className="h-2 w-full cursor-pointer accent-[#0F2742]"
             aria-label="文字高"
           />
-          <div className="mt-1 flex justify-between text-xs text-muted-foreground">
+          <div className="mt-1 flex justify-between text-sm text-muted-foreground">
             <span>50mm</span>
             <span>600mm</span>
           </div>
@@ -42,7 +42,7 @@ export function StepHeight({ value, onChange }: Props) {
               type="button"
               onClick={() => onChange(h)}
               className={cn(
-                "rounded-lg border py-2 text-xs font-medium transition-all",
+                "rounded-lg border py-2 text-sm font-medium transition-all",
                 value === h
                   ? "border-2 border-[#0F2742] bg-[#EAF4FF] text-[#0F2742]"
                   : "border border-slate-200 bg-white text-muted-foreground hover:border-[#0F2742]"

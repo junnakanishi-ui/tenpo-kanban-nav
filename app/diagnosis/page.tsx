@@ -3,7 +3,6 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
@@ -32,7 +31,6 @@ export default function DiagnosisPage() {
       <SiteHeader />
       <main>
         <PageHero
-          eyebrow="30 SEC DIAGNOSIS"
           title={"30秒 看板診断。\nお店に合う看板がわかる。"}
           lead="場所・目的・予算の3つに答えるだけ。合う看板の種類と価格の目安がその場でわかり、そのまま無料の見積もりへ進めます。"
           breadcrumbs={[{ label: "30秒 看板診断" }]}
@@ -43,7 +41,7 @@ export default function DiagnosisPage() {
 
         <section aria-labelledby="quiz-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="quiz-heading" eyebrow="QUESTIONS" title="3つの質問に答えてください" lead="迷ったら「いちばん近いもの」で大丈夫です。" />
+            <SectionHeading id="quiz-heading" title="3つの質問に答えてください" lead="迷ったら「いちばん近いもの」で大丈夫です。" />
             <div className="mt-10 md:mt-12">
               <DiagnosisQuiz />
             </div>
@@ -52,7 +50,7 @@ export default function DiagnosisPage() {
 
         <section aria-labelledby="industry-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="industry-heading" eyebrow="BY INDUSTRY" title="業種から看板を選ぶ" lead="同じ業種のお店がどんな看板を組み合わせているか、業種別ページでご覧いただけます。" />
+            <SectionHeading id="industry-heading" title="業種から看板を選ぶ" lead="同じ業種のお店がどんな看板を組み合わせているか、業種別ページでご覧いただけます。" />
             <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-3 md:gap-4">
               {industries.map((i) => (
                 <li key={i.slug}>
@@ -73,7 +71,6 @@ export default function DiagnosisPage() {
           subtitle="設置場所の写真と業種、予算感をお送りいただければ、翌営業日までに「この場所にはこの看板」を具体的にご提案します。"
           location="diagnosis"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

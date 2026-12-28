@@ -183,7 +183,7 @@ function FaqAccordionItem({
         </span>
         <span className="flex-1 text-sm font-bold leading-snug text-primary md:text-base">
           <span
-            className={`mr-2 inline-block rounded px-2 py-0.5 align-middle text-[12px] font-bold ${
+            className={`mr-2 inline-block rounded px-2 py-0.5 align-middle text-xs font-bold ${
               CATEGORY_CLASSES[faq.category]
             }`}
           >
@@ -240,8 +240,7 @@ export default function FaqSection() {
         />
 
         <div className="text-center">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
+          <h2 className="text-balance text-2xl font-black text-primary md:text-4xl">
             よくあるご質問
           </h2>
           <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted-foreground">

@@ -3,7 +3,6 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta } from "@/components/site/page-cta"
 import { GuideCard } from "@/components/guide/guide-card"
@@ -39,7 +38,6 @@ export default async function GuideCategoryPage({ params }: { params: Promise<{ 
       <SiteHeader />
       <main>
         <PageHero
-          eyebrow={cat.nameEn}
           title={cat.name}
           lead={cat.desc}
           breadcrumbs={[{ label: "看板の知識・ガイド", href: ROUTES.guide }, { label: cat.name }]}
@@ -94,7 +92,6 @@ export default async function GuideCategoryPage({ params }: { params: Promise<{ 
           subtitle="店舗の写真と業種・ご予算がわかれば、おすすめの看板と概算を翌営業日までにお返しします。相談・見積もりは無料です。"
           location={`guide-cat-${cat.slug}`}
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

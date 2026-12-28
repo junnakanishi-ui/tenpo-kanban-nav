@@ -3,7 +3,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
@@ -129,7 +128,6 @@ export default function InspectionPage() {
       />
       <main>
         <PageHero
-          eyebrow="SIGN INSPECTION"
           title={"看板の点検、全国どこでも。\n落下事故を、起きる前に防ぐ。"}
           lead="突き出し看板・電飾看板・自立看板の取付部・本体・電気系統を点検し、写真付きの報告書をお渡しします。自治体へ提出する点検報告書の作成にも対応。"
           intro="突き出し看板・電飾看板・自立看板は、外から見えない取付部や配線から劣化します。有資格者の所見付きで、取付部・本体・電気系統を点検し、写真付きの報告書をお渡しします。自治体へ提出する点検報告書の作成も対応。点検後の修理・撤去もそのままご依頼いただけます。"
@@ -148,7 +146,7 @@ export default function InspectionPage() {
 
         <section aria-labelledby="why-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="why-heading" eyebrow="WHY" title="看板の点検が必要な3つの理由" lead="看板は設置して終わりではありません。所有者には安全に保つ責任があり、多くの自治体が定期点検を求めています。" />
+            <SectionHeading id="why-heading" title="看板の点検が必要な3つの理由" lead="看板は設置して終わりではありません。所有者には安全に保つ責任があり、多くの自治体が定期点検を求めています。" />
             <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
               {WHY.map((w, i) => (
                 <PhotoCard key={w.title} image={w.img} title={w.title} badge={`REASON ${String(i + 1).padStart(2, "0")}`} sizes="(min-width: 768px) 33vw, 100vw">
@@ -168,7 +166,7 @@ export default function InspectionPage() {
 
         <section aria-labelledby="check-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="check-heading" eyebrow="CHECKLIST" title="点検で確認すること" lead="外からの見た目だけでなく、取付部・電気系統・法令面まで確認して報告書にまとめます。" />
+            <SectionHeading id="check-heading" title="点検で確認すること" lead="外からの見た目だけでなく、取付部・電気系統・法令面まで確認して報告書にまとめます。" />
             <div className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
               {CHECKLIST.map((c, i) => (
                 <div key={c.area} className="rounded-2xl bg-card p-6 ring-1 ring-border">
@@ -192,7 +190,7 @@ export default function InspectionPage() {
 
         <section aria-labelledby="target-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="target-heading" eyebrow="TARGETS" title="特に点検をおすすめする看板" lead="設置から5年以上経っている、強風の後に音がする、夜に一部が点かない。ひとつでも当てはまれば点検のタイミングです。" />
+            <SectionHeading id="target-heading" title="特に点検をおすすめする看板" lead="設置から5年以上経っている、強風の後に音がする、夜に一部が点かない。ひとつでも当てはまれば点検のタイミングです。" />
             <ul className="cards-2 mt-10 md:mt-12">
               {TARGETS.map((t) => (
                 <li key={t.name} className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
@@ -218,7 +216,7 @@ export default function InspectionPage() {
 
         <section id="fees" aria-labelledby="fees-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="fees-heading" eyebrow="FEES" title="点検費用の目安" lead="税込の目安です。写真をお送りいただければ、高所作業車の要否を含めて事前に確定します。" />
+            <SectionHeading id="fees-heading" title="点検費用の目安" lead="税込の目安です。写真をお送りいただければ、高所作業車の要否を含めて事前に確定します。" />
             <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
               {INSPECTION_FEES.map((f) => (
                 <div key={f.label} className="rounded-2xl bg-card p-5 ring-1 ring-border">
@@ -227,20 +225,20 @@ export default function InspectionPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">※点検後に修理・撤去をご依頼いただいた場合、点検費用は差し引いてご案内します。※離島・一部山間部は交通費が別途かかる場合があります。</p>
+            <p className="mt-4 text-sm text-muted-foreground">※点検後に修理・撤去をご依頼いただいた場合、点検費用は差し引いてご案内します。※離島・一部山間部は交通費が別途かかる場合があります。</p>
           </div>
         </section>
 
         <section aria-labelledby="flow-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="flow-heading" eyebrow="FLOW" title="点検の流れ" lead="ご相談から報告書のお渡しまで、通常1〜2週間です。" />
+            <SectionHeading id="flow-heading" title="点検の流れ" lead="ご相談から報告書のお渡しまで、通常1〜2週間です。" />
             <FlowSteps steps={FLOW} className="mt-10 md:mt-12" />
           </div>
         </section>
 
         <section aria-labelledby="after-heading" className="bg-secondary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="after-heading" eyebrow="AFTER INSPECTION" title="点検のあとも、ワンストップで" lead="修理・LED交換・撤去・作り替えまで、同じ窓口でそのまま進められます。" />
+            <SectionHeading id="after-heading" title="点検のあとも、ワンストップで" lead="修理・LED交換・撤去・作り替えまで、同じ窓口でそのまま進められます。" />
             <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
               {AFTER.map((o) => (
                 <li key={o.title} className="flex">
@@ -258,12 +256,9 @@ export default function InspectionPage() {
         <PageCta
           title="看板の写真を1枚、送ってください。"
           subtitle="点検が必要かどうかの判断は無料です。設置から5年以上、強風後に音がする、一部が点かない。気になることがあれば今日のうちに。"
-          formLabel="点検の見積もりを依頼"
-          lineLabel="LINEで看板の写真を送る"
           location="inspection"
           st="看板の点検"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

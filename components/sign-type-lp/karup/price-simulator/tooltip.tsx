@@ -38,7 +38,7 @@ export function Tooltip({ label }: TooltipProps) {
       {open && (
         <span
           role="tooltip"
-          className="absolute left-1/2 top-7 z-20 w-64 -translate-x-1/2 rounded-md bg-primary px-3 py-2 text-xs leading-relaxed text-primary-foreground shadow-lg"
+          className="absolute left-1/2 top-7 z-20 w-64 -translate-x-1/2 rounded-md bg-primary px-3 py-2 text-sm leading-relaxed text-primary-foreground shadow-lg"
         >
           {label}
         </span>

@@ -4,7 +4,6 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
@@ -123,7 +122,6 @@ export default function ProductionOnlyPage() {
       />
       <main>
         <PageHero
-          eyebrow="PRODUCTION ONLY"
           title={"看板の製作のみ、大歓迎。\n金具と説明書付きで全国へ。"}
           lead="「取り付けは自分で」「工務店に頼む」「製作だけ外注したい」。どんな理由でも歓迎です。取付金具・原寸テンプレート・説明書を付けてお届けします。"
           intro="「取り付けは自分でやる」「内装の工務店に頼む」「同業者として製作だけ外注したい」。どんな理由でも、製作だけのご依頼を歓迎します。看板通販を20年以上運営してきた当社にとって、作ってお届けすることは本業そのものです。"
@@ -142,7 +140,7 @@ export default function ProductionOnlyPage() {
         {/* こんな方に */}
         <section aria-labelledby="who-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="who-heading" eyebrow="FOR WHOM" title="こんなご依頼が増えています" lead="施工費を抑えたい方から、プロの製作外注まで。" />
+            <SectionHeading id="who-heading" title="こんなご依頼が増えています" lead="施工費を抑えたい方から、プロの製作外注まで。" />
             <div className="cards-2 mt-10 md:mt-12">
               {WHO.map((w) => (
                 <PhotoCard key={w.title} image={w.img} title={w.title}>
@@ -158,8 +156,7 @@ export default function ProductionOnlyPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
               <div>
-                <p className="eyebrow">INCLUDED</p>
-                <h2 id="included-heading" className="mt-3 text-2xl font-black text-primary md:text-4xl"><Jp>箱を開けたら、取り付けられる。</Jp></h2>
+                <h2 id="included-heading" className="text-2xl font-black text-primary md:text-4xl"><Jp>箱を開けたら、取り付けられる。</Jp></h2>
                 <p className="mt-4 leading-relaxed text-muted-foreground">
                   製作のみのご依頼でも、取り付けに必要なものは一式同梱してお届けします。ご注文時に壁の素材をお知らせいただければ、それに合った金具を選びます。
                 </p>
@@ -179,7 +176,7 @@ export default function ProductionOnlyPage() {
                 {INCLUDED.map((i, n) => (
                   <div key={i.title} className="relative aspect-square overflow-hidden rounded-2xl bg-muted">
                     <Image src={i.img.src} alt={i.img.alt} fill sizes="(min-width: 1024px) 280px, 50vw" className="object-cover" />
-                    <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[12px] font-bold text-primary-foreground">
+                    <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-xs font-bold text-primary-foreground">
                       {String(n + 1).padStart(2, "0")} {i.tag}
                     </span>
                   </div>
@@ -194,14 +191,13 @@ export default function ProductionOnlyPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading
               id="difficulty-heading"
-              eyebrow="DIY GUIDE"
               title="看板の種類別・取り付けの難易度"
               lead="★1つなら道具なしでOK。★3つは施工のご依頼をおすすめします。"
             />
             <div className="mt-10 overflow-x-auto rounded-2xl bg-card ring-1 ring-border md:mt-12">
               <table className="w-full min-w-[720px] text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-xs text-muted-foreground">
+                  <tr className="border-b border-border text-left text-sm text-muted-foreground">
                     <th className="px-5 py-4 font-bold">看板の種類</th>
                     <th className="px-5 py-4 font-bold">難易度</th>
                     <th className="px-5 py-4 font-bold">必要な道具</th>
@@ -224,7 +220,7 @@ export default function ProductionOnlyPage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">
+            <p className="mt-4 text-sm text-muted-foreground">
               ※取り付け中に迷ったら、LINEで写真を送ってください。その場でアドバイスします。難しければ、後から施工だけ追加でご依頼いただけます。
             </p>
           </div>
@@ -240,7 +236,7 @@ export default function ProductionOnlyPage() {
         {/* 価格例 */}
         <section aria-labelledby="examples-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="examples-heading" eyebrow="PRICE EXAMPLES" title="製作のみの価格例" lead="税込・取付金具込みの目安です。各看板のページでサイズ別の概算をシミュレーションできます。" />
+            <SectionHeading id="examples-heading" title="製作のみの価格例" lead="税込・取付金具込みの目安です。各看板のページでサイズ別の概算をシミュレーションできます。" />
             <div className="cards-2 mt-10 md:mt-12">
               {EXAMPLES.map((e) => (
                 <Link key={e.name} href={signTypePath(e.slug)} className="group overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow hover:shadow-lg">
@@ -250,7 +246,7 @@ export default function ProductionOnlyPage() {
                   <div className="p-5">
                     <p className="font-bold text-primary">{e.name}</p>
                     <p className="mt-2 text-2xl font-black text-primary">{e.price}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">{e.note}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{e.note}</p>
                     <p className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary">
                       概算シミュレーションへ <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </p>
@@ -264,12 +260,12 @@ export default function ProductionOnlyPage() {
         {/* 製作現場 */}
         <section aria-labelledby="factory-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="factory-heading" eyebrow="MAKING" title="製作の現場から" lead="立体文字の組み立てからLED配線、幕の印刷、フレームの溶接まで。" />
+            <SectionHeading id="factory-heading" title="製作の現場から" lead="立体文字の組み立てからLED配線、幕の印刷、フレームの溶接まで。" />
             <ul className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 md:mt-12 md:gap-5">
               {GALLERY.map((g) => (
                 <li key={g.src} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                   <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 300px, 50vw" className="object-cover" />
-                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-[12px] font-bold text-primary-foreground">{g.tag}</span>
+                  <span className="absolute left-2 top-2 rounded-full bg-primary/85 px-2.5 py-1 text-xs font-bold text-primary-foreground">{g.tag}</span>
                 </li>
               ))}
             </ul>
@@ -288,11 +284,9 @@ export default function ProductionOnlyPage() {
         <PageCta
           title="製作のみのお見積もり、お気軽にどうぞ。"
           subtitle="看板の種類・サイズ・文言と、壁の素材がわかる写真をお送りください。取付金具の選定まで含めて翌営業日までにご案内します。同業者様・工務店様も歓迎です。"
-          formLabel="製作のみで見積もりを依頼"
           location="production-only"
           choice="製作のみ"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

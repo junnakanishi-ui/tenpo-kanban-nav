@@ -59,10 +59,9 @@ export function VsOthersSection() {
     <section id="vs-others" aria-labelledby="vs-others-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">VS OTHERS</p>
           <h2
             id="vs-others-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>カルプ文字・ステンレス切文字・アクリル切文字の違い</Jp>
           </h2>

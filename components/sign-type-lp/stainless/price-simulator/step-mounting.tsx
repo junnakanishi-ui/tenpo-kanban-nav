@@ -32,11 +32,11 @@ export function StepMounting({ value, onChange }: Props) {
           )
         })}
       </div>
-      <p className="mt-3 text-xs text-muted-foreground">
+      <p className="mt-3 text-sm text-muted-foreground">
         ※ガルバリウム鋼板など薄い壁面にはボルト出しができないケースがあります。
       </p>
       {value === "両面テープ" && (
-        <div className="mt-3 rounded-lg bg-amber-50 px-3.5 py-3 text-xs leading-relaxed text-amber-900 ring-1 ring-amber-200">
+        <div className="mt-3 rounded-lg bg-amber-50 px-3.5 py-3 text-sm leading-relaxed text-amber-900 ring-1 ring-amber-200">
           <p className="font-medium">両面テープ式の制約</p>
           <ul className="mt-1.5 list-inside list-disc space-y-0.5">
             <li>板厚は3mmのみ</li>

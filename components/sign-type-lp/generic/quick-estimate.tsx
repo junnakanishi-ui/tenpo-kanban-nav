@@ -70,7 +70,7 @@ export function QuickEstimate({ config, slug }: { config: EstimateConfig; slug: 
               </span>
               <h3 className="font-bold text-primary">{step.title}</h3>
             </div>
-            {step.help && <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{step.help}</p>}
+            {step.help && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.help}</p>}
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
               {step.options.map((opt) => {
                 const active = sel[step.id] === opt.id
@@ -86,11 +86,11 @@ export function QuickEstimate({ config, slug }: { config: EstimateConfig; slug: 
                   >
                     <span>
                       <span className="block text-sm font-bold text-primary">{opt.label}</span>
-                      {opt.desc && <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{opt.desc}</span>}
+                      {opt.desc && <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">{opt.desc}</span>}
                     </span>
                     <span className="flex shrink-0 flex-col items-end gap-1">
                       {opt.badge && (
-                        <span className="rounded bg-accent/15 px-1.5 py-0.5 text-[12px] font-bold text-accent-foreground">
+                        <span className="rounded bg-accent/15 px-1.5 py-0.5 text-xs font-bold text-accent-foreground">
                           {opt.badge}
                         </span>
                       )}
@@ -149,7 +149,7 @@ export function QuickEstimate({ config, slug }: { config: EstimateConfig; slug: 
               <span className="block text-sm font-bold text-primary">
                 {config.install.label}（+¥{fmt(config.install.price)}〜）
               </span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{config.install.desc}</span>
+              <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">{config.install.desc}</span>
             </span>
           </label>
         )}
@@ -158,7 +158,7 @@ export function QuickEstimate({ config, slug }: { config: EstimateConfig; slug: 
       <aside className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-7 lg:sticky lg:top-24">
         <p className="text-xs font-bold tracking-widest text-accent">ESTIMATE</p>
         <p className="mt-1 text-base font-black text-primary">{config.signTypeLabel}の概算</p>
-        <dl className="mt-4 space-y-1.5 text-xs text-muted-foreground">
+        <dl className="mt-4 space-y-1.5 text-sm text-muted-foreground">
           {summary.map((s) => (
             <div key={s.title} className="flex justify-between gap-3">
               <dt>{s.title}</dt>
@@ -205,9 +205,9 @@ export function QuickEstimate({ config, slug }: { config: EstimateConfig; slug: 
           <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
         </Link>
         <LineButton label="LINEで相談する" location={`lp-estimate:${slug}`} className="mt-2 w-full" />
-        <p className="mt-3 text-center text-[12px] text-muted-foreground">見積もり無料・しつこい営業はしません</p>
+        <p className="mt-3 text-center text-sm text-muted-foreground">見積もり無料・しつこい営業はしません</p>
 
-        <ul className="mt-4 space-y-1 text-[12px] leading-relaxed text-muted-foreground">
+        <ul className="mt-4 space-y-1 text-sm leading-relaxed text-muted-foreground">
           {config.notes.map((n) => (
             <li key={n}>※{n}</li>
           ))}

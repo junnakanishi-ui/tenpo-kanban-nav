@@ -98,7 +98,7 @@ function RelatedCard({ link }: { link: RelatedLink }) {
 
       <div className="p-5">
         <span
-          className={`inline-block rounded px-2 py-0.5 text-[12px] font-bold ${
+          className={`inline-block rounded px-2 py-0.5 text-xs font-bold ${
             link.tagType === "all"
               ? "bg-accent text-accent-foreground"
               : "bg-secondary text-primary"
@@ -109,10 +109,10 @@ function RelatedCard({ link }: { link: RelatedLink }) {
         <h3 className="mt-2 text-lg font-extrabold leading-snug text-primary">
           <Jp>{link.title}</Jp>
         </h3>
-        <p className="mt-1 text-xs font-semibold text-muted-foreground">
+        <p className="mt-1 text-sm font-semibold text-muted-foreground">
           {link.priceLabel}
         </p>
-        <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {link.description}
         </p>
         <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary">
@@ -151,10 +151,7 @@ export default function RelatedLinksSection() {
     <section className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="text-center">
-          <p className="eyebrow">
-            RELATED
-          </p>
-          <h2 className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
+          <h2 className="text-balance text-2xl font-black text-primary md:text-4xl">
             <Jp>他の看板も見てみる</Jp>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-muted-foreground">

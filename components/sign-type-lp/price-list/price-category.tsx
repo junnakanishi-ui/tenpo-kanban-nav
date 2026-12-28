@@ -28,21 +28,21 @@ export function PriceCategory({ category }: PriceCategoryProps) {
         <h3 className="text-base font-black text-primary md:text-lg">
           <Jp>{category.title}</Jp>
         </h3>
-        <p className="text-xs text-muted-foreground">{category.description}</p>
+        <p className="text-sm text-muted-foreground">{category.description}</p>
       </div>
 
       <div className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
         <div className="hidden border-b border-border bg-secondary/50 md:grid md:grid-cols-[2fr_1fr_1fr_2.5fr_auto] md:items-center md:gap-4 md:px-5 md:py-3">
-          <div className="text-[12px] font-bold tracking-widest text-muted-foreground">
+          <div className="text-xs font-bold tracking-widest text-muted-foreground">
             サイズ
           </div>
-          <div className="text-[12px] font-bold tracking-widest text-muted-foreground">
+          <div className="text-xs font-bold tracking-widest text-muted-foreground">
             製作のみ（税込）
           </div>
-          <div className="text-[12px] font-bold tracking-widest text-muted-foreground">
+          <div className="text-xs font-bold tracking-widest text-muted-foreground">
             製作+施工（税込）
           </div>
-          <div className="text-[12px] font-bold tracking-widest text-muted-foreground">
+          <div className="text-xs font-bold tracking-widest text-muted-foreground">
             用途例
           </div>
           <div></div>
@@ -57,7 +57,7 @@ export function PriceCategory({ category }: PriceCategoryProps) {
         </ul>
 
         {category.note && (
-          <div className="border-t border-dashed border-border bg-background px-5 py-4 text-xs leading-relaxed text-muted-foreground">
+          <div className="border-t border-dashed border-border bg-background px-5 py-4 text-sm leading-relaxed text-muted-foreground">
             {renderNote(category.note)}
           </div>
         )}

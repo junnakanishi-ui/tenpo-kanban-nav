@@ -79,12 +79,12 @@ export function ResultCard({ state, result, onChoiceChange }: ResultCardProps) {
         onClick={() => onChoiceChange("install")}
       />
 
-      <div className="mt-2.5 text-center text-xs text-muted-foreground">
+      <div className="mt-2.5 text-center text-sm text-muted-foreground">
         （税込）※送料別途
       </div>
 
       <div className="mt-3.5 rounded-md border border-emerald-200 bg-emerald-50 p-3.5 text-center">
-        <div className="text-[13px] leading-relaxed text-emerald-800">
+        <div className="text-sm leading-relaxed text-emerald-800">
           <div className="text-sm font-medium">比較見積もりも大歓迎です！</div>
           <div>（施工全国ご対応可能です！）</div>
         </div>
@@ -98,7 +98,7 @@ export function ResultCard({ state, result, onChoiceChange }: ResultCardProps) {
           <span>この内容で見積もり依頼</span>
           <ArrowRight className="h-4 w-4" />
         </div>
-        <div className="mt-2 text-[13px] leading-tight opacity-95">
+        <div className="mt-2 text-sm leading-tight opacity-95">
           {ctaSubLabel}
         </div>
       </Link>
@@ -108,7 +108,7 @@ export function ResultCard({ state, result, onChoiceChange }: ResultCardProps) {
 
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex justify-between py-1 text-[13px]">
+    <div className="flex justify-between py-1 text-sm">
       <span className="text-muted-foreground">{label}</span>
       <span className="font-medium text-[#0F2742]">{value}</span>
     </div>
@@ -145,7 +145,7 @@ function PriceBlock({
     >
       <div
         className={cn(
-          "mb-1.5 text-[13px] font-medium",
+          "mb-1.5 text-sm font-medium",
           active ? "text-[#0F2742]" : "text-muted-foreground"
         )}
       >
@@ -157,7 +157,7 @@ function PriceBlock({
           <span className="ml-0.5 text-[19px] text-muted-foreground">〜</span>
         )}
       </div>
-      <div className="mt-2 text-xs leading-relaxed text-muted-foreground">{note}</div>
+      <div className="mt-2 text-sm leading-relaxed text-muted-foreground">{note}</div>
     </button>
   )
 }

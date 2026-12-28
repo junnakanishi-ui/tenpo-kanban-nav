@@ -55,10 +55,9 @@ export function VsPlateSection() {
     <section id="vs-plate" aria-labelledby="vs-plate-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">VS PLATE</p>
           <h2
             id="vs-plate-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>アクリルとアルミ複合板プレート、どちらが良い？</Jp>
           </h2>

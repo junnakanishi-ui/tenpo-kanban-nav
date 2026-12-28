@@ -75,7 +75,7 @@ function SceneBadge({ scene }: { scene: Scene }) {
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-1 text-[12px] font-bold ${styles[scene.badgeType]}`}
+      className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold ${styles[scene.badgeType]}`}
     >
       {scene.badgeLabel}
     </span>
@@ -93,12 +93,9 @@ export default function ConstructionSection() {
     >
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="text-center">
-          <p className="eyebrow">
-            CONSTRUCTION
-          </p>
           <h2
             id="construction-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>自分でつけられそうなら、
             <br className="hidden md:block" />
@@ -119,7 +116,7 @@ export default function ConstructionSection() {
 
         <div className="mt-12 md:mt-16">
           <div className="text-center">
-            <span className="inline-block rounded-full bg-accent/10 px-3 py-1 text-[12px] font-bold tracking-widest text-accent">
+            <span className="inline-block rounded-full bg-accent/10 px-3 py-1 text-xs font-bold tracking-widest text-accent">
               SELF CHECK
             </span>
             <h3 className="mt-3 text-xl font-extrabold text-primary md:text-2xl">
@@ -194,9 +191,6 @@ export default function ConstructionSection() {
           </div>
 
           <div className="px-6 py-10 md:px-10 md:py-12">
-            <p className="eyebrow">
-              FULL SUPPORT
-            </p>
             <h3 className="mt-2 text-balance text-xl font-black md:text-2xl">
               <Jp>難しそうなら、施工までお任せください。</Jp>
             </h3>
@@ -214,7 +208,7 @@ export default function ConstructionSection() {
                   className="rounded-xl bg-white/10 px-4 py-4 ring-1 ring-white/15"
                 >
                   <dt className="text-lg font-black text-accent">{item.title}</dt>
-                  <dd className="mt-1 text-xs leading-relaxed text-primary-foreground/90">
+                  <dd className="mt-1 text-sm leading-relaxed text-primary-foreground/90">
                     {item.label}
                   </dd>
                 </div>

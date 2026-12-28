@@ -30,7 +30,7 @@ function ChecklistCard({
           className="object-cover"
           sizes="(min-width: 768px) 50vw, 100vw"
         />
-        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[12px] font-black tracking-wider ${badgeClassName}`}>
+        <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-black tracking-wider ${badgeClassName}`}>
           {badge}
         </span>
       </div>
@@ -56,10 +56,9 @@ export function ConstructionSection() {
     <section id="installation" aria-labelledby="installation-heading" className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">INSTALLATION</p>
           <h2
             id="installation-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>取付・施工について</Jp>
           </h2>

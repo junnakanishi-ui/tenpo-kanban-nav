@@ -10,7 +10,6 @@ export function LpFaq({ lp }: { lp: SignTypeLP }) {
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading
           id="faq-heading"
-          eyebrow="FAQ"
           title="よくあるご質問"
           lead={`${lp.name}についてよく寄せられる質問にお答えします`}
         />

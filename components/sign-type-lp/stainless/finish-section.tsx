@@ -23,10 +23,9 @@ export function FinishSection() {
     <section id="finish" aria-labelledby="finish-heading" className="bg-muted">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">FINISH</p>
           <h2
             id="finish-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>用途で選べる4つの仕上げ</Jp>
           </h2>
@@ -64,7 +63,7 @@ export function FinishSection() {
                   </div>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{finish.desc}</p>
                   <p className="mt-3 text-sm font-bold text-primary">{finish.scene}</p>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     メンテナンス：{finish.maintenance}
                   </p>
                 </div>

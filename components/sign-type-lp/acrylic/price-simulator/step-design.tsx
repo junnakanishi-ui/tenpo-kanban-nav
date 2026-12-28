@@ -29,12 +29,12 @@ export function StepDesign({ value, onChange }: Props) {
               )}
             >
               {opt.badge && (
-                <span className="absolute -top-2 right-2.5 rounded-md bg-[#F59E0B] px-2.5 py-0.5 text-[12px] font-bold text-[#0F2742]">
+                <span className="absolute -top-2 right-2.5 rounded-md bg-[#F59E0B] px-2.5 py-0.5 text-xs font-bold text-[#0F2742]">
                   {opt.badge}
                 </span>
               )}
               <div className="text-[15px] font-medium text-[#0F2742]">{opt.title}</div>
-              <div className="mt-1 text-xs text-muted-foreground">{opt.desc}</div>
+              <div className="mt-1 text-sm text-muted-foreground">{opt.desc}</div>
             </button>
           )
         })}

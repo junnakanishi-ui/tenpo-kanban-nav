@@ -40,7 +40,7 @@ export function TabNav({
           >
             <span>{category.label}</span>
             <span
-              className={`text-xs ${
+              className={`text-sm ${
                 isActive ? "opacity-80" : "opacity-60"
               }`}
             >

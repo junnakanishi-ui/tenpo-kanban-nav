@@ -33,7 +33,7 @@ export function FlowSteps({ steps, className = "" }: { steps: FlowStep[]; classN
             <div className="flex flex-col justify-center p-6 md:px-9 md:py-8">
               <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span className="flex items-baseline gap-2 text-accent">
-                  <span className="text-[13px] font-bold tracking-[0.18em]">STEP</span>
+                  <span className="text-xs font-bold tracking-[0.18em]">STEP</span>
                   <span className="text-4xl font-black leading-none tracking-normal">{n}</span>
                 </span>
                 {s.time && <span className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">{s.time}</span>}

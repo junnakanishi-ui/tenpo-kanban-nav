@@ -7,10 +7,9 @@ export function SpecGuideSection() {
     <section id="spec-guide" aria-labelledby="spec-guide-heading" className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">SPEC GUIDE</p>
           <h2
             id="spec-guide-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>厚み・取付の選び方</Jp>
           </h2>

@@ -9,7 +9,6 @@ const price = PRICE_ROWS.find((r) => r.slug === "plate-sign")
 export function Hero() {
   return (
     <PageHero
-      eyebrow="PLATE SIGN"
       kicker="アルミ複合板プレート看板"
       title={"業界トップクラスの\n価格に挑戦中！"}
       lead="店舗看板・会社看板・案内看板の定番、アルミ複合板のプレート看板。デザイン・製作から全国の施工まで一気通貫で、製作のみのご注文も歓迎です。"

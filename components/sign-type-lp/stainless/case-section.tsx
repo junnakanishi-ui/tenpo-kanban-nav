@@ -45,10 +45,9 @@ export function CaseSection() {
     <section id="works" aria-labelledby="works-heading" className="bg-muted">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">WORKS</p>
           <h2
             id="works-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>ステンレス切文字の参考価格・事例</Jp>
           </h2>
@@ -86,7 +85,7 @@ export function CaseSection() {
           ))}
         </ul>
 
-        <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
+        <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
           ※ 参考価格は税込目安です。ベース付き・2色・箱曲げなど特殊仕様は別途見積もりとなります。
         </p>
       </div>

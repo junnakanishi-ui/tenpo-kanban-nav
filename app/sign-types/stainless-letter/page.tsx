@@ -15,7 +15,7 @@ import { SpecRangeSection } from "@/components/sign-type-lp/stainless/spec-range
 import { CaseSection } from "@/components/sign-type-lp/stainless/case-section"
 import { FaqSection } from "@/components/sign-type-lp/stainless/faq-section"
 import { FinalCtaStainless } from "@/components/sign-type-lp/stainless/final-cta-stainless"
-import { ContactChannels } from "@/components/site/contact-channels"
+import { SignBasics } from "@/components/explain/sign-basics"
 import { Jp } from "@/components/site/jp"
 
 export const metadata: Metadata = pageMetadata({
@@ -43,16 +43,16 @@ export default function StainlessLetterPage() {
       />
       <main>
         <Hero />
+        <SignBasics slug="stainless-letter" />
         <WhatIsSection />
         <FinishSection />
         <MountingSection />
         <section id="simulator" aria-labelledby="stainless-simulator-heading" className="bg-primary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">PRICE SIMULATOR</p>
               <h2
                 id="stainless-simulator-heading"
-                className="mt-3 text-balance text-2xl font-black text-primary-foreground md:text-4xl"
+                className="text-balance text-2xl font-black text-primary-foreground md:text-4xl"
               >
                 <Jp>ステンレス切文字 料金シミュレーション</Jp>
               </h2>
@@ -69,9 +69,8 @@ export default function StainlessLetterPage() {
         <SpecRangeSection />
         <CaseSection />
         <FaqSection />
-        <FinalCtaStainless />
         <LpRelatedGuides signType="stainless-letter" className="bg-muted/50" />
-        <ContactChannels />
+        <FinalCtaStainless />
       </main>
       <SiteFooter />
     </div>

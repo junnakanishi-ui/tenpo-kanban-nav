@@ -60,7 +60,7 @@ export function PhotoCard({
           className="object-cover transition duration-500 group-hover:scale-[1.04]"
         />
         {badge ? (
-          <span className="absolute left-3 top-3 rounded-full bg-primary/90 px-3 py-1 text-[12px] font-bold tracking-wider text-primary-foreground backdrop-blur">
+          <span className="absolute left-3 top-3 rounded-full bg-primary/90 px-3 py-1 text-xs font-bold tracking-wider text-primary-foreground backdrop-blur">
             {badge}
           </span>
         ) : null}
@@ -113,7 +113,7 @@ export function PhotoRow({ image, title, children, href, className, badge }: Pho
         <Image src={image.src} alt={image.alt} fill sizes="144px" className="object-cover transition duration-500 group-hover:scale-[1.05]" />
       </div>
       <div className="min-w-0 flex-1">
-        {badge ? <p className="text-[12px] font-bold tracking-wider text-accent">{badge}</p> : null}
+        {badge ? <p className="text-xs font-bold tracking-wider text-accent">{badge}</p> : null}
         <p className="jp font-black leading-snug text-primary">{jp(title)}</p>
         {children ? <div className="mt-1 text-sm leading-relaxed text-foreground">{children}</div> : null}
       </div>
@@ -148,7 +148,7 @@ export function BeforeAfter({ before, after, beforeLabel = "BEFORE", afterLabel 
       ].map((x) => (
         <figure key={x.label} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted ring-1 ring-border">
           <Image src={x.img.src} alt={x.img.alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
-          <figcaption className={cn("absolute left-3 top-3 rounded-full px-3 py-1 text-[12px] font-black tracking-wider text-white", x.tone)}>
+          <figcaption className={cn("absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-black tracking-wider text-white", x.tone)}>
             {x.label}
           </figcaption>
         </figure>

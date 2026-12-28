@@ -3,6 +3,10 @@
 export type PriceRow = {
   slug: string
   name: string
+  /** 一覧に大きく出す、いちばん短い言い方の価格（製作だけ） */
+  from: string
+  /** 取り付けまで頼んだときの、短い言い方。工事がいらない看板は省略 */
+  fromTotal?: string
   production: string
   withInstall: string
   leadTime: string
@@ -10,17 +14,18 @@ export type PriceRow = {
 }
 
 export const PRICE_ROWS: PriceRow[] = [
-  { slug: "original-nobori", name: "オリジナルのぼり旗", production: "1,562円〜/枚（10枚以上 693円〜）", withInstall: "—（工事不要）", leadTime: "5〜7営業日", note: "販促・キャンペーン告知" },
-  { slug: "storefront-banner", name: "店頭幕・日よけ幕", production: "7,040円〜", withInstall: "約45,000円〜", leadTime: "最短5営業日", note: "オープン・店名の訴求" },
-  { slug: "stand-sign", name: "スタンド看板", production: "本体 6,820円〜／面板込み 約15,000円〜", withInstall: "—（工事不要）", leadTime: "最短当日〜7営業日", note: "店先・入口の最後の一押し" },
-  { slug: "window-sign", name: "ウィンドウサイン", production: "3,300円〜/m²", withInstall: "約49,500円〜", leadTime: "3〜7営業日", note: "ガラス面・目隠し" },
-  { slug: "plate-sign", name: "プレート看板", production: "6,800円〜", withInstall: "約37,000円〜", leadTime: "7〜10営業日", note: "壁面の定番・表札" },
-  { slug: "projecting-sign", name: "突き出し看板", production: "25,190円〜（LED 45,650円〜）", withInstall: "約64,000円〜", leadTime: "5〜10営業日", note: "通りからの視認性・2階以上" },
-  { slug: "acrylic-sign", name: "アクリル看板", production: "約1.5万円〜", withInstall: "約5万円〜", leadTime: "10〜14営業日", note: "サロン・クリニックの表札" },
-  { slug: "karup-letter", name: "カルプ文字", production: "39,160円〜（6文字・H200）", withInstall: "約7.8万円〜", leadTime: "10〜14営業日", note: "軽量な立体文字" },
-  { slug: "stainless-letter", name: "ステンレス切文字", production: "46,860円〜（6文字・H200）", withInstall: "約8.5万円〜", leadTime: "2〜3週間", note: "高級感・オフィス" },
-  { slug: "channel-letter", name: "チャンネル文字", production: "約14万円〜（6文字・H200）", withInstall: "約21万円〜", leadTime: "3〜5週間", note: "夜も光る立体文字" },
-  { slug: "freestanding-sign", name: "自立看板", production: "45,210円〜（小型）／25万円〜（ポールサイン）", withInstall: "約10万円〜／約36万円〜", leadTime: "3〜6週間", note: "駐車場・ロードサイド" },
+  { slug: "original-nobori", name: "オリジナルのぼり旗", from: "1,562円〜", production: "1,562円〜/枚（10枚以上 693円〜）", withInstall: "—（工事不要）", leadTime: "5〜7営業日", note: "販促・キャンペーン告知" },
+  { slug: "storefront-banner", name: "店頭幕・日よけ幕", from: "7,040円〜", fromTotal: "約4.5万円〜", production: "7,040円〜", withInstall: "約45,000円〜", leadTime: "最短5営業日", note: "オープン・店名の訴求" },
+  { slug: "stand-sign", name: "スタンド看板", from: "約1.5万円〜", production: "本体 6,820円〜／面板込み 約15,000円〜", withInstall: "—（工事不要）", leadTime: "最短当日〜7営業日", note: "店先・入口の最後の一押し" },
+  { slug: "window-sign", name: "ウィンドウサイン", from: "3,300円〜/m²", fromTotal: "約5万円〜", production: "3,300円〜/m²", withInstall: "約49,500円〜", leadTime: "3〜7営業日", note: "ガラス面・目隠し" },
+  { slug: "plate-sign", name: "プレート看板", from: "6,800円〜", fromTotal: "約3.7万円〜", production: "6,800円〜", withInstall: "約37,000円〜", leadTime: "7〜10営業日", note: "壁面の定番・表札" },
+  { slug: "projecting-sign", name: "突き出し看板", from: "25,190円〜", fromTotal: "約6.4万円〜", production: "25,190円〜（LED 45,650円〜）", withInstall: "約64,000円〜", leadTime: "5〜10営業日", note: "通りからの視認性・2階以上" },
+  { slug: "acrylic-sign", name: "アクリル看板", from: "約1.5万円〜", fromTotal: "約5万円〜", production: "約1.5万円〜", withInstall: "約5万円〜", leadTime: "10〜14営業日", note: "サロン・クリニックの表札" },
+  { slug: "led-sign", name: "電飾看板", from: "約8万円〜", fromTotal: "約12万円〜", production: "約8万円〜（W900×H450）", withInstall: "約12万円〜（電源工事別）", leadTime: "3〜4週間", note: "夜も営業するお店の定番" },
+  { slug: "karup-letter", name: "カルプ文字", from: "39,160円〜", fromTotal: "約7.8万円〜", production: "39,160円〜（6文字・H200）", withInstall: "約7.8万円〜", leadTime: "10〜14営業日", note: "軽量な立体文字" },
+  { slug: "stainless-letter", name: "ステンレス切文字", from: "46,860円〜", fromTotal: "約8.5万円〜", production: "46,860円〜（6文字・H200）", withInstall: "約8.5万円〜", leadTime: "2〜3週間", note: "高級感・オフィス" },
+  { slug: "channel-letter", name: "チャンネル文字", from: "約14万円〜", fromTotal: "約21万円〜", production: "約14万円〜（6文字・H200）", withInstall: "約21万円〜", leadTime: "3〜5週間", note: "夜も光る立体文字" },
+  { slug: "freestanding-sign", name: "自立看板", from: "45,210円〜", fromTotal: "約10万円〜", production: "45,210円〜（小型）／25万円〜（ポールサイン）", withInstall: "約10万円〜／約36万円〜", leadTime: "3〜6週間", note: "駐車場・ロードサイド" },
 ]
 
 export type BudgetGroup = {
@@ -159,3 +164,6 @@ export const SAVING_TIPS = [
   { title: "複数の看板をまとめて施工する", desc: "施工費は“職人の出張1回分”。壁面看板と突き出し看板を同じ日に付ければ施工費は1回分で済みます。", href: "/service/installation" },
   { title: "既製品で済むものは通販で", desc: "規格のぼり（990円）やポスタースタンドの本体、黒板などは当社通販サイトがネット最安に挑戦中。オリジナル部分だけこちらでご依頼を。", href: "/sign-types/stand-sign#ec" },
 ]
+
+/** 看板の slug から価格の行を引く */
+export const getPriceRow = (slug: string) => PRICE_ROWS.find((r) => r.slug === slug)

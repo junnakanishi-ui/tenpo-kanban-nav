@@ -27,7 +27,7 @@ export function SegmentCard({ segment, image }: SegmentCardProps) {
           className="object-cover"
         />
         <span
-          className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[12px] font-bold tracking-wider ${
+          className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold tracking-wider ${
             segment.isFeatured
               ? "bg-accent text-accent-foreground"
               : "bg-primary/85 text-primary-foreground backdrop-blur"

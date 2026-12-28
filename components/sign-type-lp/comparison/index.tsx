@@ -30,12 +30,9 @@ export function SignComparison() {
     >
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">
-            COMPARE
-          </p>
           <h2
             id="comparison-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>他の看板種類との違い</Jp>
           </h2>

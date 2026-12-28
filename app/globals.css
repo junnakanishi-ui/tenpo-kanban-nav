@@ -91,7 +91,7 @@
 
 /* 文字サイズと行間：全体を一段大きく、行間を広く（読みやすさ優先） */
 @theme {
-  --text-xs: 0.8125rem; /* 13px */
+  --text-xs: 0.875rem; /* 14px。短いラベル専用。読ませる文には使わない */
   --text-xs--line-height: 1.6;
   --text-sm: 0.9375rem; /* 15px（PCでは下の指定で16px） */
   --text-sm--line-height: 1.65;
@@ -207,15 +207,6 @@
   text-wrap: wrap;
 }
 
-/* 英字の小見出しラベル（CASES / FLOW など） */
-.eyebrow {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  line-height: 1.6;
-  color: var(--accent-ink);
-}
-
 /* LINEの緑（公式色）の上の白文字を、色を変えずに読みやすくする */
 [class*="bg-[#06C755]"] {
   text-shadow: 0 1px 1px rgb(0 72 30 / 0.45);
@@ -272,36 +263,45 @@
    カードの並び：横は最大3列まで。
    4列以上に並べると写真が小さくなり文字も読みにくいので使わない。
    --------------------------------------------------------------- */
-/* 3列（端数の行は中央に寄せる）。6枚・9枚や、5枚・7枚の一覧に */
+/*
+ * 3列。枚数が3で割り切れないときは、先頭の写真を2列ぶんの大きさにして端数の空きをなくす
+ * （5枚→2+3、7枚→2+2+3、8枚→2+3+3）。枚数はCSSが自動で数えるので、クラスは cards-3 だけでよい。
+ */
 .cards-3 {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
   gap: 1.25rem;
 }
-.cards-3 > * {
-  width: 100%;
-}
 @media (min-width: 640px) {
-  .cards-3 > * {
-    width: calc((100% - 1.25rem) / 2 - 0.01px);
+  .cards-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* 2列のとき、奇数枚なら先頭を横いっぱいに */
+  .cards-3 > :first-child:nth-last-child(odd):not(:only-child) {
+    grid-column: span 2;
   }
 }
 @media (min-width: 1024px) {
   .cards-3 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1.5rem;
   }
-  .cards-3 > * {
-    width: calc((100% - 3rem) / 3 - 0.01px);
+  .cards-3 > *,
+  .cards-3 > :first-child:nth-last-child(odd):not(:only-child) {
+    grid-column: span 2;
+  }
+  /* 3で割って2余る（2, 5, 8, 11枚）：先頭2枚を大きく */
+  .cards-3 > :first-child:nth-last-child(3n + 2),
+  .cards-3 > :first-child:nth-last-child(3n + 2) + *,
+  /* 3で割って1余る（4, 7, 10枚）：先頭4枚を大きく */
+  .cards-3 > :first-child:nth-last-child(3n + 4),
+  .cards-3 > :first-child:nth-last-child(3n + 4) ~ :nth-child(-n + 4) {
+    grid-column: span 3;
   }
 }
 /* 2列（4枚を 2×2 で1枚ずつ大きく見せる） */
 .cards-2 {
   display: grid;
   gap: 1.25rem;
-  max-width: 64rem;
-  margin-left: auto;
-  margin-right: auto;
 }
 @media (min-width: 640px) {
   .cards-2 {
@@ -341,5 +341,31 @@
   }
   .mosaic > *:nth-child(-n + 2) {
     grid-column: span 3;
+  }
+}
+/*
+ * スマホだけ横スワイプにする（cards-3 / cards-2 などに足して使う）。
+ * 次の1枚が少し見えるので、続きがあると伝わる。事例・価格例のような「見て楽しむ一覧」向け。
+ * 選ぶのに必ず読んでほしい内容には使わない（縦に並べる）。
+ */
+@media (max-width: 639px) {
+  .swipe {
+    display: flex;
+    gap: 0.875rem;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .swipe::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
   }
 }

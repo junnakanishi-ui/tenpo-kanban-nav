@@ -42,7 +42,7 @@ export function Step3Finish({
               type="button"
               onClick={onToggleHole}
               className={cn(
-                "rounded-md border text-[13px] transition-colors",
+                "rounded-md border text-sm transition-colors",
                 hole
                   ? "border-2 border-[#0F2742] bg-[#EAF4FF] px-[13px] py-[7px] font-medium text-[#0F2742]"
                   : "border-slate-200 bg-white px-3.5 py-2 text-muted-foreground hover:border-[#0F2742]"
@@ -64,7 +64,7 @@ export function Step3Finish({
                   type="button"
                   onClick={() => onChangeEdge(c.choice)}
                   className={cn(
-                    "rounded-md border text-[13px] transition-colors",
+                    "rounded-md border text-sm transition-colors",
                     isActive
                       ? "border-2 border-[#0F2742] bg-[#EAF4FF] px-[13px] py-[7px] font-medium text-[#0F2742]"
                       : "border-slate-200 bg-white px-3.5 py-2 text-muted-foreground hover:border-[#0F2742]"
@@ -83,7 +83,7 @@ export function Step3Finish({
 
 function SectionDivider({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2 flex items-center gap-2 text-[12px] text-muted-foreground">
+    <div className="mb-2 flex items-center gap-2 text-sm text-muted-foreground">
       <span>{children}</span>
       <span className="h-px flex-1 bg-slate-200" />
     </div>

@@ -40,7 +40,7 @@ export function StepColor({ value, onChange }: Props) {
             >
               <div className={cn("mb-2.5 h-8 w-8 rounded-md", COLOR_SAMPLE[color.id])} />
               <div className="text-[15px] font-medium text-[#0F2742]">{color.name}</div>
-              <div className="mt-1 text-xs text-muted-foreground">{COLOR_FINISH[color.id]}</div>
+              <div className="mt-1 text-sm text-muted-foreground">{COLOR_FINISH[color.id]}</div>
             </button>
           )
         })}

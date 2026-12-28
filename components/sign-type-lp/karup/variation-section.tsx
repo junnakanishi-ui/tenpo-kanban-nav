@@ -8,10 +8,9 @@ export function VariationSection() {
     <section id="variations" aria-labelledby="variations-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">VARIATIONS</p>
           <h2
             id="variations-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>文字だけじゃない、自由な立体表現</Jp>
           </h2>
@@ -34,7 +33,7 @@ export function VariationSection() {
               </div>
               <div className="p-3 md:p-4">
                 <h3 className="font-bold text-primary"><Jp>{item.title}</Jp></h3>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
               </div>

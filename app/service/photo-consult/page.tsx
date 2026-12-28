@@ -4,7 +4,6 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
@@ -99,7 +98,6 @@ export default function PhotoConsultPage() {
       />
       <main>
         <PageHero
-          eyebrow="PHOTO CONSULT"
           title={"写真を送るだけで、\n看板の提案と概算が届く。"}
           lead="店舗の写真をスマホで撮って、LINEかフォームで送るだけ。おすすめの看板と、製作費・施工費の概算を翌営業日までにお返しします。"
           intro="店舗の写真をスマホで撮って、LINEかフォームで送るだけ。おすすめの看板の種類・サイズと、製作費・施工費の概算を翌営業日までにお返しします。サイズを測っていなくても大丈夫、現地調査も不要です。"
@@ -114,7 +112,7 @@ export default function PhotoConsultPage() {
         {/* 3ステップ */}
         <section aria-labelledby="steps-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="steps-heading" eyebrow="3 STEPS" title="相談は3ステップ、所要時間は3分" />
+            <SectionHeading id="steps-heading" title="相談は3ステップ、所要時間は3分" />
             <ol className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
               {STEPS.map((s) => (
                 <li key={s.n} className="flex">
@@ -132,7 +130,6 @@ export default function PhotoConsultPage() {
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading
               id="shoot-heading"
-              eyebrow="PHOTO GUIDE"
               title="この3枚があれば、ほぼ正確に概算できます"
               lead="スマホで十分です。明るい時間帯に、なるべく正面から撮ってください。"
             />
@@ -156,7 +153,7 @@ export default function PhotoConsultPage() {
                 {EXTRA.map((e) => (
                   <li key={e.title} className="rounded-xl bg-muted/60 p-4">
                     <p className="text-sm font-bold text-primary">{e.title}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{e.desc}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{e.desc}</p>
                   </li>
                 ))}
               </ul>
@@ -183,8 +180,7 @@ export default function PhotoConsultPage() {
                 </div>
               </div>
               <div>
-                <p className="eyebrow">YOU GET</p>
-                <h2 id="get-heading" className="mt-3 text-2xl font-black text-primary md:text-4xl"><Jp>翌営業日までに届くもの</Jp></h2>
+                <h2 id="get-heading" className="text-2xl font-black text-primary md:text-4xl"><Jp>翌営業日までに届くもの</Jp></h2>
                 <ul className="mt-6 space-y-3">
                   {YOU_GET.map((y) => (
                     <li key={y.title} className="rounded-2xl bg-card p-4 ring-1 ring-border">
@@ -201,7 +197,7 @@ export default function PhotoConsultPage() {
         {/* 送る方法 */}
         <section id="send" aria-labelledby="send-heading" className="bg-primary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="send-heading" eyebrow="SEND" title="写真を送る方法を選んでください" lead="どちらも同じ担当者が対応します。24時間受付。" dark />
+            <SectionHeading id="send-heading" title="写真を送る方法を選んでください" lead="どちらも同じ担当者が対応します。24時間受付。" dark />
             <div className="mx-auto mt-10 grid max-w-4xl gap-5 md:mt-12 md:grid-cols-2">
               <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
                 <h3 className="text-lg font-black text-primary"><Jp>LINEで送る（おすすめ）</Jp></h3>
@@ -211,7 +207,7 @@ export default function PhotoConsultPage() {
                 <div className="mt-5">
                   <LineButton label="LINEで写真を送る" location="photo-consult-send" className="w-full" />
                 </div>
-                <p className="mt-2 text-center text-xs text-muted-foreground">{SITE_CONTACT.hours.lineForm}</p>
+                <p className="mt-2 text-center text-sm text-muted-foreground">{SITE_CONTACT.hours.lineForm}</p>
               </div>
               <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
                 <h3 className="text-lg font-black text-primary"><Jp>フォームで送る</Jp></h3>
@@ -225,7 +221,7 @@ export default function PhotoConsultPage() {
                   問い合わせフォームへ
                   <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                 </Link>
-                <p className="mt-2 text-center text-xs text-muted-foreground">所要時間 約2分・添付はギガファイル便URLで</p>
+                <p className="mt-2 text-center text-sm text-muted-foreground">所要時間 約2分・添付はギガファイル便URLで</p>
               </div>
             </div>
             <p className="mt-6 text-center text-sm text-primary-foreground/90">
@@ -239,11 +235,8 @@ export default function PhotoConsultPage() {
         <PageCta
           title="まずは写真を1枚、送ってみてください。"
           subtitle="「何を作ればいいかわからない」段階で大丈夫です。写真と業種がわかれば、こちらからご提案します。"
-          formLabel="フォームで写真を送る"
-          lineLabel="LINEで写真を送る"
           location="photo-consult"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

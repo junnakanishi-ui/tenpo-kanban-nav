@@ -14,12 +14,12 @@ export function LpCopyIdeas({ lp }: { lp: SignTypeLP }) {
   return (
     <section id="copy-ideas" aria-labelledby="copy-ideas-heading" className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id="copy-ideas-heading" eyebrow="COPY IDEAS" title={title} lead={lead} />
+        <SectionHeading id="copy-ideas-heading" title={title} lead={lead} />
 
         <ul className={`${cardGrid(groups.length)} mt-10 md:mt-12`}>
           {groups.map((g, i) => (
             <li key={g.industry} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-              <p className="text-[12px] font-black tracking-widest text-accent">IDEA {String(i + 1).padStart(2, "0")}</p>
+              <p className="text-xs font-black tracking-widest text-accent">IDEA {String(i + 1).padStart(2, "0")}</p>
               <h3 className="mt-1 text-base font-black text-primary"><Jp>{g.industry}</Jp></h3>
               <ul className="mt-3 space-y-2">
                 {g.lines.map((line) => (

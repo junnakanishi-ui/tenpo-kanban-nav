@@ -4,7 +4,6 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta } from "@/components/site/page-cta"
 import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
@@ -31,7 +30,6 @@ export default function GuideHubPage() {
       <SiteHeader />
       <main>
         <PageHero
-          eyebrow="GUIDE"
           title={"看板を作る前に、\n知っておきたいこと全部。"}
           lead="種類と名前、費用の相場、目立つデザイン、条例と許可、資材の選び方、点検・撤去まで。看板製作会社のスタッフが、日々の質問をもとに書いています。"
           intro="看板の種類と名前、費用の相場、目立つデザインのコツ、条例や許可申請、資材の選び方、点検・撤去まで。1990年創業の看板製作会社のスタッフが、お客様から日々受ける質問をもとに書いています。読んだあとは、そのまま写真を送って無料で相談できます。"
@@ -45,7 +43,7 @@ export default function GuideHubPage() {
         {/* カテゴリ */}
         <section aria-labelledby="cat-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-            <SectionHeading id="cat-heading" eyebrow="CATEGORIES" title="知りたいことから探す" />
+            <SectionHeading id="cat-heading" title="知りたいことから探す" />
             <ul className="cards-3 mt-10">
               {GUIDE_CATEGORIES.map((c) => {
                 const count = getGuidesByCategory(c.slug).length
@@ -92,7 +90,7 @@ export default function GuideHubPage() {
         {featured.length > 0 && (
           <section aria-labelledby="featured-heading" className="bg-muted/50">
             <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-              <SectionHeading id="featured-heading" eyebrow="START HERE" title="まず読んでほしい3本" lead="看板を初めて作る方は、この3本で全体像がつかめます。" />
+              <SectionHeading id="featured-heading" title="まず読んでほしい3本" lead="看板を初めて作る方は、この3本で全体像がつかめます。" />
               <ul className="mt-10 grid gap-5 lg:grid-cols-3">
                 {featured.map((a) => (
                   <li key={a.slug}>
@@ -107,7 +105,7 @@ export default function GuideHubPage() {
         {/* 新着 */}
         <section aria-labelledby="latest-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-            <SectionHeading id="latest-heading" eyebrow="ARTICLES" title="新着・更新記事" />
+            <SectionHeading id="latest-heading" title="新着・更新記事" />
             <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {latest.map((a) => (
                 <li key={a.slug}>
@@ -129,7 +127,7 @@ export default function GuideHubPage() {
         {/* 依頼したい人向け */}
         <section aria-labelledby="order-heading" className="bg-secondary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-            <SectionHeading id="order-heading" eyebrow="ORDER" title="「読むより、まず相談したい」方はこちら" lead="写真を送るだけで、看板の種類・サイズ・概算金額をご提案します。製作のみ・施工込み・撤去まで全国対応。" />
+            <SectionHeading id="order-heading" title="「読むより、まず相談したい」方はこちら" lead="写真を送るだけで、看板の種類・サイズ・概算金額をご提案します。製作のみ・施工込み・撤去まで全国対応。" />
             <ul className="mt-10 grid gap-4 md:grid-cols-3">
               {[
                 { title: "看板の種類から選ぶ", desc: "11種類の看板を価格・事例つきで解説。", href: ROUTES.signTypes },
@@ -155,7 +153,6 @@ export default function GuideHubPage() {
           subtitle="製作のみのご依頼も大歓迎。記事を読んで気になったことは、LINEかフォームでそのまま聞いてください。"
           location="guide-hub"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

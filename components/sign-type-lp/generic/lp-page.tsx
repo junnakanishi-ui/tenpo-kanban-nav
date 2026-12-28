@@ -1,6 +1,6 @@
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
+import { SignBasics } from "@/components/explain/sign-basics"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { signTypePath } from "@/lib/routes"
@@ -38,6 +38,7 @@ export function SignTypeLpPage({ lp }: { lp: SignTypeLP }) {
       />
       <main>
         <LpHero lp={lp} />
+        <SignBasics slug={lp.slug} />
         <LpGallery lp={lp} />
         <LpWhatIs lp={lp} />
         <LpVariations lp={lp} />
@@ -56,7 +57,6 @@ export function SignTypeLpPage({ lp }: { lp: SignTypeLP }) {
         <LpRelated lp={lp} />
         <LpRelatedGuides signType={lp.slug} />
         <LpFinalCta lp={lp} />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

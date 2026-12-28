@@ -32,7 +32,7 @@ export function LpRelatedGuides({ signType, industry, slugs, title = "あわせ�
   return (
     <section aria-labelledby="lp-guides-heading" className={className}>
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id="lp-guides-heading" eyebrow="GUIDE" title={title} lead="費用の相場・デザインのコツ・条例や点検のルールなど、看板製作会社のスタッフが書いた記事です。" />
+        <SectionHeading id="lp-guides-heading" title={title} lead="費用の相場・デザインのコツ・条例や点検のルールなど、看板製作会社のスタッフが書いた記事です。" />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
           {items.map((a) => (
             <li key={a.slug}>

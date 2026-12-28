@@ -19,13 +19,13 @@ export function WorkCard({ work }: WorkCardProps) {
         />
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <span className="mb-2 inline-block w-fit rounded-full bg-secondary px-3 py-1 text-[12px] font-bold tracking-wider text-primary">
+        <span className="mb-2 inline-block w-fit rounded-full bg-secondary px-3 py-1 text-xs font-bold tracking-wider text-primary">
           {work.categoryLabel}
         </span>
         <h3 className="text-sm font-bold leading-tight text-primary">
           <Jp>{work.storeName}</Jp>
         </h3>
-        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
           {work.detail}
         </p>
       </div>

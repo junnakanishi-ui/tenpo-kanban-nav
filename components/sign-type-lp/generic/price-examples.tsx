@@ -10,7 +10,7 @@ export function LpPriceExamples({ lp }: { lp: SignTypeLP }) {
   return (
     <section id="price-examples" aria-labelledby="price-examples-heading" className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id="price-examples-heading" eyebrow="PRICE EXAMPLES" title={title} lead={lead} />
+        <SectionHeading id="price-examples-heading" title={title} lead={lead} />
 
         <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
           {items.map((ex) => (
@@ -30,7 +30,7 @@ export function LpPriceExamples({ lp }: { lp: SignTypeLP }) {
                 {ex.tags && ex.tags.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {ex.tags.map((t) => (
-                      <span key={t} className="rounded bg-secondary px-2 py-0.5 text-[12px] font-bold text-primary">
+                      <span key={t} className="rounded bg-secondary px-2 py-0.5 text-xs font-bold text-primary">
                         {t}
                       </span>
                     ))}
@@ -52,7 +52,7 @@ export function LpPriceExamples({ lp }: { lp: SignTypeLP }) {
                 </dl>
                 <div className="mt-auto pt-4">
                   <div className="rounded-xl bg-secondary px-4 py-3">
-                    <p className="text-[12px] font-bold text-muted-foreground">合計目安（税込）</p>
+                    <p className="text-xs font-bold text-muted-foreground">合計目安（税込）</p>
                     <p className="text-2xl font-black text-primary">{ex.total}</p>
                   </div>
                 </div>
@@ -60,7 +60,7 @@ export function LpPriceExamples({ lp }: { lp: SignTypeLP }) {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
           ※サイズ・仕様・設置環境により変動する目安です。正式なお見積もりは無料ですのでお気軽にご依頼ください。
         </p>
       </div>

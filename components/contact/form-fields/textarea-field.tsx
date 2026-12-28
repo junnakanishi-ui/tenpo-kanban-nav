@@ -20,12 +20,12 @@ export const TextareaField = forwardRef<HTMLTextAreaElement, Props>(function Tex
       <label htmlFor={inputId} className="block text-[15px] font-bold text-primary md:text-base">
         {label}
         {required && (
-          <span className="ml-1.5 rounded bg-accent/15 px-1.5 py-0.5 text-[12px] font-bold text-accent">
+          <span className="ml-1.5 rounded bg-accent/15 px-1.5 py-0.5 text-xs font-bold text-accent">
             必須
           </span>
         )}
         {!required && (
-          <span className="ml-1.5 text-[12px] font-bold text-muted-foreground">
+          <span className="ml-1.5 text-xs font-bold text-muted-foreground">
             任意
           </span>
         )}
@@ -41,7 +41,7 @@ export const TextareaField = forwardRef<HTMLTextAreaElement, Props>(function Tex
         {...rest}
       />
       {hint && !error && (
-        <p id={`${inputId}-hint`} className="text-xs text-muted-foreground">
+        <p id={`${inputId}-hint`} className="text-sm text-muted-foreground">
           {hint}
         </p>
       )}

@@ -106,10 +106,9 @@ export default function CompanyPage() {
         {/* ① ヒーロー */}
         <section aria-labelledby="company-hero-heading">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <p className="eyebrow">COMPANY</p>
             <h1
               id="company-hero-heading"
-              className="mt-3 text-3xl font-black text-primary md:text-5xl"
+              className="text-3xl font-black text-primary md:text-5xl"
             >
               <Jp>運営会社</Jp>
             </h1>
@@ -132,10 +131,9 @@ export default function CompanyPage() {
         <section aria-labelledby="company-about-heading" className="bg-muted">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">ABOUT</p>
               <h2
                 id="company-about-heading"
-                className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+                className="text-balance text-2xl font-black text-primary md:text-4xl"
               >
                 <Jp>看板の専門企業として、30年以上</Jp>
               </h2>
@@ -172,10 +170,9 @@ export default function CompanyPage() {
         <section aria-labelledby="company-profile-heading">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">PROFILE</p>
               <h2
                 id="company-profile-heading"
-                className="mt-3 text-2xl font-black text-primary md:text-4xl"
+                className="text-2xl font-black text-primary md:text-4xl"
               >
                 <Jp>会社概要</Jp>
               </h2>
@@ -199,10 +196,9 @@ export default function CompanyPage() {
         <section aria-labelledby="company-history-heading" className="bg-muted">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">HISTORY</p>
               <h2
                 id="company-history-heading"
-                className="mt-3 text-2xl font-black text-primary md:text-4xl"
+                className="text-2xl font-black text-primary md:text-4xl"
               >
                 <Jp>沿革</Jp>
               </h2>
@@ -237,10 +233,9 @@ export default function CompanyPage() {
         <section aria-labelledby="company-locations-heading">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">LOCATIONS</p>
               <h2
                 id="company-locations-heading"
-                className="mt-3 text-2xl font-black text-primary md:text-4xl"
+                className="text-2xl font-black text-primary md:text-4xl"
               >
                 <Jp>全国の拠点</Jp>
               </h2>
@@ -282,10 +277,9 @@ export default function CompanyPage() {
         <section aria-labelledby="company-network-heading" className="bg-muted">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">NETWORK</p>
               <h2
                 id="company-network-heading"
-                className="mt-3 text-2xl font-black text-primary md:text-4xl"
+                className="text-2xl font-black text-primary md:text-4xl"
               >
                 <Jp>運営サイト・グループ会社</Jp>
               </h2>
@@ -318,40 +312,11 @@ export default function CompanyPage() {
         </section>
 
         {/* ⑦ 最終CTA */}
-        <section id="final-cta" aria-labelledby="company-final-cta-heading" className="bg-primary">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="eyebrow">CONTACT</p>
-              <h2
-                id="company-final-cta-heading"
-                className="mt-3 text-balance text-2xl font-black text-primary-foreground md:text-4xl"
-              >
-                <Jp>看板のことなら、お気軽にご相談ください</Jp>
-              </h2>
-              <p className="mt-4 text-pretty leading-relaxed text-primary-foreground/90">
-                看板の種類選び・デザイン・製作・全国施工まで、専門スタッフがまとめてご相談に応じます。お見積もり・ご質問は無料です。
-              </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
-                <Link
-                  href={SITE_CONTACT.contactPath}
-                  className="inline-flex min-w-[230px] items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform hover:-translate-y-0.5"
-                >
-                  お問い合わせフォームへ
-                  <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                </Link>
-                <a
-                  href={SITE_CONTACT.telHref}
-                  className="inline-flex min-w-[230px] items-center justify-center gap-2 rounded-full bg-primary-foreground/10 px-7 py-3.5 text-sm font-bold text-primary-foreground ring-1 ring-primary-foreground/30 transition-colors hover:bg-primary-foreground/20"
-                >
-                  <Phone className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                  電話で相談する
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <ContactChannels />
+        <ContactChannels
+          title="看板のことなら、お気軽にご相談ください"
+          subtitle="看板の種類選び・デザイン・製作・全国施工まで、専門スタッフがまとめてご相談に応じます。お見積もり・ご質問は無料です。"
+          location="company"
+        />
       </main>
       <SiteFooter />
     </div>

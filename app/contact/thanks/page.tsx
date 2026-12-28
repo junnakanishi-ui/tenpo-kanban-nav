@@ -28,8 +28,7 @@ export default function ContactThanksPage() {
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent/15">
                 <CheckCircle2 className="h-9 w-9 text-accent" aria-hidden="true" />
               </div>
-              <p className="mt-6 eyebrow">THANK YOU</p>
-              <h1 className="mt-2 text-2xl font-black text-primary md:text-3xl"><Jp>送信が完了しました</Jp></h1>
+              <h1 className="text-2xl font-black text-primary md:text-3xl"><Jp>送信が完了しました</Jp></h1>
               <p className="mt-4 leading-relaxed text-muted-foreground">
                 お問い合わせありがとうございます。内容を確認のうえ、担当者より
                 <strong className="font-bold text-primary">翌営業日まで</strong>
@@ -64,7 +63,7 @@ export default function ContactThanksPage() {
                   <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
                   {SITE_CONTACT.telDisplay}
                 </a>
-                <span className="ml-1 text-xs">（{SITE_CONTACT.hours.tel}）</span>
+                <span className="ml-1 text-sm">（{SITE_CONTACT.hours.tel}）</span>
               </p>
 
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

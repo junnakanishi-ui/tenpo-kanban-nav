@@ -52,13 +52,13 @@ const PREPARATION_ITEMS: PreparationItem[] = [
 function BadgeLabel({ item }: { item: PreparationItem }) {
   if (item.badgeType === "good") {
     return (
-      <span className="rounded-full bg-accent/15 px-2.5 py-1 text-[12px] font-bold text-accent">
+      <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-bold text-accent">
         {item.badgeLabel}
       </span>
     );
   }
   return (
-    <span className="rounded-full bg-muted px-2.5 py-1 text-[12px] font-bold text-muted-foreground">
+    <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-bold text-muted-foreground">
       {item.badgeLabel}
     </span>
   );
@@ -69,8 +69,7 @@ export default function PreparationSection() {
     <section className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="text-center">
-          <p className="eyebrow">PREPARATION</p>
-          <h2 className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
+          <h2 className="text-balance text-2xl font-black text-primary md:text-4xl">
             <Jp>あると、よりスムーズに
             <br />
             お見積もりできます。</Jp>
@@ -124,7 +123,7 @@ export default function PreparationSection() {
                   {item.description}
                 </p>
                 <div className="mt-3 rounded-lg border-l-[3px] border-accent bg-secondary px-3 py-2.5">
-                  <p className="text-xs leading-relaxed text-primary">
+                  <p className="text-sm leading-relaxed text-primary">
                     <span className="font-bold">ポイント:</span> {item.tip}
                   </p>
                 </div>
@@ -144,7 +143,7 @@ export default function PreparationSection() {
 
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <a
-            href="#final-cta"
+            href="#contact-channels"
             className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform hover:-translate-y-0.5"
           >
             <MessageCircle className="h-4 w-4" strokeWidth={2.5} />

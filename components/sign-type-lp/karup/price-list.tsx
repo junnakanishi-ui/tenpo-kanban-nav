@@ -6,10 +6,9 @@ export function PriceList() {
     <section id="price-list" aria-labelledby="price-list-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">PRICE LIST</p>
           <h2
             id="price-list-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>文字高×厚みの価格早見表</Jp>
           </h2>
@@ -38,7 +37,7 @@ export function PriceList() {
           </table>
         </div>
 
-        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{KARUP_PRICE_LIST_NOTE}</p>
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{KARUP_PRICE_LIST_NOTE}</p>
       </div>
     </section>
   )

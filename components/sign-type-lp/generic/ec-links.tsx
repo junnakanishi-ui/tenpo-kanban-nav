@@ -11,7 +11,7 @@ export function LpEcLinks({ lp }: { lp: SignTypeLP }) {
   return (
     <section id="ec" aria-labelledby="ec-heading" className="bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id="ec-heading" eyebrow="ONLINE SHOP" title={title} lead={lead} />
+        <SectionHeading id="ec-heading" title={title} lead={lead} />
 
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
           {items.map((item) => (
@@ -28,7 +28,7 @@ export function LpEcLinks({ lp }: { lp: SignTypeLP }) {
                   </div>
                 )}
                 <div className="flex flex-1 flex-col p-5">
-                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[12px] font-bold text-accent-foreground">
+                  <span className="inline-flex w-fit items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-accent-foreground">
                     <ShoppingCart className="h-3 w-3" aria-hidden="true" />
                     ネット最安挑戦中
                   </span>
@@ -46,7 +46,7 @@ export function LpEcLinks({ lp }: { lp: SignTypeLP }) {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-center text-xs text-muted-foreground">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
           看板通販サインシティは当社（株式会社トレード）が運営する看板・看板材料の通販サイトです。
         </p>
       </div>

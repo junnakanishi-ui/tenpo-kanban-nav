@@ -43,12 +43,9 @@ export function WorksGallery() {
     >
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">
-            WORKS
-          </p>
           <h2
             id="works-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             施工事例ギャラリー
           </h2>

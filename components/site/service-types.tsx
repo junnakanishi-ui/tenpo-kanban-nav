@@ -1,100 +1,89 @@
 import Image from "next/image"
-import { Check } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Check } from "lucide-react"
 import { visual, type VisualSlotId } from "@/lib/visual"
+import { ROUTES } from "@/lib/routes"
 import { Jp } from "@/components/site/jp"
+import { SectionHeading } from "@/components/site/section-heading"
 
 const plans: {
   img: VisualSlotId
   title: string
-  subtitle: string
+  /** 費用の目安（プレート看板を頼んだ場合） */
+  price: string
   desc: string
   points: string[]
-  tone: "card" | "primary"
-  recommended?: boolean
+  href: string
+  link: string
 }[] = [
   {
     img: "home-service-production",
-    title: "製作のみ",
-    subtitle: "Manufacturing Only",
-    desc: "看板本体のみを製作・配送。取付業者がすでに決まっている方や、自社設備で取り付ける法人向け。",
-    points: ["最も低コスト", "全国配送可", "取付は別手配が必要"],
-    tone: "card",
+    title: "作るだけ頼む",
+    price: "プレート看板なら 6,800円〜",
+    desc: "看板だけを作って、お店や工務店さんにお届けします。付けてくれる人が決まっている方に。",
+    points: ["いちばん安く済む", "全国どこへでも発送", "1枚からでも歓迎"],
+    href: ROUTES.productionOnly,
+    link: "製作だけの頼み方",
   },
   {
     img: "home-service-diy",
-    title: "自分で取付",
-    subtitle: "DIY Install",
-    desc: "両面テープやビス止めで取り付けられるサインに対応。取付方法のサポート資料もお渡しします。",
-    points: ["小型サイン向け", "取付ガイド付き", "費用を抑えられる"],
-    tone: "card",
+    title: "自分で付ける",
+    price: "取り付け費は 0円",
+    desc: "のぼり・スタンド看板・窓の文字・小さめのプレートなら、届いたその日に自分で付けられます。",
+    points: ["付け方の説明書つき", "電話やLINEで聞ける", "軽くて小さい看板向き"],
+    href: "/guide/diy-sign",
+    link: "自分で付けるときのコツ",
   },
   {
     img: "home-service-full",
-    title: "施工込み",
-    subtitle: "Full Service",
-    desc: "現地調査・製作・取付・既存看板の撤去まで、看板まわりをまるごとお任せできます。",
-    points: ["全国の協力施工店と連携", "高所・電飾も対応", "ワンストップで安心"],
-    tone: "primary",
-    recommended: true,
+    title: "取り付けまで任せる",
+    price: "プレート看板なら 約3.7万円〜",
+    desc: "場所の確認から、デザイン、製作、取り付けまで。古い看板を外すところから頼めます。",
+    points: ["全国47都道府県で対応", "高い場所・電気工事も", "窓口はずっと1つ"],
+    href: ROUTES.installation,
+    link: "取り付けの内容と費用",
   },
 ]
 
+/** 頼み方の3つの違い */
 export function ServiceTypes() {
   return (
-    <section id="service-types" aria-labelledby="service-heading" className="bg-secondary/60">
-      <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">SERVICE TYPE</p>
-          <h2 id="service-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-            <Jp>製作のみ・自分で取付・施工込みの違い</Jp>
-          </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-foreground">
-            予算と状況に合わせて選べる、3つの依頼方法。迷ったら「施工込み」がおすすめです。
-          </p>
-        </div>
-
-        <ul className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
+    <section id="service-types" aria-labelledby="service-heading" className="scroll-mt-20 bg-secondary">
+      <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
+        <SectionHeading
+          id="service-heading"
+          title="頼み方は、3通りから選べます"
+          lead="作るだけでも、取り付けまで全部でも。決めきれないときは、両方の金額をお出しするので見くらべてください。"
+        />
+        <ul className="mt-8 grid gap-10 md:mt-10 md:grid-cols-3 md:gap-7">
           {plans.map((p) => {
             const img = visual(p.img)
-            const isPrimary = p.tone === "primary"
             return (
-              <li
-                key={p.title}
-                className={`relative flex flex-col overflow-hidden rounded-3xl ${
-                  isPrimary
-                    ? "bg-primary text-primary-foreground shadow-xl shadow-primary/20 ring-2 ring-accent"
-                    : "bg-card text-foreground ring-1 ring-border"
-                }`}
-              >
-                <div className="relative aspect-[3/2] overflow-hidden bg-muted">
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover"
-                  />
-                  {p.recommended && (
-                    <span className="absolute left-4 top-4 inline-flex items-center rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground shadow-sm">
-                      おすすめ
-                    </span>
-                  )}
+              <li key={p.title} className="flex flex-col">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted md:rounded-3xl">
+                  <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1280px) 390px, (min-width: 768px) 32vw, 94vw" className="object-cover" />
                 </div>
-                <div className="flex flex-1 flex-col p-6 md:p-8">
-                  <p className="text-[12px] font-bold tracking-widest text-accent">{p.subtitle}</p>
-                  <h3 className="mt-1 text-xl font-bold leading-tight md:text-2xl"><Jp>{p.title}</Jp></h3>
-                  <p className={`mt-4 text-sm leading-relaxed md:text-base ${isPrimary ? "opacity-90" : "text-foreground"}`}>
-                    {p.desc}
-                  </p>
-                  <ul className="mt-5 space-y-2.5">
-                    {p.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2 text-sm">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                        <span className={isPrimary ? "opacity-90" : "text-foreground"}>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <h3 className="mt-5 text-[1.375rem] font-black leading-snug text-primary md:text-2xl">
+                  <Jp>{p.title}</Jp>
+                </h3>
+                <p className="mt-1.5 text-base font-black text-accent md:text-lg">
+                  <Jp>{p.price}</Jp>
+                </p>
+                <p className="mt-3 text-base leading-[1.85] text-foreground">{p.desc}</p>
+                <ul className="mt-4 space-y-2">
+                  {p.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-2 text-base font-bold text-primary">
+                      <Check className="mt-1 h-[18px] w-[18px] shrink-0 text-accent" strokeWidth={3} aria-hidden="true" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-auto pt-5">
+                  <Link href={p.href} className="inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-primary underline underline-offset-4 hover:text-accent">
+                    {p.link}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </p>
               </li>
             )
           })}

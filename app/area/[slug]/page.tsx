@@ -4,7 +4,6 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
@@ -84,7 +83,6 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
       />
       <main>
         <PageHero
-          eyebrow={`AREA / ${a.name}`}
           title={`${a.name}の看板製作・施工。\n製作のみも施工込みも対応。`}
           lead={`${a.name}全域で、店舗看板のデザイン・製作・取り付け・点検・撤去に対応します。写真を送るだけで、翌営業日までに概算をご案内します。`}
           intro={`${a.cities.join("・")}をはじめ${a.name}全域で、店舗看板のデザイン・製作・取り付け施工・点検・撤去に対応しています。窓口は${a.base}、現地には地域の協力職人が伺います。写真を送るだけで、製作費と施工費の概算を翌営業日までにご案内します。`}
@@ -104,8 +102,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <div className="grid gap-8 lg:grid-cols-2">
               <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <p className="eyebrow">{a.name.toUpperCase()}</p>
-                <h2 id="local-heading" className="mt-3 text-2xl font-black text-primary md:text-3xl">
+                <h2 id="local-heading" className="text-2xl font-black text-primary md:text-3xl">
                   <Jp>{a.name}での対応について</Jp>
                 </h2>
                 <p className="mt-4 leading-relaxed text-muted-foreground">{a.note}</p>
@@ -118,7 +115,6 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
                   <Image src={regionPhoto.src} alt={regionPhoto.alt} fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 40vw, 100vw" className="object-cover" />
                 </div>
                 <div className="p-6 sm:col-span-3 md:p-8">
-                  <p className="eyebrow">CLIMATE</p>
                   <h3 className="mt-3 text-xl font-black text-primary"><Jp>{a.region}の気候と看板づくりの注意点</Jp></h3>
                   <p className="mt-2 text-sm font-bold text-primary">{region.climate}</p>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{region.advice}</p>
@@ -131,7 +127,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
         {/* サービス */}
         <section aria-labelledby="service-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="service-heading" eyebrow="SERVICES" title={`${a.name}で承っていること`} lead="新しい看板の製作から、今ある看板の点検・修理・撤去まで。窓口はひとつです。" />
+            <SectionHeading id="service-heading" title={`${a.name}で承っていること`} lead="新しい看板の製作から、今ある看板の点検・修理・撤去まで。窓口はひとつです。" />
             <ul className="cards-2 mt-10 md:mt-12">
               {SERVICES.map((s) => (
                 <li key={s.title}>
@@ -147,11 +143,11 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
         {/* 料金 */}
         <section aria-labelledby="price-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="price-heading" eyebrow="PRICE" title={`${a.name}で人気の看板と価格の目安`} lead="製作費は全国共通、施工費も全国一律の目安です。税込。" />
+            <SectionHeading id="price-heading" title={`${a.name}で人気の看板と価格の目安`} lead="製作費は全国共通、施工費も全国一律の目安です。税込。" />
             <div className="mt-10 overflow-x-auto rounded-2xl bg-card ring-1 ring-border md:mt-12">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-xs text-muted-foreground">
+                  <tr className="border-b border-border text-left text-sm text-muted-foreground">
                     <th className="px-5 py-4 font-bold">看板の種類</th>
                     <th className="px-5 py-4 font-bold">製作費（製作のみ）</th>
                     <th className="px-5 py-4 font-bold">施工込みの目安</th>
@@ -200,7 +196,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
         {/* 看板の種類 */}
         <section aria-labelledby="types-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="types-heading" eyebrow="SIGN TYPES" title="看板の種類から選ぶ" lead="価格・事例・サイズの選び方を、種類ごとに詳しく解説しています。" />
+            <SectionHeading id="types-heading" title="看板の種類から選ぶ" lead="価格・事例・サイズの選び方を、種類ごとに詳しく解説しています。" />
             <ul className="tiles-3 mt-10 md:mt-12">
               {signTypes.filter((s) => s.ready).map((s) => (
                 <li key={s.slug}>
@@ -210,7 +206,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
                     </div>
                     <div className="p-3">
                       <p className="text-sm font-black text-primary">{s.name}</p>
-                      <p className="mt-0.5 text-xs text-accent">{s.price}</p>
+                      <p className="mt-0.5 text-sm text-accent">{s.price}</p>
                     </div>
                   </Link>
                 </li>
@@ -259,7 +255,6 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           location={`area-${a.slug}`}
           st={`${a.name}の看板`}
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

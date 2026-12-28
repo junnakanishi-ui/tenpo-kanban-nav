@@ -11,10 +11,9 @@ export function MaterialFinishSection() {
     <section id="material-finish" aria-labelledby="material-finish-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">MATERIAL & FINISH</p>
           <h2
             id="material-finish-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>白・黒 × 仕上げで自由に表現</Jp>
           </h2>

@@ -44,7 +44,7 @@ export function EcLinkBox({
                 <span className="text-sm font-bold text-primary">{l.label}</span>
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
               </span>
-              <span className="mt-1 text-xs leading-relaxed text-muted-foreground">{l.note}</span>
+              <span className="mt-1 text-sm leading-relaxed text-muted-foreground">{l.note}</span>
             </EcLink>
           </li>
         ))}

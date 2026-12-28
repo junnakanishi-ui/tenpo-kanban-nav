@@ -72,12 +72,12 @@ export function ResultCard({ state, result, onChoiceChange }: Props) {
         onClick={() => onChoiceChange("install")}
       />
 
-      <ul className="mt-2.5 space-y-1 text-xs text-muted-foreground">
+      <ul className="mt-2.5 space-y-1 text-sm text-muted-foreground">
         {ACRYLIC_SIM_NOTES.map((note) => (
           <li key={note}>・{note}</li>
         ))}
       </ul>
-      <div className="mt-2.5 text-center text-xs text-muted-foreground">（税込）※送料・金具別途</div>
+      <div className="mt-2.5 text-center text-sm text-muted-foreground">（税込）※送料・金具別途</div>
 
       <Link
         href={contactHref}
@@ -87,7 +87,7 @@ export function ResultCard({ state, result, onChoiceChange }: Props) {
           <span>この内容で見積もり依頼</span>
           <ArrowRight className="h-4 w-4" />
         </div>
-        <div className="mt-2 text-center text-[13px] leading-tight opacity-95">{ctaSubLabel}</div>
+        <div className="mt-2 text-center text-sm leading-tight opacity-95">{ctaSubLabel}</div>
       </Link>
     </div>
   )
@@ -103,11 +103,11 @@ function SummaryRow({
   suffix?: string
 }) {
   return (
-    <div className="flex justify-between gap-3 py-1 text-[13px]">
+    <div className="flex justify-between gap-3 py-1 text-sm">
       <span className="text-muted-foreground">{label}</span>
       <span className="text-right font-medium text-[#0F2742]">
         {value}
-        {suffix && <span className="ml-1 text-xs font-normal text-muted-foreground">{suffix}</span>}
+        {suffix && <span className="ml-1 text-sm font-normal text-muted-foreground">{suffix}</span>}
       </span>
     </div>
   )
@@ -141,7 +141,7 @@ function PriceBlock({
     >
       <div
         className={cn(
-          "mb-1.5 text-[13px] font-medium",
+          "mb-1.5 text-sm font-medium",
           active ? "text-[#0F2742]" : "text-muted-foreground"
         )}
       >
@@ -151,7 +151,7 @@ function PriceBlock({
         ¥{amount.toLocaleString()}
         {showTilde && <span className="ml-0.5 text-[19px] text-muted-foreground">〜</span>}
       </div>
-      <div className="mt-2 text-xs leading-relaxed text-muted-foreground">{note}</div>
+      <div className="mt-2 text-sm leading-relaxed text-muted-foreground">{note}</div>
     </button>
   )
 }

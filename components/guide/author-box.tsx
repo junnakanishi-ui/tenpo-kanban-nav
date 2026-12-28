@@ -17,7 +17,7 @@ export function AuthorBox() {
         {photos.map((p) => (
           <li key={p.label} className="relative aspect-[4/3] bg-muted">
             <Image src={p.img.src} alt={p.img.alt} fill sizes="(min-width: 1024px) 260px, 33vw" className="object-cover" />
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1.5 pt-6 text-[12px] font-bold leading-tight text-white sm:px-3 sm:pb-2 sm:text-xs">
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1.5 pt-6 text-xs font-bold leading-tight text-white sm:px-3 sm:pb-2 sm:text-xs">
               {p.label}
             </span>
           </li>

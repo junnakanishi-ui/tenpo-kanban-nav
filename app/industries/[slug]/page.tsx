@@ -5,7 +5,6 @@ import { notFound } from "next/navigation"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection } from "@/components/site/faq-list"
@@ -70,7 +69,6 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       />
       <main>
         <PageHero
-          eyebrow={lp.nameEn}
           kicker={`${lp.name}の看板`}
           title={lp.hero.title}
           lead={lp.hero.summary}
@@ -85,7 +83,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         {/* 課題 */}
         <section aria-labelledby="pains-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="pains-heading" eyebrow="COMMON ISSUES" title={`${lp.name}の看板で、よくあるお悩み`} />
+            <SectionHeading id="pains-heading" title={`${lp.name}の看板で、よくあるお悩み`} />
             <div className="mt-10 grid gap-5 md:grid-cols-3 md:mt-12">
               {lp.pains.map((p, i) => (
                 <div key={p.title} className="rounded-2xl bg-card p-6 ring-1 ring-border">
@@ -101,7 +99,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         {/* おすすめセット */}
         <section id="recommended" aria-labelledby="rec-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="rec-heading" eyebrow="RECOMMENDED" title={`${lp.name}におすすめの看板セット`} lead="役割の違う看板を組み合わせるのが基本。まとめてご依頼いただくとデザインのトーンが揃い、施工費も1回分で済みます。" />
+            <SectionHeading id="rec-heading" title={`${lp.name}におすすめの看板セット`} lead="役割の違う看板を組み合わせるのが基本。まとめてご依頼いただくとデザインのトーンが揃い、施工費も1回分で済みます。" />
             <ol className={`${cardGrid(lp.recommended.length)} mt-10 md:mt-12`}>
               {lp.recommended.map((r, i) => {
                 const t = typeBySlug[r.slug]
@@ -131,13 +129,13 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         {/* 事例ギャラリー */}
         <section id="gallery" aria-labelledby="gallery-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="gallery-heading" eyebrow="IDEA GALLERY" title={`${lp.name}の看板、こんなふうに`} lead="「この雰囲気で」とお伝えいただければ、同じテイストでご提案します。" />
+            <SectionHeading id="gallery-heading" title={`${lp.name}の看板、こんなふうに`} lead="「この雰囲気で」とお伝えいただければ、同じテイストでご提案します。" />
             <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 md:mt-12">
               {lp.gallery.map((g, i) => (
                 <li key={g.src} className={`group relative overflow-hidden rounded-2xl bg-muted ${i === 0 ? "col-span-2 aspect-[16/10] md:row-span-2 md:aspect-auto" : "aspect-[4/3]"}`}>
                   <Image src={g.src} alt={g.alt} fill sizes={i === 0 ? "(min-width: 768px) 800px, 100vw" : "(min-width: 768px) 400px, 50vw"} className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent p-3 pt-10 md:p-4">
-                    {g.tag && <span className="mb-1 inline-block rounded-full bg-accent px-2 py-0.5 text-[12px] font-bold text-accent-foreground">{g.tag}</span>}
+                    {g.tag && <span className="mb-1 inline-block rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground">{g.tag}</span>}
                     <p className="text-xs font-bold leading-snug text-primary-foreground md:text-sm">{g.caption}</p>
                   </div>
                 </li>
@@ -156,7 +154,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         {/* 予算別プラン */}
         <section id="plans" aria-labelledby="plans-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="plans-heading" eyebrow="PLANS" title="予算別・おすすめプラン" lead="税込の目安です。写真をお送りいただければ、建物に合わせて正確な金額をご案内します。" />
+            <SectionHeading id="plans-heading" title="予算別・おすすめプラン" lead="税込の目安です。写真をお送りいただければ、建物に合わせて正確な金額をご案内します。" />
             <div className="mt-10 grid gap-5 md:grid-cols-3 md:mt-12">
               {lp.plans.map((p) => (
                 <div key={p.id} className="flex flex-col rounded-2xl bg-card p-6 ring-1 ring-border">
@@ -187,7 +185,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         {/* 文言 */}
         <section id="copy" aria-labelledby="copy-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="copy-heading" eyebrow="COPY IDEAS" title={`${lp.name}の看板に載せる文言アイデア`} lead="そのまま使っても、お店らしい一言に変えても。文言からのご提案も承ります。" />
+            <SectionHeading id="copy-heading" title={`${lp.name}の看板に載せる文言アイデア`} lead="そのまま使っても、お店らしい一言に変えても。文言からのご提案も承ります。" />
             <div className="mt-10 grid gap-5 md:grid-cols-3 md:mt-12">
               {lp.copy.map((c) => (
                 <div key={c.title} className="rounded-2xl bg-card p-5 ring-1 ring-border">
@@ -206,7 +204,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         {/* ポイント */}
         <section aria-labelledby="tips-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="tips-heading" eyebrow="TIPS" title={`${lp.name}の看板で失敗しない4つのポイント`} />
+            <SectionHeading id="tips-heading" title={`${lp.name}の看板で失敗しない4つのポイント`} />
             <ol className={`${cardGrid(lp.tips.length)} mt-10 md:mt-12`}>
               {lp.tips.map((t, i) => (
                 <li key={t.title} className="rounded-2xl bg-card p-5 ring-1 ring-border">
@@ -227,7 +225,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         {related.length > 0 && (
           <section aria-labelledby="related-heading" className="bg-background">
             <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-              <SectionHeading id="related-heading" eyebrow="OTHER INDUSTRIES" title="ほかの業種も見る" />
+              <SectionHeading id="related-heading" title="ほかの業種も見る" />
               <ul className="mt-8 grid gap-4 sm:grid-cols-3">
                 {related.map((r) => (
                   <li key={r.slug}>
@@ -237,7 +235,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                       </div>
                       <div>
                         <p className="font-black text-primary">{r.name}</p>
-                        <p className="mt-1 text-xs text-muted-foreground">{r.hero.title.replace(/\n/g, "")}</p>
+                        <p className="mt-1 text-sm text-muted-foreground">{r.hero.title.replace(/\n/g, "")}</p>
                       </div>
                     </Link>
                   </li>
@@ -256,7 +254,6 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           location={`industry-${lp.slug}`}
           st={`${lp.name}の看板`}
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

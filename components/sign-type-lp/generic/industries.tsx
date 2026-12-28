@@ -11,7 +11,7 @@ export function LpIndustries({ lp }: { lp: SignTypeLP }) {
   return (
     <section id="by-industry" aria-labelledby="by-industry-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <SectionHeading id="by-industry-heading" eyebrow="BY INDUSTRY" title={title} lead={lead} />
+        <SectionHeading id="by-industry-heading" title={title} lead={lead} />
 
         <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
           {items.map((item) => {

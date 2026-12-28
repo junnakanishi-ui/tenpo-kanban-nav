@@ -19,10 +19,9 @@ export function MountingSection() {
     <section id="mounting" aria-labelledby="mounting-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">MOUNTING</p>
           <h2
             id="mounting-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>2つの取り付け方法</Jp>
           </h2>

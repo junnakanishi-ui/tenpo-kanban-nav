@@ -18,10 +18,9 @@ export function IndustrySection() {
     <section id="by-industry" aria-labelledby="by-industry-heading" className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">BY INDUSTRY</p>
           <h2
             id="by-industry-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>業種別・おすすめのアクリル看板</Jp>
           </h2>

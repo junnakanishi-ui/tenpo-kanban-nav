@@ -9,12 +9,9 @@ export function WhatIsSection() {
     <section id="what-is" aria-labelledby="what-is-heading">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">
-            WHAT IS
-          </p>
           <h2
             id="what-is-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>アルミ複合板プレート看板とは？</Jp>
           </h2>

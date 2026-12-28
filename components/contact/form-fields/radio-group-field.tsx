@@ -35,11 +35,11 @@ export const RadioGroupField = forwardRef<HTMLDivElement, Props>(function RadioG
       <p className="block text-[15px] font-bold text-primary md:text-base">
         {label}
         {required ? (
-          <span className="ml-1.5 rounded bg-accent/15 px-1.5 py-0.5 text-[12px] font-bold text-accent">
+          <span className="ml-1.5 rounded bg-accent/15 px-1.5 py-0.5 text-xs font-bold text-accent">
             必須
           </span>
         ) : (
-          <span className="ml-1.5 text-[12px] font-bold text-muted-foreground">任意</span>
+          <span className="ml-1.5 text-xs font-bold text-muted-foreground">任意</span>
         )}
       </p>
       <div className={`grid grid-cols-1 gap-2 ${COLS[columns]}`}>
@@ -65,7 +65,7 @@ export const RadioGroupField = forwardRef<HTMLDivElement, Props>(function RadioG
               <span>
                 {opt.label}
                 {opt.description && (
-                  <span className="mt-0.5 block text-xs font-normal text-muted-foreground">
+                  <span className="mt-0.5 block text-sm font-normal text-muted-foreground">
                     {opt.description}
                   </span>
                 )}
@@ -74,7 +74,7 @@ export const RadioGroupField = forwardRef<HTMLDivElement, Props>(function RadioG
           )
         })}
       </div>
-      {hint && !error && <p className="text-xs text-muted-foreground">{hint}</p>}
+      {hint && !error && <p className="text-sm text-muted-foreground">{hint}</p>}
       {error && <p className="text-xs font-bold text-red-500">{error}</p>}
     </div>
   )

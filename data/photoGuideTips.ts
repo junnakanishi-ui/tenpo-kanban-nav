@@ -16,19 +16,19 @@ export type PhotoGuideTip = {
 export const photoGuideTips: PhotoGuideTip[] = [
   {
     title: "店舗の正面全体",
-    desc: "看板を設置する建物の正面を、なるべく真正面から1枚。",
+    desc: "少し離れて、建物の正面をまっすぐ1枚。",
     img: "/images/photo-guide/storefront-wide.jpg",
     alt: "店舗の正面全体を撮影した写真の例",
   },
   {
-    title: "設置面のアップ",
-    desc: "壁面・ファサードのアップ写真。素材や下地が分かるとベスト。",
+    title: "付けたい場所のアップ",
+    desc: "看板を付けたい壁に近づいて1枚。タイルかモルタルか、壁の素材がわかれば十分です。",
     img: "/images/photo-guide/install-surface-close.jpg",
     alt: "看板を設置する壁面のアップ写真の例",
   },
   {
-    title: "周辺の様子・通り",
-    desc: "通行人の視線・隣接店舗・歩道の幅が分かる引きの1枚。",
+    title: "通りから見たようす",
+    desc: "道の反対側から1枚。どこから見えるか、となりのお店とどう並ぶかがわかります。",
     img: "/images/photo-guide/pedestrian-view.jpg",
     alt: "店舗周辺の通りと歩行者目線の写真の例",
   },

@@ -8,10 +8,9 @@ export function RelatedLinksSection() {
     <section id="related-signs" aria-labelledby="related-signs-heading" className="bg-muted/50">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">RELATED</p>
           <h2
             id="related-signs-heading"
-            className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl"
+            className="text-balance text-2xl font-black text-primary md:text-4xl"
           >
             <Jp>他の看板種類も気になる方へ</Jp>
           </h2>

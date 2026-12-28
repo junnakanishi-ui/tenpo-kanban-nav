@@ -3,7 +3,6 @@ import { PageHero } from "@/components/site/page-hero"
 export function ContactHero() {
   return (
     <PageHero
-      eyebrow="CONTACT"
       title="無料見積もり・ご相談フォーム"
       titleMin={1.25}
       lead={

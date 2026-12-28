@@ -7,7 +7,6 @@ const price = PRICE_ROWS.find((r) => r.slug === "stainless-letter")
 export function Hero() {
   return (
     <PageHero
-      eyebrow="STAINLESS LETTER"
       kicker="ステンレス切文字看板"
       title={"金属の質感が生む、\nワンランク上の高級感。"}
       lead="SUS304のステンレス切文字を、ヘアライン・鏡面・塗装・チタンゴールドから選べます。デザイン・製作から全国の取付施工まで対応します。"

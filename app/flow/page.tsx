@@ -4,7 +4,6 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
@@ -145,7 +144,6 @@ export default function FlowPage() {
       <SiteHeader />
       <main>
         <PageHero
-          eyebrow="FLOW"
           title={"ご依頼の流れ。\n写真1枚から、6ステップ。"}
           lead="写真を送っていただくところから、お届け・施工まで。完成イメージを確認してから製作に入るので安心です。お見積もり・ご提案は無料。"
           intro="写真を送っていただくところから、お届け・施工まで6ステップ。デザインは設置場所の写真に合成した完成イメージで確認でき、ご納得いただいてから製作に入ります。お見積もり・ご提案は無料です。"
@@ -161,7 +159,7 @@ export default function FlowPage() {
         {/* 6ステップ */}
         <section aria-labelledby="steps-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="steps-heading" eyebrow="6 STEPS" title="ご相談から設置までの6ステップ" />
+            <SectionHeading id="steps-heading" title="ご相談から設置までの6ステップ" />
             <ol className="mt-10 space-y-6 md:mt-12">
               {STEPS.map((s, i) => (
                 <li key={s.n} className="overflow-hidden rounded-3xl bg-card ring-1 ring-border">
@@ -201,11 +199,11 @@ export default function FlowPage() {
         {/* 納期 */}
         <section id="lead-time" aria-labelledby="lead-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="lead-heading" eyebrow="LEAD TIME" title="看板の種類別・納期の目安" lead="デザインデータ確定後の製作日数です。繁忙期（2〜4月・9〜12月）は前後することがあります。" />
+            <SectionHeading id="lead-heading" title="看板の種類別・納期の目安" lead="デザインデータ確定後の製作日数です。繁忙期（2〜4月・9〜12月）は前後することがあります。" />
             <div className="mt-10 overflow-x-auto rounded-2xl bg-card ring-1 ring-border md:mt-12">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-xs text-muted-foreground">
+                  <tr className="border-b border-border text-left text-sm text-muted-foreground">
                     <th className="px-5 py-4 font-bold">看板の種類</th>
                     <th className="px-5 py-4 font-bold">製作日数</th>
                     <th className="px-5 py-4 font-bold">施工の目安</th>
@@ -230,11 +228,11 @@ export default function FlowPage() {
         {/* 準備 */}
         <section aria-labelledby="prepare-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="prepare-heading" eyebrow="PREPARE" title="ご相談時にあると助かるもの" lead="「必須」は写真と文言だけ。あとは、なくても大丈夫です。" />
+            <SectionHeading id="prepare-heading" title="ご相談時にあると助かるもの" lead="「必須」は写真と文言だけ。あとは、なくても大丈夫です。" />
             <ul className="cards-3 mt-10 md:mt-12">
               {PREPARE.map((p) => (
                 <li key={p.title} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-[12px] font-bold ${p.must ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground"}`}>
+                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${p.must ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground"}`}>
                     {p.must ? "必須" : "あれば"}
                   </span>
                   <p className="mt-3 font-bold text-primary">{p.title}</p>
@@ -258,7 +256,6 @@ export default function FlowPage() {
           subtitle="看板の種類が決まっていなくても大丈夫です。写真と業種、予算感をお送りいただければ、翌営業日までにご提案と概算をお返しします。"
           location="flow"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>

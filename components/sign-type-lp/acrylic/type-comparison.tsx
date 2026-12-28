@@ -7,8 +7,7 @@ export function TypeComparison() {
     <section id="type-comparison" aria-labelledby="type-comparison-heading" className="bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">3 TYPES</p>
-          <h2 id="type-comparison-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
+          <h2 id="type-comparison-heading" className="text-balance text-2xl font-black text-primary md:text-4xl">
             <Jp>透明・白・黒、3つのアクリル看板</Jp>
           </h2>
         </div>
@@ -29,7 +28,7 @@ export function TypeComparison() {
                     </li>
                   ))}
                 </ul>
-                {item.note && <p className="text-xs leading-relaxed text-muted-foreground">{item.note}</p>}
+                {item.note && <p className="text-sm leading-relaxed text-muted-foreground">{item.note}</p>}
               </div>
             </li>
           ))}

@@ -1,74 +1,52 @@
 import Image from "next/image"
+import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { photoGuideTips, type PhotoGuideTip } from "@/data/photoGuideTips"
+import { photoGuideTips } from "@/data/photoGuideTips"
+import { ROUTES } from "@/lib/routes"
 import { Jp } from "@/components/site/jp"
+import { SectionHeading } from "@/components/site/section-heading"
+import { LineButton } from "@/components/site/line-button"
+import { ChatExample } from "@/components/explain/chat-example"
 
+/** 写真を送るだけで相談できることを、やりとりの例と撮り方で見せる */
 export function PhotoGuide() {
   return (
-    <section id="photo-guide" aria-labelledby="photo-heading">
+    <section id="photo-guide" aria-labelledby="photo-heading" className="scroll-mt-20 bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left */}
-          <div className="lg:col-span-5">
-            <p className="eyebrow">PHOTO GUIDE</p>
-            <h2 id="photo-heading" className="mt-3 text-balance text-2xl font-black text-primary md:text-4xl">
-              <Jp>この3枚があると
-              <br className="hidden md:block" />
-              見積もりがスムーズです</Jp>
-            </h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              スマホで撮った写真でOK。3枚あれば、最適な看板と概算金額をかなり正確にお伝えできます。
-              現地調査が不要になり、コストも納期も短縮できます。
-            </p>
-
-            <div className="mt-7 rounded-3xl bg-primary p-6 text-primary-foreground md:p-7">
-              <p className="text-xs font-bold tracking-widest text-accent">TIP</p>
-              <p className="mt-2 text-base leading-relaxed md:text-lg">
-                看板サイズの希望や、入れたい文字・ロゴデータがあれば、
-                <span className="font-bold">納期もぐっと短くなります。</span>
-              </p>
-            </div>
-
-            <a
-              href="/service/photo-consult"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-accent-foreground shadow-md transition-transform hover:scale-[1.02] md:text-base"
-            >
-              写真を送って相談する
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-
-          {/* Right: 3 photo cards */}
-          <ol className="lg:col-span-7 grid gap-4 sm:grid-cols-1 md:gap-5">
-            {photoGuideTips.map((tip: PhotoGuideTip, idx) => (
-              <li
-                key={tip.title}
-                className="overflow-hidden rounded-3xl bg-card ring-1 ring-border transition-all hover:-translate-y-0.5 hover:shadow-lg"
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-12">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-secondary to-muted sm:col-span-5 sm:aspect-auto">
-                    <Image
-                      src={tip.img || "/placeholder.svg"}
-                      alt={tip.alt}
-                      fill
-                      sizes="(min-width: 1024px) 280px, (min-width: 640px) 40vw, 100vw"
-                      className="object-cover"
-                    />
-                    <span className="absolute left-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-accent text-sm font-black text-accent-foreground shadow-md">
-                      {idx + 1}
-                    </span>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <div className="lg:col-span-7">
+            <SectionHeading
+              id="photo-heading"
+              title="お店の写真を送るだけ。あとは待つだけ"
+              lead="サイズがわからなくても、何を付けたいか決まっていなくても大丈夫。スマホで撮った写真があれば、合う看板と金額の目安を翌営業日までにお返しします。"
+            />
+            <h3 className="mt-9 text-xl font-black text-primary md:mt-11">
+              <Jp>この3枚があると、話が早く進みます</Jp>
+            </h3>
+            <ol className="mt-4 divide-y divide-border border-y border-border">
+              {photoGuideTips.map((tip, i) => (
+                <li key={tip.title} className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-4 py-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-7">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted md:rounded-2xl">
+                    <Image src={tip.img} alt={tip.alt} fill sizes="(min-width: 640px) 208px, 120px" className="object-cover" />
                   </div>
-                  <div className="flex flex-col justify-center p-5 sm:col-span-7 md:p-7">
-                    <p className="text-[12px] font-bold tracking-widest text-accent">PHOTO {idx + 1}</p>
-                    <h3 className="mt-1 text-lg font-bold text-primary md:text-xl"><Jp>{tip.title}</Jp></h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">
-                      {tip.desc}
+                  <div>
+                    <p className="text-lg font-black leading-snug text-primary md:text-xl">
+                      <Jp>{`${i + 1}. ${tip.title}`}</Jp>
                     </p>
+                    <p className="mt-1.5 text-base leading-[1.75] text-foreground">{tip.desc}</p>
                   </div>
-                </div>
-              </li>
-            ))}
-          </ol>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <LineButton label="LINEで写真を送る" location="photo-guide:home" className="min-h-[3.25rem] text-base" />
+              <Link href={ROUTES.photoConsult} className="inline-flex min-h-11 items-center justify-center gap-1.5 text-base font-bold text-primary underline underline-offset-4 hover:text-accent sm:px-3">
+                写真の撮り方をくわしく見る
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <ChatExample className="lg:col-span-5" />
         </div>
       </div>
     </section>

@@ -4,7 +4,6 @@ import Link from "next/link"
 import { ArrowRight, Calculator } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
-import { ContactChannels } from "@/components/site/contact-channels"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
@@ -46,7 +45,6 @@ export default function PricePage() {
       <SiteHeader />
       <main>
         <PageHero
-          eyebrow="PRICE GUIDE"
           title={"店舗看板の料金目安。\n種類別・予算別にひと目で。"}
           lead="看板11種類の製作費と施工費の目安を、種類別・予算別にまとめました（すべて税込）。サイズと仕様を選ぶだけの概算シミュレーションも使えます。"
           breadcrumbs={[{ label: "料金の目安" }]}
@@ -63,11 +61,11 @@ export default function PricePage() {
         {/* 種類別早見表 */}
         <section id="by-type" aria-labelledby="type-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="type-heading" eyebrow="BY TYPE" title="看板の種類別・価格早見表" lead="製作費は最小サイズからの目安、施工込みは代表的なサイズで施工した場合の目安です。" />
+            <SectionHeading id="type-heading" title="看板の種類別・価格早見表" lead="製作費は最小サイズからの目安、施工込みは代表的なサイズで施工した場合の目安です。" />
             <div className="mt-10 overflow-x-auto rounded-2xl bg-card ring-1 ring-border md:mt-12">
               <table className="w-full min-w-[820px] text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-xs text-muted-foreground">
+                  <tr className="border-b border-border text-left text-sm text-muted-foreground">
                     <th className="px-5 py-4 font-bold">看板の種類</th>
                     <th className="px-5 py-4 font-bold">製作費（税込）</th>
                     <th className="px-5 py-4 font-bold">施工込みの目安</th>
@@ -97,7 +95,7 @@ export default function PricePage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">
+            <p className="mt-4 text-sm text-muted-foreground">
               ※製作費は当社通販サイト・運営店舗の販売価格をもとにした目安で、サイズ・仕様により変動します。※施工込みの目安には施工費・諸経費を含み、高所作業車・申請・電源工事は含みません。
             </p>
           </div>
@@ -106,7 +104,7 @@ export default function PricePage() {
         {/* 予算別 */}
         <section id="by-budget" aria-labelledby="budget-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="budget-heading" eyebrow="BY BUDGET" title="予算別・できること" lead="ご予算をお伝えいただければ、その範囲で最も集客効果の高い組み合わせをご提案します。" />
+            <SectionHeading id="budget-heading" title="予算別・できること" lead="ご予算をお伝えいただければ、その範囲で最も集客効果の高い組み合わせをご提案します。" />
             <div className="mt-10 space-y-6 md:mt-12">
               {BUDGET_GROUPS.map((g) => (
                 <div key={g.id} id={g.id} className="scroll-mt-24 overflow-hidden rounded-3xl bg-card ring-1 ring-border">
@@ -115,7 +113,7 @@ export default function PricePage() {
                       <Image src={g.img} alt={g.alt} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover" />
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/80 to-transparent p-4">
                         <p className="text-2xl font-black text-primary-foreground">{g.label}</p>
-                        <p className="text-xs text-primary-foreground/90">{g.range}</p>
+                        <p className="text-sm text-primary-foreground/90">{g.range}</p>
                       </div>
                     </div>
                     <div className="p-6 md:col-span-8 md:p-8">
@@ -129,7 +127,7 @@ export default function PricePage() {
                               <Link href={signTypePath(it.slug)} className="flex items-center justify-between gap-3 rounded-xl bg-muted/60 px-4 py-3 text-sm transition-colors hover:bg-secondary">
                                 <span>
                                   <span className="font-bold text-primary">{t?.name ?? it.slug}</span>
-                                  <span className="block text-xs text-muted-foreground">{it.spec}</span>
+                                  <span className="block text-sm text-muted-foreground">{it.spec}</span>
                                 </span>
                                 <span className="whitespace-nowrap font-black text-primary">{it.price}</span>
                               </Link>
@@ -154,7 +152,7 @@ export default function PricePage() {
         {/* セットプラン */}
         <section id="sets" aria-labelledby="sets-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="sets-heading" eyebrow="SET PLANS" title="まとめて頼むと、施工費は1回分" lead="オープン時によくある組み合わせの合計目安です。複数の看板を同時に施工すると、施工費・送料がまとまります。" />
+            <SectionHeading id="sets-heading" title="まとめて頼むと、施工費は1回分" lead="オープン時によくある組み合わせの合計目安です。複数の看板を同時に施工すると、施工費・送料がまとまります。" />
             <div className="mt-10 grid gap-5 md:grid-cols-3 md:mt-12">
               {SET_PLANS.map((p) => (
                 <div key={p.id} className="flex flex-col rounded-2xl bg-card p-6 ring-1 ring-border">
@@ -185,7 +183,7 @@ export default function PricePage() {
         {/* 施工費・デザイン費 */}
         <section id="fees" aria-labelledby="fees-heading" className="bg-muted/50">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="fees-heading" eyebrow="FEES" title="施工費・デザイン費の内訳" lead="見積もりに出てくる項目の目安です。あとから追加費用が出ないよう、事前にすべてご案内します。" />
+            <SectionHeading id="fees-heading" title="施工費・デザイン費の内訳" lead="見積もりに出てくる項目の目安です。あとから追加費用が出ないよう、事前にすべてご案内します。" />
             <div className="mt-10 grid gap-8 md:mt-12 lg:grid-cols-2">
               <div>
                 <h3 className="text-lg font-black text-primary"><Jp>施工費・付帯費用</Jp></h3>
@@ -223,7 +221,7 @@ export default function PricePage() {
         {/* 安くするコツ */}
         <section aria-labelledby="tips-heading" className="bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="tips-heading" eyebrow="TIPS" title="看板を安く、効果的に作るコツ" />
+            <SectionHeading id="tips-heading" title="看板を安く、効果的に作るコツ" />
             <ul className={`${cardGrid(SAVING_TIPS.length)} mt-10 md:mt-12`}>
               {SAVING_TIPS.map((t, i) => (
                 <li key={t.title}>
@@ -251,7 +249,6 @@ export default function PricePage() {
           subtitle="設置場所の写真と、希望の看板・予算感をお送りください。製作のみ・施工込みの両方の金額を、追加費用の有無まで含めてご案内します。"
           location="price"
         />
-        <ContactChannels />
       </main>
       <SiteFooter />
     </div>
