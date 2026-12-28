@@ -51,10 +51,10 @@ type SplitProps = Omit<Props, "align" | "action" | "className"> & {
 /** 左に見出し、右に内容を置く区画。カードの一覧が続くページに変化をつけたいときに使う */
 export function SplitSection({ id, title, lead, dark, children, aside, ratio = "4/8", sticky = true }: SplitProps) {
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:gap-14">
+    <div className="grid gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-14">
       <div className={ratio === "5/7" ? "lg:col-span-5" : "lg:col-span-4"}>
         <div className={sticky ? "lg:sticky lg:top-28" : ""}>
-          <h2 id={id} className={`text-[1.625rem] font-black leading-[1.4] md:text-[2rem] ${dark ? "text-primary-foreground" : "text-primary"}`}>
+          <h2 id={id} className={`text-[1.625rem] font-black leading-[1.4] md:text-[2rem] lg:max-xl:text-[1.75rem] ${dark ? "text-primary-foreground" : "text-primary"}`}>
             <Jp>{title}</Jp>
           </h2>
           {lead && (

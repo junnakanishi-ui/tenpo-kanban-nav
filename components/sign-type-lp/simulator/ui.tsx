@@ -21,7 +21,7 @@ export const extraFee = (exTax: number, from = false) => (exTax > 0 ? `＋${yen(
 
 export function SimulatorShell({ total, result, children }: { total: string; result: ReactNode; children: ReactNode }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_24.5rem] lg:items-start lg:gap-8">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20.5rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_24.5rem] xl:gap-8">
       <div className="overflow-clip rounded-3xl bg-card">
         {/* スマホ：選んでいる間も、いまの金額と見積もりへの近道が見えるようにする */}
         <div className="sticky top-16 z-20 flex items-center justify-between gap-3 bg-accent py-2 pl-5 pr-3 text-accent-foreground lg:hidden">
@@ -117,7 +117,7 @@ function OptionBody({ option, active, square, stacked }: { option: PhotoOption<s
           <Image src={option.image.src} alt={option.image.alt} fill sizes={stacked ? "(min-width: 1024px) 260px, (min-width: 640px) 33vw, 36vw" : "(min-width: 640px) 208px, 36vw"} className="object-cover" />
         </span>
       ) : null}
-      <span className={cn("flex min-w-0 flex-1 items-start gap-2.5 p-3.5 md:p-4", picture && !stacked && "sm:py-6 md:px-6", picture ? "min-h-[6.5rem]" : "items-center py-4")}>
+      <span className={cn("flex min-w-0 flex-1 items-start gap-2.5 p-3.5 md:p-4 lg:max-xl:gap-2 lg:max-xl:p-3", picture && !stacked && "sm:py-6 md:px-6", picture ? "min-h-[6.5rem]" : "items-center py-4")}>
         <Mark on={active} square={square} />
         <span className="min-w-0">
           <span className="flex flex-wrap items-center gap-x-2 text-base font-black leading-[1.55] text-primary md:text-[17px]">
@@ -289,7 +289,7 @@ export function ResultPanel({ location, rows, choice, onChoice, only, install, i
           { id: "install", title: "取り付けまで頼む", text: `職人がうかがいます。${installText ?? "取り付け費"} ${yen(installFee)}〜を含む金額`, amount: install, from: true },
         ]
   return (
-    <div className="rounded-3xl bg-card p-5 md:p-7">
+    <div className="rounded-3xl bg-card p-5 md:p-7 lg:max-xl:p-5">
       <h3 className="text-[1.1875rem] font-black leading-snug text-primary md:text-[1.375rem]">お見積もりの目安</h3>
       {install == null ? (
         <div className="mt-5 rounded-2xl bg-secondary p-4">
