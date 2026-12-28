@@ -199,6 +199,11 @@ export default function RemovalPage() {
         <Band labelledBy="flow-heading" tone="tint">
           <SectionHeading id="flow-heading" title="看板を外すまでの流れ" lead="ご相談から撤去まで、ふつう1〜2週間です。退去の日が迫っているときは、先に日付を教えてください。" />
           <FlowSteps steps={FLOW} className="mt-8 md:mt-10" />
+          <p className="mt-6 text-base leading-[1.85] text-foreground">
+            置いてあるだけの看板や、両面テープで貼った小さな板は、ご自分でも外せます。見分け方と外し方は
+            <InlineLink href={guidePath("sign-removal-flow")}>看板撤去のやり方</InlineLink>
+            で写真つきで説明しています。
+          </p>
         </Band>
 
         <Band labelledBy="renewal-heading">

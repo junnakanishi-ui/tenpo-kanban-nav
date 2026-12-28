@@ -126,15 +126,127 @@ export const SPOT_FIGURES: Record<string, SpotFigureData> = {
       },
     ],
   },
+  menu: {
+    src: "/images/explain/scene/menu-parts.jpg",
+    alt: "お茶漬けの店のメニュー看板。上半分に料理の写真、その下に「ランチ 11:00〜14:30」「まぐろ茶漬け」「980円 税込」「おひとり様も、お気軽に」と書いてある",
+    ratio: 4 / 3,
+    spots: [
+      {
+        name: "写真は1枚だけ、大きく",
+        role: "何の店か、何が食べられるかが、読まなくても伝わります。",
+        spec: "看板の上半分を、写真1枚に使います",
+        pin: { x: 71.5, y: 22 },
+      },
+      {
+        name: "やっている時間",
+        role: "「いま入れるお店だ」とわかると、足が止まります。",
+        spec: "「ランチ 11:00〜14:30」のように、数字で",
+        pin: { x: 71.5, y: 48 },
+      },
+      {
+        name: "料理の名前",
+        role: "いちばん自信のある1品だけ。迷わせないのがコツです。",
+        spec: "文字の高さ5cm以上。20mほど先から読めます",
+        pin: { x: 20, y: 60 },
+      },
+      {
+        name: "値段",
+        role: "値段がわからないと、初めての人は入れません。いちばん大きい文字で。",
+        spec: "お客様が払う、税込の金額を書きます",
+        pin: { x: 71.5, y: 74 },
+      },
+      {
+        name: "心配を消す、ひと言",
+        role: "入る前のためらいを、1つだけ消します。",
+        spec: "「おひとり様も、お気軽に」「お子様の椅子あります」など",
+        pin: { x: 20, y: 87 },
+      },
+    ],
+  },
+  "menu-places": {
+    src: "/images/explain/scene/menu-places.jpg",
+    alt: "お茶漬けの店の正面。「ランチ営業中」ののぼり旗、窓の「ランチ 780円〜」の文字、写真入りのスタンド看板、入口の横のお品書き、「本日のおすすめ」の黒板が付いている",
+    ratio: 16 / 10,
+    spots: [
+      {
+        name: "のぼり旗",
+        role: "遠くから「ランチをやっている」と気づいてもらいます。文字は5〜7文字まで。",
+        spec: "横60×縦180cm。1,562円〜/枚",
+        link: { label: "のぼり旗の種類と価格", href: signTypePath("original-nobori") },
+        pin: { x: 11.5, y: 22 },
+      },
+      {
+        name: "窓に貼る文字",
+        role: "時間と、いちばん安い値段だけを大きく。物を置けない店に向いています。",
+        spec: "切り文字のシートで7,700円〜/m²",
+        link: { label: "ウィンドウサインの価格", href: signTypePath("window-sign") },
+        pin: { x: 32, y: 38 },
+      },
+      {
+        name: "スタンド看板",
+        role: "通る人の目の前で、おすすめの1品を見せます。1台目はここから。",
+        spec: "A1（59×84cm）の印刷した板つきで約2万円〜",
+        link: { label: "スタンド看板の種類と価格", href: signTypePath("stand-sign") },
+        pin: { x: 50, y: 56 },
+      },
+      {
+        name: "入口の横のお品書き",
+        role: "全部の料理と値段は、ここで。入る前に確かめたい人が、安心して入れます。",
+        spec: "差し替えられるA1のポスター枠が、通販で8,662円〜",
+        pin: { x: 66, y: 36.5 },
+      },
+      {
+        name: "黒板",
+        role: "「今日だけ」の1品を手書きで。通る人に「今日もやっている」と伝わります。",
+        spec: "スタンド型の黒板が、通販で5,060円〜",
+        link: { label: "黒板の書き方を見る", href: "/guide/chalkboard-sign-tips" },
+        pin: { x: 88.7, y: 39 },
+      },
+    ],
+  },
 }
 
 export type PairShot = { label: string; src: string; alt: string; text: string }
 
 /**
  * [[pair:名前]] … 2枚を並べて見くらべる（左が先・右が後）
- * 写真の左上に見せたいものがあるときは labelAt: "bottom" で、札を左下へ移す
+ * 写真の左上に見せたいものがあるときは labelAt: "bottom" で、札を左下へ移す。縦長の看板を見くらべるときは square で真四角に
  */
-export const PAIR_FIGURES: Record<string, { shots: [PairShot, PairShot]; labelAt?: "bottom"; link?: { label: string; href: string } }> = {
+export const PAIR_FIGURES: Record<string, { shots: [PairShot, PairShot]; labelAt?: "bottom"; square?: boolean; link?: { label: string; href: string } }> = {
+  menu: {
+    square: true,
+    shots: [
+      {
+        label: "全部載せた看板",
+        src: "/images/explain/scene/menu-bad.jpg",
+        alt: "30品のお品書きと、宴会の案内、営業時間、注意書きを小さな文字で全部載せたスタンド看板",
+        text: "30品のお品書きに、宴会の案内と注意書きまで。立ち止まって近づかないと、何の店かもわかりません。",
+      },
+      {
+        label: "1品だけの看板",
+        src: "/images/explain/scene/menu-good.jpg",
+        alt: "まぐろ茶漬けの写真と、「ランチ 11:00〜14:30」「980円 税込」を大きく載せた、同じ店のスタンド看板",
+        text: "写真1枚と、短い言葉が4つだけ。歩きながらでも、ひと目で伝わります。",
+      },
+    ],
+  },
+  tax: {
+    square: true,
+    shots: [
+      {
+        label: "3月31日まで",
+        src: "/images/explain/scene/price-now.jpg",
+        alt: "いまのお品書き。から揚げが、店内1,100円・お持ち帰り1,080円と書いてある",
+        text: "持ち帰りは8%。から揚げは、店内1,100円・持ち帰り1,080円です。",
+      },
+      {
+        label: "4月1日から",
+        src: "/images/explain/scene/price-april.jpg",
+        alt: "4月1日からのお品書き。から揚げが、店内1,100円・お持ち帰り1,010円と書いてある",
+        text: "持ち帰りだけが1%に。から揚げは、店内1,100円のまま・持ち帰り1,010円になります。",
+      },
+    ],
+  },
   inuki: {
     shots: [
       {

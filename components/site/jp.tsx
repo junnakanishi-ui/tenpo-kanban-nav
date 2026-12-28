@@ -50,6 +50,24 @@ export function Jp({ children, className = "" }: { children: ReactNode; classNam
   return <span className={`jp ${className}`.trim()}>{jp(Children.toArray(children))}</span>
 }
 
+/**
+ * 2つの文でできた見出し。文の終わり（？ 。 ！）で必ず改行し、その中は文節で折り返す。
+ * 例：「どの看板の値段を直せばいい？写真を送るだけで無料でお答えします」
+ */
+export function JpLines({ children }: { children: string }) {
+  const lines = (children.match(/[^？。！]+[？。！]*」?/g) ?? [children]).map((l) => l.trim()).filter(Boolean)
+  if (lines.length < 2) return <Jp>{children}</Jp>
+  return (
+    <>
+      {lines.map((line, i) => (
+        <span key={i} className="block">
+          <Jp>{line}</Jp>
+        </span>
+      ))}
+    </>
+  )
+}
+
 type FitTitleProps = {
   /** 行は \n で区切る。1行は全角13文字前後までにすると大きく表示できる */
   text: string

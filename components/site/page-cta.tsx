@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react"
 import { ContactChannels } from "@/components/site/contact-channels"
 import { CtaLink } from "@/components/site/cta-link"
 import { LineButton } from "@/components/site/line-button"
-import { Jp, jp } from "@/components/site/jp"
+import { JpLines, jp } from "@/components/site/jp"
 import { contactHref, type ContactParams } from "@/lib/contact-href"
 import { visual } from "@/lib/visual"
 
@@ -41,7 +41,7 @@ export function PhotoCtaBand({ title, subtitle, location, formLabel = "フォー
         </div>
         <div className="px-4 py-11 md:col-span-7 md:py-14 md:pl-10 md:pr-6">
           <p className="text-[1.375rem] font-black leading-snug text-primary-foreground md:text-[1.75rem]">
-            <Jp>{title}</Jp>
+            <JpLines>{title}</JpLines>
           </p>
           <p className="jp mt-3 text-base leading-[1.85] text-primary-foreground/95">{jp(subtitle)}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

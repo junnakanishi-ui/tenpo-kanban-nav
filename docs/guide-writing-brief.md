@@ -96,7 +96,9 @@
 - 木製・木目のスタンド（/main/wooden/index.html）：木製の手書きスタンド（A型・片面）4,917円〜、両面の黒板スタンド 4,983円〜、アンティーク調のA型 11,352円、黒板サインボード（横90×縦120cm）18,480円、屋外用の木目スタンド（A1・両面）36,190円、木製イーゼル 5,148円〜。天然木の板だけの売り場（/itazai/09/）は商品が無いので案内しない
 - のれん（/curtain/04/）：「生そば」5,632円、「いらっしゃいませ」5,940円
 - 室内用の光る丸い吊り看板（/largesign/09/）：直径45cm 片面55,000円〜・両面58,080円〜、直径60cm 両面・黒 60,885円〜。**室内用なので、外に付ける話には使わない**。取扱説明では、床から看板の下まで2.2m以上あける
+- メニュー用の台と額：メニュースタンド（/menustand/）屋外用の防雨タイプ・A3 12,430円、LEDライト付きA2 48,840円。壁付けのポスターフレーム・屋外用（/posterflame/19/）B3 5,940円〜、A2 6,187円〜、B2 7,810円〜、A1 8,662円〜、B1 11,495円〜。手書きの黒板スタンド（両面・高さ75cm）5,060円〜（/blackboard/02/）
 ### 一般知識（書いてよい範囲）
+- 消費税1%（国税庁の資料で 2026-12-28 に確認）：2027年4月1日〜2029年3月31日の2年間、飲食料品の消費税が8%から1%に。**持ち帰り・出前・宅配は1%、店内での飲食と酒類は10%のまま**。お客様に見せる値段は税込で書く（税抜だけ・「＋税」だけは不可。税抜を並べて書くのはよい）。1円未満の端数は、切り捨て・四捨五入・切り上げのどれでもよい。間に合わない事情があるときは、2027年2月1日〜5月31日に限り、支払う金額をまちがえないような掲示をすれば、8%か1%の税込表示が認められる（事情がないのに貼り替えないのは不可）。終わるとき（2029年2月1日〜5月31日）にも同じ特例がある。税の扱いは断定しすぎず「くわしくは国税庁の案内へ」「税務署か税理士へ」と添える。出典：国税庁「飲食料品の消費税率の引下げ」https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm
 - 吊り下げ看板：床から看板の下まで2.2m以上（店の中）。歩道の上に出るときは2.5m以上が目安で、道路占用許可が関係する。外では2か所以上で吊る（1か所だと回って読めない）。天井の石こうの板だけに留めない。電気の線をつなぐ工事は電気工事士の仕事
 - 木の看板：雨ざらしで手入れをしないと数年で色あせと割れ。軒下に付け、数年ごとに塗り直す。**本物の木の看板を当社で作れるかは未確認**なので、「まずご相談ください」と書く（断言しない）
 - 屋外広告物：屋外広告物法に基づき各都道府県・政令市・中核市などが条例を定める。一定の大きさ（多くの自治体で表示面積の合計が一定㎡を超える場合）や高さ（地上4mを超えるなど）で許可申請が必要。禁止区域・許可区域の区分がある。許可には手数料と更新がある。一定規模以上の看板は設置後に有資格者（屋外広告士等）による定期点検・報告を求める自治体が増えている。2015年の札幌の看板落下事故以降、安全点検の義務化が進んだ。
@@ -139,8 +141,8 @@
 ## 記事一覧（slug → カテゴリ）
 basics: types-of-signs, sign-materials, sign-size-guide, sign-in-english, led-sign-basics, facade-design, parking-signs, wooden-signs, hanging-signs
 cost: sign-cost, sign-estimate-guide, useful-life-and-depreciation, sign-removal-cost, led-sign-electricity, how-to-choose-sign-company
-design: sign-design-tips, sign-fonts, sign-colors, sign-copywriting, print-data-guide, nobori-design-tips, chalkboard-sign-tips
-rules: outdoor-advertisement-ordinance, road-use-permit, tenant-sign-rules, sign-inspection-guide
+design: sign-design-tips, sign-fonts, sign-colors, sign-copywriting, print-data-guide, nobori-design-tips, chalkboard-sign-tips, menu-signs
+rules: outdoor-advertisement-ordinance, road-use-permit, tenant-sign-rules, sign-inspection-guide, food-tax-menu-prices
 diy-materials: diy-sign, aluminum-composite-panel, cutting-sheet-how-to, nobori-size-guide, nobori-pole-stand, a-frame-sign-guide, open-close-sign, magnet-sheet-guide
 opening: restaurant-opening-checklist, kitchen-car-signs, clinic-opening-signs, salon-opening-signs, sign-marketing, sign-for-second-floor, inuki-store-signs, sign-lead-time
 maintenance: sign-lifespan, sign-typhoon-safety, sign-repair-guide, sign-removal-flow

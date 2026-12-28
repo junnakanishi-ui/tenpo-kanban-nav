@@ -14,7 +14,7 @@ export function PairFigure({ name }: { name: string }) {
         {f.shots.map((s, i) => (
           <li key={s.label}>
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+              <div className={`relative overflow-hidden rounded-2xl bg-muted ${f.square ? "aspect-square" : "aspect-[4/3]"}`}>
                 <Image src={s.src} alt={s.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 768px) 46vw, 94vw" className="object-cover" />
                 <span
                   className={`absolute left-3 rounded-full px-4 py-1.5 text-base font-black leading-normal shadow-lg ${f.labelAt === "bottom" ? "bottom-3" : "top-3"} ${

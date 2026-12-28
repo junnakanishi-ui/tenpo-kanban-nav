@@ -55,6 +55,28 @@ for f0,nm,g in (('w-soba','wood-soba',1.22),('w-three','wood-letters',1.26),('w-
     f=next((c for c in (f'out/{f0}.png',f'out/{f0}-d.png') if os.path.exists(c)),None)
     if f: grade(Image.open(f),g).save(f'{OUT}/scene/{nm}.jpg',quality=88,optimize=True,progressive=True); n+=1
     if not os.path.exists(f'out/{f0}.png'): miss.append(f0)
+# メニュー看板・値段の書きかえ
+def clean_wall(im):
+    from PIL import ImageDraw,ImageFilter
+    im=im.convert('RGB'); W=im.width; k=W/1200; box=tuple(round(v*k) for v in (680,0,830,132)); dx=round(165*k)
+    dst=np.asarray(im.crop(box)).astype(float); src=np.asarray(im.crop((box[0]-dx,box[1],box[2]-dx,box[3]))).astype(float)
+    edge=round(8*k); d=np.concatenate([dst[-edge:].reshape(-1,3),dst[:,-edge:].reshape(-1,3)]).mean(0)-np.concatenate([src[-edge:].reshape(-1,3),src[:,-edge:].reshape(-1,3)]).mean(0)
+    h,w=dst.shape[:2]; m=Image.new('L',(w,h),0); ImageDraw.Draw(m).rectangle((round(14*k),-round(30*k),w-round(14*k),h-round(14*k)),fill=255); m=np.asarray(m.filter(ImageFilter.GaussianBlur(5*k))).astype(float)[...,None]/255
+    # 上の端はぼかさず、端まで消す
+    m[:round(20*k)]=m[round(20*k):round(20*k)+1]
+    im.paste(Image.fromarray(np.clip(dst*(1-m)+(src+d)*m,0,255).round().astype('uint8')),box[:2]); return im
+for f0,nm in (('m-mstand','menustand'),('m-pframe','posterframe')):
+    f=next((c for c in (f'out/{f0}.png',f'out/{f0}-d.png') if os.path.exists(c)),None)
+    if f: grade(Image.open(f),1.2).save(f'{OUT}/ec/{nm}.webp',quality=84,method=6); n+=1
+    if not os.path.exists(f'out/{f0}.png'): miss.append(f0)
+for f0,nm,g in (('m-shop','menu-shop',1.22),('m-bad','menu-bad',1.24),('m-good','menu-good',1.24),('m-places','menu-places',1.20),('m-now','price-now',1.24),('m-board','price-april',1.24),('m-patch','price-patch',1.26),('m-parts','menu-parts',1.24)):
+    f=next((c for c in (f'out/{f0}.png',f'out/{f0}-d.png') if os.path.exists(c)),None)
+    if f:
+        im=Image.open(f)
+        # 値段の板の2枚は、壁に落ちた照明の丸い影（上のほう）だけを、となりの壁で消す
+        if nm in ('price-now','price-april'): im=clean_wall(im)
+        grade(im,g).save(f'{OUT}/scene/{nm}.jpg',quality=88,optimize=True,progressive=True); n+=1
+    if not os.path.exists(f'out/{f0}.png'): miss.append(f0)
 ST='/home/user/tenpo-kanban-nav/public/images/sign-types'
 for k in ('musashi','ochazuke','koritori','housenavi','nail','happyhour','chacha','sanno','rindo','esthe','sumai','sizes','sides','swap','bar1','weight'):
     f=next((c for c in (f'out/s-{k}.png',f'out/s-{k}-d.png') if os.path.exists(c)),None); nt=k in('bar1','musashi','ochazuke','chacha','happyhour')

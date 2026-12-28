@@ -182,7 +182,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           slug={`industry-${lp.slug}`}
         />
 
-        <LpRelatedGuides industry={lp.slug} title={`${lp.name}の方に、よく読まれています`} />
+        <LpRelatedGuides industry={lp.slug} title={`${lp.name}の方に、読んでほしい記事`} />
 
         {/* 関連業種 */}
         {related.length > 0 && (

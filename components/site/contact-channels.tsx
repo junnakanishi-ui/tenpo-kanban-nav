@@ -6,7 +6,7 @@ import { CtaLink } from "@/components/site/cta-link"
 import { TelLink } from "@/components/site/tel-link"
 import { LineLink } from "@/components/site/line-button"
 import { contactHref, type ContactParams } from "@/lib/contact-href"
-import { Jp, jp } from "@/components/site/jp"
+import { Jp, JpLines, jp } from "@/components/site/jp"
 
 type Props = ContactParams & {
   title?: string
@@ -47,7 +47,7 @@ export function ContactChannels({
       <div className="relative mx-auto max-w-content px-4 pb-14 md:px-6 md:pb-24 lg:pt-24">
         <div className="-mt-10 lg:mt-0 lg:max-w-[38rem]">
           <h2 id="contact-channels-heading" className="text-[1.75rem] font-black text-primary-foreground md:text-[2.5rem]">
-            <Jp>{title}</Jp>
+            <JpLines>{title}</JpLines>
           </h2>
           <p className="jp mt-4 text-base text-primary-foreground/95 md:text-[17px]">{jp(subtitle)}</p>
           <ul className="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2">
