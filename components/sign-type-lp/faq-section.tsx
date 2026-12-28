@@ -1,4 +1,5 @@
 import { FaqSection as SharedFaqSection, type FaqItem } from "@/components/site/faq-list"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 const PLATE_FAQS: FaqItem[] = [
   {
@@ -64,5 +65,5 @@ const PLATE_FAQS: FaqItem[] = [
 ]
 
 export default function FaqSection() {
-  return <SharedFaqSection items={PLATE_FAQS} title="プレート看板の、よくあるご質問" location="lp-faq:plate-sign" className="bg-secondary" />
+  return <SharedFaqSection items={withCommonFaqs(PLATE_FAQS, ["design", "measure", "payment", "warranty"])} title="プレート看板の、よくあるご質問" location="lp-faq:plate-sign" className="bg-secondary" />
 }

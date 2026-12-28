@@ -37,7 +37,9 @@ export default function Page() {
         <Industries />
         <ServiceTypes />
         <PhotoGuide />
-        <FirstQuestions />
+        <FirstQuestions
+          only={["price", "small", "lead-time", "undecided", "design", "rental", "permit", "diy", "area", "old-sign", "payment", "estimate-only"]}
+        />
         <CommonMistakes />
         <MaintenanceTeaser />
         <WhyUs />

@@ -19,6 +19,7 @@ import { SignDresserSection } from "@/components/explain/sign-dresser-section"
 import { getPriceRow } from "@/data/price-guide"
 import { SIGN_FACTS } from "@/data/sign-facts"
 import { signTypes } from "@/data/signTypes"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 const FAQS: FaqItem[] = [
   {
@@ -160,7 +161,7 @@ export default function SignTypesHubPage() {
           </div>
         </Band>
 
-        <FaqSection items={FAQS} title="看板の種類、よくあるご質問" location="sign-types-faq" />
+        <FaqSection items={withCommonFaqs(FAQS, ["small", "design", "rental", "payment"])} title="看板の種類、よくあるご質問" location="sign-types-faq" />
 
         <EcBand location="sign-types" />
 

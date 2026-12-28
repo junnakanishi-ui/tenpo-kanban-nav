@@ -1,4 +1,5 @@
 import { FaqSection as SharedFaqSection, type FaqItem } from "@/components/site/faq-list"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 const STAINLESS_FAQS: FaqItem[] = [
   {
@@ -40,5 +41,5 @@ const STAINLESS_FAQS: FaqItem[] = [
 ]
 
 export function FaqSection() {
-  return <SharedFaqSection items={STAINLESS_FAQS} title="ステンレス切文字の、よくあるご質問" location="lp-faq:stainless-letter" />
+  return <SharedFaqSection items={withCommonFaqs(STAINLESS_FAQS, ["design", "measure", "payment", "warranty"])} title="ステンレス切文字の、よくあるご質問" location="lp-faq:stainless-letter" />
 }

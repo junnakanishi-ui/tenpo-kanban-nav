@@ -16,6 +16,7 @@ import { ROUTES, areaPath, signTypePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
 import { Jp } from "@/components/site/jp"
 import { FlowSteps } from "@/components/site/flow-steps"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 const ST = "/images/sign-types"
 
@@ -238,7 +239,7 @@ export default function InstallationPage() {
           </div>
         </Band>
 
-        <FaqSection items={FAQS} title="取り付けの、よくあるご質問" location="installation-faq" className="bg-secondary" />
+        <FaqSection items={withCommonFaqs(FAQS, ["rental", "payment"])} title="取り付けの、よくあるご質問" location="installation-faq" className="bg-secondary" />
 
         <PageCta
           title="施工込みの概算、写真を送るだけでお出しします。"

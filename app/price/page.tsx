@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { Band } from "@/components/service/blocks"
 import { SignMap } from "@/components/explain/sign-map"
 import { PageHero } from "@/components/site/page-hero"
+import { EcBand } from "@/components/site/ec-band"
 import { PageCta, PhotoCtaBand } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
 import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
@@ -23,6 +24,7 @@ import { ROUTES, signTypePath } from "@/lib/routes"
 import { visual, type VisualSlotId } from "@/lib/visual"
 import { jp, Jp } from "@/components/site/jp"
 import { contactHref } from "@/lib/contact-href"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 /** 「看板を安く、効果的に作るコツ」の写真（SAVING_TIPS の並び順） */
 const TIP_SLOTS: VisualSlotId[] = ["price-tip-data", "price-tip-diy", "price-tip-bundle", "price-tip-ec"]
@@ -234,8 +236,9 @@ export default function PricePage() {
           </div>
         </section>
 
-        <FaqSection items={FAQS} title="料金の、よくあるご質問" location="price-faq" className="bg-background" />
-        <LpRelatedGuides slugs={["sign-cost", "sign-estimate-guide", "useful-life-and-depreciation"]} title="看板の費用について、もっと詳しく" className="bg-secondary" />
+        <FaqSection items={withCommonFaqs(FAQS, ["small", "measure", "payment", "warranty"])} title="料金の、よくあるご質問" location="price-faq" className="bg-background" />
+        <EcBand location="price" />
+        <LpRelatedGuides slugs={["sign-cost", "sign-estimate-guide", "useful-life-and-depreciation"]} title="看板の費用について、もっと詳しく" className="bg-background" />
 
         <PageCta
           title="正確な金額は、写真を送れば翌営業日までに。"

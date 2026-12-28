@@ -22,6 +22,7 @@ import { ROUTES, areaPath, industryPath, signTypePath } from "@/lib/routes"
 import { REGION_VISUAL_SLOTS } from "@/data/area-region-visuals"
 import { visual, type VisualSlotId } from "@/lib/visual"
 import { Jp, jp } from "@/components/site/jp"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 export const dynamicParams = false
 
@@ -205,7 +206,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
           </div>
         </section>
 
-        <FaqSection items={faqs} title={`${a.name}でのご依頼、よくあるご質問`} location={`area-faq:${a.slug}`} />
+        <FaqSection items={withCommonFaqs(faqs, ["design", "measure", "payment", "warranty"])} title={`${a.name}でのご依頼、よくあるご質問`} location={`area-faq:${a.slug}`} />
 
         {/* 近隣 */}
         <section aria-labelledby="neighbor-heading" className="bg-secondary">

@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
+import { EcBand } from "@/components/site/ec-band"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
 import { SectionHeading } from "@/components/site/section-heading"
@@ -15,6 +16,7 @@ import { pageMetadata } from "@/lib/seo"
 import { ROUTES, signTypePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
 import { Jp } from "@/components/site/jp"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 export const metadata: Metadata = pageMetadata({
   title: "看板の製作のみ大歓迎｜取付金具・テンプレート・説明書付きで全国発送｜店舗看板ナビ",
@@ -216,7 +218,8 @@ export default function ProductionOnlyPage() {
           </div>
         </Band>
 
-        <FaqSection items={FAQS} title="看板だけのご注文、よくあるご質問" location="production-faq" className="bg-secondary" />
+        <FaqSection items={withCommonFaqs(FAQS, ["design", "measure", "payment"])} title="看板だけのご注文、よくあるご質問" location="production-faq" className="bg-secondary" />
+        <EcBand location="production-only" className="bg-background" />
 
         <PageCta
           title="製作のみのお見積もり、お気軽にどうぞ。"

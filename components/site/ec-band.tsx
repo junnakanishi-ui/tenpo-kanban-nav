@@ -14,9 +14,9 @@ const PICKS: { key: EcKey; img: string; alt: string; note: string }[] = [
   { key: "alumiboard", img: "/images/explain/anatomy/plate-sign.webp", alt: "アルミ複合板の層をずらして見せた図", note: "看板の土台になる板。好きな大きさに切って届きます。" },
 ]
 
-export function EcBand({ location = "home" }: { location?: string }) {
+export function EcBand({ location = "home", className = "bg-secondary" }: { location?: string; className?: string }) {
   return (
-    <section aria-labelledby="ec-band-heading" className="bg-secondary">
+    <section aria-labelledby="ec-band-heading" className={className}>
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
         <SectionHeading
           id="ec-band-heading"

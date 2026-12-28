@@ -471,6 +471,8 @@ export const ARTICLES_OPENING: GuideArticle[] = [
 
 ![整骨院の電飾スタンド看板](${ST}/stand-sign/var-led-seikotsu.jpg "受付時間と休診日を大きく入れた電飾スタンド。夜20時まで受付する院の定番")
 
+[[ec]]
+
 ## 開業スケジュールの中で看板はいつ頼むか
 
 | 時期 | やること | 看板まわり |
@@ -533,6 +535,7 @@ export const ARTICLES_OPENING: GuideArticle[] = [
           "LED突き出し看板（φ600で59,950円〜）か電飾スタンド看板（約3万円〜）です。仕事帰りの患者さんは暗い看板に気づきません。予算があればチャンネル文字（6文字・H200で約14万円〜）で院名を光らせると通りの印象が変わります。",
       },
     ],
+    ec: [EC_LINKS.standA, EC_LINKS.nobori, EC_LINKS.lightingStand],
     related: {
       signTypes: ["storefront-banner", "stand-sign", "projecting-sign", "window-sign"],
       industries: ["osteopathic-clinic", "medical-clinic"],
@@ -641,6 +644,8 @@ export const ARTICLES_OPENING: GuideArticle[] = [
 
 ![ネイルサロンのスタンド看板デザイン](${ST}/stand-sign/scene-nail.jpg "メニューと料金を1枚に。料金が見えるだけで、初めてのお客様の不安が消える")
 
+[[ec]]
+
 ## 2階・マンションの一室・自宅サロンの看板
 
 ネイルやエステは2階以上のテナントやマンションの一室で開業するケースが多く、「見つけてもらえない」が最大の課題です。
@@ -717,6 +722,7 @@ export const ARTICLES_OPENING: GuideArticle[] = [
           "はい。ロゴデータ（Illustrator・PDF・PNG）と店舗の写真を送っていただければ、ウィンドウサインの範囲やスタンド看板の面板をサロンの雰囲気に合わせてデザインします。デザイン費は文字だけなら5,500円〜、ロゴ・写真配置で8,800円〜です。",
       },
     ],
+    ec: [EC_LINKS.standA, EC_LINKS.posterFrame, EC_LINKS.glass],
     related: {
       signTypes: ["karup-letter", "window-sign", "stand-sign", "projecting-sign"],
       industries: ["beauty-salon"],
@@ -846,6 +852,8 @@ LED突き出し看板が1日約35円で、1日1人でも新規客が増えれば
 | 学習塾 | 2階窓のウィンドウサイン | 正面看板に対象学年 | スタンド看板に説明会・合格実績 | [学習塾の看板](/industries/cram-school) |
 | 不動産 | 自立看板・突き出し看板 | ウィンドウに物件情報 | A型看板・のぼりで「賃貸」「売買」 | [不動産店の看板](/industries/real-estate) |
 
+[[ec]]
+
 ## 看板があるのに集客できないときのチェックリスト
 
 - **看板が高すぎる・低すぎる**：歩行者の目線（地上1.5m前後）から見上げる角度になっていないか
@@ -896,6 +904,7 @@ LED突き出し看板が1日約35円で、1日1人でも新規客が増えれば
           "「見つける・確認する・決める」のうち欠けている役割から埋めてください。路面店で突き出し看板がなければそれが最優先、看板はあるのに入店が少ないなら価格を見せるスタンド看板です。写真を送っていただければ不足を診断します。",
       },
     ],
+    ec: [EC_LINKS.nobori, EC_LINKS.standA, EC_LINKS.blackboard],
     related: {
       signTypes: ["projecting-sign", "stand-sign", "window-sign"],
       industries: ["restaurant", "beauty-salon", "osteopathic-clinic"],
@@ -1018,6 +1027,8 @@ LED突き出し看板が1日約35円で、1日1人でも新規客が増えれば
 
 ビルの共用部に置く・貼るものは管理会社の承認が必要です。スタンド看板は「営業時間内のみ設置」「他テナントの導線を塞がない」を条件に許可されることが多いので、サイズ（A1かB2）を先に確認してください。
 
+[[ec]]
+
 ## 空中階の看板セットと費用の目安
 
 | セット | 内容 | 費用の目安 |
@@ -1088,6 +1099,7 @@ LED突き出し看板が1日約35円で、1日1人でも新規客が増えれば
           "はい、面板のみの製作を承ります。枠の内寸と現状の写真を送っていただければ、サイズに合わせて製作し全国へ発送します。取付は管理会社指定の業者でもご自身でも構いません。納期は5〜10営業日が目安です。",
       },
     ],
+    ec: [EC_LINKS.standA, EC_LINKS.nobori, EC_LINKS.wallsign],
     related: {
       signTypes: ["projecting-sign", "window-sign", "stand-sign"],
       industries: ["beauty-salon", "cram-school"],

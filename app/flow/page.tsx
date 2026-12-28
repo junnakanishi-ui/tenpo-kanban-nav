@@ -13,6 +13,7 @@ import { Band, CheckLines, MoreLink } from "@/components/service/blocks"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, signTypePath } from "@/lib/routes"
 import { Jp } from "@/components/site/jp"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 export const metadata: Metadata = pageMetadata({
   title: "ご依頼の流れ｜相談から製作・施工まで6ステップ・納期の目安・お支払い方法｜店舗看板ナビ",
@@ -238,7 +239,7 @@ export default function FlowPage() {
           </ul>
         </Band>
 
-        <FaqSection items={FAQS} title="ご依頼の、よくあるご質問" location="flow-faq" />
+        <FaqSection items={withCommonFaqs(FAQS, ["design", "measure", "rental", "warranty"])} title="ご依頼の、よくあるご質問" location="flow-faq" />
         <LpRelatedGuides slugs={["sign-estimate-guide", "print-data-guide", "how-to-choose-sign-company"]} title="頼む前に読んでおくと、安心です" className="bg-secondary" />
 
         <PageCta

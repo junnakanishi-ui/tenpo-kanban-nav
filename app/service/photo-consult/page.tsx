@@ -15,6 +15,7 @@ import { pageMetadata } from "@/lib/seo"
 import { ROUTES } from "@/lib/routes"
 import { visual } from "@/lib/visual"
 import { Jp } from "@/components/site/jp"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 export const metadata: Metadata = pageMetadata({
   title: "写真を送るだけで看板の提案と概算が届く｜無料・翌営業日まで・LINEでOK｜店舗看板ナビ",
@@ -173,7 +174,7 @@ export default function PhotoConsultPage() {
           </div>
         </Band>
 
-        <FaqSection items={FAQS} title="写真での相談、よくあるご質問" location="photo-consult-faq" className="bg-secondary" />
+        <FaqSection items={withCommonFaqs(FAQS, ["design", "rental", "payment"])} title="写真での相談、よくあるご質問" location="photo-consult-faq" className="bg-secondary" />
 
         <PageCta
           title="まずは写真を1枚、送ってみてください。"

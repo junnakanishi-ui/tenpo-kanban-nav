@@ -15,6 +15,7 @@ import { ROUTES, guidePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
 import { Jp } from "@/components/site/jp"
 import { FlowSteps } from "@/components/site/flow-steps"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 const HERO = visual("hero-design")
 const HERO_IMG = HERO.src
@@ -183,7 +184,7 @@ export default function DesignPage() {
           </div>
         </Band>
 
-        <FaqSection items={FAQS} title="デザインの、よくあるご質問" location="design-faq" className="bg-secondary" />
+        <FaqSection items={withCommonFaqs(FAQS, ["small", "payment"])} title="デザインの、よくあるご質問" location="design-faq" className="bg-secondary" />
 
         <PageCta
           title="店舗の写真と、載せたい文言を送ってください。"

@@ -75,7 +75,7 @@ export default async function ContactPage({
         </section>
         <FirstQuestions
           title="送る前に、気になること"
-          only={["estimate-only", "undecided", "small", "price", "lead-time", "design"]}
+          only={["estimate-only", "undecided", "measure", "small", "price", "lead-time", "design", "payment"]}
           location="contact"
           className="bg-background"
         />

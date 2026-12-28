@@ -16,6 +16,7 @@ import { visual } from "@/lib/visual"
 import { BeforeAfter } from "@/components/site/before-after"
 import { Jp } from "@/components/site/jp"
 import { FlowSteps } from "@/components/site/flow-steps"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 const HERO = visual("hero-removal")
 const HERO_IMG = HERO.src
@@ -220,7 +221,7 @@ export default function RemovalPage() {
           </div>
         </Band>
 
-        <FaqSection items={FAQS} title="看板の撤去、よくあるご質問" location="removal-faq" className="bg-secondary" />
+        <FaqSection items={withCommonFaqs(FAQS, ["measure", "payment", "estimate-only"])} title="看板の撤去、よくあるご質問" location="removal-faq" className="bg-secondary" />
 
         <PageCta
           title="撤去費の概算、写真を送るだけでお出しします。"

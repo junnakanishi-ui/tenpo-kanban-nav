@@ -1,4 +1,5 @@
 import type { GuideArticle } from "../types"
+import { EC_LINKS } from "../ec-links"
 import { ROUTES } from "@/lib/routes"
 
 const ST = "/images/sign-types"
@@ -297,6 +298,8 @@ export const ARTICLES_RULES: GuideArticle[] = [
 | 商店街アーケード内の店舗 | 道路なら必要 | 道路なら必要 | 商店街組合の規定も確認 |
 | 商業施設・駅ビル内のテナント | 不要 | 不要 | 施設の工事申請が必要 |
 
+[[ec]]
+
 ## 申請の要否は、写真を送っていただければ判断できます
 
 道路の許可は「必要かどうか」の判断が一番むずかしく、ここを間違えると工事当日に作業できなくなります。店舗の正面写真と、看板を付けたい位置がわかる写真を送っていただければ、高所作業車の要否・道路使用許可の要否・突き出しの占用の可能性を翌営業日までにお伝えします。
@@ -338,6 +341,7 @@ export const ARTICLES_RULES: GuideArticle[] = [
           "道路交通法・道路法違反として工事の中止や罰則の対象になるほか、事故が起きた際に業者の保険が適用されず、発注者である店舗の責任が問われる恐れがあります。「許可なしでサッと付ける」と言う業者には依頼しないでください。費用は手数料と代行費で済みます。",
       },
     ],
+    ec: [EC_LINKS.standA, EC_LINKS.nobori],
     related: {
       signTypes: ["projecting-sign", "channel-letter", "freestanding-sign"],
       industries: ["restaurant"],
@@ -440,6 +444,8 @@ export const ARTICLES_RULES: GuideArticle[] = [
 
 ![ガラスに院名と受付時間を白い文字で貼った整骨院](${ST}/window-sign/gallery-seikotsu.jpg "ガラスに貼るだけなら、壁に穴をあけずに店名や営業時間を出せる")
 
+[[ec]]
+
 ## 退去時の原状回復と撤去費用：契約前に決めておく
 
 テナントの看板で一番の金額トラブルは退去時です。原状回復の範囲と費用負担は、入居時の契約で決まります。
@@ -516,6 +522,7 @@ export const ARTICLES_RULES: GuideArticle[] = [
           "1階の壁面や共用部はオーナーの許可と、場合によっては1階テナントの了承が必要です。ビル共用の集合サインや既設の袖看板枠が使えることも多いので、まず管理会社に確認してください。歩道側の敷地に置くスタンド看板は敷地境界の内側に収め、歩道には出さないのが原則です。",
       },
     ],
+    ec: [EC_LINKS.standA, EC_LINKS.nobori, EC_LINKS.glass],
     related: {
       signTypes: ["projecting-sign", "window-sign", "karup-letter"],
       industries: ["beauty-salon", "cram-school", "osteopathic-clinic"],

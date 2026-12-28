@@ -13,6 +13,7 @@ import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
 import { FlowSteps } from "@/components/site/flow-steps"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 const HERO = visual("hero-inspection")
 const HERO_IMG = HERO.src
@@ -189,7 +190,7 @@ export default function InspectionPage() {
           />
         </Band>
 
-        <FaqSection items={FAQS} title="看板の点検、よくあるご質問" location="inspection-faq" />
+        <FaqSection items={withCommonFaqs(FAQS, ["payment", "estimate-only"])} title="看板の点検、よくあるご質問" location="inspection-faq" />
 
         <PageCta
           title="看板の写真を1枚、送ってください。"

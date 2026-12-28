@@ -49,6 +49,8 @@ export function FaqSection({
   className = "bg-background",
 }: SectionProps) {
   if (items.length === 0) return null
+  // どのページにも出る共通の質問（data/common-faqs.ts）は、検索エンジン向けの情報には入れない
+  const ownItems = items.filter((f) => !f.id.startsWith("common-"))
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className={`scroll-mt-20 ${className}`}>
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
@@ -60,7 +62,7 @@ export function FaqSection({
         >
           <FaqAccordion items={items} />
         </SplitSection>
-        {jsonLd && <JsonLd data={faqLd(items.map((f) => ({ q: f.question, a: f.answer })))} />}
+        {jsonLd && ownItems.length > 0 && <JsonLd data={faqLd(ownItems.map((f) => ({ q: f.question, a: f.answer })))} />}
       </div>
     </section>
   )

@@ -1,6 +1,9 @@
 import { ROUTES } from "@/lib/routes"
 
-/** トップページと問い合わせページの「はじめての疑問」。質問に、まずひとことで答える */
+/**
+ * どのページの人も気にする「はじめての疑問」。質問に、まずひとことで答える。
+ * トップと問い合わせページは components/site/first-questions.tsx、ほかのページのQ&Aには data/common-faqs.ts で足す。
+ */
 export type FirstQuestion = {
   id: string
   q: string
@@ -81,6 +84,27 @@ export const FIRST_QUESTIONS: FirstQuestion[] = [
     short: "外して、処分までまとめてできます。",
     detail: "外して処分するだけなら33,000円からが目安です。まだ使える看板なら、表の板やシートだけを新しくして費用を抑えられることもあります。写真を見て判断します。",
     link: { label: "看板の取り外しと処分", href: ROUTES.removal },
+  },
+  {
+    id: "measure",
+    q: "大きさを測っていません。見積もれますか？",
+    short: "写真があれば、だいたい分かります。",
+    detail: "ドアや窓がいっしょに写っていれば、そこから大きさを推定して、おおよその金額をお出しします。正式な見積もりの前に、どこを測ればいいかもご案内します。",
+    link: { label: "写真の撮り方を見る", href: ROUTES.photoConsult },
+  },
+  {
+    id: "payment",
+    q: "支払いは、いつ・どうやって？",
+    short: "金額に納得してから、振込かカードで。",
+    detail: "デザインと金額が決まってから、ご注文とお支払いに進みます。銀行振込とクレジットカードが使えます。会社のご注文は、請求書払いもご相談ください。領収書の発行と、インボイスにも対応しています。",
+    link: { label: "相談から取り付けまでの流れ", href: ROUTES.flow },
+  },
+  {
+    id: "warranty",
+    q: "付けたあとに、不具合が出たら？",
+    short: "取り付けの不具合は、無料で直します。",
+    detail: "当社で取り付けた看板のゆるみや傾きは、無償で手直しします。光る看板が点かないといった製品の不良も、保証期間内なら無償です。保証の内容は看板の種類で変わるので、お見積もりのときにお伝えします。",
+    link: { label: "看板の修理・LED交換を見る", href: ROUTES.repair },
   },
   {
     id: "estimate-only",

@@ -16,6 +16,7 @@ import { ROUTES, guidePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
 import { Jp } from "@/components/site/jp"
 import { FlowSteps } from "@/components/site/flow-steps"
+import { withCommonFaqs } from "@/data/common-faqs"
 
 const HERO = visual("hero-repair")
 const HERO_IMG = HERO.src
@@ -208,7 +209,7 @@ export default function RepairPage() {
           </div>
         </Band>
 
-        <FaqSection items={FAQS} title="看板の修理、よくあるご質問" location="repair-faq" />
+        <FaqSection items={withCommonFaqs(FAQS, ["payment", "estimate-only"])} title="看板の修理、よくあるご質問" location="repair-faq" />
 
         <PageCta
           title="不具合の写真を1枚、送ってください。"
