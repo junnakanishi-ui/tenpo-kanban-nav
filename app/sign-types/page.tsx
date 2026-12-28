@@ -10,7 +10,7 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { ContactChannels } from "@/components/site/contact-channels"
 import { SignTypesExplorer } from "@/components/sign-type-lp/sign-types-explorer"
 import { SITE_CONTACT } from "@/data/site-contact"
-import { Jp } from "@/components/site/jp"
+import { SectionHeading } from "@/components/site/section-heading"
 
 const FAQ_ITEMS = [
   {
@@ -144,17 +144,7 @@ export default function SignTypesHubPage() {
         {/* ② フィルター＋カード一覧 */}
         <section aria-labelledby="sign-types-explore-heading" className="bg-muted">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2
-                id="sign-types-explore-heading"
-                className="text-2xl font-black text-primary md:text-4xl"
-              >
-                <Jp>用途・価格帯から看板を探す</Jp>
-              </h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
-                用途（ファサード・表札・案内・販促）と価格帯のフィルターで、11種類から条件に合う看板を絞り込めます。
-              </p>
-            </div>
+            <SectionHeading id="sign-types-explore-heading" title="用途・価格帯から看板を探す" lead="用途（ファサード・表札・案内・販促）と価格帯のフィルターで、11種類から条件に合う看板を絞り込めます。" />
             <div className="mt-10 md:mt-12">
               <SignTypesExplorer />
             </div>
@@ -164,17 +154,7 @@ export default function SignTypesHubPage() {
         {/* ③ 選び方ガイド */}
         <section aria-labelledby="sign-types-guide-heading">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2
-                id="sign-types-guide-heading"
-                className="text-2xl font-black text-primary md:text-4xl"
-              >
-                <Jp>看板の選び方ガイド</Jp>
-              </h2>
-              <p className="mt-4 leading-relaxed text-muted-foreground">
-                失敗しない看板選びのポイントは、設置場所・予算・耐久性・視認性の4つです。まず設置場所で候補を絞り、予算と見え方の優先度で比較しましょう。
-              </p>
-            </div>
+            <SectionHeading id="sign-types-guide-heading" title="看板の選び方ガイド" lead="失敗しない看板選びのポイントは、設置場所・予算・耐久性・視認性の4つです。まず設置場所で候補を絞り、予算と見え方の優先度で比較しましょう。" />
 
             <div className="mt-10 overflow-x-auto md:mt-12">
               <table className="w-full min-w-[640px] overflow-hidden rounded-2xl bg-card text-sm ring-1 ring-border">
@@ -222,14 +202,7 @@ export default function SignTypesHubPage() {
               dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
             />
 
-            <div className="text-center">
-              <h2
-                id="sign-types-faq-heading"
-                className="text-2xl font-black text-primary md:text-4xl"
-              >
-                <Jp>看板の種類に関するよくある質問</Jp>
-              </h2>
-            </div>
+            <SectionHeading id="sign-types-faq-heading" title="看板の種類に関するよくある質問" />
 
             <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-3">
               {FAQ_ITEMS.map((item) => (

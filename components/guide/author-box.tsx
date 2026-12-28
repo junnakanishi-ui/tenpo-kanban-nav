@@ -8,8 +8,8 @@ import { visual } from "@/lib/visual"
 export function AuthorBox() {
   const photos = [
     { img: visual("guide-author-consult"), label: "相談・提案" },
-    { img: visual("guide-author-factory"), label: "自社工場で製作" },
-    { img: visual("guide-author-install"), label: "全国の職人が施工" },
+    { img: visual("guide-author-factory"), label: "製作" },
+    { img: visual("guide-author-install"), label: "取り付け" },
   ]
   return (
     <aside aria-label="この記事について" className="mt-12 overflow-hidden rounded-2xl bg-muted/60 ring-1 ring-border">
@@ -17,16 +17,15 @@ export function AuthorBox() {
         {photos.map((p) => (
           <li key={p.label} className="relative aspect-[4/3] bg-muted">
             <Image src={p.img.src} alt={p.img.alt} fill sizes="(min-width: 1024px) 260px, 33vw" className="object-cover" />
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1.5 pt-6 text-xs font-bold leading-tight text-white sm:px-3 sm:pb-2 sm:text-xs">
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-8 text-[15px] font-bold leading-tight text-white">
               {p.label}
             </span>
           </li>
         ))}
       </ul>
       <div className="p-5 md:p-6">
-        <p className="text-xs font-bold tracking-widest text-accent">ABOUT THIS ARTICLE</p>
-        <p className="mt-1 text-sm font-black text-primary">執筆・監修：店舗看板ナビ編集部（{COMPANY_NAME}）</p>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        <p className="text-base font-black text-primary">執筆・監修：店舗看板ナビ編集部（{COMPANY_NAME}）</p>
+        <p className="mt-2 text-[15px] leading-[1.8] text-foreground md:text-base">
           1990年創業、看板通販「サインシティ」を運営する{COMPANY_NAME}の看板製作・施工スタッフが、現場で日々お客様から受ける質問をもとに執筆しています。
           記載の価格は当サイトおよびグループサイトの税込目安です。
           <Link href={ROUTES.company} className="ml-1 font-bold text-primary underline decoration-accent underline-offset-4">

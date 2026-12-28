@@ -1,38 +1,16 @@
-import Image from "next/image"
 import { KARUP_SPEC_GUIDE } from "@/data/sign-types/karup-letter"
-import { Jp } from "@/components/site/jp"
+import { PhotoRows } from "@/components/sign-type-lp/blocks"
+import { SectionHeading } from "@/components/site/section-heading"
 
 export function SpecGuideSection() {
   return (
-    <section id="spec-guide" aria-labelledby="spec-guide-heading" className="bg-muted/50">
+    <section id="spec-guide" aria-labelledby="spec-guide-heading" className="scroll-mt-20 bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2
-            id="spec-guide-heading"
-            className="text-balance text-2xl font-black text-primary md:text-4xl"
-          >
-            <Jp>厚み・取付の選び方</Jp>
-          </h2>
-        </div>
-        <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
-          {KARUP_SPEC_GUIDE.map((item) => (
-            <li key={item.id} className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src={item.imagePath}
-                  alt={item.imageAlt}
-                  fill
-                  className="object-cover"
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                />
-              </div>
-              <div className="px-5 py-5">
-                <h3 className="text-lg font-black text-primary"><Jp>{item.title}</Jp></h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{item.description}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <SectionHeading id="spec-guide-heading" title="厚みと付け方の選び方" lead="厚みで影の出方が、付け方で跡の残り方が変わります。" />
+        <PhotoRows
+          className="mt-9 md:mt-12"
+          items={KARUP_SPEC_GUIDE.map((i) => ({ id: i.id, title: i.title, text: i.description, image: { src: i.imagePath, alt: i.imageAlt } }))}
+        />
       </div>
     </section>
   )

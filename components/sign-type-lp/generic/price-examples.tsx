@@ -8,13 +8,13 @@ export function LpPriceExamples({ lp }: { lp: SignTypeLP }) {
   const { title, lead, items } = lp.priceExamples
 
   return (
-    <section id="price-examples" aria-labelledby="price-examples-heading" className="bg-muted/50">
+    <section id="price-examples" aria-labelledby="price-examples-heading" className="scroll-mt-20 bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading id="price-examples-heading" title={title} lead={lead} />
 
-        <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
+        <ul className="swipe mt-8 grid gap-5 md:mt-10 md:grid-cols-3 md:gap-6">
           {items.map((ex) => (
-            <li key={ex.id} className="flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-border">
+            <li key={ex.id} className="flex flex-col overflow-hidden rounded-3xl bg-card ring-1 ring-border">
               {ex.image && (
                 <div className="relative aspect-[16/10]">
                   <Image
@@ -30,29 +30,29 @@ export function LpPriceExamples({ lp }: { lp: SignTypeLP }) {
                 {ex.tags && ex.tags.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {ex.tags.map((t) => (
-                      <span key={t} className="rounded bg-secondary px-2 py-0.5 text-xs font-bold text-primary">
+                      <span key={t} className="rounded bg-secondary px-2 py-0.5 text-[15px] font-bold text-primary">
                         {t}
                       </span>
                     ))}
                   </div>
                 )}
-                <h3 className="mt-2 text-lg font-black text-primary"><Jp>{ex.title}</Jp></h3>
-                <p className="mt-1 text-sm text-muted-foreground">{ex.spec}</p>
-                <dl className="mt-4 space-y-1.5 border-t border-border pt-4 text-sm">
+                <h3 className="mt-3 text-xl font-black leading-snug text-primary"><Jp>{ex.title}</Jp></h3>
+                <p className="mt-2 text-base leading-[1.75] text-foreground">{ex.spec}</p>
+                <dl className="mt-4 space-y-2 border-t border-border pt-4 text-base">
                   <div className="flex justify-between gap-3">
-                    <dt className="text-muted-foreground">製作費</dt>
-                    <dd className="font-bold text-primary">{ex.production}</dd>
+                    <dt className="shrink-0 text-foreground">製作費</dt>
+                    <dd className="text-right font-bold text-primary">{ex.production}</dd>
                   </div>
                   {ex.install && (
                     <div className="flex justify-between gap-3">
-                      <dt className="text-muted-foreground">施工費</dt>
-                      <dd className="font-bold text-primary">{ex.install}</dd>
+                      <dt className="shrink-0 text-foreground">取り付け費</dt>
+                      <dd className="text-right font-bold text-primary">{ex.install}</dd>
                     </div>
                   )}
                 </dl>
                 <div className="mt-auto pt-4">
                   <div className="rounded-xl bg-secondary px-4 py-3">
-                    <p className="text-xs font-bold text-muted-foreground">合計目安（税込）</p>
+                    <p className="text-[15px] font-bold text-foreground">合計の目安（税込）</p>
                     <p className="text-2xl font-black text-primary">{ex.total}</p>
                   </div>
                 </div>
@@ -60,8 +60,8 @@ export function LpPriceExamples({ lp }: { lp: SignTypeLP }) {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-          ※サイズ・仕様・設置環境により変動する目安です。正式なお見積もりは無料ですのでお気軽にご依頼ください。
+        <p className="mt-6 text-base leading-[1.85] text-foreground">
+          大きさ・仕様・付ける場所で変わります。写真を送っていただければ、お店に合わせた金額を無料でお出しします。
         </p>
       </div>
     </section>

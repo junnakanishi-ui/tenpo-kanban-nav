@@ -1,51 +1,28 @@
 "use client"
 
-import {
-  WORK_CATEGORIES,
-  type WorkCategory,
-} from "@/data/sign-types/plate-sign"
+import { WORK_CATEGORIES, type WorkCategory } from "@/data/sign-types/plate-sign"
 
 type TabNavProps = {
   activeCategory: WorkCategory | "all"
   onCategoryChange: (category: WorkCategory | "all") => void
-  countByCategory: Record<WorkCategory | "all", number>
 }
 
-export function TabNav({
-  activeCategory,
-  onCategoryChange,
-  countByCategory,
-}: TabNavProps) {
+export function TabNav({ activeCategory, onCategoryChange }: TabNavProps) {
   return (
-    <div
-      className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:pb-0"
-      role="tablist"
-      aria-label="施工事例カテゴリ"
-    >
+    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0" role="group" aria-label="業種でしぼり込む">
       {WORK_CATEGORIES.map((category) => {
         const isActive = activeCategory === category.id
-        const count = countByCategory[category.id] ?? 0
         return (
           <button
             key={category.id}
             type="button"
-            role="tab"
-            aria-selected={isActive}
+            aria-pressed={isActive}
             onClick={() => onCategoryChange(category.id)}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border-[1.5px] px-5 py-2.5 text-sm font-bold transition-colors ${
-              isActive
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-card text-muted-foreground hover:border-primary hover:text-primary"
+            className={`inline-flex min-h-12 shrink-0 items-center rounded-full border-2 px-5 text-base font-bold transition-colors ${
+              isActive ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-primary hover:border-primary"
             }`}
           >
-            <span>{category.label}</span>
-            <span
-              className={`text-sm ${
-                isActive ? "opacity-80" : "opacity-60"
-              }`}
-            >
-              ({count})
-            </span>
+            {category.label}
           </button>
         )
       })}

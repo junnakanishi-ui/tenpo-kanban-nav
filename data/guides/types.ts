@@ -24,6 +24,10 @@ export type GuideEcLink = {
   label: string
   href: string
   note: string
+  /** 商品の写真（記事の購入案内で大きく見せる） */
+  photo?: { src: string; alt: string }
+  /** この材料で作る看板（看板の種類の slug）。「◯◯の製作なら」と相談へ案内する */
+  sign?: string
 }
 
 export type GuideServiceLink = {

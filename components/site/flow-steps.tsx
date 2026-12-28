@@ -2,7 +2,7 @@ import Image from "next/image"
 import type { ReactNode } from "react"
 
 export type FlowStep = {
-  /** 省略すると 01, 02… を順に振る */
+  /** 省略すると 1, 2… を順に振る */
   n?: string
   title: ReactNode
   desc: ReactNode
@@ -21,7 +21,7 @@ export function FlowSteps({ steps, className = "" }: { steps: FlowStep[]; classN
   return (
     <ol className={`mx-auto max-w-5xl space-y-4 md:space-y-5 ${className}`.trim()}>
       {steps.map((s, i) => {
-        const n = s.n ?? String(i + 1).padStart(2, "0")
+        const n = (s.n ?? String(i + 1)).replace(/^0+/, "")
         return (
           <li
             key={n}
@@ -32,14 +32,11 @@ export function FlowSteps({ steps, className = "" }: { steps: FlowStep[]; classN
             </div>
             <div className="flex flex-col justify-center p-6 md:px-9 md:py-8">
               <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="flex items-baseline gap-2 text-accent">
-                  <span className="text-xs font-bold tracking-[0.18em]">STEP</span>
-                  <span className="text-4xl font-black leading-none tracking-normal">{n}</span>
-                </span>
-                {s.time && <span className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">{s.time}</span>}
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-xl font-black leading-none tracking-normal text-accent-foreground">{n}</span>
+                {s.time && <span className="rounded-full bg-secondary px-3.5 py-1 text-[15px] font-bold text-primary">{s.time}</span>}
               </p>
               <h3 className="mt-3 text-xl font-black text-primary md:text-2xl">{s.title}</h3>
-              <p className="mt-3 text-base text-foreground">{s.desc}</p>
+              <p className="mt-3 text-base leading-[1.85] text-foreground md:text-[17px]">{s.desc}</p>
               {s.extra && <div className="mt-3">{s.extra}</div>}
             </div>
           </li>

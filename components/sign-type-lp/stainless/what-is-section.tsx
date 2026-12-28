@@ -1,15 +1,8 @@
-import { PhotoCard } from "@/components/site/photo-card"
-import { visual, type VisualSlotId } from "@/lib/visual"
-import { Jp } from "@/components/site/jp"
+import { visual } from "@/lib/visual"
+import { PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { SectionHeading } from "@/components/site/section-heading"
 
-type Feature = {
-  id: string
-  title: string
-  description: string
-  slot: VisualSlotId
-}
-
-const FEATURES: Feature[] = [
+const FEATURES = [
   {
     id: "premium",
     title: "圧倒的な高級感・重厚感",
@@ -38,33 +31,22 @@ const FEATURES: Feature[] = [
       "ボルト出しで屋外の大型サインに、両面テープ式でオフィス内装のロゴ掲示に。設置場所や用途に合わせて最適な取付方法を選べます。",
     slot: "lp-stainless-whatis-versatile",
   },
-]
+] as const
 
 export function WhatIsSection() {
   return (
-    <section id="what-is" aria-labelledby="what-is-heading" className="bg-background">
+    <section id="what-is" aria-labelledby="what-is-heading" className="scroll-mt-20 bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2
-            id="what-is-heading"
-            className="text-balance text-2xl font-black text-primary md:text-4xl"
-          >
-            <Jp>ステンレス切文字とは？</Jp>
-          </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            ステンレス切文字とは、ステンレス（SUS304）をレーザーカットで文字・ロゴ・記号の形に加工した金属の切文字サインです。SUS304は耐食性・耐熱性・強度に優れ「さびにくい」金属として知られ、屋外でも長期間美しさを保てます。当社では3mm・5mmの板厚を採用。金属ならではの重厚感・高級感が、店舗ファサードからオフィス内装まで空間の格を一段上げます。
-          </p>
-        </div>
-
-        <ul className="cards-2 mt-10 md:mt-12">
-          {FEATURES.map((feature) => (
-            <li key={feature.id} className="flex">
-              <PhotoCard image={visual(feature.slot)} title={feature.title} className="w-full">
-                {feature.description}
-              </PhotoCard>
-            </li>
-          ))}
-        </ul>
+        <SectionHeading
+          id="what-is-heading"
+          title="ステンレス切文字とは？"
+          lead="ステンレス（SUS304）の板をレーザーで切り抜いて、文字やロゴの形にした金属の看板です。SUS304は「さびにくい」ことで知られる金属で、屋外でも長くきれいなまま使えます。板の厚みは3mmと5mm。金属ならではの重みのある質感が、お店の入口からオフィスの受付まで、場所の印象をぐっと引き上げます。"
+        />
+        <PhotoColumns
+          cols={2}
+          className="mt-8 md:mt-10"
+          items={FEATURES.map((f) => ({ id: f.id, title: f.title, text: f.description, image: visual(f.slot) }))}
+        />
       </div>
     </section>
   )

@@ -1,6 +1,5 @@
-import Link from "next/link"
-import { Check } from "lucide-react"
-import { Jp } from "@/components/site/jp"
+import { CompareTable, Conclusions } from "@/components/sign-type-lp/blocks"
+import { SectionHeading } from "@/components/site/section-heading"
 
 type VsWinner = "stainless" | "karup" | "acrylic" | null
 
@@ -57,83 +56,30 @@ const VS_ROWS: VsRow[] = [
   },
 ]
 
-function WinnerBadge() {
-  return (
-    <span className="mt-1 inline-flex items-center gap-0.5 text-xs font-bold text-accent">
-      <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
-    </span>
-  )
-}
+const COLUMN = { stainless: 0, karup: 1, acrylic: 2 } as const
 
 export function VsOthersSection() {
   return (
-    <section id="vs-others" aria-labelledby="vs-others-heading" className="bg-muted">
+    <section id="vs-others" aria-labelledby="vs-others-heading" className="scroll-mt-20 bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2
-            id="vs-others-heading"
-            className="text-balance text-2xl font-black text-primary md:text-4xl"
-          >
-            <Jp>立体文字看板の選び方｜ステンレス・カルプ・アクリル切文字</Jp>
-          </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            立体文字には素材ごとに質感・耐久性・価格帯の違いがあります。用途と予算に合わせて最適な素材を選びましょう。
-          </p>
-        </div>
-
-        <div className="mt-10 overflow-x-auto md:mt-12">
-          <div className="min-w-[720px] overflow-hidden rounded-2xl bg-card ring-1 ring-border">
-            <table className="w-full border-collapse text-left text-sm">
-              <thead>
-                <tr className="bg-secondary text-primary">
-                  <th className="border-b border-border px-4 py-3 font-bold">比較項目</th>
-                  <th className="border-b border-border px-4 py-3 font-black">ステンレス切文字</th>
-                  <th className="border-b border-border px-4 py-3 font-black">カルプ文字</th>
-                  <th className="border-b border-border px-4 py-3 font-black">アクリル切文字</th>
-                </tr>
-              </thead>
-              <tbody>
-                {VS_ROWS.map((row) => (
-                  <tr key={row.axis} className="border-b border-border/70 last:border-b-0">
-                    <td className="px-4 py-3 font-bold text-muted-foreground">{row.axis}</td>
-                    <td className="bg-secondary/30 px-4 py-3 text-primary">
-                      <span className="inline-flex flex-col">
-                        {row.stainless}
-                        {row.winner === "stainless" && <WinnerBadge />}
-                      </span>
-                    </td>
-                    <td className="bg-muted/30 px-4 py-3 text-primary">
-                      <span className="inline-flex flex-col">
-                        {row.karup}
-                        {row.winner === "karup" && <WinnerBadge />}
-                      </span>
-                    </td>
-                    <td className="bg-muted/30 px-4 py-3 text-primary">
-                      <span className="inline-flex flex-col">
-                        {row.acrylic}
-                        {row.winner === "acrylic" && <WinnerBadge />}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <p className="mt-8 text-center text-sm leading-relaxed text-muted-foreground md:text-base">
-          最高級の高級感・耐久性を求めるなら
-          <span className="font-bold text-primary">「ステンレス切文字」</span>
-          、立体感を出しつつコストを抑えるなら
-          <Link href="/sign-types/karup-letter" className="font-bold text-primary hover:underline">
-            「カルプ文字」
-          </Link>
-          、薄くツヤを出したい掲示なら
-          <Link href="/sign-types/acrylic-sign" className="font-bold text-primary hover:underline">
-            「アクリル切文字」
-          </Link>
-          がおすすめです。
-        </p>
+        <SectionHeading
+          id="vs-others-heading"
+          title="ステンレス・カルプ・アクリル、文字看板の違い"
+          lead="立体文字は、素材で価格も質感も持ちも変わります。用途とご予算に合わせて選べます。"
+        />
+        <CompareTable
+          className="mt-8 md:mt-10"
+          headers={["ステンレス切文字", "カルプ文字", "アクリル切文字"]}
+          rows={VS_ROWS.map((r) => ({ axis: r.axis, values: [r.stainless, r.karup, r.acrylic], winner: r.winner ? COLUMN[r.winner] : null }))}
+        />
+        <Conclusions
+          className="mt-10 md:mt-12"
+          items={[
+            { title: "ステンレス切文字を選ぶなら", points: ["金属の高級感と、長持ちを一番に考えたい"] },
+            { title: "カルプ文字なら", points: ["立体感は出したいが、費用は抑えたい"], href: "/sign-types/karup-letter", linkLabel: "カルプ文字を見る" },
+            { title: "アクリル切文字なら", points: ["薄くてツヤのある見た目にしたい"], href: "/sign-types/acrylic-sign", linkLabel: "アクリル看板を見る" },
+          ]}
+        />
       </div>
     </section>
   )

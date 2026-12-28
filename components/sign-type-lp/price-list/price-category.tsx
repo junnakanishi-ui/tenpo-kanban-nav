@@ -1,66 +1,65 @@
 import type { ReactNode } from "react"
-import { PriceRow } from "./price-row"
 import type { PriceListCategoryConfig } from "@/data/sign-types/plate-sign"
 import { Jp } from "@/components/site/jp"
 
-type PriceCategoryProps = {
-  category: PriceListCategoryConfig
-}
+const BADGE = { popular: "人気", standard: "定番" } as const
 
+const yen = (v: number) => `${v.toLocaleString()}円`
+
+/** データ側の **強調** を太字にする */
 function renderNote(text: string): ReactNode {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g)
-  return parts.map((part, i) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      return (
-        <strong key={i} className="text-primary">
-          {part.slice(2, -2)}
-        </strong>
-      )
-    }
-    return <span key={i}>{part}</span>
-  })
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={i} className="text-primary">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      <span key={i}>{part}</span>
+    ),
+  )
 }
 
-export function PriceCategory({ category }: PriceCategoryProps) {
+const head = "px-3 py-3.5 text-[15px] font-bold md:px-6 md:text-base"
+const price = "whitespace-nowrap px-3 py-4 text-base md:px-6 md:text-[17px]"
+
+export function PriceCategory({ category }: { category: PriceListCategoryConfig }) {
   return (
-    <div className="mb-9 last:mb-0">
-      <div className="mb-4 border-l-4 border-accent pl-3">
-        <h3 className="text-base font-black text-primary md:text-lg">
-          <Jp>{category.title}</Jp>
-        </h3>
-        <p className="text-sm text-muted-foreground">{category.description}</p>
-      </div>
+    <div>
+      <h3 className="text-[1.375rem] font-black leading-snug text-primary">
+        <Jp>{category.title}</Jp>
+      </h3>
+      <p className="mt-1.5 text-base leading-[1.75] text-foreground">{category.description}</p>
 
-      <div className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
-        <div className="hidden border-b border-border bg-secondary/50 md:grid md:grid-cols-[2fr_1fr_1fr_2.5fr_auto] md:items-center md:gap-4 md:px-5 md:py-3">
-          <div className="text-xs font-bold tracking-widest text-muted-foreground">
-            サイズ
-          </div>
-          <div className="text-xs font-bold tracking-widest text-muted-foreground">
-            製作のみ（税込）
-          </div>
-          <div className="text-xs font-bold tracking-widest text-muted-foreground">
-            製作+施工（税込）
-          </div>
-          <div className="text-xs font-bold tracking-widest text-muted-foreground">
-            用途例
-          </div>
-          <div></div>
-        </div>
-
-        <ul className="divide-y divide-border">
-          {category.items.map((item, index) => (
-            <li key={`${item.width}-${item.height}-${index}`}>
-              <PriceRow item={item} />
-            </li>
-          ))}
-        </ul>
-
-        {category.note && (
-          <div className="border-t border-dashed border-border bg-background px-5 py-4 text-sm leading-relaxed text-muted-foreground">
-            {renderNote(category.note)}
-          </div>
-        )}
+      <div className="mt-4 overflow-hidden rounded-3xl bg-card ring-1 ring-border">
+        <table className="w-full border-collapse text-left">
+          <thead>
+            <tr className="bg-primary text-primary-foreground">
+              <th scope="col" className={head}>大きさと使い道</th>
+              <th scope="col" className={head}>看板だけ</th>
+              <th scope="col" className={head}>取り付け込み</th>
+            </tr>
+          </thead>
+          <tbody>
+            {category.items.map((item) => (
+              <tr key={`${item.width}-${item.height}`} className="border-b border-border align-top last:border-b-0">
+                <th scope="row" className="px-3 py-4 md:px-6">
+                  <span className="block text-base font-black leading-snug text-primary md:text-[17px]">
+                    {item.width.toLocaleString()}×{item.height.toLocaleString()}mm
+                    {item.badge && (
+                      <span className="ml-2 inline-block rounded bg-accent px-2 py-0.5 align-[0.1em] text-[15px] font-bold leading-normal text-accent-foreground">
+                        {BADGE[item.badge]}
+                      </span>
+                    )}
+                  </span>
+                  <span className="mt-0.5 block text-[15px] font-normal leading-[1.6] text-foreground">{item.use}</span>
+                </th>
+                <td className={`${price} font-black text-primary`}>{yen(item.priceOnly)}</td>
+                <td className={`${price} font-bold text-foreground`}>{item.priceWithInstall === "consult" ? "ご相談" : `${yen(item.priceWithInstall)}〜`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {category.note && <p className="border-t border-border bg-secondary px-4 py-4 text-[15px] leading-[1.8] text-foreground md:px-6">{renderNote(category.note)}</p>}
       </div>
     </div>
   )

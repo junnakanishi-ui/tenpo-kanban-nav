@@ -8,7 +8,6 @@ export type WhatIsFeature = {
 
 // Hero
 export const KARUP_HERO = {
-  label: "KARUP LETTER",
   /** 大見出し（\n で行分け・1行は全角13文字前後まで） */
   title: "軽くて立体的、コスパも良い。\n“浮き文字”で店名を魅せる。",
   /** 見出し直下の短い説明 */
@@ -206,15 +205,15 @@ export const KARUP_VS_CONCLUSION = {
   others: [
     {
       title: "ステンレス切文字なら",
-      points: ["金属の重厚感・最高級感", "長期間の屋外設置"],
-      href: "#",
-      ready: false,
+      points: ["金属の重厚感・高級感がほしい", "長い間、屋外に付けておきたい"],
+      href: "/sign-types/stainless-letter",
+      linkLabel: "ステンレス切文字を見る",
     },
     {
       title: "アクリル看板なら",
-      points: ["透明感を活かした表札・受付サイン"],
+      points: ["透明感を活かした表札や受付サインにしたい"],
       href: "/sign-types/acrylic-sign",
-      ready: true,
+      linkLabel: "アクリル看板を見る",
     },
   ],
 }
@@ -425,50 +424,8 @@ export const KARUP_FAQS: FaqItem[] = [
   },
 ]
 
-// 関連看板への導線
-export type RelatedSignItem = {
-  id: string
-  name: string
-  description: string
-  href: string
-  ready: boolean
-  imagePath: string
-  imageAlt: string
-}
-
-export const KARUP_RELATED_SIGNS: RelatedSignItem[] = [
-  {
-    id: "acrylic-sign",
-    name: "アクリル看板",
-    description: "透明感・清潔感を活かした表札・受付サイン。クリニックやサロンに人気。",
-    href: "/sign-types/acrylic-sign",
-    ready: true,
-    imagePath: "/images/sign-types/acrylic-sign.jpg",
-    imageAlt: "アクリル看板の設置例",
-  },
-  {
-    id: "plate-sign",
-    name: "アルミ複合板プレート看板",
-    description: "大きく目立たせたい・屋外でコスパよく作りたい店舗看板の定番。",
-    href: "/sign-types/plate-sign",
-    ready: true,
-    imagePath: "/images/sign-types/plate-sign.jpg",
-    imageAlt: "アルミ複合板プレート看板の設置例",
-  },
-  {
-    id: "stainless-letter",
-    name: "ステンレス切文字",
-    description: "金属の質感で最高級の重厚感。長期間の屋外設置にも。",
-    href: "#",
-    ready: false,
-    imagePath: "/images/sign-types/stainless-letter.jpg",
-    imageAlt: "ステンレス切文字看板の設置例",
-  },
-]
-
 // 最終CTA（カルプ用・Hero呼応の上品トーン）
 export const KARUP_FINAL_CTA = {
-  label: "GET STARTED",
   title: "立体文字で、お店の名前をもっと印象的に。",
   subtitle:
     "「こんな立体文字にしたい」「この壁に付けたい」を写真で送っていただければ、最適な厚み・仕上げ・取付方法をご提案します。お見積もりは無料です。",

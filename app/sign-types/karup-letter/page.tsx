@@ -4,6 +4,8 @@ import { signTypePath } from "@/lib/routes"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
+import { EcSection } from "@/components/sign-type-lp/blocks"
+import { STATIC_EC } from "@/data/sign-types/static-ec"
 import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { Hero } from "@/components/sign-type-lp/karup/hero"
 import { WhatIsSection } from "@/components/sign-type-lp/karup/what-is-section"
@@ -19,7 +21,7 @@ import { FaqSection } from "@/components/sign-type-lp/karup/faq-section"
 import { RelatedLinksSection } from "@/components/sign-type-lp/karup/related-links-section"
 import { FinalCtaKarup } from "@/components/sign-type-lp/karup/final-cta-karup"
 import { SignBasics } from "@/components/explain/sign-basics"
-import { Jp } from "@/components/site/jp"
+import { SectionHeading } from "@/components/site/section-heading"
 
 export const metadata: Metadata = pageMetadata({
   title: "カルプ文字（立体文字）｜デザイン・製作・全国施工｜店舗看板ナビ",
@@ -51,17 +53,7 @@ export default function KarupLetterPage() {
         <MaterialFinishSection />
         <section id="simulator" aria-labelledby="karup-simulator-heading" className="bg-primary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2
-                id="karup-simulator-heading"
-                className="text-balance text-2xl font-black text-primary-foreground md:text-4xl"
-              >
-                <Jp>カルプ文字 料金シミュレーション</Jp>
-              </h2>
-              <p className="mt-4 leading-relaxed text-primary-foreground/90">
-                色・文字高・厚み・仕上げを選ぶだけで、概算価格がすぐにわかります。
-              </p>
-            </div>
+            <SectionHeading dark id="karup-simulator-heading" title="文字の大きさを選ぶと、すぐに金額がわかります" lead="カルプ文字の料金計算です。色・高さ・厚み・仕上げを選んでみてください。" />
             <div className="mt-10 md:mt-12">
               <PriceSimulator />
             </div>
@@ -74,8 +66,9 @@ export default function KarupLetterPage() {
         <VariationSection />
         <ConstructionSection />
         <FaqSection />
+        <EcSection {...STATIC_EC["karup-letter"]} st="カルプ文字" slug="karup-letter" />
         <RelatedLinksSection />
-        <LpRelatedGuides signType="karup-letter" className="bg-muted/50" />
+        <LpRelatedGuides signType="karup-letter" className="bg-background" />
         <FinalCtaKarup />
       </main>
       <SiteFooter />

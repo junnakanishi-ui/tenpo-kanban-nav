@@ -4,9 +4,7 @@ import { ArrowRight } from "lucide-react"
 import type { GuideArticle, GuideServiceLink } from "@/data/guides/types"
 import { signTypes } from "@/data/signTypes"
 import { industries } from "@/data/industries"
-import { GuideCard } from "@/components/guide/guide-card"
-import { PhotoRow } from "@/components/site/photo-card"
-import { ROUTES, industryPath, signTypePath } from "@/lib/routes"
+import { ROUTES, guidePath, industryPath, signTypePath } from "@/lib/routes"
 import { Jp } from "@/components/site/jp"
 
 type Props = {
@@ -77,24 +75,24 @@ export function RelatedSignTypes({ slugs }: { slugs: string[] }) {
   const items = slugs.map((s) => signTypes.find((t) => t.slug === s)).filter((t): t is NonNullable<typeof t> => Boolean(t))
   if (items.length === 0) return null
   return (
-    <section aria-labelledby="related-signs" className="mt-12">
-      <p className="text-xs font-bold tracking-widest text-accent">SIGN TYPES</p>
-      <h2 id="related-signs" className="mt-1 text-xl font-black text-primary">
+    <section aria-labelledby="related-signs" className="mt-16">
+      <h2 id="related-signs" className="text-[1.375rem] font-black text-primary md:text-[1.625rem]">
         <Jp>この記事に関連する看板の種類</Jp>
       </h2>
-      <p className="mt-2 text-sm text-muted-foreground">価格の目安・事例・サイズの選び方を、看板の種類ごとに詳しく解説しています。</p>
-      <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+      <p className="mt-2 text-base leading-[1.8] text-foreground">価格の目安・つくり・大きさの選び方を、写真つきで見られます。</p>
+      <ul className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2">
         {items.map((t) => (
           <li key={t.slug}>
-            <Link href={signTypePath(t.slug)} className="group flex gap-4 rounded-2xl bg-card p-3 ring-1 ring-border transition-colors hover:bg-secondary">
-              <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-xl bg-muted">
-                <Image src={t.img} alt={t.alt} fill sizes="128px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-              </div>
-              <div className="flex min-w-0 flex-1 flex-col py-1">
-                <p className="font-black text-primary">{t.name}</p>
-                <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
-                <p className="mt-auto pt-1 text-xs font-bold text-accent">{t.price}</p>
-              </div>
+            <Link href={signTypePath(t.slug)} className="group block">
+              <span className="relative block aspect-[16/10] overflow-hidden rounded-2xl bg-muted">
+                <Image src={t.img} alt={t.alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 94vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              </span>
+              <span className="mt-3 flex items-center gap-1.5 text-lg font-black text-primary group-hover:underline group-hover:underline-offset-4">
+                {t.name}
+                <ArrowRight className="h-[18px] w-[18px] shrink-0 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </span>
+              <span className="mt-0.5 block text-base font-bold text-primary">{t.price}</span>
+              <span className="mt-1 block text-[15px] leading-[1.75] text-foreground md:text-base">{t.desc}</span>
             </Link>
           </li>
         ))}
@@ -107,17 +105,16 @@ export function RelatedIndustries({ slugs }: { slugs: string[] }) {
   const items = slugs.map((s) => industries.find((t) => t.slug === s)).filter((t): t is NonNullable<typeof t> => Boolean(t))
   if (items.length === 0) return null
   return (
-    <section aria-labelledby="related-industries" className="mt-12">
-      <p className="text-xs font-bold tracking-widest text-accent">INDUSTRIES</p>
-      <h2 id="related-industries" className="mt-1 text-xl font-black text-primary">
+    <section aria-labelledby="related-industries" className="mt-16">
+      <h2 id="related-industries" className="text-[1.375rem] font-black text-primary md:text-[1.625rem]">
         <Jp>業種別の看板ガイド</Jp>
       </h2>
       <ul className="mt-5 flex flex-wrap gap-2">
         {items.map((i) => (
           <li key={i.slug}>
-            <Link href={industryPath(i.slug)} className="inline-flex items-center gap-1.5 rounded-full bg-card px-4 py-2 text-sm font-bold text-primary ring-1 ring-border hover:bg-secondary">
+            <Link href={industryPath(i.slug)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-card px-5 text-base font-bold text-primary ring-1 ring-border hover:bg-secondary">
               {i.name}の看板
-              <ArrowRight className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
             </Link>
           </li>
         ))}
@@ -136,17 +133,23 @@ export function RelatedServices({ services, avoidImages = [] }: { services: Guid
     return { ...s, img }
   })
   return (
-    <section aria-labelledby="related-services" className="mt-12">
-      <p className="text-xs font-bold tracking-widest text-accent">SERVICES</p>
-      <h2 id="related-services" className="mt-1 text-xl font-black text-primary">
+    <section aria-labelledby="related-services" className="mt-16">
+      <h2 id="related-services" className="text-[1.375rem] font-black text-primary md:text-[1.625rem]">
         <Jp>関連するサービス</Jp>
       </h2>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+      <ul className="mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2">
         {items.map((s) => (
           <li key={s.href}>
-            <PhotoRow image={s.img} title={s.label} href={s.href} className="h-full">
-              {s.desc}
-            </PhotoRow>
+            <Link href={s.href} className="group block">
+              <span className="relative block aspect-[16/9] overflow-hidden rounded-2xl bg-muted">
+                <Image src={s.img.src} alt={s.img.alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 94vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              </span>
+              <span className="mt-3 flex items-center gap-1.5 text-lg font-black leading-snug text-primary group-hover:underline group-hover:underline-offset-4">
+                <Jp>{s.label}</Jp>
+                <ArrowRight className="h-[18px] w-[18px] shrink-0 text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </span>
+              <span className="mt-1 block text-[15px] leading-[1.75] text-foreground md:text-base">{s.desc}</span>
+            </Link>
           </li>
         ))}
       </ul>
@@ -157,15 +160,24 @@ export function RelatedServices({ services, avoidImages = [] }: { services: Guid
 export function RelatedGuides({ articles }: { articles: GuideArticle[] }) {
   if (articles.length === 0) return null
   return (
-    <section aria-labelledby="related-guides" className="mt-12">
-      <p className="text-xs font-bold tracking-widest text-accent">RELATED ARTICLES</p>
-      <h2 id="related-guides" className="mt-1 text-xl font-black text-primary">
+    <section aria-labelledby="related-guides" className="mt-16">
+      <h2 id="related-guides" className="text-[1.375rem] font-black text-primary md:text-[1.625rem]">
         <Jp>あわせて読みたい記事</Jp>
       </h2>
-      <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-6 divide-y divide-border border-y border-border">
         {articles.map((a) => (
           <li key={a.slug}>
-            <GuideCard article={a} />
+            <Link href={guidePath(a.slug)} className="group flex items-center gap-4 py-5 md:gap-6">
+              <span className="relative block aspect-[4/3] w-[7.5rem] shrink-0 overflow-hidden rounded-xl bg-muted sm:w-52">
+                <Image src={a.hero.src} alt={a.hero.alt} fill sizes="(min-width: 640px) 208px, 120px" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[17px] font-black leading-[1.55] text-primary group-hover:underline group-hover:underline-offset-4 md:text-xl">
+                  <Jp>{a.title}</Jp>
+                </span>
+                <span className="mt-2 hidden text-base leading-[1.75] text-foreground sm:line-clamp-2">{a.description}</span>
+              </span>
+            </Link>
           </li>
         ))}
       </ul>

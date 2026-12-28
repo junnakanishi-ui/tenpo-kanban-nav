@@ -25,7 +25,7 @@ export function LineButton({ label = "LINEで相談する", className = "", loca
     <LineLink
       location={location ?? "unknown"}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full bg-[#06C755] px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-[#05a847]",
+        "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#06C755] px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-[#05a847]",
         className,
       )}
     >

@@ -4,6 +4,8 @@ import { signTypePath } from "@/lib/routes"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
+import { EcSection, RelatedSigns } from "@/components/sign-type-lp/blocks"
+import { STATIC_EC } from "@/data/sign-types/static-ec"
 import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { Hero } from "@/components/sign-type-lp/stainless/hero"
 import { WhatIsSection } from "@/components/sign-type-lp/stainless/what-is-section"
@@ -16,7 +18,7 @@ import { CaseSection } from "@/components/sign-type-lp/stainless/case-section"
 import { FaqSection } from "@/components/sign-type-lp/stainless/faq-section"
 import { FinalCtaStainless } from "@/components/sign-type-lp/stainless/final-cta-stainless"
 import { SignBasics } from "@/components/explain/sign-basics"
-import { Jp } from "@/components/site/jp"
+import { SectionHeading } from "@/components/site/section-heading"
 
 export const metadata: Metadata = pageMetadata({
   title: "ステンレス切文字看板｜高級感のある金属サイン・全国施工｜店舗看板ナビ",
@@ -49,17 +51,7 @@ export default function StainlessLetterPage() {
         <MountingSection />
         <section id="simulator" aria-labelledby="stainless-simulator-heading" className="bg-primary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2
-                id="stainless-simulator-heading"
-                className="text-balance text-2xl font-black text-primary-foreground md:text-4xl"
-              >
-                <Jp>ステンレス切文字 料金シミュレーション</Jp>
-              </h2>
-              <p className="mt-4 leading-relaxed text-primary-foreground/90">
-                仕上げ・板厚・サイズ・文字数を選ぶだけで、1文字あたりの概算価格がすぐにわかります。
-              </p>
-            </div>
+            <SectionHeading dark id="stainless-simulator-heading" title="文字の大きさを選ぶと、すぐに金額がわかります" lead="ステンレス切文字の料金計算です。仕上げ・板の厚み・大きさを選んでみてください。" />
             <div className="mt-10 md:mt-12">
               <PriceSimulator />
             </div>
@@ -69,7 +61,9 @@ export default function StainlessLetterPage() {
         <SpecRangeSection />
         <CaseSection />
         <FaqSection />
-        <LpRelatedGuides signType="stainless-letter" className="bg-muted/50" />
+        <EcSection {...STATIC_EC["stainless-letter"]} st="ステンレス切文字" slug="stainless-letter" />
+        <RelatedSigns slugs={["karup-letter", "acrylic-sign", "channel-letter"]} />
+        <LpRelatedGuides signType="stainless-letter" className="bg-background" />
         <FinalCtaStainless />
       </main>
       <SiteFooter />

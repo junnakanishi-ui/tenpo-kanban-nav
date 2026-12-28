@@ -227,14 +227,14 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNod
           <h2
             key={i}
             id={b.id}
-            className="jp mt-16 scroll-mt-28 border-l-4 border-accent pl-4 text-[22px] font-black leading-[1.5] text-primary first:mt-0 md:text-[28px]"
+            className="jp mt-16 scroll-mt-28 border-l-4 border-accent pl-4 text-[1.4375rem] font-black leading-[1.5] text-primary first:mt-0 md:text-[1.875rem]"
           >
             {jp(renderInline(b.text, location))}
           </h2>
         )
       case "h3":
         return (
-          <h3 key={i} id={b.id} className="jp mt-11 scroll-mt-28 text-lg font-black leading-[1.55] text-primary md:text-[22px]">
+          <h3 key={i} id={b.id} className="jp mt-11 scroll-mt-28 text-[1.1875rem] font-black leading-[1.55] text-primary md:text-[1.4375rem]">
             {jp(renderInline(b.text, location))}
           </h3>
         )
@@ -265,7 +265,7 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNod
           <ol key={i} className="mt-5 space-y-2.5">
             {b.items.map((it, j) => (
               <li key={j} className="flex gap-3 text-base leading-[1.9] text-foreground">
-                <span className="mt-[0.3em] flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-black text-primary-foreground">
+                <span className="mt-[0.12em] flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-[15px] font-black text-primary-foreground">
                   {j + 1}
                 </span>
                 <span>{renderInline(it, location)}</span>
@@ -276,7 +276,7 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNod
       case "table":
         return (
           <div key={i} className="mt-6 overflow-x-auto rounded-2xl ring-1 ring-border">
-            <table className="w-full min-w-[520px] border-collapse text-sm">
+            <table className="w-full min-w-[560px] border-collapse text-[15px] md:text-base">
               <thead>
                 <tr className="bg-primary text-left text-primary-foreground">
                   {b.header.map((h, j) => (
@@ -316,7 +316,7 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNod
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-muted">
               <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 760px, 100vw" className="object-cover" />
             </div>
-            {b.caption && <figcaption className="mt-2 text-center text-sm text-muted-foreground">{b.caption}</figcaption>}
+            {b.caption && <figcaption className="mt-2.5 text-[15px] leading-relaxed text-foreground md:text-base">{b.caption}</figcaption>}
           </figure>
         )
       case "hr":

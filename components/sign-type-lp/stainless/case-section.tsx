@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { Jp } from "@/components/site/jp"
+import { SectionHeading } from "@/components/site/section-heading"
 
 const CASES = [
   {
@@ -42,51 +43,33 @@ const CASES = [
 
 export function CaseSection() {
   return (
-    <section id="works" aria-labelledby="works-heading" className="bg-muted">
+    <section id="works" aria-labelledby="works-heading" className="scroll-mt-20 bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2
-            id="works-heading"
-            className="text-balance text-2xl font-black text-primary md:text-4xl"
-          >
-            <Jp>ステンレス切文字の参考価格・事例</Jp>
-          </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            仕様・サイズ・参考価格の目安です。設置場所や文字内容により変動します。
-          </p>
-        </div>
+        <SectionHeading id="works-heading" title="仕上げと大きさ別の、価格の例" lead="仕上げと大きさで、だいたいこのくらいの金額になります。" />
 
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
+        <ul className="swipe mt-8 grid gap-x-7 gap-y-10 sm:grid-cols-2 md:mt-10 lg:grid-cols-3">
           {CASES.map((item) => (
-            <li key={item.id} className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
-              <div className="relative aspect-[4/3] bg-muted">
+            <li key={item.id}>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted md:rounded-3xl">
                 <Image
                   src={`/images/sign-types/stainless-letter/case-${item.id}.jpg`}
-                  alt={`${item.spec}の施工事例（${item.size}）`}
+                  alt={`${item.spec}（${item.size}）`}
                   fill
                   className="object-cover"
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 />
               </div>
-              <div className="p-5">
-                <p className="text-sm font-bold leading-snug text-primary">{item.spec}</p>
-                <dl className="mt-3 space-y-2 text-sm">
-                  <div className="flex justify-between gap-3">
-                    <dt className="shrink-0 text-muted-foreground">サイズ</dt>
-                    <dd className="text-right font-medium text-primary">{item.size}</dd>
-                  </div>
-                  <div className="flex justify-between gap-3 border-t border-border pt-2">
-                    <dt className="shrink-0 text-muted-foreground">参考価格</dt>
-                    <dd className="text-right text-base font-black text-accent">{item.price}</dd>
-                  </div>
-                </dl>
-              </div>
+              <p className="mt-4 text-[1.375rem] font-black leading-none text-primary">{item.price}</p>
+              <p className="mt-2.5 text-base font-bold leading-[1.6] text-primary">
+                <Jp>{item.spec}</Jp>
+              </p>
+              <p className="mt-1 text-base leading-[1.7] text-foreground">{item.size}</p>
             </li>
           ))}
         </ul>
 
-        <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
-          ※ 参考価格は税込目安です。ベース付き・2色・箱曲げなど特殊仕様は別途見積もりとなります。
+        <p className="mt-7 text-base leading-[1.85] text-foreground">
+          税込の目安です。台座付き・2色・箱曲げなどの特別な作りは、内容を伺ってお見積もりします。
         </p>
       </div>
     </section>

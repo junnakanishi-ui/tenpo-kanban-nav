@@ -7,11 +7,11 @@ export function LpGallery({ lp }: { lp: SignTypeLP }) {
   const { title, lead, items } = lp.gallery
 
   return (
-    <section id="gallery" aria-labelledby="gallery-heading" className="bg-background">
+    <section id="gallery" aria-labelledby="gallery-heading" className="scroll-mt-20 bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading id="gallery-heading" title={title} lead={lead} />
 
-        <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-3 md:gap-5">
+        <ul className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-3 md:gap-5">
           {items.map((item, i) => {
             const isLead = i === 0
             return (
@@ -30,13 +30,13 @@ export function LpGallery({ lp }: { lp: SignTypeLP }) {
                     sizes={isLead ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 50vw"}
                   />
                 </div>
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3 pt-10 md:p-4">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-3 pt-12 md:p-4 md:pt-14">
                   {item.tag && (
-                    <span className="inline-block rounded bg-accent px-1.5 py-0.5 text-xs font-bold text-accent-foreground">
+                    <span className="inline-block rounded bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground">
                       {item.tag}
                     </span>
                   )}
-                  <p className={`mt-1 font-bold leading-snug text-white ${isLead ? "text-sm md:text-base" : "text-xs md:text-sm"}`}>
+                  <p className={`mt-1 font-bold leading-snug text-white ${isLead ? "text-[17px] md:text-xl" : "text-[15px] md:text-base"}`}>
                     {item.caption}
                   </p>
                 </div>
@@ -45,8 +45,8 @@ export function LpGallery({ lp }: { lp: SignTypeLP }) {
           })}
         </ul>
 
-        <p className="mt-8 text-center text-sm leading-relaxed text-muted-foreground">
-          気になる写真があれば「この雰囲気で」とお伝えください。似たテイストでデザインをご提案します。
+        <p className="mt-7 text-base font-bold leading-[1.85] text-primary md:text-[17px]">
+          気になる写真があれば「この雰囲気で」とお伝えください。似た感じのデザインをご提案します。
         </p>
       </div>
     </section>

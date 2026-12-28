@@ -4,6 +4,8 @@ import { signTypePath } from "@/lib/routes"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
+import { EcSection } from "@/components/sign-type-lp/blocks"
+import { STATIC_EC } from "@/data/sign-types/static-ec"
 import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { Hero } from "@/components/sign-type-lp/acrylic/hero"
 import { WhatIsSection } from "@/components/sign-type-lp/acrylic/what-is-section"
@@ -19,7 +21,7 @@ import { FaqSection } from "@/components/sign-type-lp/acrylic/faq-section"
 import { RelatedLinksSection } from "@/components/sign-type-lp/acrylic/related-links-section"
 import { FinalCtaAcrylic } from "@/components/sign-type-lp/acrylic/final-cta-acrylic"
 import { SignBasics } from "@/components/explain/sign-basics"
-import { Jp } from "@/components/site/jp"
+import { SectionHeading } from "@/components/site/section-heading"
 
 export const metadata: Metadata = pageMetadata({
   title:
@@ -52,17 +54,7 @@ export default function AcrylicSignPage() {
         <TypeComparison />
         <section id="simulator" aria-labelledby="acrylic-simulator-heading" className="bg-primary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2
-                id="acrylic-simulator-heading"
-                className="text-balance text-2xl font-black text-primary-foreground md:text-4xl"
-              >
-                <Jp>アクリル看板 料金シミュレーション</Jp>
-              </h2>
-              <p className="mt-4 leading-relaxed text-primary-foreground/90">
-                タイプ・サイズ・仕様を選ぶだけで、概算価格がすぐにわかります。
-              </p>
-            </div>
+            <SectionHeading dark id="acrylic-simulator-heading" title="大きさを選ぶと、すぐに金額がわかります" lead="アクリル看板の料金計算です。色・大きさ・付け方を選んでみてください。" />
             <div className="mt-10 md:mt-12">
               <PriceSimulator />
             </div>
@@ -75,8 +67,9 @@ export default function AcrylicSignPage() {
         <VariationSection />
         <ConstructionSection />
         <FaqSection />
+        <EcSection {...STATIC_EC["acrylic-sign"]} st="アクリル看板" slug="acrylic-sign" />
         <RelatedLinksSection />
-        <LpRelatedGuides signType="acrylic-sign" className="bg-muted/50" />
+        <LpRelatedGuides signType="acrylic-sign" className="bg-background" />
         <FinalCtaAcrylic />
       </main>
       <SiteFooter />

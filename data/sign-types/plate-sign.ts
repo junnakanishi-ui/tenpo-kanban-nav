@@ -540,82 +540,48 @@ export type SignTypeId = "plate" | "acrylic" | "culp" | "stainless"
 
 export type SegmentCardData = {
   id: SignTypeId
-  emoji: string
-  tagLabel: string
   title: string
   signName: string
   features: string[]
   priceLabel: string
-  ctaLabel: string
-  ctaHref?: string
+  href?: string
   isFeatured: boolean
 }
 
 export const SIGN_COMPARISON_SEGMENTS: SegmentCardData[] = [
   {
     id: "plate",
-    emoji: "🟢",
-    tagLabel: "THIS PAGE",
-    title: "コスパ重視・デザイン自由度",
+    title: "費用を抑えて、自由にデザイン",
     signName: "プレート看板",
-    features: [
-      "分割看板で実質サイズ無制限",
-      "料理写真など背景込みOK",
-      "案内・店舗看板の定番",
-      "UVラミネートで屋外OK",
-    ],
+    features: ["何枚か並べれば、とても大きな看板にもできます", "料理の写真やイラストも、そのまま入れられます", "表面に保護フィルムを貼るので屋外でも使えます"],
     priceLabel: "¥6,800〜",
-    ctaLabel: "★ おすすめ",
     isFeatured: true,
   },
   {
     id: "acrylic",
-    emoji: "🔵",
-    tagLabel: "ACRYLIC",
-    title: "透明感・壁面一体感",
+    title: "透明感のある、上品な入口に",
     signName: "アクリル看板",
-    features: [
-      "表札・店舗ロゴに最適",
-      "浮かしビスで存在感UP",
-      "小サイズ専用（200〜600mm）",
-      "大型化はプレート推奨",
-    ],
+    features: ["表札やロゴにぴったりの小さめサイズ（200〜600mm）", "金具で壁から浮かせると、ぐっと高級に見えます"],
     priceLabel: "¥8,800〜",
-    ctaLabel: "アクリル看板 →",
+    href: "/sign-types/acrylic-sign",
     isFeatured: false,
   },
   {
     id: "culp",
-    emoji: "🟠",
-    tagLabel: "CULP",
-    title: "シンプルに立体表現",
+    title: "店名を、立体の文字で",
     signName: "カルプ文字",
-    features: [
-      "店舗名を立体で印象的に",
-      "看板照明と組み合わせOK",
-      "店舗内装飾・カウンター置き",
-      "製作のみDIY設置も可",
-    ],
-    priceLabel: "文字数次第",
-    ctaLabel: "カルプ文字 →",
-    ctaHref: "https://www.trade-sign.com/main/culp-moji-sign/index.html",
+    features: ["軽いので、壁に負担をかけずに付けられます", "ライトを当てると影が出て、夜もよく目立ちます"],
+    priceLabel: "文字の数で変わります",
+    href: "/sign-types/karup-letter",
     isFeatured: false,
   },
   {
     id: "stainless",
-    emoji: "🟣",
-    tagLabel: "STAINLESS",
-    title: "高級感・長期使用",
+    title: "金属の質感で、長く使う",
     signName: "ステンレス切文字",
-    features: [
-      "店舗名・マンション名・銘板",
-      "金属の質感で品格",
-      "経年劣化が「味」になる",
-      "小サイズ文字も製作可",
-    ],
+    features: ["店名・会社名・マンション名の銘板に", "小さな文字も作れて、年月がたつほど味が出ます"],
     priceLabel: "¥3,630〜",
-    ctaLabel: "ステンレス切文字 →",
-    ctaHref: "https://www.trade-sign.com/main/sus304sign/index.html",
+    href: "/sign-types/stainless-letter",
     isFeatured: false,
   },
 ]

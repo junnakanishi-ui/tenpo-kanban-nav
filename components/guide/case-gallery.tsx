@@ -82,7 +82,7 @@ function casesFor(slug: string): CaseItem[] {
  * 記事に関連する看板の種類から、各LPの事例写真を種類が偏らないよう順番に選ぶ。
  * avoid に渡した写真（記事のヒーローなど）は使わない。
  */
-export function pickCases({ signTypeSlugs, category, avoid = [], max = 6 }: { signTypeSlugs?: string[]; category: GuideCategorySlug; avoid?: string[]; max?: number }): CaseItem[] {
+export function pickCases({ signTypeSlugs, category, avoid = [], max = 4 }: { signTypeSlugs?: string[]; category: GuideCategorySlug; avoid?: string[]; max?: number }): CaseItem[] {
   const slugs = (signTypeSlugs && signTypeSlugs.length > 0 ? signTypeSlugs : CATEGORY_FALLBACK[category]).filter((s, i, a) => a.indexOf(s) === i)
   const lists = slugs.map(casesFor).filter((l) => l.length > 0)
   const used = new Set(avoid)
@@ -96,59 +96,53 @@ export function pickCases({ signTypeSlugs, category, avoid = [], max = 6 }: { si
       if (out.length >= max) break
     }
   }
-  // 2列・3列のグリッドで端数が出ないよう、偶数枚（6 or 4）にそろえる
+  // 2列で端数が出ないよう、偶数枚にそろえる
   if (out.length < max && out.length % 2 === 1) out.pop()
   return out
 }
 
 const TYPE_NAME = Object.fromEntries(signTypes.map((t) => [t.slug, t.name]))
 
-/** 記事本文の後に置く「この記事に関連する施工事例」 */
+/** 記事本文の後に置く、看板の例 */
 export function CaseGallery({ items }: { items: CaseItem[] }) {
   if (items.length < 2) return null
   return (
-    <section aria-labelledby="article-cases" className="mt-12">
-      <p className="text-xs font-bold tracking-widest text-accent">WORKS</p>
-      <h2 id="article-cases" className="mt-1 text-xl font-black text-primary">
-        <Jp>この記事に関連する施工事例</Jp>
+    <section aria-labelledby="article-cases" className="mt-16">
+      <h2 id="article-cases" className="text-[1.375rem] font-black text-primary md:text-[1.625rem]">
+        <Jp>こんな看板が作れます</Jp>
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        記事で取り上げた看板を、実際の店舗に取り付けた事例です。写真から、それぞれの看板の価格・サイズ・事例をまとめたページへ移動できます。
-      </p>
-      <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+      <p className="mt-2 text-base leading-[1.8] text-foreground">気になる写真から、その看板の価格や大きさのページへ進めます。</p>
+      <ul className="swipe mt-6 grid gap-x-5 gap-y-8 sm:grid-cols-2">
         {items.map((c) => (
           <li key={c.src}>
-            <Link href={signTypePath(c.slug)} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-border transition hover:shadow-lg hover:ring-primary/30">
-              <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+            <Link href={signTypePath(c.slug)} className="group block">
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
                 <Image
                   src={c.src}
                   alt={c.alt}
                   fill
-                  sizes="(min-width: 1024px) 250px, (min-width: 640px) 33vw, 50vw"
-                  className="object-cover transition duration-500 group-hover:scale-[1.05]"
+                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 80vw"
+                  className="object-cover transition duration-700 group-hover:scale-[1.04]"
                 />
                 {c.tag ? (
-                  <span className="absolute left-2 top-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-primary/85 px-2.5 py-0.5 text-xs font-bold text-primary-foreground backdrop-blur">
+                  <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-primary/90 px-3 py-1 text-sm font-bold text-primary-foreground">
                     {c.tag}
                   </span>
                 ) : null}
-              </div>
-              <div className="flex flex-1 flex-col p-3 sm:p-4">
-                <p className="text-xs font-black text-accent">{TYPE_NAME[c.slug] ?? "看板"}</p>
-                <p className="mt-1 line-clamp-3 flex-1 text-sm leading-relaxed text-foreground">{c.caption}</p>
-                <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-primary sm:text-xs">
-                  価格と事例を見る
-                  <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" aria-hidden="true" />
-                </span>
-              </div>
+              </span>
+              <span className="mt-3 flex items-center gap-1.5 text-[17px] font-black text-primary group-hover:underline group-hover:underline-offset-4">
+                {TYPE_NAME[c.slug] ?? "看板"}の価格を見る
+                <ArrowRight className="h-[18px] w-[18px] text-accent transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </span>
+              <span className="mt-1 block text-[15px] leading-[1.75] text-foreground md:text-base">{c.caption}</span>
             </Link>
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-right">
-        <Link href={ROUTES.signTypes} className="inline-flex items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline">
-          看板の種類と事例をすべて見る
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      <p className="mt-7">
+        <Link href={ROUTES.signTypes} className="inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-primary underline underline-offset-4 hover:text-accent">
+          看板の種類をぜんぶ見る
+          <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
         </Link>
       </p>
     </section>

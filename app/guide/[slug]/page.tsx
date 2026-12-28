@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { Breadcrumbs } from "@/components/site/breadcrumbs"
 import { jp, Jp } from "@/components/site/jp"
-import { PageCta, PhotoCtaBand } from "@/components/site/page-cta"
+import { PageCta, contactHref } from "@/components/site/page-cta"
 import { FaqAccordion } from "@/components/site/faq-list"
 import { JsonLd, articleLd, faqLd } from "@/components/seo/json-ld"
 import { ArticleToc } from "@/components/guide/article-toc"
@@ -17,14 +17,15 @@ import { AuthorBox } from "@/components/guide/author-box"
 import { RelatedSection } from "@/components/guide/related-section"
 import { CaseGallery, pickCases } from "@/components/guide/case-gallery"
 import { formatDate } from "@/components/guide/guide-card"
+import { CtaLink } from "@/components/site/cta-link"
 import { LineButton } from "@/components/site/line-button"
-import { contactHref } from "@/components/site/page-cta"
 import { GUIDE_SLUGS, getGuide, getGuideCategory, getRelatedGuides } from "@/data/guides"
 import { extractHeadings, readingMinutes, renderMarkdown } from "@/lib/markdown"
 import { pageMetadata, SITE_NAME } from "@/lib/seo"
 import { ROUTES, guideCategoryPath, guidePath } from "@/lib/routes"
 import { signTypes } from "@/data/signTypes"
 import { visual } from "@/lib/visual"
+import { DRESS_SET } from "@/data/sign-explain"
 
 export const dynamicParams = false
 
@@ -82,7 +83,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
   const body = renderMarkdown(a.body, {
     location,
     renderCta: () => <InlineCta location={location} st={a.cta?.st} />,
-    renderEc: () => (a.ec ? <EcLinkBox links={a.ec} location={location} /> : null),
+    renderEc: () => (a.ec ? <EcLinkBox links={a.ec} location={location} st={a.cta?.st} /> : null),
   })
 
   return (
@@ -115,19 +116,19 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
             <div className="mt-6 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-7">
                 {cat && (
-                  <Link href={guideCategoryPath(cat.slug)} className="inline-flex rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
+                  <Link href={guideCategoryPath(cat.slug)} className="inline-flex rounded-full bg-accent px-3.5 py-1.5 text-sm font-bold text-accent-foreground">
                     {cat.name}
                   </Link>
                 )}
                 <h1 className="jp mt-4 text-2xl font-black leading-[1.5] text-primary md:text-[2.125rem] md:leading-[1.5]">{jp(a.title)}</h1>
                 <p className="mt-4 text-base text-foreground md:text-[17px]">{a.description}</p>
-                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-foreground">
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                    読了目安 約{readingMinutes(a.body)}分
+                    <Clock className="h-4 w-4" aria-hidden="true" />
+                    約{readingMinutes(a.body)}分で読めます
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <RefreshCw className="h-4 w-4" aria-hidden="true" />
                     <time dateTime={a.updatedAt ?? a.publishedAt}>{a.updatedAt ? "更新日" : "公開日"} {formatDate(a.updatedAt ?? a.publishedAt)}</time>
                   </span>
                 </div>
@@ -145,13 +146,12 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
               <article className="min-w-0 lg:col-span-8">
                 {/* この記事でわかること */}
-                <div className="rounded-2xl bg-card p-5 ring-1 ring-border md:p-6">
-                  <p className="text-xs font-bold tracking-widest text-accent">SUMMARY</p>
-                  <p className="mt-1 text-base font-black text-primary">この記事でわかること</p>
-                  <ul className="mt-3 space-y-2">
+                <div className="rounded-2xl bg-secondary p-5 md:p-7">
+                  <p className="text-xl font-black text-primary">この記事でわかること</p>
+                  <ul className="mt-4 space-y-3">
                     {a.summary.map((s) => (
-                      <li key={s} className="flex items-start gap-2 text-sm leading-relaxed text-foreground">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                      <li key={s} className="flex items-start gap-2.5 text-base font-bold leading-[1.7] text-primary">
+                        <CheckCircle2 className="mt-[0.2em] h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                         {s}
                       </li>
                     ))}
@@ -162,17 +162,20 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                   <ArticleToc headings={headings} />
                 </div>
 
-                <div className="mt-8 text-[15px] md:text-base">{body}</div>
+                <div className="mt-10">{body}</div>
 
                 <CaseGallery items={cases} />
 
-                {!hasCtaMarker && <InlineCta location={location} st={a.cta?.st} />}
-                {a.ec && !hasEcMarker && <EcLinkBox links={a.ec} location={location} />}
+                {/* 本文の途中に案内が無い記事は、ここで1つだけ出す（続けて2つ出さない） */}
+                {a.ec && !hasEcMarker ? (
+                  <EcLinkBox links={a.ec} location={location} st={a.cta?.st} />
+                ) : (
+                  !hasCtaMarker && <InlineCta location={location} st={a.cta?.st} />
+                )}
 
                 {a.faqs && a.faqs.length > 0 && (
-                  <section aria-labelledby="article-faq" className="mt-12">
-                    <p className="text-xs font-bold tracking-widest text-accent">FAQ</p>
-                    <h2 id="article-faq" className="mt-1 text-xl font-black text-primary">
+                  <section aria-labelledby="article-faq" className="mt-16">
+                    <h2 id="article-faq" className="text-[1.375rem] font-black text-primary md:text-[1.625rem]">
                       <Jp>よくある質問</Jp>
                     </h2>
                     <div className="mt-5">
@@ -189,53 +192,54 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
               <aside className="hidden lg:col-span-4 lg:block">
                 <div className="sticky top-24 space-y-5">
                   <ArticleToc headings={headings} />
-                  <div className="rounded-2xl bg-primary p-5 text-primary-foreground">
-                    <p className="text-xs font-bold tracking-widest text-accent">CONSULT</p>
-                    <p className="mt-2 text-base font-black leading-snug">写真を送るだけで、看板の提案と概算が届きます</p>
-                    <p className="mt-2 text-sm leading-relaxed text-primary-foreground/90">相談・見積もり無料。製作のみOK、施工は全国対応。翌営業日までに返信します。</p>
-                    <div className="mt-4 flex flex-col gap-2">
-                      <LineButton label="LINEで写真を送る" location={`side:${location}`} className="w-full" />
-                      <Link
-                        href={contactHref({ st: a.cta?.st })}
-                        className="inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-bold text-accent-foreground"
-                      >
-                        フォームで無料見積もり
-                      </Link>
+                  <div className="overflow-hidden rounded-2xl bg-primary text-primary-foreground">
+                    <div className="relative aspect-[16/9] bg-muted">
+                      <Image src={DRESS_SET.day.src} alt={DRESS_SET.day.alt} fill sizes="380px" className="object-cover" />
+                    </div>
+                    <div className="p-5 xl:p-6">
+                      <p className="text-xl font-black leading-[1.5]">
+                        <Jp>写真を送るだけで、合う看板と金額がわかります</Jp>
+                      </p>
+                      <p className="mt-2 text-base leading-[1.75] text-primary-foreground/95">相談も見積もりも無料。翌営業日までにお返事します。</p>
+                      <div className="mt-4 flex flex-col gap-2.5">
+                        <LineButton label="LINEで写真を送る" location={`side:${location}`} className="min-h-[3.25rem] w-full" />
+                        <CtaLink
+                          href={contactHref({ st: a.cta?.st })}
+                          location={`side:${location}`}
+                          className="inline-flex min-h-[3.25rem] w-full items-center justify-center rounded-full bg-accent px-5 text-base font-bold text-accent-foreground"
+                        >
+                          フォームで無料見積もり
+                        </CtaLink>
+                      </div>
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                    <p className="text-xs font-bold tracking-widest text-accent">SHORTCUT</p>
-                    <ul className="mt-2 space-y-1.5 text-sm">
+                  <nav aria-label="看板を選ぶ" className="rounded-2xl bg-card p-5 ring-1 ring-border xl:p-6">
+                    <p className="text-lg font-black text-primary">看板を選ぶ</p>
+                    <ul className="mt-1 divide-y divide-border">
                       {[
-                        { label: "看板の種類一覧（価格つき）", href: ROUTES.signTypes },
-                        { label: "業種から看板を選ぶ", href: ROUTES.industries },
-                        { label: "料金の目安・シミュレーター", href: ROUTES.price },
-                        { label: "30秒 看板診断", href: ROUTES.diagnosis },
-                        { label: "全国の施工対応エリア", href: ROUTES.installation },
+                        { label: "看板の種類と価格", href: ROUTES.signTypes },
+                        { label: "業種から選ぶ", href: ROUTES.industries },
+                        { label: "料金の目安", href: ROUTES.price },
+                        { label: "30秒の看板診断", href: ROUTES.diagnosis },
+                        { label: "全国どこでも取り付け", href: ROUTES.installation },
                       ].map((l) => (
                         <li key={l.href}>
-                          <Link href={l.href} className="font-bold text-primary underline-offset-4 hover:underline">
+                          <Link href={l.href} className="flex min-h-12 items-center text-base font-bold text-primary underline-offset-4 hover:underline">
                             {l.label}
                           </Link>
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </nav>
                 </div>
               </aside>
             </div>
           </div>
         </section>
 
-        <PhotoCtaBand
-          title={a.cta?.title ?? "記事を読んで「うちの店には何が合う？」と思ったら、写真を送ってください"}
-          subtitle={a.cta?.subtitle ?? "店舗の正面写真と業種・ご予算がわかれば、おすすめの看板と概算を翌営業日までにお返しします。相談・見積もりは無料です。"}
-          location={location}
-          st={a.cta?.st}
-        />
         <PageCta
-          title="看板の製作・施工・撤去まで、全国どこでもご相談ください。"
-          subtitle="製作のみのご依頼も大歓迎。施工・点検・撤去は全国47都道府県に対応しています。"
+          title={a.cta?.title ?? "うちの店には何が合う？ と思ったら、写真を送ってください"}
+          subtitle={a.cta?.subtitle ?? "お店の正面の写真と業種・ご予算がわかれば、おすすめの看板と金額の目安を翌営業日までにお返しします。相談も見積もりも無料です。"}
           location={location}
           st={a.cta?.st}
         />

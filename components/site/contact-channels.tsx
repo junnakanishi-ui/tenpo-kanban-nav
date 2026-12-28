@@ -45,7 +45,7 @@ export function ContactChannels({
       </div>
 
       <div className="relative mx-auto max-w-content px-4 pb-14 md:px-6 md:pb-24 lg:pt-24">
-        <div className="-mt-10 lg:mt-0 lg:max-w-[33rem]">
+        <div className="-mt-10 lg:mt-0 lg:max-w-[38rem]">
           <h2 id="contact-channels-heading" className="text-[1.75rem] font-black text-primary-foreground md:text-[2.5rem]">
             <Jp>{title}</Jp>
           </h2>

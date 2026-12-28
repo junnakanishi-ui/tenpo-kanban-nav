@@ -1,45 +1,17 @@
-import Image from "next/image"
 import { KARUP_INDUSTRIES } from "@/data/sign-types/karup-letter"
-import { Jp } from "@/components/site/jp"
+import { PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { SectionHeading } from "@/components/site/section-heading"
 
 export function IndustrySection() {
   return (
-    <section id="by-industry" aria-labelledby="by-industry-heading" className="bg-muted/50">
+    <section id="by-industry" aria-labelledby="by-industry-heading" className="scroll-mt-20 bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2
-            id="by-industry-heading"
-            className="text-balance text-2xl font-black text-primary md:text-4xl"
-          >
-            <Jp>業種別・カルプ文字の活用例</Jp>
-          </h2>
-        </div>
-
-        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-12">
-          {KARUP_INDUSTRIES.map((item) => (
-            <li
-              key={item.id}
-              className="overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-all hover:-translate-y-0.5 hover:shadow-xl"
-            >
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src={item.imagePath}
-                  alt={item.imageAlt}
-                  fill
-                  className="rounded-t-2xl object-cover"
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                />
-              </div>
-              <div className="p-5">
-                <h3 className="text-lg font-bold text-primary"><Jp>{item.industry}</Jp></h3>
-                <p className="mt-1 text-sm text-muted-foreground">{item.catch}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <SectionHeading id="by-industry-heading" title="業種別・カルプ文字の使い方" lead="自分のお店に近い使い方を探してみてください。" />
+        <PhotoColumns
+          swipe
+          className="mt-8 md:mt-10"
+          items={KARUP_INDUSTRIES.map((i) => ({ id: i.id, title: i.industry, sub: i.catch, text: i.description, image: { src: i.imagePath, alt: i.imageAlt } }))}
+        />
       </div>
     </section>
   )

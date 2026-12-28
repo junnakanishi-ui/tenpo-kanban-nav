@@ -1,105 +1,71 @@
 import { visual } from "@/lib/visual"
-import { SegmentCard } from "./segment-card"
-import { ComparisonTable } from "./comparison-table"
-import { SIGN_COMPARISON_SEGMENTS, type SegmentCardData } from "@/data/sign-types/plate-sign"
+import { SIGN_COMPARISON_SEGMENTS, SIGN_COMPARISON_TABLE, type SegmentCardData } from "@/data/sign-types/plate-sign"
+import { CompareTable, PhotoColumns } from "@/components/sign-type-lp/blocks"
 import { Jp } from "@/components/site/jp"
+import { SectionHeading } from "@/components/site/section-heading"
 
-/** 比較カードの写真（各看板の実例）。プレート看板はページ内の他の写真と重ならないよう画像スロットを使う */
+/** 比較の写真。プレート看板はページ内の他の写真と重ならないよう画像スロットを使う */
 const SEGMENT_IMAGES: Record<SegmentCardData["id"], { src: string; alt: string }> = {
   plate: visual("lp-plate-compare-plate"),
-  acrylic: {
-    src: "/images/sign-types/acrylic-sign/hero/hero-main.jpg",
-    alt: "クリニック入口の外壁に取り付けた透明アクリル看板",
-  },
-  culp: {
-    src: "/images/sign-types/karup-letter/hero/hero-main.jpg",
-    alt: "店舗の外壁に取り付けた白いカルプ文字（LINO）",
-  },
-  stainless: {
-    src: "/images/sign-types/stainless-letter/hero.jpg",
-    alt: "黒い外壁に取り付けたステンレス切文字（STUDIO）",
-  },
+  acrylic: { src: "/images/sign-types/acrylic-sign/hero/hero-main.jpg", alt: "クリニック入口の外壁に取り付けた透明アクリル看板" },
+  culp: { src: "/images/sign-types/karup-letter/hero/hero-main.jpg", alt: "店舗の外壁に取り付けた白いカルプ文字（LINO）" },
+  stainless: { src: "/images/sign-types/stainless-letter/hero.jpg", alt: "黒い外壁に取り付けたステンレス切文字（STUDIO）" },
 }
+
+/** プレート看板が一番向いている項目にだけ印を付ける */
+const rows = SIGN_COMPARISON_TABLE.map((r) => ({
+  axis: r.category,
+  values: [r.plate, r.acrylic, r.culp, r.stainless],
+  winner: r.plateRank === "best" ? 0 : null,
+}))
 
 export function SignComparison() {
   return (
-    <section
-      id="comparison"
-      aria-labelledby="comparison-heading"
-      className="bg-background"
-    >
+    <section id="comparison" aria-labelledby="comparison-heading" className="scroll-mt-20 bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2
-            id="comparison-heading"
-            className="text-balance text-2xl font-black text-primary md:text-4xl"
-          >
-            <Jp>他の看板種類との違い</Jp>
-          </h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            「プレート看板で本当に合ってる？」と気になった方へ、
-            <br className="hidden sm:block" />
-            看板4種類を比較しながら、お店に合うものを選びやすく整理しました。
-          </p>
-        </div>
+        <SectionHeading
+          id="comparison-heading"
+          title="ほかの看板と、どう違う？"
+          lead="「プレート看板で本当に合ってる？」と気になった方へ。見た目の近い4種類を、写真でくらべてみてください。"
+        />
+        <PhotoColumns
+          cols={2}
+          className="mt-8 md:mt-10"
+          items={SIGN_COMPARISON_SEGMENTS.map((s) => ({
+            id: s.id,
+            title: s.title,
+            sub: `${s.signName}　${s.priceLabel}`,
+            badge: s.isFeatured ? "いま見ている看板" : undefined,
+            text: s.features.join("／"),
+            image: SEGMENT_IMAGES[s.id],
+            href: s.href,
+            linkLabel: `${s.signName}を見る`,
+          }))}
+        />
 
-        <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-accent/40 bg-accent/10 px-5 py-4 md:mt-10 md:px-6 md:py-5">
-          <p className="text-sm leading-relaxed text-primary">
-            <span className="font-black">看板選びの考え方：</span>
-            看板はそれぞれに得意な用途があります。「どれが一番良い」ではなく、
-            <span className="font-bold">
-              お店の規模・デザイン・ご予算に合うものを選ぶ
-            </span>
-            のがおすすめです。当社では4種類すべて製作対応していますので、迷ったらお気軽にご相談ください。
-          </p>
-        </div>
+        <h3 className="mt-14 text-[1.375rem] font-black leading-snug text-primary md:mt-20 md:text-[1.75rem]">
+          <Jp>もっとくわしく、項目ごとにくらべる</Jp>
+        </h3>
+        <CompareTable className="mt-6" headers={["プレート看板", "アクリル看板", "カルプ文字", "ステンレス切文字"]} rows={rows} />
 
-        <div className="cards-2 mt-10 md:mt-12">
-          {SIGN_COMPARISON_SEGMENTS.map((segment) => (
-            <SegmentCard key={segment.id} segment={segment} image={SEGMENT_IMAGES[segment.id]} />
-          ))}
-        </div>
-
-        <div className="mt-14 md:mt-20">
-          <div className="text-center">
-            <h3 className="text-xl font-black text-primary md:text-2xl">
-              <Jp>詳しく比較したい方へ</Jp>
-            </h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              プレート看板を基準に、他3種類との違いを項目別でご覧いただけます。
-            </p>
+        <dl className="mt-10 grid gap-x-10 gap-y-7 md:mt-12 md:grid-cols-2">
+          <div className="border-t-4 border-accent pt-4">
+            <dt className="text-xl font-black leading-snug text-primary">
+              <Jp>まよったら、プレート看板から</Jp>
+            </dt>
+            <dd className="mt-2 text-base leading-[1.85] text-foreground">
+              大きさもデザインも自由で、費用も抑えられるので、初めての方でも失敗しにくい看板です。「もっと高級感がほしい」「立体にしたい」と感じたら、ほかの看板に広げていくのがおすすめです。4種類とも当社で作れます。
+            </dd>
           </div>
-
-          <div className="mt-6 md:mt-8">
-            <ComparisonTable />
+          <div className="border-t-4 border-primary/20 pt-4">
+            <dt className="text-xl font-black leading-snug text-primary">
+              <Jp>とても大きな看板も、プレートで作れます</Jp>
+            </dt>
+            <dd className="mt-2 text-base leading-[1.85] text-foreground">
+              1枚の板は最大4880×1220mmまでですが、何枚かを並べて1枚に見せる「分割看板」にすれば、もっと大きくできます。すき間なく並べるので、少し離れると継ぎ目はほとんど分かりません。ビルの壁や工場の社名看板にも向いています。
+            </dd>
           </div>
-
-          <div className="mt-4 rounded-2xl border border-accent/40 bg-accent/5 px-5 py-4 md:px-6 md:py-5">
-            <p className="text-sm leading-relaxed text-primary md:text-[15px]">
-              <span className="font-black">
-                プレート看板のサイズ自由度について：
-              </span>
-              アルミ複合板の1枚ものは規格最大（4880×1220mm）までですが、
-              <span className="font-bold">
-                「分割看板」として複数枚を貼り合わせる方法
-              </span>
-              に対応しています。隙間なく綺麗に設置し、シートはそれぞれに貼るため、遠目では繋ぎ目はほとんど目立ちません。結果としてビル全面看板・工場の社名看板など、サイズに上限なく対応可能です。
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-10 rounded-3xl bg-muted/50 p-6 md:mt-14 md:p-8">
-          <h3 className="text-base font-black text-primary md:text-lg">
-            <Jp>迷ったら「プレート看板」がおすすめの理由</Jp>
-          </h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground md:text-[14.5px]">
-            プレート看板は
-            <span className="font-bold text-primary">
-              サイズ・デザインの自由度が高く、コスパも良い
-            </span>
-            ため、初めての方でも失敗が少ない選択肢です。「もっと高級感が欲しい」「立体感が欲しい」と感じてから他の看板へ検討を広げるのが、看板選びの王道パターン。当社では4種類すべて製作対応していますので、後から相談いただくのも全然OKです。
-          </p>
-        </div>
+        </dl>
       </div>
     </section>
   )

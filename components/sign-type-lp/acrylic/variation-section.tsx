@@ -1,55 +1,17 @@
-import Image from "next/image"
-import Link from "next/link"
 import { ACRYLIC_VARIATIONS } from "@/data/sign-types/acrylic-sign"
-import { Jp } from "@/components/site/jp"
+import { PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { SectionHeading } from "@/components/site/section-heading"
 
 export function VariationSection() {
   return (
-    <section id="variations" aria-labelledby="variations-heading" className="bg-background">
+    <section id="variations" aria-labelledby="variations-heading" className="scroll-mt-20 bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2
-            id="variations-heading"
-            className="text-balance text-2xl font-black text-primary md:text-4xl"
-          >
-            <Jp>通常のアクリルプレート以外も製作できます</Jp>
-          </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-            二重構造・切文字・卓上・曲げ加工など、用途に合わせて応用が可能です
-          </p>
-        </div>
-
-        <ul className="cards-2 mt-10 md:mt-12">
-          {ACRYLIC_VARIATIONS.map((item) => (
-            <li
-              key={item.id}
-              className="overflow-hidden rounded-xl bg-card ring-1 ring-border"
-            >
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src={item.imagePath}
-                  alt={item.imageAlt}
-                  fill
-                  className="rounded-t-xl object-cover"
-                  sizes="(min-width: 1024px) 25vw, 50vw"
-                />
-              </div>
-              <div className="p-3 md:p-4">
-                <h3 className="font-bold text-primary"><Jp>{item.title}</Jp></h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-8 text-center text-sm text-muted-foreground">
-          気になる仕様があればお気軽にご相談ください。{" "}
-          <Link href="/contact" className="font-bold text-primary hover:underline">
-            お問い合わせはこちら
-          </Link>
-        </p>
+        <SectionHeading id="variations-heading" title="板を付けるだけではありません" lead="2枚重ね・切り文字・卓上・曲げ加工など、使い方に合わせて作れます。" />
+        <PhotoColumns
+          cols={2}
+          className="mt-8 md:mt-10"
+          items={ACRYLIC_VARIATIONS.map((v) => ({ id: v.id, title: v.title, text: v.description, image: { src: v.imagePath, alt: v.imageAlt } }))}
+        />
       </div>
     </section>
   )

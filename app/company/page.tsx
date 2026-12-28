@@ -16,6 +16,7 @@ import { pageMetadata } from "@/lib/seo"
 import { visual } from "@/lib/visual"
 import { PhotoCard } from "@/components/site/photo-card"
 import { Jp } from "@/components/site/jp"
+import { SectionHeading } from "@/components/site/section-heading"
 
 const STRENGTHS = [
   {
@@ -130,14 +131,7 @@ export default function CompanyPage() {
         {/* ② 私たちについて */}
         <section aria-labelledby="company-about-heading" className="bg-muted">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2
-                id="company-about-heading"
-                className="text-balance text-2xl font-black text-primary md:text-4xl"
-              >
-                <Jp>看板の専門企業として、30年以上</Jp>
-              </h2>
-            </div>
+            <SectionHeading id="company-about-heading" title="看板の専門企業として、30年以上" />
 
             <div className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2 md:gap-8">
               <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
@@ -169,14 +163,7 @@ export default function CompanyPage() {
         {/* ③ 会社概要 */}
         <section aria-labelledby="company-profile-heading">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2
-                id="company-profile-heading"
-                className="text-2xl font-black text-primary md:text-4xl"
-              >
-                <Jp>会社概要</Jp>
-              </h2>
-            </div>
+            <SectionHeading id="company-profile-heading" title="会社概要" />
 
             <dl className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl bg-card ring-1 ring-border">
               {COMPANY_INFO.map((row, i) => (
@@ -195,14 +182,7 @@ export default function CompanyPage() {
         {/* ④ 沿革 */}
         <section aria-labelledby="company-history-heading" className="bg-muted">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2
-                id="company-history-heading"
-                className="text-2xl font-black text-primary md:text-4xl"
-              >
-                <Jp>沿革</Jp>
-              </h2>
-            </div>
+            <SectionHeading id="company-history-heading" title="沿革" />
 
             <ol className="relative mx-auto mt-10 max-w-2xl space-y-0">
               {COMPANY_HISTORY.map((item, i) => (
@@ -232,17 +212,7 @@ export default function CompanyPage() {
         {/* ⑤ 拠点一覧 */}
         <section aria-labelledby="company-locations-heading">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2
-                id="company-locations-heading"
-                className="text-2xl font-black text-primary md:text-4xl"
-              >
-                <Jp>全国の拠点</Jp>
-              </h2>
-              <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
-                名古屋本社を中心に、東京・千葉・大阪・福岡・札幌に営業所を構え、全国のお客様に対応しています。
-              </p>
-            </div>
+            <SectionHeading id="company-locations-heading" title="全国の拠点" lead="名古屋本社を中心に、東京・千葉・大阪・福岡・札幌に営業所を構え、全国のお客様に対応しています。" />
 
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5">
               {COMPANY_LOCATIONS.map((loc) => (
@@ -276,14 +246,7 @@ export default function CompanyPage() {
         {/* ⑥ 運営サイト・グループ会社 */}
         <section aria-labelledby="company-network-heading" className="bg-muted">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2
-                id="company-network-heading"
-                className="text-2xl font-black text-primary md:text-4xl"
-              >
-                <Jp>運営サイト・グループ会社</Jp>
-              </h2>
-            </div>
+            <SectionHeading id="company-network-heading" title="運営サイト・グループ会社" />
 
             <div className="mt-10 space-y-12">
               <div>

@@ -1,88 +1,57 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { Calculator, ArrowRight } from "lucide-react"
-import Link from "next/link"
+import { Plus } from "lucide-react"
+import { PLATE_SIGN_WORK_EXAMPLES, type WorkCategory } from "@/data/sign-types/plate-sign"
+import { SectionHeading } from "@/components/site/section-heading"
 import { TabNav } from "./tab-nav"
 import { WorkCard } from "./work-card"
-import {
-  PLATE_SIGN_WORK_EXAMPLES,
-  type WorkCategory,
-} from "@/data/sign-types/plate-sign"
+
+/** 最初に見せる枚数。先頭の2枚を大きく、残りを3列で並べる */
+const FIRST = 8
 
 export function WorksGallery() {
-  const [activeCategory, setActiveCategory] = useState<WorkCategory | "all">(
-    "all"
+  const [activeCategory, setActiveCategory] = useState<WorkCategory | "all">("all")
+  const [showAll, setShowAll] = useState(false)
+
+  const works = useMemo(
+    () => (activeCategory === "all" ? PLATE_SIGN_WORK_EXAMPLES : PLATE_SIGN_WORK_EXAMPLES.filter((w) => w.category === activeCategory)),
+    [activeCategory],
   )
-
-  const countByCategory = useMemo(() => {
-    const counts: Record<WorkCategory | "all", number> = {
-      all: PLATE_SIGN_WORK_EXAMPLES.length,
-      restaurant: 0,
-      salon: 0,
-      clinic: 0,
-      realestate: 0,
-      office: 0,
-    }
-    PLATE_SIGN_WORK_EXAMPLES.forEach((work) => {
-      counts[work.category] += 1
-    })
-    return counts
-  }, [])
-
-  const filteredWorks = useMemo(() => {
-    if (activeCategory === "all") return PLATE_SIGN_WORK_EXAMPLES
-    return PLATE_SIGN_WORK_EXAMPLES.filter((w) => w.category === activeCategory)
-  }, [activeCategory])
+  const shown = showAll ? works : works.slice(0, FIRST)
 
   return (
-    <section
-      id="works"
-      aria-labelledby="works-heading"
-      className="bg-background"
-    >
+    <section id="works" aria-labelledby="works-heading" className="scroll-mt-20 bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2
-            id="works-heading"
-            className="text-balance text-2xl font-black text-primary md:text-4xl"
-          >
-            施工事例ギャラリー
-          </h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            業種別に絞り込んで、自分のお店に近い事例を見つけられます。
-            <br className="hidden sm:block" />
-            製作のみ・全国施工込み、どちらでもご相談いただけます。
-          </p>
-        </div>
-
-        <div className="mt-10 md:mt-12">
+        <SectionHeading
+          id="works-heading"
+          title="こんなプレート看板、どうですか？"
+          lead="業種でしぼって、自分のお店に近い雰囲気を探せます。気に入ったものがあれば「この感じで」と伝えていただくだけで大丈夫です。"
+        />
+        <div className="mt-7 md:mt-9">
           <TabNav
             activeCategory={activeCategory}
-            onCategoryChange={setActiveCategory}
-            countByCategory={countByCategory}
+            onCategoryChange={(c) => {
+              setActiveCategory(c)
+              setShowAll(false)
+            }}
           />
         </div>
-
-        <ul
-          className="mt-8 grid grid-cols-2 gap-4 md:mt-10 md:grid-cols-3 md:gap-5"
-          role="tabpanel"
-        >
-          {filteredWorks.map((work) => (
+        <ul className={`mt-6 gap-y-8 md:mt-8 md:gap-y-10 ${works.length === 2 || works.length === 4 ? "cards-2 max-sm:grid-cols-2" : "mosaic"}`}>
+          {shown.map((work) => (
             <WorkCard key={work.id} work={work} />
           ))}
         </ul>
-
-        <div className="mt-12 text-center md:mt-14">
-          <Link
-            href="#simulator"
-            className="inline-flex items-center gap-1.5 rounded-full bg-card px-6 py-3 text-sm font-bold text-primary ring-1 ring-primary/30 transition-colors hover:bg-secondary"
+        {works.length > shown.length && (
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="mt-9 inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-full border-2 border-primary bg-card px-7 text-base font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground max-sm:w-full"
           >
-            <Calculator className="h-4 w-4" aria-hidden="true" />
-            <span>気になる事例があれば、サイズと仕様で概算を確認</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
+            <Plus className="h-5 w-5" aria-hidden="true" />
+            ほかの看板も見る（あと{works.length - shown.length}枚）
+          </button>
+        )}
       </div>
     </section>
   )
