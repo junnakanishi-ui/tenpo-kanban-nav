@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/site/section-heading"
 
 export function VariationSection() {
   return (
-    <section id="variations" aria-labelledby="variations-heading" className="scroll-mt-20 bg-background">
+    <section id="variations" aria-labelledby="variations-heading" className="scroll-mt-20 bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading id="variations-heading" title="板を付けるだけではありません" lead="2枚重ね・切り文字・卓上・曲げ加工など、使い方に合わせて作れます。" />
         <PhotoColumns

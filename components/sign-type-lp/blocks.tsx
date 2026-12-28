@@ -88,7 +88,7 @@ export function PhotoColumns({ items, cols = 3, swipe, className = "" }: { items
       {items.map((item) => {
         const body = (
           <>
-            <PhotoBox image={item.image} badge={item.badge} sizes={sizes} className="aspect-[4/3]" />
+            <PhotoBox image={item.image} badge={item.badge} sizes={sizes} className="aspect-[3/2]" />
             <div className="mt-5">
               <ItemText item={item} />
             </div>
@@ -117,7 +117,7 @@ export function PhotoRows({ items, className = "" }: { items: PhotoItem[]; class
       {items.map((item, i) => (
         <li key={item.id} className="group grid items-center gap-5 md:grid-cols-12 md:gap-10 lg:gap-14">
           <div className={`md:col-span-7 ${i % 2 === 1 ? "md:order-2" : ""}`}>
-            <PhotoBox image={item.image} badge={item.badge} sizes="(min-width: 1280px) 690px, (min-width: 768px) 56vw, 94vw" className="aspect-[4/3] md:aspect-[3/2]" />
+            <PhotoBox image={item.image} badge={item.badge} sizes="(min-width: 1280px) 690px, (min-width: 768px) 56vw, 94vw" className="aspect-[3/2]" />
           </div>
           <div className="md:col-span-5">
             <ItemText item={item} big />
@@ -322,9 +322,23 @@ export function RelatedSigns({ slugs, className = "bg-secondary" }: { slugs: rea
 }
 
 /** 材料・既製品だけ欲しい人を、通販サインシティへ。作ってほしい人は相談へ */
-export function EcSection({ title, lead, items, st, slug }: { title: string; lead: string; items: readonly LpEcItem[]; st: ContactParams["st"]; slug: string }) {
+export function EcSection({
+  title,
+  lead,
+  items,
+  st,
+  slug,
+  className = "bg-secondary",
+}: {
+  title: string
+  lead: string
+  items: readonly LpEcItem[]
+  st: ContactParams["st"]
+  slug: string
+  className?: string
+}) {
   return (
-    <section id="ec" aria-labelledby="ec-heading" className="scroll-mt-20 bg-background">
+    <section id="ec" aria-labelledby="ec-heading" className={`scroll-mt-20 ${className}`}>
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading id="ec-heading" title={title} lead={lead} />
         <ul className="mt-7 divide-y divide-border border-y border-border md:mt-9">
@@ -354,8 +368,8 @@ export function EcSection({ title, lead, items, st, slug }: { title: string; lea
           })}
         </ul>
 
-        <div className="mt-8 rounded-3xl bg-secondary p-6 md:mt-10 md:flex md:items-center md:justify-between md:gap-10 md:p-9">
-          <p className="text-xl font-black leading-[1.5] text-primary md:text-2xl">
+        <div className="mt-8 rounded-3xl bg-primary p-6 text-primary-foreground md:mt-10 md:flex md:items-center md:justify-between md:gap-10 md:p-9">
+          <p className="text-xl font-black leading-[1.5] md:text-2xl">
             <Jp>店名やロゴを入れて作るなら、お気軽にお問い合わせください！</Jp>
           </p>
           <div className="mt-5 flex shrink-0 flex-col gap-2.5 sm:flex-row md:mt-0">

@@ -64,5 +64,5 @@ const PLATE_FAQS: FaqItem[] = [
 ]
 
 export default function FaqSection() {
-  return <SharedFaqSection items={PLATE_FAQS} title="プレート看板の、よくあるご質問" location="lp-faq:plate-sign" />
+  return <SharedFaqSection items={PLATE_FAQS} title="プレート看板の、よくあるご質問" location="lp-faq:plate-sign" className="bg-secondary" />
 }

@@ -55,7 +55,7 @@ export function SignTypeLpPage({ lp }: { lp: SignTypeLP }) {
         <LpFaq lp={lp} />
         <LpEcLinks lp={lp} />
         <LpRelated lp={lp} />
-        <LpRelatedGuides signType={lp.slug} />
+        <LpRelatedGuides signType={lp.slug} className={lp.ec ? "bg-secondary" : "bg-background"} />
         <LpFinalCta lp={lp} />
       </main>
       <SiteFooter />

@@ -9,7 +9,7 @@ export function WhatIsSection() {
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading
           id="what-is-heading"
-          title="アルミ複合板プレート看板とは？"
+          title="プレート看板とは？"
           lead="薄いアルミの板で樹脂をはさんだ「アルミ複合板」に、印刷したシートや色つきのシートを貼って仕上げる、いちばん定番の平らな看板です。店舗・会社・案内の看板まで、幅広く使われています。"
         />
         <PhotoColumns

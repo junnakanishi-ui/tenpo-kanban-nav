@@ -8,7 +8,7 @@ export function VsOthersSection() {
   const { karup, others } = KARUP_VS_CONCLUSION
 
   return (
-    <section id="vs-others" aria-labelledby="vs-others-heading" className="scroll-mt-20 bg-background">
+    <section id="vs-others" aria-labelledby="vs-others-heading" className="scroll-mt-20 bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading
           id="vs-others-heading"

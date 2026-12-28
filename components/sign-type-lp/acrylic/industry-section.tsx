@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/site/section-heading"
 
 export function IndustrySection() {
   return (
-    <section id="by-industry" aria-labelledby="by-industry-heading" className="scroll-mt-20 bg-secondary">
+    <section id="by-industry" aria-labelledby="by-industry-heading" className="scroll-mt-20 bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading id="by-industry-heading" title="業種別・おすすめのアクリル看板" lead="同じアクリルでも、業種で似合う色が違います。" />
         <PhotoColumns

@@ -19,12 +19,12 @@ function renderNote(text: string): ReactNode {
   )
 }
 
-const head = "px-3 py-3.5 text-[15px] font-bold md:px-6 md:text-base"
+const head = "whitespace-nowrap px-3 py-3.5 text-[15px] font-bold md:px-6 md:text-base"
 const price = "whitespace-nowrap px-3 py-4 text-base md:px-6 md:text-[17px]"
 
 export function PriceCategory({ category }: { category: PriceListCategoryConfig }) {
   return (
-    <div>
+    <div className="min-w-0">
       <h3 className="text-[1.375rem] font-black leading-snug text-primary">
         <Jp>{category.title}</Jp>
       </h3>
@@ -36,7 +36,7 @@ export function PriceCategory({ category }: { category: PriceListCategoryConfig 
             <tr className="bg-primary text-primary-foreground">
               <th scope="col" className={head}>大きさと使い道</th>
               <th scope="col" className={head}>看板だけ</th>
-              <th scope="col" className={head}>取り付け込み</th>
+              <th scope="col" className={head}>取付込み</th>
             </tr>
           </thead>
           <tbody>

@@ -18,12 +18,12 @@ type Props = {
 export function SectionHeading({ id, title, lead, dark, align = "left", action, className = "" }: Props) {
   const center = align === "center"
   const text = (
-    <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <h2 id={id} className={`text-[1.625rem] font-black md:text-4xl ${dark ? "text-primary-foreground" : "text-primary"}`}>
+    <div className={center ? "mx-auto max-w-3xl text-center" : ""}>
+      <h2 id={id} className={`text-[1.625rem] font-black leading-[1.4] md:text-4xl ${dark ? "text-primary-foreground" : "text-primary"}`}>
         <Jp>{title}</Jp>
       </h2>
       {lead && (
-        <p className={`jp mt-4 text-base [text-wrap:pretty] md:text-[17px] ${dark ? "text-primary-foreground/90" : "text-foreground"}`}>
+        <p className={`jp mt-4 max-w-3xl text-base [text-wrap:pretty] md:text-[17px] ${dark ? "text-primary-foreground/90" : "text-foreground"}`}>
           {jp(lead)}
         </p>
       )}
@@ -54,7 +54,7 @@ export function SplitSection({ id, title, lead, dark, children, aside, ratio = "
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-14">
       <div className={ratio === "5/7" ? "lg:col-span-5" : "lg:col-span-4"}>
         <div className={sticky ? "lg:sticky lg:top-28" : ""}>
-          <h2 id={id} className={`text-[1.625rem] font-black md:text-[2rem] ${dark ? "text-primary-foreground" : "text-primary"}`}>
+          <h2 id={id} className={`text-[1.625rem] font-black leading-[1.4] md:text-[2rem] ${dark ? "text-primary-foreground" : "text-primary"}`}>
             <Jp>{title}</Jp>
           </h2>
           {lead && (

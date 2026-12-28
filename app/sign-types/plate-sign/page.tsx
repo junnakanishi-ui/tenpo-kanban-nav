@@ -72,7 +72,7 @@ export default function PlateSignPage() {
         <PreparationSection />
         <FlowSection />
         <FaqSection />
-        <EcSection {...STATIC_EC["plate-sign"]} st="プレート看板" slug="plate-sign" />
+        <EcSection {...STATIC_EC["plate-sign"]} st="プレート看板" slug="plate-sign" className="bg-background" />
         <RelatedLinksSection />
         <LpRelatedGuides signType="plate-sign" className="bg-background" />
         <FinalCtaSection />

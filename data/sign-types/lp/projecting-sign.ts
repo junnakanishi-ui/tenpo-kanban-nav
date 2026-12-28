@@ -2,6 +2,8 @@ import type { SignTypeLP } from "@/data/sign-types/lp-types"
 
 const IMG = "/images/sign-types/projecting-sign"
 
+const EC = "https://www.trade-sign.com"
+
 export const PROJECTING_SIGN_LP: SignTypeLP = {
   slug: "projecting-sign",
   name: "突き出し看板",
@@ -462,6 +464,14 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
         "可能です。既存の本体サイズ（直径・厚み）と写真をお送りいただければ、面板のみの製作・交換施工をご案内します。本体が古い場合は本体ごとの交換もご提案します。",
     },
   ],
+  ec: {
+    title: "突き出し看板の本体の購入はこちら！",
+    lead: "ネット最安に挑戦中です！ 取り付ける業者さんが決まっている方や、本体だけ欲しい方は、当社が運営する看板の通販サインシティで大きさを選んで注文できます。",
+    items: [
+      { name: "突き出し看板・袖看板（本体）", description: "1階のお店に合う小型から、ビル用の大型まで。光るタイプも選べます。", url: `${EC}/largesign/` },
+      { name: "看板を照らすライト", description: "光らないタイプの看板に足せるライト。夜も店名が読めるようになります。", url: `${EC}/lighting/` },
+    ],
+  },
   related: ["channel-letter", "plate-sign", "stand-sign"],
   finalCta: {
     title: "突き出し看板、まずは写真を送るだけでOK。",

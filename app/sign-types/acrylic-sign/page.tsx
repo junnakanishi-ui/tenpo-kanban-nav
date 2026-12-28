@@ -67,7 +67,7 @@ export default function AcrylicSignPage() {
         <VariationSection />
         <ConstructionSection />
         <FaqSection />
-        <EcSection {...STATIC_EC["acrylic-sign"]} st="アクリル看板" slug="acrylic-sign" />
+        <EcSection {...STATIC_EC["acrylic-sign"]} st="アクリル看板" slug="acrylic-sign" className="bg-background" />
         <RelatedLinksSection />
         <LpRelatedGuides signType="acrylic-sign" className="bg-background" />
         <FinalCtaAcrylic />

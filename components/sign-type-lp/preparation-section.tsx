@@ -36,7 +36,7 @@ const ITEMS = [
 
 export default function PreparationSection() {
   return (
-    <section aria-labelledby="preparation-heading" className="bg-background">
+    <section aria-labelledby="preparation-heading" className="bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading
           id="preparation-heading"

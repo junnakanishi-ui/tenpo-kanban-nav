@@ -101,7 +101,7 @@ export default function FlowSection() {
   const steps = activeTab === "full" ? FULL_FLOW : PRODUCT_ONLY_FLOW
 
   return (
-    <section aria-labelledby="flow-heading" className="scroll-mt-20 bg-secondary">
+    <section aria-labelledby="flow-heading" className="scroll-mt-20 bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading
           id="flow-heading"

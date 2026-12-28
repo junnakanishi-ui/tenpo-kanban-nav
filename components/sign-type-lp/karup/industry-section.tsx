@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/site/section-heading"
 
 export function IndustrySection() {
   return (
-    <section id="by-industry" aria-labelledby="by-industry-heading" className="scroll-mt-20 bg-secondary">
+    <section id="by-industry" aria-labelledby="by-industry-heading" className="scroll-mt-20 bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading id="by-industry-heading" title="業種別・カルプ文字の使い方" lead="自分のお店に近い使い方を探してみてください。" />
         <PhotoColumns

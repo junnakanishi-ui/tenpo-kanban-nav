@@ -66,7 +66,7 @@ export default function KarupLetterPage() {
         <VariationSection />
         <ConstructionSection />
         <FaqSection />
-        <EcSection {...STATIC_EC["karup-letter"]} st="カルプ文字" slug="karup-letter" />
+        <EcSection {...STATIC_EC["karup-letter"]} st="カルプ文字" slug="karup-letter" className="bg-background" />
         <RelatedLinksSection />
         <LpRelatedGuides signType="karup-letter" className="bg-background" />
         <FinalCtaKarup />

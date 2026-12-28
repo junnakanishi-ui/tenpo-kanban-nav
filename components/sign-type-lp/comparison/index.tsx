@@ -21,7 +21,7 @@ const rows = SIGN_COMPARISON_TABLE.map((r) => ({
 
 export function SignComparison() {
   return (
-    <section id="comparison" aria-labelledby="comparison-heading" className="scroll-mt-20 bg-background">
+    <section id="comparison" aria-labelledby="comparison-heading" className="scroll-mt-20 bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading
           id="comparison-heading"
@@ -36,7 +36,7 @@ export function SignComparison() {
             title: s.title,
             sub: `${s.signName}　${s.priceLabel}`,
             badge: s.isFeatured ? "いま見ている看板" : undefined,
-            text: s.features.join("／"),
+            text: `${s.features.join("。")}。`,
             image: SEGMENT_IMAGES[s.id],
             href: s.href,
             linkLabel: `${s.signName}を見る`,

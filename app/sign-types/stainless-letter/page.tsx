@@ -62,8 +62,8 @@ export default function StainlessLetterPage() {
         <CaseSection />
         <FaqSection />
         <EcSection {...STATIC_EC["stainless-letter"]} st="ステンレス切文字" slug="stainless-letter" />
-        <RelatedSigns slugs={["karup-letter", "acrylic-sign", "channel-letter"]} />
-        <LpRelatedGuides signType="stainless-letter" className="bg-background" />
+        <RelatedSigns slugs={["karup-letter", "acrylic-sign", "channel-letter"]} className="bg-background" />
+        <LpRelatedGuides signType="stainless-letter" className="bg-secondary" />
         <FinalCtaStainless />
       </main>
       <SiteFooter />

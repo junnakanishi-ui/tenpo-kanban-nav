@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/site/section-heading"
 
 export function TypeComparison() {
   return (
-    <section id="type-comparison" aria-labelledby="type-comparison-heading" className="scroll-mt-20 bg-background">
+    <section id="type-comparison" aria-labelledby="type-comparison-heading" className="scroll-mt-20 bg-secondary">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading id="type-comparison-heading" title="透明・白・黒、3つのアクリル看板" lead="板の色で、お店の印象がはっきり変わります。" />
         <PhotoColumns

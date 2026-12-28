@@ -59,7 +59,7 @@ export function InstallSection({ name, slug, data, fees = INSTALLATION_FEES, cla
           </div>
           <dl className="divide-y divide-border border-y border-border lg:col-span-8">
             {fees.map((f) => (
-              <div key={f.label} className="grid gap-x-8 gap-y-0.5 py-4 sm:grid-cols-2 sm:items-baseline">
+              <div key={f.label} className="grid gap-x-8 gap-y-0.5 py-4 sm:grid-cols-[2fr_3fr] sm:items-baseline">
                 <dt className="text-base text-foreground">{f.label}</dt>
                 <dd className="text-[17px] font-black text-primary sm:text-right">{f.value}</dd>
               </div>

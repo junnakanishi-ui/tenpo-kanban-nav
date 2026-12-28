@@ -6,6 +6,8 @@ const ST = "/images/sign-types/stand-sign"
 const FS = "/images/sign-types/freestanding-sign"
 const WS = "/images/sign-types/window-sign"
 
+const EC = "https://www.trade-sign.com"
+
 export const LED_SIGN_LP: SignTypeLP = {
   slug: "led-sign",
   name: "電飾看板・LED看板",
@@ -492,6 +494,15 @@ export const LED_SIGN_LP: SignTypeLP = {
         "ガラス管にガスを封入して光らせる従来のネオンに対し、LEDネオンは曲げられるシリコンチューブの中にLEDを入れ、ネオンの見た目を再現したものです。割れない・熱くならない・省電力で、装飾用のサインや店内のフォトスポットに人気。サイズ・文字数によってお見積もりします。",
     },
   ],
+  ec: {
+    title: "電飾スタンド・ライトの購入はこちら！",
+    lead: "ネット最安に挑戦中です！ すぐに使えるできあいの電飾看板やライトだけ欲しい方は、当社が運営する看板の通販サインシティでそのまま注文できます。",
+    items: [
+      { name: "LED電飾スタンド看板", description: "コンセントにつなぐだけで光る、置き型の看板。両面が光るタイプもあります。", url: `${EC}/lightingstand/02/` },
+      { name: "看板を照らすライト", description: "いまの看板に足せるアームライトやスポットライト。夜も読めるようになります。", url: `${EC}/lighting/` },
+      { name: "LEDライトパネル", description: "中のポスターを入れ替えて使う、うすい光るパネル。店内やメニューの案内に。", url: `${EC}/lightpanel/` },
+    ],
+  },
   related: ["projecting-sign", "stand-sign", "channel-letter"],
   finalCta: {
     title: "電飾看板、まずは写真を送るだけでOK。",

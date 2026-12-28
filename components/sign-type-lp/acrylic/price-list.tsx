@@ -11,15 +11,15 @@ type Row = (typeof ACRYLIC_PRICE_LIST_SMALL)[number]
 
 function PriceTable({ title, rows }: { title: string; rows: readonly Row[] }) {
   return (
-    <div>
+    <div className="min-w-0">
       <h3 className="text-[1.375rem] font-black text-primary"><Jp>{title}</Jp></h3>
       <div className="mt-4 overflow-hidden rounded-3xl bg-card ring-1 ring-border">
         <table className="w-full border-collapse text-left">
           <thead>
             <tr className="bg-primary text-primary-foreground">
-              <th scope="col" className="px-3 py-3.5 text-[15px] font-bold md:px-6 md:text-base">大きさと使い道</th>
-              <th scope="col" className="px-3 py-3.5 text-[15px] font-bold md:px-6 md:text-base">透明3mm</th>
-              <th scope="col" className="px-3 py-3.5 text-[15px] font-bold md:px-6 md:text-base">白・黒3mm</th>
+              <th scope="col" className="whitespace-nowrap px-3 py-3.5 text-[15px] font-bold md:px-6 md:text-base">大きさと使い道</th>
+              <th scope="col" className="whitespace-nowrap px-3 py-3.5 text-[15px] font-bold md:px-6 md:text-base">透明3mm</th>
+              <th scope="col" className="whitespace-nowrap px-3 py-3.5 text-[15px] font-bold md:px-6 md:text-base">白・黒3mm</th>
             </tr>
           </thead>
           <tbody>

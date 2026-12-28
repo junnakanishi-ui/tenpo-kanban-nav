@@ -49,7 +49,7 @@ export default function ConstructionSection() {
   const drillPhoto = visual("lp-plate-drill-hole")
   const supportPhoto = visual("lp-plate-fullsupport")
   return (
-    <section id="construction" aria-labelledby="construction-heading" className="scroll-mt-20 bg-secondary">
+    <section id="construction" aria-labelledby="construction-heading" className="scroll-mt-20 bg-background">
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SectionHeading
           id="construction-heading"
@@ -64,7 +64,7 @@ export default function ConstructionSection() {
           </div>
           <div className="p-6 md:col-span-7 md:p-10">
             <h3 className="text-xl font-black leading-snug text-primary md:text-2xl">
-              <Jp>取り付けがもっと楽になる「穴あけ加工」</Jp>
+              <Jp>「穴あけ加工」で、取り付けがもっと楽に</Jp>
             </h3>
             <p className="mt-3 text-base leading-[1.85] text-foreground">
               看板の四隅などに、ビスを通す穴を先に開けてお届けします。届いたら、穴に合わせて壁に留めるだけ。位置を測る手間もありません。
