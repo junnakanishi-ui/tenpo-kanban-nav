@@ -3,6 +3,7 @@ import { Noto_Sans_JP } from "next/font/google"
 import Script from "next/script"
 import { Analytics } from "@vercel/analytics/next"
 import { JsonLd, ORGANIZATION_LD, WEBSITE_LD } from "@/components/seo/json-ld"
+import { ClickTracker } from "@/components/analytics/click-tracker"
 import { MobileStickyCta } from "@/components/site/mobile-sticky-cta"
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo"
 import "./globals.css"
@@ -60,6 +61,7 @@ export default function RootLayout({
         <JsonLd data={[ORGANIZATION_LD, WEBSITE_LD]} />
         {children}
         <MobileStickyCta />
+        <ClickTracker />
         {process.env.NODE_ENV === "production" && <Analytics />}
         {GA_ID && (
           <>

@@ -7,13 +7,13 @@ export function ContactHero() {
       titleMin={1.25}
       lead={
         <>
-          「どんな看板にするか決まっていない」「サイズがわからない」段階でも大丈夫です。わかる範囲でご記入いただければ、
+          書くのは1〜2分。必ず入れていただくのは、お名前・メール・都道府県の3つだけです。
           <strong className="font-bold text-primary">翌営業日まで</strong>
-          に概算と最適なご提案をお返しします。
+          に、合う看板と金額の目安をお返しします。
         </>
       }
       breadcrumbs={[{ label: "お問い合わせ・無料見積もり" }]}
-      badges={["製作のみも大歓迎", "全国どこでも施工", "見積もり・相談は無料", "翌営業日までに返信"]}
+      badges={["見積もり・相談は無料", "1枚だけでも歓迎", "まだ決まっていなくてもOK"]}
       primary={null}
       lineLabel=""
       location="contact"

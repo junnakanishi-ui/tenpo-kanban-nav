@@ -250,7 +250,7 @@ export function DiagnosisQuiz() {
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
               href={`${ROUTES.contact}?${encodeGenericParams({ signType: results[0].s.name, options: `看板診断 ${summary()}` })}`}
-              onClick={() => trackEvent("diagnosis_cta", { top: results[0].s.slug })}
+              data-loc={`diagnosis:${results[0].s.slug}`}
               className="inline-flex min-w-[240px] items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform hover:-translate-y-0.5"
             >
               この結果で見積もりを依頼する

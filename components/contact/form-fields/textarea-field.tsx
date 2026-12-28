@@ -20,12 +20,12 @@ export const TextareaField = forwardRef<HTMLTextAreaElement, Props>(function Tex
       <label htmlFor={inputId} className="block text-[15px] font-bold text-primary md:text-base">
         {label}
         {required && (
-          <span className="ml-1.5 rounded bg-accent/15 px-1.5 py-0.5 text-xs font-bold text-accent">
+          <span className="ml-1.5 rounded bg-accent px-1.5 py-0.5 text-xs font-bold text-accent-foreground">
             必須
           </span>
         )}
         {!required && (
-          <span className="ml-1.5 text-xs font-bold text-muted-foreground">
+          <span className="ml-1.5 text-xs font-medium text-foreground">
             任意
           </span>
         )}
@@ -33,20 +33,20 @@ export const TextareaField = forwardRef<HTMLTextAreaElement, Props>(function Tex
       <textarea
         ref={ref}
         id={inputId}
-        className={`w-full rounded-xl bg-card px-4 py-3 text-base text-primary ring-1 ring-border placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-accent ${
-          error ? 'ring-red-400' : ''
+        className={`w-full rounded-xl bg-card px-4 py-3 text-base text-primary ring-1 ring-border placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-accent ${
+          error ? 'ring-2 ring-red-600' : ''
         } ${className ?? ''}`}
         aria-invalid={!!error}
         aria-describedby={error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined}
         {...rest}
       />
       {hint && !error && (
-        <p id={`${inputId}-hint`} className="text-sm text-muted-foreground">
+        <p id={`${inputId}-hint`} className="text-[15px] leading-relaxed text-foreground">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${inputId}-error`} className="text-xs font-bold text-red-500">
+        <p id={`${inputId}-error`} className="text-[15px] font-bold text-red-700">
           {error}
         </p>
       )}

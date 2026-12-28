@@ -5,7 +5,6 @@ import Link from "next/link"
 import { ArrowRight, Check, Minus, Plus } from "lucide-react"
 import type { EstimateConfig } from "@/data/sign-types/lp-types"
 import { LineButton } from "@/components/site/line-button"
-import { trackEvent } from "@/lib/analytics"
 import { encodeGenericParams } from "@/lib/simulator-params"
 import { ROUTES } from "@/lib/routes"
 
@@ -198,7 +197,7 @@ export function QuickEstimate({ config, slug }: { config: EstimateConfig; slug: 
 
         <Link
           href={contactHref}
-          onClick={() => trackEvent("estimate_cta", { signType: slug, choice })}
+          data-loc={`estimate:${slug}`}
           className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform hover:-translate-y-0.5"
         >
           この内容で無料見積もりを依頼

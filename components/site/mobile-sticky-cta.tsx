@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation"
 import { Mail, MessageCircle, Phone } from "lucide-react"
 import { SITE_CONTACT } from "@/data/site-contact"
 import { ROUTES } from "@/lib/routes"
-import { trackEvent } from "@/lib/analytics"
 
 /**
  * スマホ用の固定CTA（全ページ共通）。
@@ -20,13 +19,13 @@ export function MobileStickyCta() {
     <div
       role="navigation"
       aria-label="相談・見積もり"
+      data-loc="sticky"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-3 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur md:hidden"
     >
       <ul className="grid grid-cols-3 gap-2">
         <li>
           <a
             href={SITE_CONTACT.telHref}
-            onClick={() => trackEvent("tel_click", { place: "sticky" })}
             className="flex h-14 flex-col items-center justify-center gap-0.5 rounded-2xl bg-card text-xs font-bold text-primary ring-1 ring-border"
           >
             <Phone className="h-5 w-5 text-accent" aria-hidden="true" />
@@ -38,7 +37,6 @@ export function MobileStickyCta() {
             href={SITE_CONTACT.lineUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent("line_click", { place: "sticky" })}
             className="flex h-14 flex-col items-center justify-center gap-0.5 rounded-2xl bg-[#06C755] text-xs font-bold text-white shadow-md"
           >
             <MessageCircle className="h-5 w-5" aria-hidden="true" />

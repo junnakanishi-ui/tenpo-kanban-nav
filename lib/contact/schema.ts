@@ -57,6 +57,15 @@ export const contactFormSchema = z.object({
     .optional()
     .or(z.literal('')),
 
+  visit: z
+    .object({
+      landing: z.string().max(500).optional(),
+      referrer: z.string().max(200).optional(),
+      from: z.string().max(500).optional(),
+      button: z.string().max(500).optional(),
+    })
+    .optional(),
+
   simulatorData: z
     .object({
       signType: z.string().optional(),

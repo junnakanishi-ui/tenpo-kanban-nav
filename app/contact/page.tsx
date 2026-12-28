@@ -3,6 +3,8 @@ import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { ContactForm } from '@/components/contact/contact-form'
 import { ContactHero } from './_components/contact-hero'
+import { ContactAside } from './_components/contact-aside'
+import { FirstQuestions } from '@/components/site/first-questions'
 import { pageMetadata } from '@/lib/seo'
 import { ROUTES } from '@/lib/routes'
 import {
@@ -18,7 +20,7 @@ import type { ContactFormValues } from '@/types/contact'
 export const metadata: Metadata = pageMetadata({
   title: 'お問い合わせ・無料見積もり｜店舗看板ナビ',
   description:
-    '店舗看板の無料見積もり・ご相談はこちら。製作のみ・製作＋施工どちらも全国対応。都道府県とご希望を送るだけでOK、翌営業日までにご返信します。LINEでの写真相談も受付中。',
+    '店舗看板の無料見積もり・ご相談はこちら。製作のみ・製作＋施工どちらも全国対応。お店の写真を添付して送るだけで、翌営業日までに合う看板と金額の目安をお返しします。LINEでの写真相談も受付中。',
   path: ROUTES.contact,
   noindex: true,
 })
@@ -61,11 +63,22 @@ export default async function ContactPage({
       <SiteHeader />
       <main>
         <ContactHero />
-        <section className="bg-muted/30">
-          <div className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-16">
-            <ContactForm defaultValues={defaultValues} />
+        <section aria-label="入力フォーム" className="bg-muted/50">
+          <div className="mx-auto grid max-w-content gap-8 px-4 py-8 md:px-6 md:py-14 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-8">
+              <ContactForm defaultValues={defaultValues} />
+            </div>
+            <div className="lg:col-span-4">
+              <ContactAside />
+            </div>
           </div>
         </section>
+        <FirstQuestions
+          title="送る前に、気になること"
+          only={["estimate-only", "undecided", "small", "price", "lead-time", "design"]}
+          location="contact"
+          className="bg-background"
+        />
       </main>
       <SiteFooter />
     </>

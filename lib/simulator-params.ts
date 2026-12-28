@@ -111,9 +111,9 @@ export function decodeAcrylicParams(
  * "製作＋施工" → production_with_installation / それ以外 → production_only
  */
 export function inquiryTypeFromChoice(choice?: string): InquiryType {
-  return choice === '製作＋施工'
-    ? 'production_with_installation'
-    : 'production_only'
+  if (choice === '製作＋施工') return 'production_with_installation'
+  if (choice === '製作のみ') return 'production_only'
+  return 'other'
 }
 
 // カルプ用：simulatorData を URL パラメータへ

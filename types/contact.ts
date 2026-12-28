@@ -45,6 +45,14 @@ export type ContactFormValues = {
   // ギガファイル便URL(任意)
   gigafileUrl?: string
 
+  // どのページから問い合わせたか（lib/visit-source.ts。通知メールにだけ載せる）
+  visit?: {
+    landing?: string
+    referrer?: string
+    from?: string
+    button?: string
+  }
+
   // シミュレーター連動用
   simulatorData?: {
     signType?: string          // 看板タイプ

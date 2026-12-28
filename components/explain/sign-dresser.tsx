@@ -164,7 +164,7 @@ export function SignDresser({ items, initial, location }: Props) {
         <div className="mt-6 flex flex-col gap-3 lg:mt-auto lg:pt-6">
           <Link
             href={item.contactHref}
-            onClick={() => trackEvent("cta_click", { location: `dresser:${location}`, sign: item.slug })}
+            data-loc={`dresser:${location}:${item.slug}`}
             className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-full bg-accent px-6 text-base font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform hover:-translate-y-0.5"
           >
             この看板で無料見積もり

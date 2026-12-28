@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { contactFormSchema } from '@/lib/contact/schema'
+import { toMailAttachments, type MailAttachment } from '@/lib/contact/attachments'
 import {
   buildAdminEmailText,
   buildEmailSubject,
@@ -25,10 +26,21 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
     )
   }
 
-  // リクエストボディのパース
+  // リクエストボディのパース（写真つきは multipart、写真なしは JSON で届く）
   let body: unknown
+  let photos: MailAttachment[] = []
+  let droppedPhotos = 0
   try {
-    body = await request.json()
+    if ((request.headers.get('content-type') ?? '').includes('multipart/form-data')) {
+      const form = await request.formData()
+      body = JSON.parse(String(form.get('payload') ?? ''))
+      const files = form.getAll('photos').filter((f): f is File => f instanceof File && f.size > 0)
+      const result = await toMailAttachments(files)
+      photos = result.attachments
+      droppedPhotos = result.dropped
+    } else {
+      body = await request.json()
+    }
   } catch {
     return NextResponse.json(
       { ok: false, error: 'リクエストの形式が正しくありません。' },
@@ -54,15 +66,29 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
   const values = parseResult.data
   const resend = new Resend(apiKey)
 
-  // 管理者宛メール送信
-  try {
-    const adminResult = await resend.emails.send({
+  const sendToAdmin = (attached: MailAttachment[], lost: number) =>
+    resend.emails.send({
       from: fromEmail,
       to: toEmail,
       replyTo: values.email,
       subject: buildEmailSubject(values),
-      text: buildAdminEmailText(values),
+      text: buildAdminEmailText(values, { attached: attached.length, lost }),
+      ...(attached.length ? { attachments: attached } : {}),
     })
+
+  // 管理者宛メール送信
+  try {
+    let adminResult = await sendToAdmin(photos, droppedPhotos)
+
+    // 写真が原因で送れなかったときも、問い合わせの本文は必ず届ける
+    if (adminResult.error && photos.length > 0) {
+      console.error('[contact] Admin email with photos failed, retrying without them:', adminResult.error)
+      adminResult = await sendToAdmin([], droppedPhotos + photos.length)
+      if (!adminResult.error) {
+        droppedPhotos += photos.length
+        photos = []
+      }
+    }
 
     if (adminResult.error) {
       console.error('[contact] Admin email error:', adminResult.error)
@@ -85,7 +111,7 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
       from: fromEmail,
       to: values.email,
       subject: buildUserThankYouEmailSubject(),
-      text: buildUserThankYouEmailText(values),
+      text: buildUserThankYouEmailText(values, { attached: photos.length, lost: droppedPhotos }),
     })
 
     if (userResult.error) {

@@ -10,13 +10,25 @@ import { LineButton } from "@/components/site/line-button"
  * はじめての疑問。質問の下に「ひとことの答え」を最初から出しておき、押すと補足が開く。
  * （開かなくても、読み流すだけで答えがわかるようにする）
  */
-export function FirstQuestions({ location = "home", className = "bg-secondary" }: { location?: string; className?: string }) {
+export function FirstQuestions({
+  location = "home",
+  className = "bg-secondary",
+  title = "はじめての看板、よくある疑問",
+  only,
+}: {
+  location?: string
+  className?: string
+  title?: string
+  /** 出す質問を絞る（data/first-questions.ts の id。この順に並ぶ） */
+  only?: string[]
+}) {
+  const items = only ? only.map((id) => FIRST_QUESTIONS.find((q) => q.id === id)).filter((q) => q !== undefined) : FIRST_QUESTIONS
   return (
     <section id="faq" aria-labelledby="faq-heading" className={`scroll-mt-20 ${className}`}>
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
         <SplitSection
           id="faq-heading"
-          title="はじめての看板、よくある疑問"
+          title={title}
           lead="はじめての方が気になることを、先にまとめました。ここに無いことも、そのまま聞いてください。"
           aside={
             <div className="flex flex-col items-start gap-3">
@@ -29,7 +41,7 @@ export function FirstQuestions({ location = "home", className = "bg-secondary" }
           }
         >
           <ul className="divide-y divide-primary/15 border-y border-primary/15">
-            {FIRST_QUESTIONS.map((item) => (
+            {items.map((item) => (
               <li key={item.id}>
                 <details className="group">
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden md:py-6">

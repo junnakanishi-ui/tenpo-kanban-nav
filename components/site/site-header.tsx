@@ -8,7 +8,6 @@ import { SITE_CONTACT } from "@/data/site-contact"
 import { signTypes } from "@/data/signTypes"
 import { industries } from "@/data/industries"
 import { ROUTES, industryPath } from "@/lib/routes"
-import { trackEvent } from "@/lib/analytics"
 
 const NAV_ITEMS = [
   { label: "看板の種類", href: ROUTES.signTypes },
@@ -75,7 +74,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 lg:gap-3">
           <a
             href={SITE_CONTACT.telHref}
-            onClick={() => trackEvent("tel_click", { place: "header" })}
+            data-loc="header"
             className="hidden items-center gap-2.5 pr-1 lg:flex"
             aria-label={`電話で相談する ${SITE_CONTACT.telDisplay}`}
           >
@@ -91,7 +90,7 @@ export function SiteHeader() {
             href={SITE_CONTACT.lineUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent("line_click", { place: "header" })}
+            data-loc="header"
             className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#06C755] px-3.5 text-[14px] font-bold leading-none text-white transition-colors hover:bg-[#05a847] lg:h-12 lg:px-5 lg:text-[15px]"
             aria-label="LINEで相談する"
           >
@@ -128,7 +127,7 @@ export function SiteHeader() {
             <div className="grid grid-cols-3 gap-2">
               <a
                 href={SITE_CONTACT.telHref}
-                onClick={() => trackEvent("tel_click", { place: "mobile_menu" })}
+                data-loc="mobile-menu"
                 className="flex flex-col items-center justify-center gap-1 rounded-2xl bg-card py-3 text-xs font-bold text-primary ring-1 ring-border"
               >
                 <Phone className="h-5 w-5 text-accent" aria-hidden="true" />
@@ -138,7 +137,7 @@ export function SiteHeader() {
                 href={SITE_CONTACT.lineUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent("line_click", { place: "mobile_menu" })}
+                data-loc="mobile-menu"
                 className="flex flex-col items-center justify-center gap-1 rounded-2xl bg-[#06C755] py-3 text-xs font-bold text-white"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />

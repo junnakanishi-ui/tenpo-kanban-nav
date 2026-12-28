@@ -29,6 +29,37 @@ function inquiryLines(values: ContactFormValues): string[] {
   return lines
 }
 
+/** 添付された写真の数（attached）と、届かなかった数（lost） */
+export type PhotoCount = { attached: number; lost: number }
+
+function photoLines({ attached, lost }: PhotoCount, forStaff: boolean): string[] {
+  if (!attached && !lost) return []
+  const lines = [RULE, '【写真・データの添付】', RULE]
+  if (attached) lines.push(forStaff ? `${attached}点（このメールに添付しています）` : `${attached}点を受け取りました。`)
+  if (lost) {
+    lines.push(
+      forStaff
+        ? `※ほかに${lost}点が届きませんでした。返信のときに、写真の再送をお願いしてください。`
+        : `※${lost}点は受け取れませんでした。お手数ですが、このメールへの返信か公式LINEでお送りください。`
+    )
+  }
+  lines.push('')
+  return lines
+}
+
+/** どのページから来た問い合わせか（スタッフ宛のメールにだけ載せる） */
+function visitLines(values: ContactFormValues): string[] {
+  const v = values.visit
+  if (!v || !(v.landing || v.from || v.referrer || v.button)) return []
+  const lines = [RULE, '【どのページからの問い合わせか】', RULE]
+  if (v.referrer) lines.push(`サイトに来る前: ${v.referrer}`)
+  if (v.landing) lines.push(`最初に開いたページ: ${v.landing}`)
+  if (v.from) lines.push(`直前に見ていたページ: ${v.from}`)
+  if (v.button) lines.push(`押したボタン: ${v.button}`)
+  lines.push('')
+  return lines
+}
+
 function simulatorLines(values: ContactFormValues): string[] {
   const sim = values.simulatorData
   if (!sim) return []
@@ -62,7 +93,7 @@ function simulatorLines(values: ContactFormValues): string[] {
 /**
  * 管理者宛メール本文(プレーンテキスト)を生成
  */
-export function buildAdminEmailText(values: ContactFormValues): string {
+export function buildAdminEmailText(values: ContactFormValues, photos: PhotoCount = { attached: 0, lost: 0 }): string {
   const lines: string[] = []
 
   lines.push('店舗看板ナビからお問い合わせがありました。')
@@ -78,6 +109,8 @@ export function buildAdminEmailText(values: ContactFormValues): string {
   lines.push(...inquiryLines(values))
   lines.push('')
 
+  lines.push(...photoLines(photos, true))
+
   if (values.gigafileUrl) {
     lines.push(RULE)
     lines.push('【ファイル(ギガファイル便)】')
@@ -87,6 +120,7 @@ export function buildAdminEmailText(values: ContactFormValues): string {
   }
 
   lines.push(...simulatorLines(values))
+  lines.push(...visitLines(values))
 
   lines.push('')
   lines.push(EMAIL_SIGNATURE)
@@ -97,7 +131,7 @@ export function buildAdminEmailText(values: ContactFormValues): string {
 /**
  * ユーザー宛サンキューメール本文(プレーンテキスト)を生成
  */
-export function buildUserThankYouEmailText(values: ContactFormValues): string {
+export function buildUserThankYouEmailText(values: ContactFormValues, photos: PhotoCount = { attached: 0, lost: 0 }): string {
   const lines: string[] = []
 
   lines.push(`${values.name} 様`)
@@ -106,7 +140,9 @@ export function buildUserThankYouEmailText(values: ContactFormValues): string {
   lines.push('以下の内容でお問い合わせを承りました。')
   lines.push('')
   lines.push('担当者より翌営業日までにご連絡いたしますので、今しばらくお待ちくださいませ。')
-  lines.push('設置場所の写真をまだお送りいただいていない場合は、このメールへの返信または公式LINEでお送りいただけると、より具体的なご提案ができます。')
+  if (!photos.attached) {
+    lines.push('設置場所の写真をまだお送りいただいていない場合は、このメールへの返信または公式LINEでお送りいただけると、より具体的なご提案ができます。')
+  }
   lines.push('お急ぎの場合は、お電話(052-265-7603 / 平日9:00〜18:00)にてお問い合わせください。')
   lines.push('')
   lines.push('※このメールは自動送信です。')
@@ -118,6 +154,8 @@ export function buildUserThankYouEmailText(values: ContactFormValues): string {
   lines.push('')
   lines.push(...inquiryLines(values))
   lines.push('')
+
+  lines.push(...photoLines(photos, false))
 
   if (values.gigafileUrl) {
     lines.push(RULE)
