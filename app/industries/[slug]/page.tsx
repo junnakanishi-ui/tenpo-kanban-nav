@@ -64,9 +64,9 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   const picks = lp.recommended.flatMap((r) => {
     const t = typeBySlug[r.slug]
     if (!t) return []
-    const shot = lp.gallery.find((g) => g.tag && t.name.includes(g.tag) && !used.has(g.src))
-    if (shot) used.add(shot.src)
-    return [{ r, t, image: shot ? { src: shot.src, alt: shot.alt } : { src: t.img, alt: t.alt } }]
+    const shot = r.image ?? lp.gallery.find((g) => g.tag && t.name.includes(g.tag) && !used.has(g.src)) ?? { src: t.img, alt: t.alt }
+    used.add(shot.src)
+    return [{ r, t, image: { src: shot.src, alt: shot.alt } }]
   })
   const shots = lp.gallery.filter((g) => !used.has(g.src))
 

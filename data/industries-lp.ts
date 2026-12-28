@@ -11,7 +11,8 @@ export type IndustryLP = {
   /** この業種の看板でよくある課題 */
   pains: { title: string; desc: string }[]
   /** おすすめの看板セット（signTypes の slug を参照） */
-  recommended: { slug: string; role: string; reason: string; price: string }[]
+  /** image：業種に合う写真。省略時は、下の写真一覧にある同じ種類の写真→看板の種類の代表写真 の順に使う */
+  recommended: { slug: string; role: string; reason: string; price: string; image?: { src: string; alt: string } }[]
   gallery: { src: string; alt: string; caption: string; tag?: string }[]
   copy: { title: string; lines: string[] }[]
   plans: { id: string; title: string; budget: string; desc: string; items: string[]; total: string }[]
@@ -50,7 +51,7 @@ export const INDUSTRY_LPS: IndustryLP[] = [
     ],
     recommended: [
       { slug: "projecting-sign", role: "通りから見つけてもらう", reason: "歩行者の目線に入る唯一の看板。LEDタイプなら夜の集客にも。φ600 LEDで59,950円〜。", price: "25,190円〜" },
-      { slug: "plate-sign", role: "店名と業態を伝える正面看板", reason: "ファサードの定番。業態名を大きく入れたフルカラー印刷で、製作6,800円〜と手頃。", price: "6,800円〜" },
+      { slug: "plate-sign", role: "店名と業態を伝える正面看板", reason: "ファサードの定番。業態名を大きく入れたフルカラー印刷で、製作6,800円〜と手頃。", price: "6,800円〜", image: { src: `${ST}/plate-sign/hero/hero-03-ramen.jpg`, alt: "赤い枠に筆文字の店名を入れた、ラーメン店の正面の看板" } },
       { slug: "storefront-banner", role: "オープン告知・“営業中”の存在感", reason: "店頭幕でお店の雰囲気を一気に演出。ひもで固定するだけで工事不要。", price: "7,040円〜" },
       { slug: "stand-sign", role: "メニューと価格で入店を決めてもらう", reason: "おすすめ3品と価格を写真で。LED電飾スタンドなら夜の歩道で主役に。", price: "本体 6,820円〜" },
     ],
@@ -115,7 +116,7 @@ export const INDUSTRY_LPS: IndustryLP[] = [
       { title: "2階のサロンに気づいてもらえない", desc: "1階の壁から突き出す看板と、階段入口のスタンド看板で“上にある”ことを知らせます。" },
     ],
     recommended: [
-      { slug: "karup-letter", role: "世界観を伝える店名サイン", reason: "影が出る立体文字で上質な印象。白や木目調の壁に映える。6文字で39,160円〜。", price: "39,160円〜" },
+      { slug: "karup-letter", role: "世界観を伝える店名サイン", reason: "影が出る立体文字で上質な印象。白や木目調の壁に映える。6文字で39,160円〜。", price: "39,160円〜", image: { src: `${ST}/karup-letter.jpg`, alt: "白い壁に黒い立体文字で店名を付けた美容室" } },
       { slug: "window-sign", role: "目隠しとロゴを1枚で", reason: "すりガラス調フィルムにロゴを白抜き。プライバシーと看板を両立する一番人気の使い方。", price: "3,300円〜/m²" },
       { slug: "stand-sign", role: "メニュー・料金で入りやすく", reason: "料金が見えるだけで新規客の不安が消える。白枠A型が清潔感◎。", price: "本体 6,820円〜" },
       { slug: "projecting-sign", role: "空中階・路地のサロンに", reason: "通りの目線に入る突き出し看板で「2F」を知らせる。非電飾なら25,190円〜。", price: "25,190円〜" },
@@ -247,8 +248,8 @@ export const INDUSTRY_LPS: IndustryLP[] = [
       { title: "待合室が外から丸見え", desc: "すりガラス調のウィンドウフィルムでプライバシーを守りつつ、医院名と診療時間を表示できます。" },
     ],
     recommended: [
-      { slug: "stainless-letter", role: "信頼感のある医院名サイン", reason: "金属の質感で上品に。エントランスの壁面にステンレス切文字が歯科・クリニックの定番。", price: "46,860円〜" },
-      { slug: "acrylic-sign", role: "清潔感のある院名プレート", reason: "透明アクリルに医院名と診療科目。入口脇の表札タイプに最適。", price: "約1.5万円〜" },
+      { slug: "stainless-letter", role: "信頼感のある医院名サイン", reason: "金属の質感で上品に。エントランスの壁面にステンレス切文字が歯科・クリニックの定番。", price: "46,860円〜", image: { src: `${ST}/channel-letter/gallery-starfield-clinic.jpg`, alt: "白い壁に付けた、金属の質感のクリニックの立体文字" } },
+      { slug: "acrylic-sign", role: "清潔感のある院名プレート", reason: "透明アクリルに医院名と診療科目。入口脇の表札タイプに最適。", price: "約1.5万円〜", image: { src: `${ST}/acrylic-sign.jpg`, alt: "入口の横に付けた、クリニックの透明なアクリル看板" } },
       { slug: "window-sign", role: "診療科目・時間の表示と目隠し", reason: "ガラス面に診療時間、待合室はすりガラス調。費用対効果が最も高い。", price: "3,300円〜/m²" },
       { slug: "freestanding-sign", role: "駐車場・道路からの誘導", reason: "車で来院する患者さんのために。医院名・診療科目・P入口を1本で。", price: "45,210円〜" },
     ],
@@ -315,7 +316,7 @@ export const INDUSTRY_LPS: IndustryLP[] = [
     recommended: [
       { slug: "window-sign", role: "「賃貸・売買」の帯と物件掲示", reason: "黄色や青の帯で業種を大きく、物件情報のスペースは透明に残す。不動産店の定番。", price: "3,300円〜/m²" },
       { slug: "stand-sign", role: "差し替えできる物件看板", reason: "「賃貸・売買」の帯を印刷し、物件情報はクリアポケットで差し替え。", price: "本体 6,820円〜" },
-      { slug: "projecting-sign", role: "通りから見つけてもらう", reason: "「不動産」「賃貸」の2文字が読めれば十分。LEDなら夜の帰宅途中にも。", price: "25,190円〜" },
+      { slug: "projecting-sign", role: "通りから見つけてもらう", reason: "「不動産」「賃貸」の2文字が読めれば十分。LEDなら夜の帰宅途中にも。", price: "25,190円〜", image: { src: `${ST}/projecting-sign/scene-fudosan.jpg`, alt: "「賃貸・売買」と入れた、不動産店の突き出し看板" } },
       { slug: "original-nobori", role: "現地の見学会・分譲中", reason: "「見学会開催中」「分譲中」。10枚以上で1枚693〜880円、現地ごとに使い回せる。", price: "1,562円〜/枚" },
     ],
     gallery: [
@@ -376,8 +377,8 @@ export const INDUSTRY_LPS: IndustryLP[] = [
     ],
     recommended: [
       { slug: "window-sign", role: "募集・体験の告知と夜の視認", reason: "季節で貼り替えやすく、夜は教室の明かりで光る。塾の看板の主役。", price: "3,300円〜/m²" },
-      { slug: "plate-sign", role: "信頼感のある塾名看板", reason: "白・紺・緑の落ち着いた配色で「個別指導」「対象学年」を明記。", price: "6,800円〜" },
-      { slug: "projecting-sign", role: "2階教室を通りに知らせる", reason: "通学路の目線に入る突き出し看板。「2F」の案内つきで。", price: "25,190円〜" },
+      { slug: "plate-sign", role: "信頼感のある塾名看板", reason: "白・紺・緑の落ち着いた配色で「個別指導」「対象学年」を明記。", price: "6,800円〜", image: { src: `${ST}/plate-sign/scene-juku.jpg`, alt: "入口の横の壁に付けた、学習塾のプレート看板" } },
+      { slug: "projecting-sign", role: "2階教室を通りに知らせる", reason: "通学路の目線に入る突き出し看板。「2F」の案内つきで。", price: "25,190円〜", image: { src: `${ST}/projecting-sign/scene-juku.jpg`, alt: "「個別指導」「2F」と入れた、学習塾の突き出し看板" } },
       { slug: "original-nobori", role: "募集期の“今”を伝える", reason: "「生徒募集中」「無料体験」。10枚なら1枚880円前後で複数教室に。", price: "1,562円〜/枚" },
     ],
     gallery: [
@@ -439,7 +440,7 @@ export const INDUSTRY_LPS: IndustryLP[] = [
     recommended: [
       { slug: "stainless-letter", role: "エントランスの社名サイン", reason: "ヘアライン仕上げの金属文字で信頼感。壁から浮かせると影が出て上質に。", price: "46,860円〜" },
       { slug: "window-sign", role: "ガラス面の社名と会議室の目隠し", reason: "エントランスのガラスに社名ロゴ、会議室はすりガラス調。内装サインまで一式で。", price: "3,300円〜/m²" },
-      { slug: "acrylic-sign", role: "表札・ドアサイン", reason: "透明アクリルに社名と部屋名。士業事務所やテナントの定番。", price: "約1.5万円〜" },
+      { slug: "acrylic-sign", role: "表札・ドアサイン", reason: "透明アクリルに社名と部屋名。士業事務所やテナントの定番。", price: "約1.5万円〜", image: { src: `${ST}/acrylic-sign/industries/industry-office.jpg`, alt: "入口の壁に付けた、会社の透明なアクリル看板" } },
       { slug: "channel-letter", role: "ファサードに社名を光らせる", reason: "自社ビルや路面のオフィスは、チャンネル文字で夜も存在感を。", price: "約14万円〜" },
     ],
     gallery: [
@@ -505,7 +506,7 @@ export const INDUSTRY_LPS: IndustryLP[] = [
       { slug: "freestanding-sign", role: "敷地入口の社名と誘導", reason: "道路際に社名と搬入口の案内。野立て看板2本足で情報量を確保。", price: "45,210円〜" },
       { slug: "plate-sign", role: "建物壁面の社名・区画表示", reason: "大型アルミ複合板に社名。構内の安全表示や区画表示も同じ仕様で統一。", price: "6,800円〜" },
       { slug: "channel-letter", role: "建物に社名を光らせる", reason: "幹線道路沿いの工場は、大型のチャンネル文字で社名を遠くから。", price: "約14万円〜" },
-      { slug: "storefront-banner", role: "求人・イベントの告知", reason: "フェンスに横断幕で「スタッフ募集」。メッシュ素材なら風に強い。", price: "13,090円〜" },
+      { slug: "storefront-banner", role: "求人・イベントの告知", reason: "フェンスに横断幕で「スタッフ募集」。メッシュ素材なら風に強い。", price: "13,090円〜", image: { src: `${ST}/storefront-banner/spec-mesh.jpg`, alt: "フェンスに張った、風を通すメッシュの幕" } },
     ],
     gallery: [
       { src: `${ST}/freestanding-sign/gallery-factory.jpg`, alt: "工場の入口に立つ、縦長の社名看板", caption: "工場の入口に立てた縦長の看板。社名と工場名がひと目でわかる", tag: "自立看板" },
@@ -566,8 +567,8 @@ export const INDUSTRY_LPS: IndustryLP[] = [
     recommended: [
       { slug: "projecting-sign", role: "通りから“コーヒーがある”を知らせる", reason: "木目調やスチールの小ぶりな突き出し看板がカフェの定番。非電飾なら25,190円〜、夜も営業するならLEDを。", price: "25,190円〜" },
       { slug: "stand-sign", role: "手書き黒板で“今日”を伝える", reason: "黒板A型に本日のコーヒー、ケーキ、価格。毎日書き換える手書きの温度感がカフェらしさに。", price: "本体 6,820円〜" },
-      { slug: "karup-letter", role: "世界観を伝える店名サイン", reason: "影の出る立体文字で上質に。木壁・白壁・黒壁のどれにも映える。6文字で39,160円〜。", price: "39,160円〜" },
-      { slug: "window-sign", role: "営業時間・テイクアウトの表示", reason: "ガラスに白文字で「COFFEE / TAKE OUT / 8:00-18:00」。すりガラス調にすれば窓際席の目隠しも。", price: "3,300円〜/m²" },
+      { slug: "karup-letter", role: "世界観を伝える店名サイン", reason: "影の出る立体文字で上質に。木壁・白壁・黒壁のどれにも映える。6文字で39,160円〜。", price: "39,160円〜", image: { src: `${ST}/karup-letter/industries/industry-restaurant.jpg`, alt: "木のドアの横の壁に付けた、カフェの立体文字" } },
+      { slug: "window-sign", role: "営業時間・テイクアウトの表示", reason: "ガラスに白文字で「COFFEE / TAKE OUT / 8:00-18:00」。すりガラス調にすれば窓際席の目隠しも。", price: "3,300円〜/m²", image: { src: `${ST}/window-sign/gallery-hidamari.jpg`, alt: "すりガラス調のシートに店名を入れたカフェの窓" } },
     ],
     gallery: [
       { src: `${ST}/channel-letter/gallery-orvena-lit.jpg`, alt: "黒壁に白く光るカフェのチャンネル文字", caption: "黒壁×白発光のチャンネル文字。夜のカフェを上質に照らす", tag: "チャンネル文字" },
@@ -762,10 +763,10 @@ export const INDUSTRY_LPS: IndustryLP[] = [
       { title: "焼きたての時間や本日のケーキが伝わらない", desc: "毎日変わる情報は黒板へ。「焼きたて 11:00／15:00」の一言が、通りすがりの人の足を止めます。" },
     ],
     recommended: [
-      { slug: "karup-letter", role: "やさしく上質な店名サイン", reason: "ぽってりとした立体文字で親しみと品のよさを。筆記体や丸ゴシックと相性がよく、白壁・木目に映える。", price: "39,160円〜" },
+      { slug: "karup-letter", role: "やさしく上質な店名サイン", reason: "ぽってりとした立体文字で親しみと品のよさを。筆記体や丸ゴシックと相性がよく、白壁・木目に映える。", price: "39,160円〜", image: { src: `${ST}/channel-letter/gallery-muginoho.jpg`, alt: "れんがの壁に付けた、ぽってりした書体のパン屋の立体文字" } },
       { slug: "projecting-sign", role: "住宅街の通りで見つけてもらう", reason: "丸型やパンのシルエットの突き出し看板がパン屋の定番。小ぶりでも“ここにある”が伝わる。", price: "25,190円〜" },
       { slug: "stand-sign", role: "焼きたて時間・本日のケーキを手書きで", reason: "黒板A型に「焼きたて 11時」「本日のケーキ」。毎日書き換える鮮度が集客に。", price: "本体 6,820円〜" },
-      { slug: "window-sign", role: "営業時間・予約・ギフト対応を表示", reason: "ガラスに白文字で営業時間と「ホールケーキ ご予約承ります」。ショーケースを隠さない配置で。", price: "3,300円〜/m²" },
+      { slug: "window-sign", role: "営業時間・予約・ギフト対応を表示", reason: "ガラスに白文字で営業時間と「ホールケーキ ご予約承ります」。ショーケースを隠さない配置で。", price: "3,300円〜/m²", image: { src: `${ST}/window-sign/whatis-open-install.jpg`, alt: "ガラスに「OPEN 8:00-18:00」の白い文字を貼っているところ" } },
     ],
     gallery: [
       { src: `${ST}/channel-letter/gallery-patisserie.jpg`, alt: "パティスリーの筆記体のチャンネル文字", caption: "筆記体のチャンネル文字。夜も上品に灯るパティスリーの店名", tag: "チャンネル文字" },
@@ -831,7 +832,7 @@ export const INDUSTRY_LPS: IndustryLP[] = [
       { slug: "projecting-sign", role: "夜の通りに“営業中”と階数を光らせる", reason: "バー・スナックの看板の主役。黒地に金や白の文字で上質に、「3F」の階数表示を忘れずに。", price: "59,950円〜" },
       { slug: "stand-sign", role: "階段入口の電飾スタンドで入りやすく", reason: "ビル入口に置いて「カラオケあり」「チャージ○○円」を。光るスタンドが暗い階段の不安を消す。", price: "電飾 約3万円〜" },
       { slug: "channel-letter", role: "店名を上質に光らせる", reason: "セリフ体や筆記体のチャンネル文字で、夜の通りに大人の雰囲気を。バックライトならやわらかく。", price: "約14万円〜" },
-      { slug: "acrylic-sign", role: "ドア横の上品な店名プレート", reason: "透明アクリルに金文字で店名とシステム料金。オーセンティックバーの“控えめな目印”に。", price: "約1.5万円〜" },
+      { slug: "acrylic-sign", role: "ドア横の上品な店名プレート", reason: "透明アクリルに金文字で店名とシステム料金。オーセンティックバーの“控えめな目印”に。", price: "約1.5万円〜", image: { src: `${ST}/acrylic-sign/types/type-black.jpg`, alt: "黒いアクリルに金色の文字を入れたバーの看板" } },
     ],
     gallery: [
       { src: `${ST}/projecting-sign/gallery-bar-night.jpg`, alt: "ライトで照らしたバーの店名と丸い看板", caption: "大きな店名をライトで照らし、横に丸い看板。遠くからも近くからも見つかる", tag: "立体文字" },

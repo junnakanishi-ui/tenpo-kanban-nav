@@ -1577,7 +1577,7 @@ Cream-colored Japanese bakery facade with a warm wooden fascia sign reading "パ
 - 場所：業種の代表写真
 - 比率：4:3（目安 1600×1200px）／優先度：B
 - 保存先：`public/images/visual/industry-bar-snack.jpg`
-- 現在の代替写真：`/images/sign-types/projecting-sign/gallery-bar-night.jpg`
+- 現在の代替写真：`/images/sign-types/projecting-sign/gallery-bar-mimoza.jpg`
 - alt（生成後）：階数ごとに店名を表示した雑居ビルのバー・スナックの袖看板（夜）
 
 ```
