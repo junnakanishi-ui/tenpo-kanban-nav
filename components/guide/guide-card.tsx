@@ -36,7 +36,7 @@ export function GuideCard({ article, compact }: Props) {
         <h3 className={`mt-1 font-black leading-[1.5] text-primary group-hover:underline group-hover:underline-offset-4 ${compact ? "text-[17px] sm:text-lg md:text-xl" : "text-lg md:text-xl"}`}>
           <Jp>{head}</Jp>
         </h3>
-        <span className={`mt-1.5 text-[15px] leading-[1.75] text-foreground md:text-base ${compact ? "hidden sm:line-clamp-3" : "line-clamp-3"}`}>{sub ?? article.summary[0] ?? article.description}</span>
+        <span className={`mt-1.5 text-[15px] leading-[1.75] text-foreground md:text-base ${compact ? "hidden sm:line-clamp-3" : "line-clamp-3"}`}><Jp>{sub ?? article.summary[0] ?? article.description}</Jp></span>
         <time dateTime={article.updatedAt ?? article.publishedAt} className={`mt-2 text-[15px] text-foreground ${compact ? "hidden sm:block" : "block"}`}>
           {formatDate(article.updatedAt ?? article.publishedAt)}
         </time>

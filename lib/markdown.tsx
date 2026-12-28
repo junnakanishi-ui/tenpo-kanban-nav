@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { Fragment, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "@/components/site/link"
 import { EcLink } from "@/components/guide/ec-link"
@@ -199,24 +199,27 @@ export function renderInline(text: string, location = "article"): ReactNode[] {
     if (link) {
       const [, label, href] = link
       const cls = "font-bold text-primary underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
-      if (href.startsWith("/") || href.startsWith("#")) {
-        return (
-          <Link key={i} href={href} className={cls}>
-            {label}
+      // リンクの前と、リンクの言葉の文節でも折り返せるようにする（表のせまいマスで、ひとかたまりになってはみ出すのを防ぐ）
+      const gap = i > 0 && !/[（「『【]$/.test(parts[i - 1]) ? <wbr /> : null
+      const anchor =
+        href.startsWith("/") || href.startsWith("#") ? (
+          <Link href={href} className={cls}>
+            {jp(label)}
           </Link>
-        )
-      }
-      if (href.includes("trade-sign.com")) {
-        return (
-          <EcLink key={i} href={href} location={`inline:${location}`} className={cls}>
-            {label}
+        ) : href.includes("trade-sign.com") ? (
+          <EcLink href={href} location={`inline:${location}`} className={cls}>
+            {jp(label)}
           </EcLink>
+        ) : (
+          <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+            {jp(label)}
+          </a>
         )
-      }
       return (
-        <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-          {label}
-        </a>
+        <Fragment key={i}>
+          {gap}
+          {anchor}
+        </Fragment>
       )
     }
     return <span key={i}>{part}</span>
@@ -226,27 +229,38 @@ export function renderInline(text: string, location = "article"): ReactNode[] {
 /**
  * 記事の表。3列以上の表は、スマホでは1行ずつのまとまりにして縦に並べる（横にずらさなくても全部読める）。
  */
+/** 文字の幅を「漢字何文字ぶんか」で数える（数字や記号は約0.58文字ぶん） */
+function widthInKanji(cell: string): number {
+  const text = cell.replace(/\*\*/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+  return [...text].reduce((n, c) => n + (/[\x20-\x7e]/.test(c) ? 0.58 : 1), 0)
+}
+
 function ArticleTable({ header, rows, location }: { header: string[]; rows: string[][]; location: string }) {
   const stack = header.length > 2
   // 見出しが短い表は「見出し：中身」を横に、長い表は見出しの下に中身を置く
   const side = header.slice(1).every((h) => h.replace(/\*\*/g, "").length <= 8)
   // 1列目が「黄」「5cm」のように短いと何のことかわからないので、スマホでは見出しも一緒に出す
   const named = stack && rows.every((r) => (r[0] ?? "").replace(/\*\*/g, "").length <= 6)
+  // PCでは、短い項目名・金額・期間を途中で折り返さない（「7〜／10営業日」「13,200円／〜」を防ぐ）。
+  // 列が多い表ほど短いものだけにして、表の幅からはみ出さないようにする。
+  // <wbr> は nowrap でも改行してしまうので、この場合は jp() を通さない
+  const maxLen = header.length <= 3 ? [12, 9] : header.length === 4 ? [9, 6.5] : [6.5, 5.6]
+  const oneLine = (c: string, j: number) => stack && widthInKanji(c) <= maxLen[j === 0 ? 0 : 1]
   return (
-    <div className="mt-6 overflow-hidden rounded-2xl ring-1 ring-border">
-      <table role="table" className={`w-full border-collapse text-base ${stack ? "max-md:block" : ""}`}>
-        <thead className={stack ? "max-md:sr-only" : ""}>
+    <div className="@container mt-6 overflow-hidden rounded-2xl ring-1 ring-border md:overflow-x-auto">
+      <table role="table" className={`article-table w-full border-collapse text-base ${stack ? "@max-[700px]:block" : ""}`}>
+        <thead className={stack ? "@max-[700px]:sr-only" : ""}>
           <tr role="row" className="bg-primary text-left text-primary-foreground">
             {header.map((h, j) => (
-              <th key={j} role="columnheader" className="px-4 py-3 font-bold">
-                {renderInline(h, location)}
+              <th key={j} role="columnheader" className="jp px-4 py-3 font-bold">
+                {jp(renderInline(h, location))}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody role="rowgroup" className={stack ? "max-md:block" : ""}>
+        <tbody role="rowgroup" className={stack ? "@max-[700px]:block" : ""}>
           {rows.map((row, r) => (
-            <tr key={r} role="row" className={`${r % 2 === 0 ? "bg-card" : "bg-secondary/60"} ${stack ? "max-md:block max-md:px-4 max-md:py-4" : ""}`}>
+            <tr key={r} role="row" className={`${r % 2 === 0 ? "bg-card" : "bg-secondary/60"} ${stack ? "@max-[700px]:block @max-[700px]:px-4 @max-[700px]:py-4" : ""}`}>
               {row.map((c, j) => (
                 <td
                   key={j}
@@ -256,11 +270,11 @@ function ArticleTable({ header, rows, location }: { header: string[]; rows: stri
                     !stack
                       ? `px-4 py-3 ${j === 0 ? "w-[34%] md:w-[30%]" : ""}`
                       : j === 0
-                        ? `max-md:block max-md:pb-1 max-md:text-[17px] max-md:font-black md:px-4 md:py-3 ${named ? "max-md:before:mr-3 max-md:before:text-[15px] max-md:before:font-bold max-md:before:text-foreground max-md:before:content-[attr(data-label)]" : ""}`
-                        : `${side ? "max-md:grid max-md:grid-cols-[7.75rem_minmax(0,1fr)] max-md:gap-2 max-md:pt-1" : "max-md:block max-md:pt-2 max-md:before:block"} max-md:before:text-[15px] max-md:before:font-bold max-md:before:leading-[1.87] max-md:before:text-accent max-md:before:content-[attr(data-label)] md:px-4 md:py-3`
+                        ? `@max-[700px]:block @max-[700px]:pb-1 @max-[700px]:text-[17px] @max-[700px]:font-black @min-[700px]:px-4 @min-[700px]:py-3 ${named ? "@max-[700px]:before:mr-3 @max-[700px]:before:text-[15px] @max-[700px]:before:font-bold @max-[700px]:before:text-foreground @max-[700px]:before:content-[attr(data-label)]" : ""}`
+                        : `${side ? "@max-[700px]:grid @max-[700px]:grid-cols-[7.75rem_minmax(0,1fr)] @max-[700px]:gap-2 @max-[700px]:pt-1" : "@max-[700px]:block @max-[700px]:pt-2 @max-[700px]:before:block"} @max-[700px]:before:text-[15px] @max-[700px]:before:font-bold @max-[700px]:before:leading-[1.87] @max-[700px]:before:text-accent @max-[700px]:before:content-[attr(data-label)] @min-[700px]:px-4 @min-[700px]:py-3`
                   }`}
                 >
-                  <span>{renderInline(c, location)}</span>
+                  {oneLine(c, j) ? <span className="@min-[700px]:whitespace-nowrap">{renderInline(c, location)}</span> : <span className="jp">{jp(renderInline(c, location))}</span>}
                 </td>
               ))}
             </tr>
@@ -351,7 +365,7 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNod
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-muted">
               <Image src={b.src} alt={b.alt} fill sizes="(min-width: 1024px) 760px, 100vw" className="object-cover" />
             </div>
-            {b.caption && <figcaption className="mt-2.5 text-[15px] leading-relaxed text-foreground md:text-base">{b.caption}</figcaption>}
+            {b.caption && <figcaption className="jp mt-2.5 text-[15px] leading-relaxed text-foreground md:text-base">{jp(b.caption)}</figcaption>}
           </figure>
         )
       case "hr":

@@ -1,3 +1,4 @@
+import { jp } from "@/components/site/jp"
 import type { Heading } from "@/lib/markdown"
 
 export function ArticleToc({ headings, className = "" }: { headings: Heading[]; className?: string }) {
@@ -11,7 +12,7 @@ export function ArticleToc({ headings, className = "" }: { headings: Heading[]; 
           <li key={h.id}>
             <a href={`#${h.id}`} className="flex gap-2.5 text-[15px] leading-[1.6] text-foreground hover:text-primary hover:underline hover:underline-offset-4 md:text-base">
               <span className="w-5 shrink-0 text-right font-black text-accent">{i + 1}</span>
-              <span>{h.text}</span>
+              <span className="jp">{jp(h.text)}</span>
             </a>
           </li>
         ))}

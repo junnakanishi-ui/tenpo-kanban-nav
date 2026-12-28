@@ -142,6 +142,12 @@
     /* 最後の行に1〜2文字だけ残るのを避ける（対応ブラウザ） */
     text-wrap: pretty;
   }
+  li,
+  dd,
+  td,
+  figcaption {
+    text-wrap: pretty;
+  }
   /* 見出し：行の長さを揃え、文節の途中で折り返さない（対応ブラウザ） */
   h1,
   h2,
@@ -194,6 +200,10 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
   line-break: strict;
+}
+/* 記事の表：列をせまくするために語の途中で折らない（いちばん長い語が入る幅を、列の最小の幅にする） */
+.article-table .jp {
+  overflow-wrap: break-word;
 }
 
 /* ヒーローの大見出し：いちばん長い行が枠に収まる文字サイズにする（FitTitle） */

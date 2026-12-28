@@ -38,6 +38,9 @@ export const EC = {
   laminate: `${EC_BASE}/laminate/`,
   inkjet: `${EC_BASE}/inkjet/`,
   whiteboard: `${EC_BASE}/whiteboard/`,
+  wooden: `${EC_BASE}/main/wooden/index.html`,
+  noren: `${EC_BASE}/curtain/04/`,
+  hangingLed: `${EC_BASE}/largesign/09/`,
 } as const
 
 export const EC_LINKS = {
@@ -56,6 +59,9 @@ export const EC_LINKS = {
   wallsign: { item: "サインプレート", label: "既製のサインプレート（OPEN／営業中／トイレ など）", href: EC.wallsign, note: "よく使う表示は既製品が早くて安い。オリジナル印刷も可。", photo: { src: "/images/explain/ec/wallsign.webp", alt: "OPEN・トイレ・営業中などの小さなサインプレート" }, sign: "plate-sign" },
   tarpaulin: { item: "横断幕・懸垂幕", label: "ターポリン横断幕・懸垂幕（オリジナル印刷）", href: EC.tarpaulin, note: "サイズ指定でオリジナル印刷。ハトメ加工済みで届きます。", photo: { src: "/images/sign-types/storefront-banner/spec-grommet.jpg", alt: "端にハトメ（ひもを通す金具）を付けた幕" }, sign: "storefront-banner" },
   curtain: { item: "店頭幕・日よけ幕", label: "店頭幕・日よけ幕（オリジナル）", href: EC.curtain, note: "店名入りの店頭幕を1枚から。工事不要で店の印象が変わります。", photo: { src: "/images/sign-types/storefront-banner/gallery-bakery.jpg", alt: "パンの写真を入れた店頭幕を張ったパン屋" }, sign: "storefront-banner" },
+  wooden: { item: "木製・木目のスタンド", label: "木製・木目のスタンドとフレーム", href: EC.wooden, note: "木製の手書きスタンド4,917円〜。イーゼルや木目のポスターフレームも。", photo: { src: "/images/sign-types/projecting-sign/gallery-coffee-wood.jpg", alt: "木の枠の手書きスタンドを店先に置いたベーカリーカフェ" }, sign: "stand-sign" },
+  noren: { item: "のれん", label: "のれん（既製の文字入り・無地）", href: EC.noren, note: "「生そば」「いらっしゃいませ」などは既製品が早くて安い。", photo: { src: "/images/explain/scene/wood-soba.jpg", alt: "紺色ののれんを掛けたそば店の入口" }, sign: "storefront-banner" },
+  hangingLed: { item: "室内用の光る吊り看板", label: "光る丸型の吊り看板（室内用）", href: EC.hangingLed, note: "直径45〜60cm。天井から下げるパイプの長さも選べます。", photo: { src: "/images/explain/scene/hang-round.jpg", alt: "カフェの天井からパイプで下げた、光る丸い看板" }, sign: "projecting-sign" },
   tape: { item: "看板用の両面テープ", label: "看板用両面テープ・施工用品", href: EC.tape, note: "屋外用の強力両面テープ、プライマー、シーリング材など。" },
   lighting: { item: "看板用のライト", label: "看板用LED照明・スポットライト", href: EC.lighting, note: "アームスポットやバーライト。既存看板を夜も見せるための照明。", photo: { src: "/images/explain/ec/lighting.webp", alt: "看板を上から照らすアームライト" }, sign: "led-sign" },
   floorsign: { item: "フロアサイン", label: "フロアサイン・案内スタンド", href: EC.floorsign, note: "店内外の誘導・順路表示に。" },

@@ -203,6 +203,12 @@ def backdrop(color='#efe9df',floor_z=0,back_y=1.2,w=8,rough=0.7,r=0.5):
     return o
 def render(name,q=90):
     s=bpy.context.scene; p=os.path.join(R,'out',name+'.png'); s.render.filepath=p; s.render.image_settings.file_format='PNG'
+    part=os.environ.get('PART')   # 一部だけ描き直して元の絵に貼る。左上からの割合で PART="x0,y0,x1,y1"
+    if part:
+        from PIL import Image
+        x0,y0,x1,y1=[float(v) for v in part.split(',')]; r=s.render; r.use_border=True; r.use_crop_to_border=False; r.border_min_x=x0; r.border_max_x=x1; r.border_min_y=1-y1; r.border_max_y=1-y0
+        q=p.replace('.png','-part.png'); r.filepath=q; bpy.ops.render.render(write_still=True); a=Image.open(p).convert('RGB'); b=Image.open(q).convert('RGB'); w,h=a.size
+        bx=(int(x0*w)+2,int(y0*h)+2,int(x1*w)-2,int(y1*h)-2); a.paste(b.crop(bx),bx[:2]); a.save(p); os.remove(q); print(f'RENDERED {name} part',flush=True); return p
     t=time.time(); bpy.ops.render.render(write_still=True); print(f'RENDERED {name} {time.time()-t:.1f}s',flush=True); return p
 DRAFT=os.environ.get('DRAFT')
 def quality(w,h,samples,**k):

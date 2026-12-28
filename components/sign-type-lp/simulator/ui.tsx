@@ -291,15 +291,6 @@ export function ResultPanel({ location, rows, choice, onChoice, only, install, i
   return (
     <div className="rounded-3xl bg-card p-5 md:p-7">
       <h3 className="text-[1.1875rem] font-black leading-snug text-primary md:text-[1.375rem]">お見積もりの目安</h3>
-      <dl className="mt-3 divide-y divide-border border-y border-border">
-        {rows.map((r) => (
-          <div key={r.label} className="flex justify-between gap-4 py-2 text-[15px] md:text-base">
-            <dt className="shrink-0 text-foreground">{r.label}</dt>
-            <dd className="text-right font-bold text-primary">{r.value}</dd>
-          </div>
-        ))}
-      </dl>
-
       {install == null ? (
         <div className="mt-5 rounded-2xl bg-secondary p-4">
           <p className="text-base font-black text-primary">合計の目安</p>
@@ -350,6 +341,17 @@ export function ResultPanel({ location, rows, choice, onChoice, only, install, i
         <Jp>無料です。翌営業日までに正式な金額をお返事します。</Jp>
       </p>
       <LineButton label="LINEで聞いてみる" location={`${location}-result`} className="mt-3 w-full" />
+
+      {/* 金額とボタンを先に出し、選んだ内容はその下に（PCでは横についてくる欄なので、ボタンが画面の下に隠れないように） */}
+      <p className="mt-6 text-base font-black text-primary">選んだ内容</p>
+      <dl className="mt-2 divide-y divide-border border-y border-border">
+        {rows.map((r) => (
+          <div key={r.label} className="flex justify-between gap-4 py-2 text-[15px] md:text-base">
+            <dt className="shrink-0 text-foreground">{r.label}</dt>
+            <dd className="text-right font-bold text-primary">{r.value}</dd>
+          </div>
+        ))}
+      </dl>
 
       <details className="group mt-4 rounded-2xl bg-secondary px-4 py-3.5">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-bold text-primary [&::-webkit-details-marker]:hidden md:text-base">

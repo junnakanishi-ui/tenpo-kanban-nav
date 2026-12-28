@@ -38,12 +38,14 @@
 - 段落（1行＝1段落。行内改行はしない）
 - `- 箇条書き` / `1. 番号付き`
 - 表：`| 列 | 列 |` ＋ 2行目に `| --- | --- |`。3列以上の表は、スマホでは「1行＝1枚のカード」に変わる。くらべたい物（やり方・看板の種類）を**行**に置くと、カードになっても読みやすい（列に置くと、合計がばらばらになる）
+- 表のマスは短く：**1マスに1つのことだけ**書き、くわしい条件や別の値段は表の下に文章で足す。項目名・金額・期間は、PCでは途中で折れずに1行で出る（目安は、3列の表で項目名12文字・中身9文字、4列で9・6文字、5列で6・5文字まで。数字は1文字を約0.6文字と数える）。「インクジェット出力シート」のように長いひとつながりの語は、ほかの列をせまくするので短く言いかえる。
 - `> **ポイント**：〜` 引用はポイント枠として表示される
 - `**太字**`、`[リンク文言](/sign-types/plate-sign)`（内部リンクは相対パス、ECは `https://www.trade-sign.com/...` の絶対URL）
 - 画像：`![alt](/images/...jpg "キャプション")` を 2〜4 枚。パスは「使える画像」から。
 - `[[cta]]`：相談CTAカードを挿入（本文の真ん中あたりに 1 回）
 - `[[ec]]`：EC送客ボックスを挿入（ec を指定した記事で、資材の話の直後に 1 回。入れなければ本文末尾に自動表示）
 - 図を差し込む記号（知らない人には文章より先に図を見せる）：`[[map]]`（店のどこに何が付くか）、`[[dresser]]`（同じ店に看板を付け替え）、`[[look:led-sign]]`（その看板が付いた店）、`[[anatomy:led-sign]]`（つくりの図）、`[[colors]]`、`[[fonts]]`、`[[spots:parking]]`（1枚の絵に番号を置いて説明）、`[[pair:inuki]]`（2枚を見くらべる）。spots と pair の中身は `data/article-figures.ts` に足す
+- **題名は「主題｜副題」の形で書く**：「｜」の前が大きな見出し、後ろが一段小さい副題になる。主題は全角13文字くらいまでだと、スマホで1行に収まる。スマホでは、そのすぐ下に代表画像が出る
 - テンプレートリテラル内なので、バッククォート `\`` と `${` は使わない。画像パスは `${ST}/...` の形で変数を使ってよい（ST = "/images/sign-types"）。
 
 ## 記事の構成テンプレート
@@ -91,7 +93,12 @@
 ### 通販の価格（サインシティの商品ページで 2026-12-28 に確認。税込。書くときは「2026年12月時点」と添える）
 - 駐車場用の商品 約2,500点（/parkingsign/）。デザイン済みの板は約1,000種類で、電話番号や区画番号の入れ替えができる：横30×縦7.5cm 1,100円、横30×縦45cm 3,190円、横45×縦60cm 5,500円、横60×縦91cm 7,920円
 - 満車・空車の札が付いた看板（横91×縦60cm）12,870円〜、駐車場ののぼり 1,562円〜、路面に貼る番号 633円〜、路面表示のシート 3,520円〜
+- 木製・木目のスタンド（/main/wooden/index.html）：木製の手書きスタンド（A型・片面）4,917円〜、両面の黒板スタンド 4,983円〜、アンティーク調のA型 11,352円、黒板サインボード（横90×縦120cm）18,480円、屋外用の木目スタンド（A1・両面）36,190円、木製イーゼル 5,148円〜。天然木の板だけの売り場（/itazai/09/）は商品が無いので案内しない
+- のれん（/curtain/04/）：「生そば」5,632円、「いらっしゃいませ」5,940円
+- 室内用の光る丸い吊り看板（/largesign/09/）：直径45cm 片面55,000円〜・両面58,080円〜、直径60cm 両面・黒 60,885円〜。**室内用なので、外に付ける話には使わない**。取扱説明では、床から看板の下まで2.2m以上あける
 ### 一般知識（書いてよい範囲）
+- 吊り下げ看板：床から看板の下まで2.2m以上（店の中）。歩道の上に出るときは2.5m以上が目安で、道路占用許可が関係する。外では2か所以上で吊る（1か所だと回って読めない）。天井の石こうの板だけに留めない。電気の線をつなぐ工事は電気工事士の仕事
+- 木の看板：雨ざらしで手入れをしないと数年で色あせと割れ。軒下に付け、数年ごとに塗り直す。**本物の木の看板を当社で作れるかは未確認**なので、「まずご相談ください」と書く（断言しない）
 - 屋外広告物：屋外広告物法に基づき各都道府県・政令市・中核市などが条例を定める。一定の大きさ（多くの自治体で表示面積の合計が一定㎡を超える場合）や高さ（地上4mを超えるなど）で許可申請が必要。禁止区域・許可区域の区分がある。許可には手数料と更新がある。一定規模以上の看板は設置後に有資格者（屋外広告士等）による定期点検・報告を求める自治体が増えている。2015年の札幌の看板落下事故以降、安全点検の義務化が進んだ。
 - 整骨院・接骨院・鍼灸院の看板の文言：広告できる内容が法律（柔道整復師法24条、あはき法7条）で限られる。書けるのは院名、場所、電話番号、受付時間、休診日、ほねつぎ・接骨／はり・きゅう、予約制、夜間や休日の施術、出張、駐車場など。**症状名・料金・「交通事故治療」「各種保険取扱い」は文例にしない**（違反の例に挙げる自治体がある。2026-12-28 に全ページの文例から外した）。整体院は対象外だが「治療」「治る」は使えない。医療機関は医療広告ガイドライン。歯科で看板に出せる科名は、歯科・小児歯科・矯正歯科・歯科口腔外科。
 - 道路使用許可：道路上に作業車・足場を置く施工は警察署への道路使用許可が必要。突き出し看板が道路上空に出る場合は道路占用許可が必要な場合がある。
@@ -124,12 +131,13 @@
 - ウィンドウサイン：${ST}/window-sign/ hero.jpg, gallery-fudosan.jpg, gallery-dental.jpg, gallery-juku.jpg, gallery-nail.jpg, gallery-ramen.jpg, gallery-zeirishi.jpg, var-frosted-office.jpg, var-hair-salon.jpg, install-measure.jpg, install-open.jpg, whatis-cutting.jpg, whatis-tools.jpg, flow-consult.jpg
 - のぼり：${ST}/original-nobori/ case-crepe-wagon.jpg, case-kakigori-car.jpg（ソフトクリーム・かき氷ののぼり）, case-kitchen-car-event.jpg（韓国料理）。case-event-park.jpg（のぼりはほとんど写っていない）と case-green-banners.jpg（もみほぐしの緑の布幕）は、のぼりの説明には使わない
 - 作った画像（のぼり・駐車場・工場など）：/images/explain/scene/ nobori-lunch.jpg, nobori-ramen.jpg, nobori-juku.jpg, nobori-school.jpg, nobori-house.jpg, nobori-seitai.jpg, nobori-ready.jpg, nobori-event.jpg, nobori-large.jpg, nobori-both.jpg, nobori-mini.jpg, pole-parking.jpg, stand-plate.jpg, banner-tate.jpg, yard-factory.jpg, magnet-car.jpg, parking-map.jpg（歯科医院の駐車場の見取り図）, parking-fence.jpg（フェンスに付けた駐車場の看板6枚）, inuki-old.jpg（前の店の色あせた看板が残る空き店舗）, inuki-swap.jpg（面を外してLEDが見える電飾看板と、立てかけた新しい面）, inuki-fit.jpg（新しい面を箱にはめているところ）, open-day.jpg（開店の日の幕・のぼり・スタンド看板）
+- 作った画像（木の看板・吊り下げ看板）：/images/explain/scene/ wood-soba.jpg（一枚板に「そば処 木むら」、紺ののれん）, wood-letters.jpg（木の板3枚。上から彫る・印刷・立体文字）, wood-real.jpg・wood-print.jpg（本物の木と、木目を印刷した板の角）, wood-new.jpg・wood-old.jpg（同じ看板の新品と、灰色にあせて割れた姿）, hang-cafe.jpg（れんがの壁から鎖で下げた「COFFEE」）, hang-places.jpg（パン屋の4か所）, hang-inside.jpg（店内の「ご注文はこちら」「お手洗い」）, hang-height.jpg（床から2.2mの図）, hang-round.jpg（室内の光る丸型「CAFE」）, hang-one.jpg・hang-two.jpg（1か所吊りと2か所吊り）
 - 自立看板：${ST}/freestanding-sign/ hero.jpg, gallery-clinic-large.jpg, gallery-dental-road.jpg, gallery-factory.jpg, gallery-pole-yellow.jpg, gallery-pole-yellow-night.jpg, gallery-apartment.jpg, gallery-laundry.jpg, const-foundation.jpg, const-crane.jpg, const-anchor.jpg, const-excavator.jpg, make-welding.jpg, make-led.jpg
 - ステンレス切文字：${ST}/stainless-letter/ hero.jpg, case-01.jpg〜case-06.jpg, finish-hairline.jpg, finish-mirror.jpg, finish-paint.jpg, mounting-bolt.jpg, mounting-tape.jpg
 - 写真ガイド：/images/photo-guide/ 配下（ls で確認）
 
 ## 記事一覧（slug → カテゴリ）
-basics: types-of-signs, sign-materials, sign-size-guide, sign-in-english, led-sign-basics, facade-design, parking-signs
+basics: types-of-signs, sign-materials, sign-size-guide, sign-in-english, led-sign-basics, facade-design, parking-signs, wooden-signs, hanging-signs
 cost: sign-cost, sign-estimate-guide, useful-life-and-depreciation, sign-removal-cost, led-sign-electricity, how-to-choose-sign-company
 design: sign-design-tips, sign-fonts, sign-colors, sign-copywriting, print-data-guide, nobori-design-tips, chalkboard-sign-tips
 rules: outdoor-advertisement-ordinance, road-use-permit, tenant-sign-rules, sign-inspection-guide

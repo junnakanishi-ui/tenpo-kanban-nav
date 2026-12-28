@@ -50,14 +50,15 @@ export function LpPriceExamples({ lp }: { lp: SignTypeLP }) {
                 <h3 className="mt-3 text-xl font-black leading-snug text-primary"><Jp>{ex.title}</Jp></h3>
                 <p className="mt-2 text-base leading-[1.75] text-foreground">{ex.spec}</p>
                 <dl className="mt-4 space-y-2 border-t border-border pt-4 text-base">
-                  <div className="flex justify-between gap-3">
+                  {/* 幅が足りないときは、金額の途中で折らずに金額ごと次の行へ送る */}
+                  <div className="flex flex-wrap justify-between gap-x-3">
                     <dt className="shrink-0 text-foreground">製作費</dt>
-                    <dd className="jp text-right font-bold text-primary">{jp(ex.production)}</dd>
+                    <dd className="jp ml-auto text-right font-bold text-primary">{jp(ex.production)}</dd>
                   </div>
                   {ex.install && (
-                    <div className="flex justify-between gap-3">
+                    <div className="flex flex-wrap justify-between gap-x-3">
                       <dt className="shrink-0 text-foreground">{ex.installLabel ?? "取り付け費"}</dt>
-                      <dd className="jp text-right font-bold text-primary">{jp(ex.install)}</dd>
+                      <dd className="jp ml-auto text-right font-bold text-primary">{jp(ex.install)}</dd>
                     </div>
                   )}
                 </dl>

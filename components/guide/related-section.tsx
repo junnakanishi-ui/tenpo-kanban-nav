@@ -174,9 +174,11 @@ export function RelatedGuides({ articles }: { articles: GuideArticle[] }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[17px] font-black leading-[1.55] text-primary group-hover:underline group-hover:underline-offset-4 md:text-xl">
-                  <Jp>{a.title}</Jp>
+                  <Jp>{a.title.split("｜")[0]}</Jp>
                 </span>
-                <span className="mt-2 hidden text-base leading-[1.75] text-foreground sm:line-clamp-2">{a.description}</span>
+                <span className="mt-1 block text-[15px] leading-[1.7] text-foreground md:text-base">
+                  <Jp>{a.title.split("｜")[1] ?? a.summary[0] ?? a.description}</Jp>
+                </span>
               </span>
             </Link>
           </li>

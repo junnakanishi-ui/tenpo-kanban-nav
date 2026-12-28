@@ -62,6 +62,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
   if (!a) notFound()
   const cat = getGuideCategory(a.category)
   const headings = extractHeadings(a.body)
+  const [titleMain, titleSub] = a.title.split("｜")
   const relatedArticles = getRelatedGuides(a, 3)
   const location = `guide-${a.slug}`
   const hasEcMarker = a.body.includes("[[ec]]")
@@ -112,18 +113,33 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
               items={[
                 { label: "看板の知識・ガイド", href: ROUTES.guide },
                 ...(cat ? [{ label: cat.name, href: guideCategoryPath(cat.slug) }] : []),
-                { label: a.title },
+                { label: titleMain },
               ]}
             />
-            <div className="mt-6 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="mt-5 grid gap-5 md:mt-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-4">
               <div className="lg:col-span-7">
                 {cat && (
-                  <Link href={guideCategoryPath(cat.slug)} className="inline-flex rounded-full bg-accent px-3.5 py-1.5 text-sm font-bold text-accent-foreground">
+                  <Link href={guideCategoryPath(cat.slug)} className="mb-4 hidden rounded-full bg-accent px-3.5 py-1.5 text-sm font-bold text-accent-foreground md:inline-flex">
                     {cat.name}
                   </Link>
                 )}
-                <h1 className="jp mt-4 text-2xl font-black leading-[1.5] text-primary md:text-[2.125rem] md:leading-[1.5]">{jp(a.title)}</h1>
-                <p className="mt-4 text-base text-foreground md:text-[17px]">{a.description}</p>
+                {/* 題名は「｜」の前を大きく、後ろを一段小さく。ひと目で何の記事かわかるように */}
+                <h1 className="jp font-black text-primary">
+                  <span className="block text-[1.625rem] leading-[1.45] md:text-[2.5rem] md:leading-[1.4]">{jp(titleMain)}</span>
+                  {titleSub && (
+                    <>
+                      <span className="sr-only">｜</span>
+                      <span className="mt-2 block text-[1.0625rem] font-bold leading-[1.65] md:mt-3 md:text-[1.375rem] md:leading-[1.6]">{jp(titleSub)}</span>
+                    </>
+                  )}
+                </h1>
+              </div>
+              {/* スマホでは題名のすぐ下に写真を出す。PCでは右側 */}
+              <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-muted shadow-xl shadow-primary/10 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
+                <Image src={a.hero.src} alt={a.hero.alt} fill preload fetchPriority="high" sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
+              </div>
+              <div className="lg:col-span-7">
+                <p className="text-base text-foreground md:text-[17px]">{a.description}</p>
                 <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-foreground">
                   <span className="inline-flex items-center gap-1.5">
                     <Clock className="h-4 w-4" aria-hidden="true" />
@@ -134,9 +150,6 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                     <time dateTime={a.updatedAt ?? a.publishedAt}>{a.updatedAt ? "更新日" : "公開日"} {formatDate(a.updatedAt ?? a.publishedAt)}</time>
                   </span>
                 </div>
-              </div>
-              <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-muted shadow-xl shadow-primary/10 lg:col-span-5">
-                <Image src={a.hero.src} alt={a.hero.alt} fill preload fetchPriority="high" sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
               </div>
             </div>
           </div>
@@ -154,7 +167,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                     {a.summary.map((s) => (
                       <li key={s} className="flex items-start gap-2.5 text-base font-bold leading-[1.7] text-primary">
                         <CheckCircle2 className="mt-[0.2em] h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-                        {s}
+                        <Jp>{s}</Jp>
                       </li>
                     ))}
                   </ul>
@@ -192,8 +205,9 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
               </article>
 
               <aside className="hidden lg:col-span-4 lg:block">
-                <div className="sticky top-24 space-y-5">
-                  <ArticleToc headings={headings} />
+                <ArticleToc headings={headings} />
+                {/* 目次は流れて、相談の欄だけがついてくる（ボタンが画面に収まったまま読める） */}
+                <div className="sticky top-24 mt-5 space-y-5">
                   <div className="overflow-hidden rounded-2xl bg-primary text-primary-foreground">
                     <div className="relative aspect-[16/9] bg-muted">
                       <Image src={DRESS_SET.day.src} alt={DRESS_SET.day.alt} fill sizes="380px" className="object-cover" />

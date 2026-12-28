@@ -84,7 +84,7 @@ const KEEP_TERMS = [
 ].sort((a, b) => b.length - a.length)
 
 /** この文字の直前では改行しない（行頭禁則） */
-const NO_BREAK_BEFORE = new Set([..."、。，．・：；？！?!）)」』】〕］}”’ー〜～…‥％%々ゝゞぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ／/"])
+const NO_BREAK_BEFORE = new Set([..."、。，．・：；？！?!）)」』】〕］}”’ー〜～…‥％%々ゝゞぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ／/｜"])
 /** この文字の直後では改行しない（行末禁則） */
 const CLOSERS = new Set([..."）)」』】〕］”’"])
 const NO_BREAK_AFTER = new Set([..."（(「『【〔［{“‘／/￥¥"])
@@ -121,8 +121,10 @@ export function boundaries(text: string): number[] {
     // 英数字の並びと、数字＋助数詞（3つ・30秒・5,500円 など）は切らない
     if (isAscii(prev) && isAscii(cur)) continue
     if (isDigit(prev) || (isDigit(cur) && (prev === "約" || prev === "全" || prev === "第" || prev === "各"))) continue
-    // 読点・句点・中黒のあとは必ず区切れる
-    if (prev === "、" || prev === "。" || prev === "！" || prev === "？" || prev === "・") {
+    // 「4か所」「2カ所」「数箇所」は切らない
+    if (cur === "所" && "かカヶヵ箇".includes(prev)) continue
+    // 読点・句点・中黒・縦棒のあとは必ず区切れる
+    if (prev === "、" || prev === "。" || prev === "！" || prev === "？" || prev === "・" || prev === "｜") {
       out.push(i)
       continue
     }

@@ -50,6 +50,11 @@ for k,nm in {'open':'open-day','inuki-old':'inuki-old','inuki-swap':'inuki-swap'
     f=next((c for c in (f'out/n-{k}.png',f'out/n-{k}-d.png') if os.path.exists(c)),None)
     if f: Image.open(f).convert('RGB').save(f'{OUT}/scene/{nm}.jpg',quality=88,optimize=True,progressive=True); n+=1
     if not os.path.exists(f'out/n-{k}.png'): miss.append('n-'+k)
+# 木の看板・吊り下げ看板（明るさはそれぞれ合わせる）
+for f0,nm,g in (('w-soba','wood-soba',1.22),('w-three','wood-letters',1.26),('w-real','wood-real',1.22),('w-print','wood-print',1.22),('w-new','wood-new',1.26),('w-old','wood-old',1.26),('h2-cafe','hang-cafe',1.26),('h2-places','hang-places',1.18),('h2-inside','hang-inside',1.22),('h2-height','hang-height',1.18),('h2-round','hang-round',1.18),('h2-one','hang-one',1.28),('h2-two','hang-two',1.28)):
+    f=next((c for c in (f'out/{f0}.png',f'out/{f0}-d.png') if os.path.exists(c)),None)
+    if f: grade(Image.open(f),g).save(f'{OUT}/scene/{nm}.jpg',quality=88,optimize=True,progressive=True); n+=1
+    if not os.path.exists(f'out/{f0}.png'): miss.append(f0)
 ST='/home/user/tenpo-kanban-nav/public/images/sign-types'
 for k in ('musashi','ochazuke','koritori','housenavi','nail','happyhour','chacha','sanno','rindo','esthe','sumai','sizes','sides','swap','bar1','weight'):
     f=next((c for c in (f'out/s-{k}.png',f'out/s-{k}-d.png') if os.path.exists(c)),None); nt=k in('bar1','musashi','ochazuke','chacha','happyhour')

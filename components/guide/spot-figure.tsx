@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "@/components/site/link"
 import { ArrowRight } from "lucide-react"
-import { Jp } from "@/components/site/jp"
+import { Jp, jp } from "@/components/site/jp"
 import { SPOT_FIGURES } from "@/data/article-figures"
 
 /** 1枚の絵の上に番号を置いて「どこに、何が付くか」を見せる図（記事では [[spots:名前]]） */
@@ -33,8 +33,8 @@ export function SpotFigure({ name }: { name: string }) {
               <p className="text-lg font-black leading-snug text-primary">
                 <Jp>{s.name}</Jp>
               </p>
-              <p className="mt-1 text-base leading-[1.75] text-foreground">{s.role}</p>
-              <p className="mt-1 text-base font-bold leading-[1.75] text-primary">{s.spec}</p>
+              <p className="jp mt-1 text-base leading-[1.75] text-foreground">{jp(s.role)}</p>
+              <p className="jp mt-1 text-base font-bold leading-[1.75] text-primary">{jp(s.spec)}</p>
               {s.link && (
                 <Link href={s.link.href} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-base font-bold text-primary underline underline-offset-4 hover:text-accent">
                   {s.link.label}
