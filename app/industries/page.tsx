@@ -7,9 +7,10 @@ import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta } from "@/components/site/page-cta"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
+import { Band, MoreLink } from "@/components/service/blocks"
+import { SignMap } from "@/components/explain/sign-map"
 import { industries } from "@/data/industries"
-import { INDUSTRY_LPS } from "@/data/industries-lp"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, industryPath } from "@/lib/routes"
 import { Jp } from "@/components/site/jp"
@@ -36,57 +37,39 @@ export default function IndustriesHubPage() {
           location="industries"
         />
 
-        <section aria-labelledby="list-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="list-heading" title="あなたの業種を選んでください" lead="近い業種のページでも参考になります。見つからない場合はお問い合わせください。" />
-            <ul className="cards-3 mt-10 md:mt-12">
-              {industries.map((i) => {
-                const lp = INDUSTRY_LPS.find((l) => l.slug === i.slug)
-                const img = visualOr(`industry-${i.slug}`, { src: i.img, alt: i.alt })
-                return (
-                  <li key={i.slug}>
-                    <Link href={industryPath(i.slug)} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-border transition-shadow hover:shadow-lg">
-                      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                        <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                      </div>
-                      <div className="flex flex-1 flex-col p-5">
-                        <p className="text-lg font-black text-primary">{i.name}</p>
-                        <p className="mt-1 text-xs font-bold text-accent">おすすめ：{i.recommend}</p>
-                        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{lp ? lp.hero.title.replace(/\n/g, "") : i.desc}</p>
-                        <p className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary">
-                          業種別の看板を見る <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </p>
-                      </div>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        </section>
+        <Band id="list" labelledBy="list-heading">
+          <SectionHeading id="list-heading" title="あなたのお店は、どれに近いですか？" lead="おすすめの組み合わせ・金額・載せる言葉の例が見られます。同じ業種がなくても、近いもので参考になります。" />
+          <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-10 md:gap-x-6 md:gap-y-11 lg:grid-cols-3">
+            {industries.map((i) => {
+              const img = visualOr(`industry-${i.slug}`, { src: i.img, alt: i.alt })
+              return (
+                <li key={i.slug} className={`${industries.length % 2 === 1 ? "max-lg:first:col-span-2" : ""}`}>
+                  <Link href={industryPath(i.slug)} className="group block">
+                    <span className="relative block aspect-[3/2] overflow-hidden rounded-xl bg-muted md:rounded-2xl">
+                      <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1280px) 395px, (min-width: 1024px) 32vw, 47vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                    </span>
+                    <span className="mt-3 flex items-center gap-1.5 text-[17px] font-black leading-snug text-primary group-hover:underline group-hover:underline-offset-4 md:text-xl">
+                      <Jp>{i.name}</Jp>
+                      <ArrowRight className="hidden h-5 w-5 shrink-0 text-accent sm:block" aria-hidden="true" />
+                    </span>
+                    <span className="mt-1 hidden text-base leading-[1.75] text-foreground sm:block">{i.desc}</span>
+                    <span className="mt-1 block text-[15px] leading-[1.65] text-foreground sm:font-bold sm:text-accent">{i.recommend}</span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </Band>
 
-        <section aria-labelledby="common-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="common-heading" title="どの業種にも共通する、看板の基本" />
-            <div className="mt-10 grid gap-5 md:grid-cols-3 md:mt-12">
-              {[
-                { title: "① 通りから“見つけてもらう”", desc: "壁面の正面看板は正面からしか見えません。歩く人には突き出し看板、車には自立看板が「ここにある」を伝えます。" },
-                { title: "② 入口で“何の店か”を確認してもらう", desc: "店名・業種・営業時間。ファサード看板とウィンドウサインで、初めての人の不安をなくします。" },
-                { title: "③ 店先で“今”を伝えて後押しする", desc: "メニュー・料金・キャンペーン。スタンド看板・店頭幕・のぼりは、入店の最後の一押しです。" },
-              ].map((b) => (
-                <div key={b.title} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <h3 className="font-black text-primary"><Jp>{b.title}</Jp></h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.desc}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-8 text-center">
-              <Link href={ROUTES.signTypes} className="inline-flex items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline">
-                看板の種類一覧を見る <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </section>
+        <Band labelledBy="common-heading" tone="tint">
+          <SectionHeading
+            id="common-heading"
+            title="どの業種でも、基本はこの4か所です"
+            lead="見つけてもらう、何の店かわかってもらう、入るきっかけを作る。看板ごとに役目がちがいます。全部いっぺんにそろえなくても大丈夫です。"
+            action={<MoreLink href={ROUTES.signTypes}>看板の種類をすべて見る</MoreLink>}
+          />
+          <SignMap className="mt-8 md:mt-10" />
+        </Band>
 
         <PageCta
           title="業種と写真を送るだけで、“効く組み合わせ”をご提案します。"

@@ -1,14 +1,17 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand, contactHref } from "@/components/site/page-cta"
 import { FaqSection } from "@/components/site/faq-list"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { SectionHeading, SplitSection } from "@/components/site/section-heading"
+import { EcSection, PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { Band, MoreLink, RuledColumns } from "@/components/service/blocks"
+import { PlanRows } from "@/components/industry/plan-rows"
+import { SignWords } from "@/components/industry/sign-words"
+import { industryEcItems, withCommonFaqs } from "@/data/industry-extras"
 import { JsonLd, serviceLd } from "@/components/seo/json-ld"
 import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
 import { INDUSTRY_LP_SLUGS, INDUSTRY_LPS, getIndustryLp } from "@/data/industries-lp"
@@ -17,7 +20,7 @@ import { pageMetadata } from "@/lib/seo"
 import { visualOr } from "@/lib/visual"
 import type { IndustryLP } from "@/data/industries-lp"
 import { Jp } from "@/components/site/jp"
-import { cardGrid } from "@/lib/card-grid"
+import { MOSAIC, mosaicItem } from "@/lib/card-grid"
 
 /** 生成画像（public/images/visual/industry-<slug>.jpg）があればヒーロー画像を差し替える */
 function withVisualHero(lp: IndustryLP): IndustryLP {
@@ -56,6 +59,17 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
     .filter((r): r is IndustryLP => Boolean(r))
     .map(withVisualHero)
 
+  // おすすめの看板には、同じ業種の写真があればそれを使う（下の写真一覧からは外して、同じ写真が2回出ないようにする）
+  const used = new Set<string>()
+  const picks = lp.recommended.flatMap((r) => {
+    const t = typeBySlug[r.slug]
+    if (!t) return []
+    const shot = lp.gallery.find((g) => g.tag && t.name.includes(g.tag) && !used.has(g.src))
+    if (shot) used.add(shot.src)
+    return [{ r, t, image: shot ? { src: shot.src, alt: shot.alt } : { src: t.img, alt: t.alt } }]
+  })
+  const shots = lp.gallery.filter((g) => !used.has(g.src))
+
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
@@ -80,69 +94,57 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           location={`industry-${lp.slug}`}
         />
 
-        {/* 課題 */}
-        <section aria-labelledby="pains-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="pains-heading" title={`${lp.name}の看板で、よくあるお悩み`} />
-            <div className="mt-10 grid gap-5 md:grid-cols-3 md:mt-12">
-              {lp.pains.map((p, i) => (
-                <div key={p.title} className="rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <p className="text-xs font-black tracking-widest text-accent">お悩み {String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-2 font-black text-primary"><Jp>{p.title}</Jp></h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* おすすめの組み合わせ */}
+        <Band id="recommended" labelledBy="rec-heading">
+          <SectionHeading id="rec-heading" title={`${lp.name}なら、この看板から`} lead="役目のちがう看板を組み合わせるのが基本です。まず1つだけでも大丈夫。まとめて頼むと、取り付けの費用が1回分で済みます。" />
+          <PhotoColumns
+            cols={2}
+            className="mt-8 md:mt-10"
+            items={picks.map(({ r, t, image }) => ({
+              id: r.slug,
+              title: r.role,
+              sub: `${t.name} ${r.price}`,
+              text: r.reason,
+              image,
+              href: signTypePath(r.slug),
+              linkLabel: `${t.name}の価格と写真を見る`,
+            }))}
+          />
+        </Band>
 
-        {/* おすすめセット */}
-        <section id="recommended" aria-labelledby="rec-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="rec-heading" title={`${lp.name}におすすめの看板セット`} lead="役割の違う看板を組み合わせるのが基本。まとめてご依頼いただくとデザインのトーンが揃い、施工費も1回分で済みます。" />
-            <ol className={`${cardGrid(lp.recommended.length)} mt-10 md:mt-12`}>
-              {lp.recommended.map((r, i) => {
-                const t = typeBySlug[r.slug]
-                if (!t) return null
-                return (
-                  <li key={r.slug} className="flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-border">
-                    <div className="relative aspect-[4/3] bg-muted">
-                      <Image src={t.img} alt={t.alt} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                      <span className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-sm font-black text-accent-foreground shadow-md">{i + 1}</span>
-                    </div>
-                    <div className="flex flex-1 flex-col p-5">
-                      <p className="text-xs font-bold text-accent">{r.role}</p>
-                      <p className="mt-1 text-lg font-black text-primary">{t.name}</p>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{r.reason}</p>
-                      <p className="mt-3 text-sm font-black text-primary">{r.price}</p>
-                      <Link href={signTypePath(r.slug)} className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary underline-offset-4 hover:underline">
-                        価格と事例を見る <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </li>
-                )
-              })}
-            </ol>
-          </div>
-        </section>
-
-        {/* 事例ギャラリー */}
-        <section id="gallery" aria-labelledby="gallery-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="gallery-heading" title={`${lp.name}の看板、こんなふうに`} lead="「この雰囲気で」とお伝えいただければ、同じテイストでご提案します。" />
-            <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 md:mt-12">
-              {lp.gallery.map((g, i) => (
-                <li key={g.src} className={`group relative overflow-hidden rounded-2xl bg-muted ${i === 0 ? "col-span-2 aspect-[16/10] md:row-span-2 md:aspect-auto" : "aspect-[4/3]"}`}>
-                  <Image src={g.src} alt={g.alt} fill sizes={i === 0 ? "(min-width: 768px) 800px, 100vw" : "(min-width: 768px) 400px, 50vw"} className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent p-3 pt-10 md:p-4">
-                    {g.tag && <span className="mb-1 inline-block rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-accent-foreground">{g.tag}</span>}
-                    <p className="text-xs font-bold leading-snug text-primary-foreground md:text-sm">{g.caption}</p>
-                  </div>
+        {/* 悩み */}
+        <Band labelledBy="pains-heading" tone="tint">
+          <SplitSection id="pains-heading" title={`${lp.name}の看板で、よくあるお悩み`} lead="当てはまるものがあれば、写真と一緒に教えてください。">
+            <ul className="divide-y divide-border border-y border-border">
+              {lp.pains.map((p) => (
+                <li key={p.title} className="py-6">
+                  <h3 className="text-xl font-black leading-snug text-primary md:text-[1.375rem]">
+                    <Jp>{`「${p.title}」`}</Jp>
+                  </h3>
+                  <p className="mt-2 text-base leading-[1.85] text-foreground">{p.desc}</p>
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
+          </SplitSection>
+        </Band>
+
+        {/* 写真 */}
+        <Band id="gallery" labelledBy="gallery-heading">
+          <SectionHeading id="gallery-heading" title={`${lp.name}の看板、こんなふうに`} lead="「この感じで」と教えていただければ、同じ雰囲気でご提案します。" />
+          <ul className={`${MOSAIC} mt-8 !gap-y-7 md:mt-10 md:!gap-y-10`}>
+            {shots.map((g, i) => (
+              <li key={g.src} className={`group ${mosaicItem(i, shots.length)}`}>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted md:rounded-2xl">
+                  <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1280px) 590px, 48vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                </div>
+                <p className="mt-2.5 text-[15px] leading-[1.65] text-foreground md:text-base">
+                  {g.tag && <span className="block font-bold text-primary">{g.tag}</span>}
+                  {g.caption}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Band>
 
         <PhotoCtaBand
           title={`${lp.name}の看板、写真を送るだけで“効く組み合わせ”をご提案します`}
@@ -151,101 +153,45 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           st={`${lp.name}の看板`}
         />
 
-        {/* 予算別プラン */}
-        <section id="plans" aria-labelledby="plans-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="plans-heading" title="予算別・おすすめプラン" lead="税込の目安です。写真をお送りいただければ、建物に合わせて正確な金額をご案内します。" />
-            <div className="mt-10 grid gap-5 md:grid-cols-3 md:mt-12">
-              {lp.plans.map((p) => (
-                <div key={p.id} className="flex flex-col rounded-2xl bg-card p-6 ring-1 ring-border">
-                  <p className="text-xs font-bold tracking-widest text-accent">{p.budget}</p>
-                  <h3 className="mt-2 text-xl font-black text-primary"><Jp>{p.title}</Jp></h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
-                  <ul className="mt-4 flex-1 space-y-1.5">
-                    {p.items.map((it) => (
-                      <li key={it} className="flex items-start gap-2 text-sm text-primary">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-4 rounded-xl bg-secondary p-4">
-                    <p className="text-xs font-bold text-muted-foreground">合計目安（税込）</p>
-                    <p className="text-2xl font-black text-primary">{p.total}</p>
-                  </div>
-                  <Link href={contactHref({ st: `${lp.name}／${p.title}` })} className="mt-4 inline-flex items-center justify-center gap-1 rounded-full bg-accent px-5 py-3 text-sm font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform hover:-translate-y-0.5">
-                    このプランで相談する <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* 予算別 */}
+        <Band id="plans" labelledBy="plans-heading" tone="tint">
+          <SectionHeading id="plans-heading" title="その予算で、ここまでできます" lead="税込の目安です。写真を送っていただければ、建物に合わせた金額をお出しします。" />
+          <PlanRows plans={lp.plans} industry={lp.name} location={`industry-${lp.slug}`} className="mt-8 md:mt-10" />
+        </Band>
 
-        {/* 文言 */}
-        <section id="copy" aria-labelledby="copy-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="copy-heading" title={`${lp.name}の看板に載せる文言アイデア`} lead="そのまま使っても、お店らしい一言に変えても。文言からのご提案も承ります。" />
-            <div className="mt-10 grid gap-5 md:grid-cols-3 md:mt-12">
-              {lp.copy.map((c) => (
-                <div key={c.title} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <p className="border-l-4 border-accent pl-3 font-bold leading-snug text-primary">{c.title}</p>
-                  <ul className="mt-3 space-y-2">
-                    {c.lines.map((l) => (
-                      <li key={l} className="rounded-xl bg-secondary px-3 py-2 text-sm font-bold text-primary">「{l}」</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* 載せる言葉 */}
+        <Band id="copy" labelledBy="copy-heading">
+          <SectionHeading id="copy-heading" title="看板に載せる言葉、そのまま使えます" lead={`${lp.name}でよく使われる言い方を集めました。お店らしい一言に変えるお手伝いもします。`} />
+          <SignWords groups={lp.copy} className="mt-8 md:mt-10" />
+        </Band>
 
-        {/* ポイント */}
-        <section aria-labelledby="tips-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="tips-heading" title={`${lp.name}の看板で失敗しない4つのポイント`} />
-            <ol className={`${cardGrid(lp.tips.length)} mt-10 md:mt-12`}>
-              {lp.tips.map((t, i) => (
-                <li key={t.title} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <p className="text-2xl font-black text-accent">{String(i + 1).padStart(2, "0")}</p>
-                  <p className="mt-2 font-bold text-primary">{t.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        {/* コツ */}
+        <Band labelledBy="tips-heading" tone="tint">
+          <SectionHeading id="tips-heading" title={`${lp.name}の看板で失敗しない、4つのコツ`} />
+          <RuledColumns className="mt-8 md:mt-10" groups={lp.tips.map((t) => ({ title: t.title, text: t.desc }))} />
+        </Band>
 
-        <FaqSection items={lp.faqs} lead={`${lp.name}の看板についてよく寄せられる質問にお答えします`} />
+        <FaqSection items={withCommonFaqs(lp.faqs)} title={`${lp.name}の看板、よくあるご質問`} location={`industry-${lp.slug}-faq`} />
 
-        <LpRelatedGuides industry={lp.slug} title={`${lp.name}のオーナー様に読んでほしい記事`} className="bg-muted/50" />
+        <EcSection
+          title="できあいの看板なら、通販が早くて安い！"
+          lead="同じ会社が運営する看板通販「サインシティ」なら、できあいの看板を1点から買えます。ネット最安に挑戦中です！"
+          items={industryEcItems(lp.slug)}
+          st={`${lp.name}の看板`}
+          slug={`industry-${lp.slug}`}
+        />
+
+        <LpRelatedGuides industry={lp.slug} title={`${lp.name}の方に、よく読まれています`} />
 
         {/* 関連業種 */}
         {related.length > 0 && (
-          <section aria-labelledby="related-heading" className="bg-background">
-            <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-              <SectionHeading id="related-heading" title="ほかの業種も見る" />
-              <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-                {related.map((r) => (
-                  <li key={r.slug}>
-                    <Link href={industryPath(r.slug)} className="group flex items-center gap-4 rounded-2xl bg-card p-3 ring-1 ring-border transition-shadow hover:shadow-lg">
-                      <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-muted">
-                        <Image src={r.hero.image.src} alt={r.hero.image.alt} fill sizes="112px" className="object-cover" />
-                      </div>
-                      <div>
-                        <p className="font-black text-primary">{r.name}</p>
-                        <p className="mt-1 text-sm text-muted-foreground">{r.hero.title.replace(/\n/g, "")}</p>
-                      </div>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 text-center">
-                <Link href={ROUTES.industries} className="text-sm font-bold text-primary underline-offset-4 hover:underline">業種一覧へ →</Link>
-              </div>
-            </div>
-          </section>
+          <Band labelledBy="related-heading" tone="tint">
+            <SectionHeading id="related-heading" title="近い業種の看板も、参考になります" action={<MoreLink href={ROUTES.industries}>業種をすべて見る</MoreLink>} />
+            <PhotoColumns
+              className="mt-8 md:mt-10"
+              items={related.map((r) => ({ id: r.slug, title: r.name, text: r.hero.title.replace(/\n/g, ""), image: r.hero.image, href: industryPath(r.slug), linkLabel: `${r.name}の看板を見る` }))}
+            />
+          </Band>
         )}
 
         <PageCta

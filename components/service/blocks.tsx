@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Check } from "lucide-react"
 import { Jp, jp } from "@/components/site/jp"
+import { MOSAIC, mosaicItem } from "@/lib/card-grid"
 
 /** 区画の外側（背景色と余白） */
 export function Band({ id, labelledBy, tone = "plain", children }: { id?: string; labelledBy: string; tone?: "plain" | "tint" | "white"; children: React.ReactNode }) {
@@ -65,12 +66,12 @@ export function TypeFeeLines({ rows, className = "" }: { rows: readonly TypeFee[
 
 type Shot = { src: string; alt: string; tag?: string }
 
-/** 写真だけで見せる一覧。先頭の2枚を大きく */
+/** 写真だけで見せる一覧。枚数に合わせて大小を混ぜ、最後の行が余らないようにする */
 export function PhotoMosaic({ items, className = "" }: { items: readonly Shot[]; className?: string }) {
   return (
-    <ul className={`mosaic ${className}`.trim()}>
-      {items.map((g) => (
-        <li key={g.src} className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-muted md:rounded-2xl">
+    <ul className={`${MOSAIC} ${className}`.trim()}>
+      {items.map((g, i) => (
+        <li key={g.src} className={`group relative aspect-[4/3] overflow-hidden rounded-xl bg-muted md:rounded-2xl ${mosaicItem(i, items.length)}`}>
           <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1280px) 590px, (min-width: 768px) 48vw, 48vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
           {g.tag && (
             <span className="absolute left-2 top-2 rounded-full bg-primary px-3 py-0.5 text-[15px] font-bold text-primary-foreground md:left-3 md:top-3 md:px-3.5 md:py-1">{g.tag}</span>

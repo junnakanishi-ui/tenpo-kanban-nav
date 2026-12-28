@@ -1,17 +1,20 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta } from "@/components/site/page-cta"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
+import { PhotoColumns, PhotoRows } from "@/components/sign-type-lp/blocks"
+import { Band } from "@/components/service/blocks"
+import { EcBand } from "@/components/site/ec-band"
+import { Jp } from "@/components/site/jp"
 import { GuideCard } from "@/components/guide/guide-card"
-import { PhotoCard } from "@/components/site/photo-card"
 import { GUIDE_ARTICLES, GUIDE_CATEGORIES, getGuidesByCategory } from "@/data/guides"
 import { pageMetadata } from "@/lib/seo"
-import { ROUTES, guideCategoryPath } from "@/lib/routes"
+import { ROUTES, guideCategoryPath, guidePath } from "@/lib/routes"
+import { MOSAIC, mosaicItem } from "@/lib/card-grid"
 import { visual, type VisualSlotId } from "@/lib/visual"
 
 export const metadata: Metadata = pageMetadata({
@@ -41,112 +44,69 @@ export default function GuideHubPage() {
         />
 
         {/* カテゴリ */}
-        <section aria-labelledby="cat-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-            <SectionHeading id="cat-heading" title="知りたいことから探す" />
-            <ul className="cards-3 mt-10">
-              {GUIDE_CATEGORIES.map((c) => {
-                const count = getGuidesByCategory(c.slug).length
-                return (
-                  <li key={c.slug}>
-                    <PhotoCard
-                      image={visual(`guide-cat-${c.slug}` as VisualSlotId)}
-                      title={c.name}
-                      badge={`${count}記事`}
-                      href={guideCategoryPath(c.slug)}
-                      linkLabel="記事を見る"
-                      className="h-full"
-                    >
-                      {c.desc}
-                    </PhotoCard>
-                  </li>
-                )
-              })}
-              <li>
-                <Link href={ROUTES.contact} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-primary text-primary-foreground ring-1 ring-primary transition hover:-translate-y-0.5 hover:shadow-lg">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                    <Image
-                      src="/images/hero/hero-photo-consult.jpg"
-                      alt="ノートパソコンと店舗写真のプリントを前に看板を相談している手元"
-                      fill
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover transition duration-500 group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5 md:p-6">
-                    <p className="text-base font-black leading-snug md:text-lg">読むより先に、写真で相談したい方へ</p>
-                    <p className="mt-2 text-sm leading-relaxed text-primary-foreground/90">店舗の写真を送るだけで、看板の種類・サイズ・概算金額を翌営業日までにご提案します。相談・見積もりは無料です。</p>
-                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-bold text-accent">
-                      無料で相談する <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+        <Band labelledBy="cat-heading">
+          <SectionHeading id="cat-heading" title="知りたいことから探す" />
+          <ul className={`${MOSAIC} mt-7 !gap-x-4 !gap-y-8 md:mt-9 md:!gap-x-6 md:!gap-y-10`}>
+            {GUIDE_CATEGORIES.map((c, i) => {
+              const photo = visual(`guide-cat-${c.slug}` as VisualSlotId)
+              return (
+                <li key={c.slug} className={mosaicItem(i, GUIDE_CATEGORIES.length)}>
+                  <Link href={guideCategoryPath(c.slug)} className="group block">
+                    <span className="relative block aspect-[3/2] overflow-hidden rounded-xl bg-muted md:rounded-2xl">
+                      <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1280px) 395px, (min-width: 1024px) 32vw, 47vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                     </span>
-                  </div>
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </section>
+                    <span className="mt-3 block text-[17px] font-black leading-snug text-primary group-hover:underline group-hover:underline-offset-4 md:text-xl">
+                      <Jp>{c.name}</Jp>
+                    </span>
+                    <span className="mt-1 hidden text-base leading-[1.75] text-foreground sm:block">{c.desc}</span>
+                    <span className="mt-1.5 block text-[15px] font-bold text-accent">{getGuidesByCategory(c.slug).length}本の記事</span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </Band>
 
         {/* 注目記事 */}
         {featured.length > 0 && (
-          <section aria-labelledby="featured-heading" className="bg-muted/50">
-            <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-              <SectionHeading id="featured-heading" title="まず読んでほしい3本" lead="看板を初めて作る方は、この3本で全体像がつかめます。" />
-              <ul className="mt-10 grid gap-5 lg:grid-cols-3">
-                {featured.map((a) => (
-                  <li key={a.slug}>
-                    <GuideCard article={a} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
+          <Band labelledBy="featured-heading" tone="tint">
+            <SectionHeading id="featured-heading" title="はじめての方は、この3本から" lead="看板の種類、値段、デザイン。この3本で、だいたいのことがわかります。" />
+            <PhotoRows
+              className="mt-8 md:mt-10"
+              items={featured.map((a) => {
+                const [head, sub] = a.title.split("｜")
+                return { id: a.slug, title: head, sub, text: a.summary[0] ?? a.description, image: a.hero, href: guidePath(a.slug), linkLabel: "この記事を読む" }
+              })}
+            />
+          </Band>
         )}
 
         {/* 新着 */}
-        <section aria-labelledby="latest-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-            <SectionHeading id="latest-heading" title="新着・更新記事" />
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {latest.map((a) => (
-                <li key={a.slug}>
-                  <GuideCard article={a} />
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {GUIDE_CATEGORIES.map((c) => (
-                <Link key={c.slug} href={guideCategoryPath(c.slug)} className="inline-flex items-center justify-between rounded-2xl bg-card px-5 py-3.5 text-sm font-bold text-primary ring-1 ring-border hover:bg-secondary">
-                  {c.name}の記事一覧
-                  <ArrowRight className="h-4 w-4 text-accent" aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Band labelledBy="latest-heading">
+          <SectionHeading id="latest-heading" title="新しい記事" />
+          <ul className="mt-7 grid gap-x-6 gap-y-7 sm:grid-cols-2 md:mt-9 md:gap-y-11 lg:grid-cols-3">
+            {latest.map((a) => (
+              <li key={a.slug}>
+                <GuideCard article={a} compact />
+              </li>
+            ))}
+          </ul>
+        </Band>
+
+        <EcBand location="guide-hub" />
 
         {/* 依頼したい人向け */}
-        <section aria-labelledby="order-heading" className="bg-secondary">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
-            <SectionHeading id="order-heading" title="「読むより、まず相談したい」方はこちら" lead="写真を送るだけで、看板の種類・サイズ・概算金額をご提案します。製作のみ・施工込み・撤去まで全国対応。" />
-            <ul className="mt-10 grid gap-4 md:grid-cols-3">
-              {[
-                { title: "看板の種類から選ぶ", desc: "11種類の看板を価格・事例つきで解説。", href: ROUTES.signTypes },
-                { title: "業種から選ぶ", desc: "飲食店・サロン・クリニックなど業種別の“効く組み合わせ”。", href: ROUTES.industries },
-                { title: "料金の目安を見る", desc: "製作費・施工費の相場と概算シミュレーター。", href: ROUTES.price },
-              ].map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="flex h-full flex-col rounded-2xl bg-card p-6 ring-1 ring-border transition-shadow hover:shadow-lg">
-                    <p className="text-lg font-black text-primary">{l.title}</p>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{l.desc}</p>
-                    <p className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary">
-                      見る <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Band labelledBy="order-heading">
+          <SectionHeading id="order-heading" title="読むより、まず見たい方へ" lead="写真と値段から、作りたい看板を探せます。" />
+          <PhotoColumns
+            className="mt-8 md:mt-10"
+            items={[
+              { id: "types", title: "看板の種類から選ぶ", text: "12種類の看板を、写真と金額でくらべられます。", image: { src: "/images/sign-types/plate-sign.jpg", alt: "店舗の壁に付けたプレート看板" }, href: ROUTES.signTypes, linkLabel: "看板の種類を見る" },
+              { id: "industries", title: "業種から選ぶ", text: "飲食店・サロン・クリニックなど、15の業種ごとにおすすめの組み合わせをまとめました。", image: { src: "/images/industries/restaurant.jpg", alt: "飲食店の店構え" }, href: ROUTES.industries, linkLabel: "業種から選ぶ" },
+              { id: "price", title: "金額から選ぶ", text: "5万円以内、10万円前後など、その予算でできることがわかります。", image: { src: "/images/price-ranges/budget-small.jpg", alt: "店頭幕とスタンド看板を置いた店先" }, href: ROUTES.price, linkLabel: "料金の目安を見る" },
+            ]}
+          />
+        </Band>
 
         <PageCta
           title="看板の製作・施工・撤去まで、全国どこでもご相談ください。"

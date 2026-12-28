@@ -5,6 +5,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Check, RotateCcw } from "lucide-react"
 import { signTypes } from "@/data/signTypes"
+import { getPriceRow } from "@/data/price-guide"
+import { Jp } from "@/components/site/jp"
 import { LineButton } from "@/components/site/line-button"
 import { trackEvent } from "@/lib/analytics"
 import { encodeGenericParams } from "@/lib/simulator-params"
@@ -66,6 +68,12 @@ const RULES: Record<string, Rule> = {
     purposes: ["night", "premium"],
     minBudget: 3,
     reason: { night: "文字そのものがLEDで光るので、夜の通りで圧倒的に目立つ", upper: "ビルの上階でも遠くから読める", premium: "フレームレスの正面発光は上質な印象" },
+  },
+  "led-sign": {
+    places: ["wall", "road", "upper"],
+    purposes: ["night", "name"],
+    minBudget: 2,
+    reason: { night: "看板の面がまるごと光るので、暗い時間も営業中だと伝わる", wall: "入口の上で店名を大きく光らせられる。約8万円〜", road: "夜の道路からも見つけてもらえる", upper: "暗い時間も、上の階のお店に気づいてもらえる" },
   },
   "projecting-sign": {
     places: ["upper", "wall"],
@@ -129,16 +137,32 @@ function OptionButton({ active, label, desc, onClick }: { active: boolean; label
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`flex w-full items-start justify-between gap-3 rounded-2xl p-4 text-left ring-1 transition-colors ${
-        active ? "bg-secondary ring-2 ring-primary" : "bg-card ring-border hover:bg-muted/60"
+      className={`flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left ring-1 transition-colors ${
+        active ? "bg-secondary ring-2 ring-primary" : "bg-card ring-primary/20 hover:ring-primary"
       }`}
     >
       <span>
-        <span className="block font-bold text-primary">{label}</span>
-        {desc && <span className="mt-0.5 block text-sm text-muted-foreground">{desc}</span>}
+        <span className="block text-[17px] font-bold leading-snug text-primary">
+          <Jp>{label}</Jp>
+        </span>
+        {desc && <span className="mt-0.5 block text-[15px] leading-[1.6] text-foreground">{desc}</span>}
       </span>
-      {active && <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />}
+      <span aria-hidden="true" className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${active ? "bg-primary text-primary-foreground" : "ring-2 ring-inset ring-primary/20"}`}>
+        {active && <Check className="h-[18px] w-[18px]" strokeWidth={3} />}
+      </span>
     </button>
+  )
+}
+
+function Question({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <fieldset>
+      <legend className="flex items-center gap-3 text-xl font-black leading-snug text-primary md:text-[1.375rem]">
+        <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-lg leading-none tracking-normal text-accent-foreground">{n}</span>
+        {title}
+      </legend>
+      <div className="mt-4 space-y-2.5">{children}</div>
+    </fieldset>
   )
 }
 
@@ -174,95 +198,83 @@ export function DiagnosisQuiz() {
 
   return (
     <div id="diagnosis" className="scroll-mt-24">
-      <div className="grid gap-5 lg:grid-cols-3">
-        <fieldset className="rounded-3xl bg-card p-5 ring-1 ring-border md:p-6">
-          <legend className="sr-only">設置場所</legend>
-          <p className="flex items-center gap-2 font-black text-primary">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent text-xs font-black text-accent-foreground">1</span>
-            看板を付けたい場所は？
-          </p>
-          <div className="mt-4 space-y-2">
-            {PLACES.map((p) => (
-              <OptionButton key={p.id} active={place === p.id} label={p.label} desc={p.desc} onClick={() => { setPlace(p.id); setDone(false) }} />
-            ))}
+      <div className="grid gap-x-8 gap-y-11 lg:grid-cols-3">
+        <Question n={1} title="どこに付けたいですか？">
+          {PLACES.map((p) => (
+            <OptionButton key={p.id} active={place === p.id} label={p.label} desc={p.desc} onClick={() => { setPlace(p.id); setDone(false) }} />
+          ))}
+        </Question>
+        <Question n={2} title="いちばんの目的は？">
+          {PURPOSES.map((p) => (
+            <OptionButton key={p.id} active={purpose === p.id} label={p.label} desc={p.desc} onClick={() => { setPurpose(p.id); setDone(false) }} />
+          ))}
+        </Question>
+        <Question n={3} title="ご予算は？">
+          {BUDGETS.map((b) => (
+            <OptionButton key={b.id} active={budget === b.id} label={b.label} onClick={() => { setBudget(b.id); setDone(false) }} />
+          ))}
+          <div className="pt-3">
+            <button
+              type="button"
+              disabled={!ready}
+              onClick={showResult}
+              className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 text-lg font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform enabled:hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:bg-primary/10 disabled:text-primary disabled:shadow-none"
+            >
+              おすすめの看板を見る
+              <ArrowRight className="h-5 w-5" strokeWidth={2.5} aria-hidden="true" />
+            </button>
+            {!ready && <p className="mt-2.5 text-[15px] leading-[1.7] text-foreground">3つとも選ぶと、押せるようになります。</p>}
           </div>
-        </fieldset>
-        <fieldset className="rounded-3xl bg-card p-5 ring-1 ring-border md:p-6">
-          <legend className="sr-only">目的</legend>
-          <p className="flex items-center gap-2 font-black text-primary">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent text-xs font-black text-accent-foreground">2</span>
-            いちばんの目的は？
-          </p>
-          <div className="mt-4 space-y-2">
-            {PURPOSES.map((p) => (
-              <OptionButton key={p.id} active={purpose === p.id} label={p.label} desc={p.desc} onClick={() => { setPurpose(p.id); setDone(false) }} />
-            ))}
-          </div>
-        </fieldset>
-        <fieldset className="rounded-3xl bg-card p-5 ring-1 ring-border md:p-6">
-          <legend className="sr-only">予算</legend>
-          <p className="flex items-center gap-2 font-black text-primary">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent text-xs font-black text-accent-foreground">3</span>
-            ご予算の目安は？
-          </p>
-          <div className="mt-4 space-y-2">
-            {BUDGETS.map((b) => (
-              <OptionButton key={b.id} active={budget === b.id} label={b.label} onClick={() => { setBudget(b.id); setDone(false) }} />
-            ))}
-          </div>
-          <button
-            type="button"
-            disabled={!ready}
-            onClick={showResult}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform enabled:hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            診断結果を見る
-            <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-          </button>
-          {!ready && <p className="mt-2 text-center text-sm text-muted-foreground">3つの質問に答えると結果が表示されます</p>}
-        </fieldset>
+        </Question>
       </div>
 
       {done && results.length > 0 && (
-        <div id="diagnosis-result" className="mt-10 scroll-mt-24 rounded-3xl bg-primary p-6 text-primary-foreground md:p-10">
-          <h3 className="mt-2 text-2xl font-black md:text-3xl">あなたのお店におすすめの看板</h3>
-          <p className="mt-2 text-sm text-primary-foreground/90">{summary()}</p>
-          <ol className="mt-6 grid gap-4 md:grid-cols-3">
+        <div id="diagnosis-result" className="mt-12 scroll-mt-24 rounded-3xl bg-primary p-5 text-primary-foreground md:mt-14 md:p-10">
+          <h3 className="text-[1.625rem] font-black leading-[1.4] md:text-[2rem]">
+            <Jp>あなたのお店には、この看板がおすすめです</Jp>
+          </h3>
+          <p className="mt-2 text-base leading-[1.8] text-primary-foreground/95">{summary()}</p>
+          <ol className="mt-7 grid gap-x-6 gap-y-9 md:grid-cols-3">
             {results.map(({ s, reason }, i) => (
-              <li key={s.slug} className="overflow-hidden rounded-2xl bg-card text-foreground ring-1 ring-border">
-                <div className="relative aspect-[4/3] bg-muted">
-                  <Image src={s.img} alt={s.alt} fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" />
-                  <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-black ${i === 0 ? "bg-accent text-accent-foreground" : "bg-primary/85 text-primary-foreground"}`}>
-                    {i === 0 ? "いちばんのおすすめ" : `候補 ${i + 1}`}
+              <li key={s.slug}>
+                <Link href={s.href} className="group block">
+                  <span className="relative block aspect-[3/2] overflow-hidden rounded-2xl bg-muted">
+                    <Image src={s.img} alt={s.alt} fill sizes="(min-width: 1280px) 350px, (min-width: 768px) 30vw, 88vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                    <span className={`absolute left-3 top-3 rounded-full px-3.5 py-1.5 text-[15px] font-bold leading-none ${i === 0 ? "bg-accent text-accent-foreground" : "bg-white text-[#12233f]"}`}>
+                      {i === 0 ? "いちばんのおすすめ" : "こちらも合います"}
+                    </span>
                   </span>
-                </div>
-                <div className="p-5">
-                  <p className="text-lg font-black text-primary">{s.name}</p>
-                  <p className="mt-1 text-xs font-bold text-accent">{s.price}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{reason}</p>
-                  <Link href={s.href} className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline">
-                    価格と事例を見る <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
+                  <span className="mt-4 block text-xl font-black leading-snug md:text-[1.375rem]">{s.name}</span>
+                  <span className="mt-1 block text-lg font-black text-accent">{getPriceRow(s.slug)?.from ?? s.price}</span>
+                  <span className="mt-1.5 block text-base leading-[1.8] text-primary-foreground/95">{reason}</span>
+                  <span className="mt-2.5 inline-flex items-center gap-1.5 text-base font-bold underline underline-offset-4">
+                    価格と写真を見る
+                    <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+                  </span>
+                </Link>
               </li>
             ))}
           </ol>
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <Link
-              href={`${ROUTES.contact}?${encodeGenericParams({ signType: results[0].s.name, options: `看板診断 ${summary()}` })}`}
-              data-loc={`diagnosis:${results[0].s.slug}`}
-              className="inline-flex min-w-[240px] items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-accent-foreground shadow-md shadow-accent/30 transition-transform hover:-translate-y-0.5"
-            >
-              この結果で見積もりを依頼する
-              <ArrowRight className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-            </Link>
-            <LineButton label="LINEで写真を送って相談" location="diagnosis-result" className="min-w-[240px]" />
-            <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 text-sm font-bold text-primary-foreground/90 underline-offset-4 hover:underline">
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              もう一度診断する
-            </button>
+          <div className="mt-9 border-t border-white/20 pt-7">
+            <p className="text-lg font-black leading-snug md:text-xl">
+              <Jp>写真を送っていただければ、建物に合わせて大きさと金額をお出しします。</Jp>
+            </p>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link
+                href={`${ROUTES.contact}?${encodeGenericParams({ signType: results[0].s.name, options: `看板診断 ${summary()}` })}`}
+                data-loc={`diagnosis:${results[0].s.slug}`}
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-full bg-accent px-7 text-base font-bold text-accent-foreground transition-transform hover:-translate-y-0.5"
+              >
+                この結果で見積もりを頼む
+                <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden="true" />
+              </Link>
+              <LineButton label="LINEで写真を送る" location="diagnosis-result" className="min-h-[3.25rem]" />
+              <button type="button" onClick={reset} className="inline-flex min-h-11 items-center justify-center gap-2 px-2 text-base font-bold underline underline-offset-4">
+                <RotateCcw className="h-[18px] w-[18px]" aria-hidden="true" />
+                もう一度えらぶ
+              </button>
+            </div>
           </div>
-          <p className="mt-4 text-center text-sm text-primary-foreground/90">診断結果は目安です。写真を送っていただければ、建物に合わせて具体的にご提案します。</p>
         </div>
       )}
     </div>

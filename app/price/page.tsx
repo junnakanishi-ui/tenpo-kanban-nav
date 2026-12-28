@@ -4,6 +4,8 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
+import { Band } from "@/components/service/blocks"
+import { SignMap } from "@/components/explain/sign-map"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
@@ -61,8 +63,14 @@ export default function PricePage() {
           location="price"
         />
 
+        {/* どこに、いくら */}
+        <Band id="map" labelledBy="map-heading">
+          <SectionHeading id="map-heading" title="お店のどこに、いくらの看板が付く？" lead="よく選ばれる4か所と、いちばん小さいサイズの金額です。1つだけでも頼めます。" />
+          <SignMap className="mt-8 md:mt-10" />
+        </Band>
+
         {/* 金額の仕組み */}
-        <section id="how" aria-labelledby="how-heading" className="scroll-mt-20 bg-background">
+        <section id="how" aria-labelledby="how-heading" className="scroll-mt-20 bg-secondary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading
               id="how-heading"
@@ -74,10 +82,10 @@ export default function PricePage() {
         </section>
 
         {/* 種類別 */}
-        <section id="by-type" aria-labelledby="type-heading" className="scroll-mt-20 bg-secondary">
+        <section id="by-type" aria-labelledby="type-heading" className="scroll-mt-20 bg-background">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="type-heading" title="12種類の看板、いくらから？" lead="いちばん小さいサイズからの目安です。看板の名前を押すと、大きさごとの金額と写真が見られます。" />
-            <PriceRows rows={PRICE_ROWS} onTint className="mt-8 md:mt-10" />
+            <PriceRows rows={PRICE_ROWS} className="mt-8 md:mt-10" />
             <p className="mt-5 text-[15px] leading-[1.8] text-foreground">
               すべて税込です。取り付けまでの金額は、よくある大きさで職人が1回伺う場合の目安です。高い場所で使う作業車・役所への申請・電気の工事が必要なときは別にかかり、先に必ずお伝えします。
             </p>
@@ -85,7 +93,7 @@ export default function PricePage() {
         </section>
 
         {/* 予算別 */}
-        <section id="by-budget" aria-labelledby="budget-heading" className="scroll-mt-20 bg-background">
+        <section id="by-budget" aria-labelledby="budget-heading" className="scroll-mt-20 bg-secondary">
           <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
             <SectionHeading id="budget-heading" title="その予算で、ここまでできます" lead="金額だけ教えていただければ、その中でいちばん人の目に留まる組み合わせをご提案します。" />
             <div className="mt-8 space-y-14 md:mt-10 md:space-y-20">

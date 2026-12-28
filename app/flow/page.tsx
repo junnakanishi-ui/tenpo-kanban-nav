@@ -1,14 +1,15 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta, PhotoCtaBand } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
 import { LpRelatedGuides } from "@/components/guide/lp-related-guides"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { SectionHeading, SplitSection } from "@/components/site/section-heading"
+import { Band, CheckLines, MoreLink } from "@/components/service/blocks"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, signTypePath } from "@/lib/routes"
 import { Jp } from "@/components/site/jp"
@@ -78,15 +79,16 @@ const STEPS = [
 ]
 
 const LEAD_TIMES = [
-  { slug: "original-nobori", name: "オリジナルのぼり旗", lead: "5〜7営業日", install: "—（工事不要）" },
+  { slug: "original-nobori", name: "オリジナルのぼり旗", lead: "5〜7営業日", install: "工事はいりません" },
   { slug: "storefront-banner", name: "店頭幕・日よけ幕", lead: "最短5営業日", install: "製作後 1〜2週間で施工" },
-  { slug: "stand-sign", name: "スタンド看板", lead: "既製品 最短当日／面板込み 5〜7営業日", install: "—（工事不要）" },
+  { slug: "stand-sign", name: "スタンド看板", lead: "既製品 最短当日／面板込み 5〜7営業日", install: "工事はいりません" },
   { slug: "window-sign", name: "ウィンドウサイン", lead: "3〜7営業日", install: "製作後 1〜2週間で施工" },
   { slug: "plate-sign", name: "プレート看板", lead: "7〜10営業日", install: "製作後 1〜2週間で施工" },
   { slug: "acrylic-sign", name: "アクリル看板", lead: "10〜14営業日", install: "製作後 1〜2週間で施工" },
   { slug: "karup-letter", name: "カルプ文字", lead: "10〜14営業日", install: "製作後 1〜2週間で施工" },
   { slug: "stainless-letter", name: "ステンレス切文字", lead: "2〜3週間", install: "製作後 1〜2週間で施工" },
   { slug: "projecting-sign", name: "突き出し看板", lead: "5〜10営業日", install: "製作後 1〜2週間で施工" },
+  { slug: "led-sign", name: "電飾看板", lead: "3〜4週間", install: "製作後 1〜2週間で施工（電源の工事が必要）" },
   { slug: "channel-letter", name: "チャンネル文字", lead: "3〜5週間", install: "製作後 1〜2週間で施工" },
   { slug: "freestanding-sign", name: "自立看板", lead: "3〜6週間（申請がある場合 +2〜4週間）", install: "基礎工事・建て込み 2〜3日" },
 ]
@@ -157,38 +159,29 @@ export default function FlowPage() {
         />
 
         {/* 6ステップ */}
-        <section aria-labelledby="steps-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="steps-heading" title="ご相談から設置までの6ステップ" />
-            <ol className="mt-10 space-y-6 md:mt-12">
-              {STEPS.map((s, i) => (
-                <li key={s.n} className="overflow-hidden rounded-3xl bg-card ring-1 ring-border">
-                  <div className={`grid gap-0 md:grid-cols-12 ${i % 2 === 1 ? "md:[&>*:first-child]:order-last" : ""}`}>
-                    <div className="relative aspect-[16/10] bg-muted md:col-span-5 md:aspect-auto md:min-h-[260px]">
-                      <Image src={s.img} alt={s.alt} fill sizes="(min-width: 768px) 500px, 100vw" className="object-cover" />
-                    </div>
-                    <div className="p-6 md:col-span-7 md:p-8">
-                      <div className="flex items-center gap-3">
-                        <span className="text-3xl font-black text-accent">{s.n}</span>
-                        <span className="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">{s.time}</span>
-                      </div>
-                      <h3 className="mt-2 text-xl font-black text-primary md:text-2xl"><Jp>{s.title}</Jp></h3>
-                      <p className="mt-3 leading-relaxed text-muted-foreground">{s.desc}</p>
-                      <ul className="mt-4 space-y-1.5">
-                        {s.points.map((p) => (
-                          <li key={p} className="flex items-start gap-2 text-sm text-primary">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                            {p}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <Band labelledBy="steps-heading">
+          <SectionHeading id="steps-heading" title="相談から取り付けまで、6つの順番" lead="お金がかかるのは、金額とデザインに納得して、注文していただいてからです。それまでの相談・提案・見積もりは無料です。" />
+          <ol className="mt-8 space-y-11 md:mt-10 md:space-y-14">
+            {STEPS.map((s, i) => (
+              <li key={s.n} className="grid items-start gap-5 md:grid-cols-12 md:gap-10 lg:gap-14">
+                <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-muted md:col-span-5 md:rounded-3xl">
+                  <Image src={s.img} alt={s.alt} fill sizes="(min-width: 1280px) 490px, (min-width: 768px) 40vw, 94vw" className="object-cover" />
+                </div>
+                <div className="md:col-span-7">
+                  <h3 className="flex items-start gap-3 text-[1.375rem] font-black leading-snug text-primary md:text-[1.75rem]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-xl leading-none tracking-normal text-accent-foreground md:h-11 md:w-11 md:text-2xl">{i + 1}</span>
+                    <span className="pt-0.5 md:pt-1">
+                      <Jp>{s.title}</Jp>
+                    </span>
+                  </h3>
+                  <p className="mt-2 text-base font-bold leading-snug text-accent md:text-lg">{s.time}</p>
+                  <p className="mt-2.5 text-base leading-[1.85] text-foreground md:text-[17px]">{s.desc}</p>
+                  <CheckLines items={s.points} className="mt-4 !space-y-1.5" />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Band>
 
         <PhotoCtaBand
           title="まずは写真を送るところから。所要時間は3分です"
@@ -196,60 +189,57 @@ export default function FlowPage() {
           location="flow"
         />
 
-        {/* 納期 */}
-        <section id="lead-time" aria-labelledby="lead-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="lead-heading" title="看板の種類別・納期の目安" lead="デザインデータ確定後の製作日数です。繁忙期（2〜4月・9〜12月）は前後することがあります。" />
-            <div className="mt-10 overflow-x-auto rounded-2xl bg-card ring-1 ring-border md:mt-12">
-              <table className="w-full min-w-[640px] text-sm">
-                <thead>
-                  <tr className="border-b border-border text-left text-sm text-muted-foreground">
-                    <th className="px-5 py-4 font-bold">看板の種類</th>
-                    <th className="px-5 py-4 font-bold">製作日数</th>
-                    <th className="px-5 py-4 font-bold">施工の目安</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {LEAD_TIMES.map((r) => (
-                    <tr key={r.slug} className="border-b border-border last:border-0">
-                      <td className="px-5 py-4 font-bold text-primary">
-                        <Link href={signTypePath(r.slug)} className="underline-offset-4 hover:underline">{r.name}</Link>
-                      </td>
-                      <td className="px-5 py-4 text-primary">{r.lead}</td>
-                      <td className="px-5 py-4 text-muted-foreground">{r.install}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
         {/* 準備 */}
-        <section aria-labelledby="prepare-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="prepare-heading" title="ご相談時にあると助かるもの" lead="「必須」は写真と文言だけ。あとは、なくても大丈夫です。" />
-            <ul className="cards-3 mt-10 md:mt-12">
-              {PREPARE.map((p) => (
-                <li key={p.title} className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${p.must ? "bg-accent text-accent-foreground" : "bg-muted text-muted-foreground"}`}>
-                    {p.must ? "必須" : "あれば"}
-                  </span>
-                  <p className="mt-3 font-bold text-primary">{p.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
+        <Band labelledBy="prepare-heading">
+          <SplitSection
+            id="prepare-heading"
+            title="用意するのは、この2つだけ"
+            lead="写真と、看板に載せたい言葉。それも決まっていなければ、一緒に考えます。"
+            aside={<MoreLink href={ROUTES.photoConsult}>写真の撮り方を見る</MoreLink>}
+          >
+            <ul className="divide-y divide-border border-y border-border">
+              {PREPARE.filter((p) => p.must).map((p) => (
+                <li key={p.title} className="py-5">
+                  <h3 className="text-xl font-black leading-snug text-primary">{p.title}</h3>
+                  <p className="mt-1.5 text-base leading-[1.85] text-foreground">{p.desc}</p>
                 </li>
               ))}
             </ul>
-            <div className="mt-8 text-center">
-              <Link href={ROUTES.photoConsult} className="inline-flex items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline">
-                写真の撮り方ガイドを見る <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </section>
+            <h3 className="mt-9 text-lg font-black text-primary">あると、もっと早く進みます</h3>
+            <ul className="mt-3 divide-y divide-border border-y border-border">
+              {PREPARE.filter((p) => !p.must).map((p) => (
+                <li key={p.title} className="grid gap-x-8 gap-y-0.5 py-4 sm:grid-cols-[13rem_minmax(0,1fr)]">
+                  <p className="text-[17px] font-bold text-primary">{p.title}</p>
+                  <p className="text-base leading-[1.8] text-foreground">{p.desc}</p>
+                </li>
+              ))}
+            </ul>
+          </SplitSection>
+        </Band>
 
-        <FaqSection items={FAQS} lead="ご依頼の流れについてよく寄せられる質問にお答えします" />
-        <LpRelatedGuides slugs={["sign-estimate-guide", "print-data-guide", "how-to-choose-sign-company"]} title="ご依頼の前に読んでおきたい記事" className="bg-muted/50" />
+        {/* 納期 */}
+        <Band id="lead-time" labelledBy="lead-heading" tone="tint">
+          <SectionHeading id="lead-heading" title="看板が届くまで、何日かかる？" lead="デザインが決まってからの日数です。2〜4月と9〜12月は混み合うので、早めにご相談ください。" />
+          <ul className="mt-7 divide-y divide-border border-y border-border md:mt-9">
+            {LEAD_TIMES.map((r) => (
+              <li key={r.slug}>
+                <Link href={signTypePath(r.slug)} className="group grid gap-x-8 gap-y-1 py-4 md:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1fr)_1.5rem] md:items-center md:py-5">
+                  <span className="text-[17px] font-black leading-snug text-primary group-hover:underline group-hover:underline-offset-4 md:text-lg">
+                    <Jp>{r.name}</Jp>
+                  </span>
+                  <span className="text-lg font-black leading-snug text-primary md:text-xl">
+                    <Jp>{r.lead}</Jp>
+                  </span>
+                  <span className="text-[15px] leading-[1.7] text-foreground md:text-base">{r.install}</span>
+                  <ArrowRight className="hidden h-6 w-6 text-accent md:block" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Band>
+
+        <FaqSection items={FAQS} title="ご依頼の、よくあるご質問" location="flow-faq" />
+        <LpRelatedGuides slugs={["sign-estimate-guide", "print-data-guide", "how-to-choose-sign-company"]} title="頼む前に読んでおくと、安心です" className="bg-secondary" />
 
         <PageCta
           title="最初の一歩は、写真を1枚送るだけ。"

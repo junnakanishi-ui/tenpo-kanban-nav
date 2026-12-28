@@ -7,7 +7,7 @@ import { GUIDE_CATEGORIES } from "@/data/guides/categories"
 import { ROUTES, guideCategoryPath, industryPath } from "@/lib/routes"
 import { Jp } from "@/components/site/jp"
 
-type FooterLink = { label: string; href: string; ready?: boolean; external?: boolean }
+type FooterLink = { label: string; href: string; external?: boolean }
 
 const SERVICE_LINKS: FooterLink[] = [
   { label: "料金の目安", href: ROUTES.price },
@@ -19,7 +19,7 @@ const SERVICE_LINKS: FooterLink[] = [
   { label: "看板の点検", href: ROUTES.inspection },
   { label: "看板の撤去", href: ROUTES.removal },
   { label: "看板の修理・LED交換", href: ROUTES.repair },
-  { label: "対応エリア（全国47都道府県）", href: ROUTES.area },
+  { label: "全国の対応エリア", href: ROUTES.area },
   { label: "ご依頼の流れ", href: ROUTES.flow },
   { label: "よくある質問", href: ROUTES.faq },
 ]
@@ -36,8 +36,8 @@ const COMPANY_LINKS: FooterLink[] = [
 ]
 
 const GROUP_LINKS: FooterLink[] = [
-  { label: "看板通販サインシティ", href: "https://www.trade-sign.com/", external: true },
-  { label: "看板施工 CUVIC CITY", href: "https://cuvic.com/", external: true },
+  { label: "通販サインシティ", href: "https://www.trade-sign.com/", external: true },
+  { label: "施工 CUVIC CITY", href: "https://cuvic.com/", external: true },
   { label: "キュービック東京", href: "https://cuvic-sign.com/", external: true },
   { label: "キュービック大阪", href: "https://cuvic-osaka.com/", external: true },
 ]
@@ -49,12 +49,7 @@ function FooterList({ title, links }: { title: string; links: FooterLink[] }) {
       <ul className="mt-4 space-y-2.5">
         {links.map((l) => (
           <li key={l.label}>
-            {l.ready === false ? (
-              <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground/50" aria-disabled="true">
-                {l.label}
-                <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-bold text-muted-foreground/70">準備中</span>
-              </span>
-            ) : l.external ? (
+            {l.external ? (
               <a
                 href={l.href}
                 target="_blank"
@@ -62,7 +57,7 @@ function FooterList({ title, links }: { title: string; links: FooterLink[] }) {
                 className="inline-flex items-center gap-1 text-sm text-foreground transition-colors hover:text-primary"
               >
                 {l.label}
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
             ) : (
               <Link href={l.href} className="text-sm text-foreground transition-colors hover:text-primary">
@@ -78,7 +73,7 @@ function FooterList({ title, links }: { title: string; links: FooterLink[] }) {
 
 export function SiteFooter() {
   const signLinks: FooterLink[] = [
-    ...signTypes.map((s) => ({ label: s.name, href: s.href, ready: s.ready })),
+    ...signTypes.map((s) => ({ label: s.name, href: s.href })),
     { label: "すべての看板を見る", href: ROUTES.signTypes },
   ]
   const industryLinks: FooterLink[] = [
@@ -146,7 +141,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-[15px] leading-[1.7] text-foreground md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} 株式会社トレード（看板通販サインシティ運営）</p>
           <p>東証上場グリーンクロスグループ ／ 名古屋・東京・千葉・大阪・福岡・札幌</p>
         </div>

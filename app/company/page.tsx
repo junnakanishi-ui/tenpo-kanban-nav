@@ -12,9 +12,11 @@ import {
 } from "@/data/company"
 import { pageMetadata } from "@/lib/seo"
 import { visual } from "@/lib/visual"
-import { PhotoCard } from "@/components/site/photo-card"
 import { Jp } from "@/components/site/jp"
-import { SectionHeading } from "@/components/site/section-heading"
+import { SectionHeading, SplitSection } from "@/components/site/section-heading"
+import { PageHero } from "@/components/site/page-hero"
+import { PhotoColumns } from "@/components/sign-type-lp/blocks"
+import { Band } from "@/components/service/blocks"
 
 const STRENGTHS = [
   {
@@ -64,23 +66,17 @@ function telHref(tel: string) {
   return `tel:${tel.replace(/-/g, "")}`
 }
 
-function ExternalSiteCard({ name, url, desc }: { name: string; url: string; desc?: string }) {
+function ExternalSite({ name, url, desc }: { name: string; url: string; desc?: string }) {
   return (
     <li>
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group flex h-full flex-col rounded-2xl bg-card p-5 ring-1 ring-border transition-all hover:-translate-y-0.5 hover:shadow-xl md:p-6"
-      >
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-bold text-primary"><Jp>{name}</Jp></h3>
-          <ArrowUpRight
-            className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-            aria-hidden="true"
-          />
-        </div>
-        {desc ? <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p> : null}
+      <a href={url} target="_blank" rel="noopener noreferrer" className="group flex min-h-14 items-center justify-between gap-5 py-4">
+        <span>
+          <span className="block text-[17px] font-black leading-snug text-primary group-hover:underline group-hover:underline-offset-4">
+            <Jp>{name}</Jp>
+          </span>
+          {desc ? <span className="mt-1 block text-base leading-[1.75] text-foreground">{desc}</span> : null}
+        </span>
+        <ArrowUpRight className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
       </a>
     </li>
   )
@@ -102,175 +98,101 @@ export default function CompanyPage() {
       />
       <SiteHeader />
       <main>
-        {/* ① ヒーロー */}
-        <section aria-labelledby="company-hero-heading">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <h1
-              id="company-hero-heading"
-              className="text-3xl font-black text-primary md:text-5xl"
-            >
-              <Jp>運営会社</Jp>
-            </h1>
-            <div className="mt-6 max-w-3xl space-y-4 leading-relaxed text-muted-foreground">
-              <p>
-                店舗看板ナビは、1990年設立・ネット草創期から看板通販「サインシティ」を運営する
-                <strong className="font-bold text-primary">株式会社トレード</strong>
-                が運営しています。
-              </p>
-              <p>
-                2015年からは全国50拠点以上をもつ東証上場
-                <strong className="font-bold text-primary">グリーンクロスグループ</strong>
-                の一員として、確かな基盤のもと看板のデザイン・製作・全国施工までトータルに対応しています。
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          kicker="運営会社"
+          title={"1990年から、\n看板をつくっています。"}
+          lead="店舗看板ナビは、看板通販「サインシティ」を運営する株式会社トレードのサイトです。東証上場グリーンクロスグループの一員です。"
+          intro="店舗看板ナビは、1990年設立・ネット草創期から看板通販「サインシティ」を運営する株式会社トレードが運営しています。2015年からは、全国50拠点以上をもつ東証上場グリーンクロスグループの一員として、確かな基盤のもと看板のデザイン・製作・全国施工までトータルに対応しています。"
+          breadcrumbs={[{ label: "運営会社" }]}
+          image={visual("company-about-history")}
+          facts={[
+            { label: "会社の設立", value: "1990年7月" },
+            { label: "通販の開始", value: "2001年" },
+            { label: "グループの拠点", value: "全国50か所以上" },
+          ]}
+          location="company"
+        />
 
-        {/* ② 私たちについて */}
-        <section aria-labelledby="company-about-heading" className="bg-muted">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="company-about-heading" title="看板の専門企業として、30年以上" />
+        {/* 強み */}
+        <Band labelledBy="company-about-heading">
+          <SectionHeading id="company-about-heading" title="看板のことなら、最初から最後まで" lead="数百種類の看板を取り扱い、デザインから製作、オリジナル商品の開発、材料の販売、全国の取り付けまで行っています。" />
+          <PhotoColumns cols={2} className="mt-8 md:mt-10" items={STRENGTHS.map((s) => ({ id: s.title, title: s.title, text: s.desc, image: s.img }))} />
+        </Band>
 
-            <div className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2 md:gap-8">
-              <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <h3 className="text-lg font-bold text-primary md:text-xl"><Jp>看板通販の先駆企業</Jp></h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-                  2001年から看板通販「サインシティ」を運営。数百種類の看板を取り扱い、デザインから製作・オリジナル商品開発まで、看板に関わるあらゆるニーズに応えてきた実績があります。
-                </p>
-              </div>
-              <div className="rounded-3xl bg-card p-6 ring-1 ring-border md:p-8">
-                <h3 className="text-lg font-bold text-primary md:text-xl"><Jp>上場グループの確かな基盤</Jp></h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-                  2015年よりグリーンクロスグループの一員。全国50拠点以上のネットワークを活かし、製作だけでなく全国の施工にも対応できる体制を整えています。
-                </p>
-              </div>
-            </div>
-
-            <ul className="cards-2 mt-10">
-              {STRENGTHS.map((s) => (
-                <li key={s.title} className="flex">
-                  <PhotoCard image={s.img} title={s.title} className="w-full">
-                    {s.desc}
-                  </PhotoCard>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ③ 会社概要 */}
-        <section aria-labelledby="company-profile-heading">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="company-profile-heading" title="会社概要" />
-
-            <dl className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl bg-card ring-1 ring-border">
-              {COMPANY_INFO.map((row, i) => (
-                <div
-                  key={row.label}
-                  className={`grid gap-1 px-5 py-4 sm:grid-cols-[140px_1fr] sm:gap-6 md:px-6 md:py-5 ${i > 0 ? "border-t border-border" : ""}`}
-                >
-                  <dt className="text-sm font-bold text-muted-foreground">{row.label}</dt>
-                  <dd className="text-sm font-medium text-primary md:text-base">{row.value}</dd>
+        {/* 会社概要 */}
+        <Band labelledBy="company-profile-heading" tone="tint">
+          <SplitSection id="company-profile-heading" title="会社概要">
+            <dl className="divide-y divide-border border-y border-border">
+              {COMPANY_INFO.map((row) => (
+                <div key={row.label} className="grid gap-x-8 gap-y-0.5 py-4 sm:grid-cols-[9rem_minmax(0,1fr)]">
+                  <dt className="text-base font-bold text-primary">{row.label}</dt>
+                  <dd className="text-base leading-[1.8] text-foreground">{row.value}</dd>
                 </div>
               ))}
             </dl>
-          </div>
-        </section>
+          </SplitSection>
+        </Band>
 
-        {/* ④ 沿革 */}
-        <section aria-labelledby="company-history-heading" className="bg-muted">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="company-history-heading" title="沿革" />
-
-            <ol className="relative mx-auto mt-10 max-w-2xl space-y-0">
-              {COMPANY_HISTORY.map((item, i) => (
-                <li key={item.year} className="relative flex gap-6 pb-10 last:pb-0">
-                  {i < COMPANY_HISTORY.length - 1 ? (
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-[7px] top-3 h-full w-px bg-border"
-                    />
-                  ) : null}
-                  <span
-                    aria-hidden="true"
-                    className="relative z-10 mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full bg-accent ring-4 ring-muted"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-black tracking-wide text-accent">{item.year}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground md:text-base">
-                      {item.text}
-                    </p>
-                  </div>
+        {/* 沿革 */}
+        <Band labelledBy="company-history-heading">
+          <SplitSection id="company-history-heading" title="これまでの歩み">
+            <ol className="divide-y divide-border border-y border-border">
+              {COMPANY_HISTORY.map((item) => (
+                <li key={item.year} className="grid gap-x-8 gap-y-0.5 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-baseline">
+                  <p className="text-xl font-black text-primary">{item.year}</p>
+                  <p className="text-base leading-[1.8] text-foreground">{item.text}</p>
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
+          </SplitSection>
+        </Band>
 
-        {/* ⑤ 拠点一覧 */}
-        <section aria-labelledby="company-locations-heading">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="company-locations-heading" title="全国の拠点" lead="名古屋本社を中心に、東京・千葉・大阪・福岡・札幌に営業所を構え、全国のお客様に対応しています。" />
-
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5">
+        {/* 拠点 */}
+        <Band labelledBy="company-locations-heading" tone="tint">
+          <SplitSection id="company-locations-heading" title="全国の拠点" lead="名古屋の本社を中心に、東京・千葉・大阪・福岡・札幌から、全国のお客様に対応しています。">
+            <ul className="divide-y divide-border border-y border-border">
               {COMPANY_LOCATIONS.map((loc) => (
-                <li
-                  key={loc.name}
-                  className="rounded-2xl bg-card p-5 ring-1 ring-border md:p-6"
-                >
-                  <h3 className="font-bold text-primary"><Jp>{loc.name}</Jp></h3>
-                  <address className="mt-3 space-y-1.5 text-sm not-italic leading-relaxed text-muted-foreground">
-                    <p>〒{loc.zip}</p>
-                    <p>{loc.address}</p>
-                    {loc.tel ? (
-                      <p>
-                        TEL{" "}
-                        <a
-                          href={telHref(loc.tel)}
-                          className="font-medium text-primary hover:text-accent"
-                        >
-                          {loc.tel}
-                        </a>
-                      </p>
-                    ) : null}
-                    {loc.fax ? <p>FAX {loc.fax}</p> : null}
+                <li key={loc.name} className="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                  <h3 className="text-[17px] font-black text-primary">
+                    <Jp>{loc.name}</Jp>
+                  </h3>
+                  <address className="text-base not-italic leading-[1.8] text-foreground">
+                    〒{loc.zip}　{loc.address}
+                    {(loc.tel || loc.fax) && (
+                      <span className="flex flex-wrap gap-x-6">
+                        {loc.tel && (
+                          <a href={telHref(loc.tel)} className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4 hover:text-accent sm:min-h-0">
+                            電話 {loc.tel}
+                          </a>
+                        )}
+                        {loc.fax && <span className="inline-flex min-h-11 items-center sm:min-h-0">FAX {loc.fax}</span>}
+                      </span>
+                    )}
                   </address>
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
+          </SplitSection>
+        </Band>
 
-        {/* ⑥ 運営サイト・グループ会社 */}
-        <section aria-labelledby="company-network-heading" className="bg-muted">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="company-network-heading" title="運営サイト・グループ会社" />
-
-            <div className="mt-10 space-y-12">
-              <div>
-                <h3 className="text-center text-lg font-bold text-primary md:text-left">
-                  <Jp>運営サイト</Jp>
-                </h3>
-                <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5">
-                  {RELATED_SITES.map((site) => (
-                    <ExternalSiteCard key={site.url} {...site} />
+        {/* 運営サイト・グループ会社 */}
+        <Band labelledBy="company-network-heading">
+          <SplitSection id="company-network-heading" title="運営サイトとグループ会社">
+            {[
+              { title: "運営サイト", sites: RELATED_SITES },
+              { title: "グループ会社", sites: GROUP_SITES },
+            ].map((g, i) => (
+              <div key={g.title} className={i > 0 ? "mt-10" : ""}>
+                <h3 className="text-xl font-black text-primary">{g.title}</h3>
+                <ul className="mt-3 divide-y divide-border border-y border-border">
+                  {g.sites.map((site) => (
+                    <ExternalSite key={site.url} {...site} />
                   ))}
                 </ul>
               </div>
-
-              <div>
-                <h3 className="text-center text-lg font-bold text-primary md:text-left">
-                  <Jp>グループ会社</Jp>
-                </h3>
-                <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5">
-                  {GROUP_SITES.map((site) => (
-                    <ExternalSiteCard key={site.url} {...site} />
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
+            ))}
+          </SplitSection>
+        </Band>
 
         {/* ⑦ 最終CTA */}
         <ContactChannels

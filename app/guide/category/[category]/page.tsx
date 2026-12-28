@@ -10,7 +10,8 @@ import { GUIDE_CATEGORIES, GUIDE_CATEGORY_SLUGS, getGuideCategory, getGuidesByCa
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guideCategoryPath } from "@/lib/routes"
 import { visual, type VisualSlotId } from "@/lib/visual"
-import { Jp } from "@/components/site/jp"
+import { SectionHeading } from "@/components/site/section-heading"
+import { EcBand } from "@/components/site/ec-band"
 
 export const dynamicParams = false
 
@@ -48,44 +49,37 @@ export default async function GuideCategoryPage({ params }: { params: Promise<{ 
           location={`guide-cat-${cat.slug}`}
         />
 
-        <section aria-label="カテゴリ" className="bg-background">
-          <div className="mx-auto max-w-content px-4 pt-10 md:px-6 md:pt-14">
-            <ul className="flex flex-wrap gap-2">
-              {GUIDE_CATEGORIES.map((c) => (
-                <li key={c.slug}>
-                  <Link
-                    href={guideCategoryPath(c.slug)}
-                    aria-current={c.slug === cat.slug ? "page" : undefined}
-                    className={`inline-flex rounded-full px-4 py-2 text-sm font-bold ring-1 transition-colors ${
-                      c.slug === cat.slug ? "bg-primary text-primary-foreground ring-primary" : "bg-card text-primary ring-border hover:bg-secondary"
-                    }`}
-                  >
-                    {c.name}
-                  </Link>
+        <section aria-labelledby="list-heading" className="bg-background">
+          <div className="mx-auto max-w-content px-4 py-12 md:px-6 md:py-20">
+            <SectionHeading id="list-heading" title={`${cat.name}の記事`} />
+            <nav aria-label="ほかのテーマ" className="mt-6">
+              <ul className="flex flex-wrap gap-2.5">
+                {GUIDE_CATEGORIES.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={guideCategoryPath(c.slug)}
+                      aria-current={c.slug === cat.slug ? "page" : undefined}
+                      className={`inline-flex min-h-11 items-center rounded-full px-5 text-base font-bold transition-colors ${
+                        c.slug === cat.slug ? "bg-primary text-primary-foreground" : "bg-secondary text-primary hover:bg-primary hover:text-primary-foreground"
+                      }`}
+                    >
+                      {c.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <ul className="mt-9 grid gap-x-6 gap-y-7 sm:grid-cols-2 md:mt-12 md:gap-y-11 lg:grid-cols-3">
+              {articles.map((a) => (
+                <li key={a.slug}>
+                  <GuideCard article={a} compact />
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section aria-labelledby="list-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-10 md:px-6 md:py-16">
-            <h2 id="list-heading" className="text-xl font-black text-primary md:text-2xl">
-              <Jp>{cat.name}の記事（{articles.length}件）</Jp>
-            </h2>
-            {articles.length === 0 ? (
-              <p className="mt-6 rounded-2xl bg-card p-6 text-sm text-muted-foreground ring-1 ring-border">記事を準備中です。</p>
-            ) : (
-              <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {articles.map((a) => (
-                  <li key={a.slug}>
-                    <GuideCard article={a} />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </section>
+        <EcBand location={`guide-cat-${cat.slug}`} />
 
         <PageCta
           title="読んで迷ったら、写真を送ってください。"

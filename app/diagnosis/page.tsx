@@ -6,7 +6,8 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
 import { PageCta } from "@/components/site/page-cta"
 import { FaqSection, type FaqItem } from "@/components/site/faq-list"
-import { SectionHeading } from "@/components/sign-type-lp/generic/section-heading"
+import { SectionHeading, SplitSection } from "@/components/site/section-heading"
+import { Band } from "@/components/service/blocks"
 import { DiagnosisQuiz } from "@/components/diagnosis/diagnosis-quiz"
 import { industries } from "@/data/industries"
 import { pageMetadata } from "@/lib/seo"
@@ -39,32 +40,29 @@ export default function DiagnosisPage() {
           location="diagnosis"
         />
 
-        <section aria-labelledby="quiz-heading" className="bg-muted/50">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="quiz-heading" title="3つの質問に答えてください" lead="迷ったら「いちばん近いもの」で大丈夫です。" />
-            <div className="mt-10 md:mt-12">
-              <DiagnosisQuiz />
-            </div>
+        <Band labelledBy="quiz-heading">
+          <SectionHeading id="quiz-heading" title="3つ選ぶだけで、わかります" lead="まよったら、いちばん近いもので大丈夫です。" />
+          <div className="mt-8 md:mt-10">
+            <DiagnosisQuiz />
           </div>
-        </section>
+        </Band>
 
-        <section aria-labelledby="industry-heading" className="bg-background">
-          <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-24">
-            <SectionHeading id="industry-heading" title="業種から看板を選ぶ" lead="同じ業種のお店がどんな看板を組み合わせているか、業種別ページでご覧いただけます。" />
-            <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-3 md:gap-4">
+        <Band labelledBy="industry-heading" tone="tint">
+          <SplitSection id="industry-heading" title="業種から選びたい方へ" lead="同じ業種のお店が、どんな看板を組み合わせているかが見られます。">
+            <ul className="grid gap-x-8 border-t border-border sm:grid-cols-2">
               {industries.map((i) => (
-                <li key={i.slug}>
-                  <Link href={industryPath(i.slug)} className="flex items-center justify-between rounded-2xl bg-card p-4 text-sm font-bold text-primary ring-1 ring-border transition-colors hover:bg-secondary">
-                    {i.name}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <li key={i.slug} className="border-b border-border">
+                  <Link href={industryPath(i.slug)} className="group flex min-h-14 items-center justify-between gap-3 text-[17px] font-bold text-primary">
+                    <span className="group-hover:underline group-hover:underline-offset-4">{i.name}</span>
+                    <ArrowRight className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
+          </SplitSection>
+        </Band>
 
-        <FaqSection items={FAQS} lead="看板診断についてよく寄せられる質問" />
+        <FaqSection items={FAQS} title="看板診断の、よくあるご質問" location="diagnosis-faq" />
 
         <PageCta
           title="診断より確実なのは、写真を送ること。"

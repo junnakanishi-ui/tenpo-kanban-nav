@@ -20,8 +20,8 @@ export function EcBand({ location = "home" }: { location?: string }) {
       <div className="mx-auto max-w-content px-4 py-14 md:px-6 md:py-20">
         <SectionHeading
           id="ec-band-heading"
-          title="できあいの看板や材料だけ欲しい方は、サインシティへ"
-          lead="店舗看板ナビと同じ会社が運営する、看板の通販です。ネット最安に挑戦中。1点から買えます。"
+          title="看板や材料だけ買いたい方はこちら！"
+          lead="同じ会社が運営する看板通販「サインシティ」なら、できあいの看板も材料も1点から買えます。ネット最安に挑戦中です！"
           action={
             <EcLink
               href={EC.top}
