@@ -11,6 +11,7 @@ import { PageCta, contactHref } from "@/components/site/page-cta"
 import { FaqAccordion } from "@/components/site/faq-list"
 import { JsonLd, articleLd, faqLd } from "@/components/seo/json-ld"
 import { ArticleToc } from "@/components/guide/article-toc"
+import { ArticleFigure } from "@/components/guide/article-figure"
 import { InlineCta } from "@/components/guide/inline-cta"
 import { EcLinkBox } from "@/components/guide/ec-link-box"
 import { AuthorBox } from "@/components/guide/author-box"
@@ -83,6 +84,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
   const body = renderMarkdown(a.body, {
     location,
     renderCta: () => <InlineCta location={location} st={a.cta?.st} />,
+    renderFigure: (f) => <ArticleFigure {...f} location={location} />,
     renderEc: () => (a.ec ? <EcLinkBox links={a.ec} location={location} st={a.cta?.st} /> : null),
   })
 

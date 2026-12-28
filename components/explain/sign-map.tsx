@@ -9,7 +9,8 @@ import { Jp } from "@/components/site/jp"
 /** お店の絵の上に、看板の番号と金額を置いた図。横（スマホは下）に、役目と行き先を並べる */
 export function SignMap({ className = "" }: { className?: string }) {
   return (
-    <div className={`grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-12 ${className}`.trim()}>
+    <div className={`@container ${className}`.trim()}>
+     <div className="grid gap-6 @4xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] @4xl:items-center @4xl:gap-12">
       <div className="relative -mx-4 aspect-[4/3] overflow-hidden bg-muted sm:mx-0 sm:rounded-3xl">
         <Image src={DRESS_SET.day.src} alt={DRESS_SET.day.alt} fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" />
         {SIGN_SPOTS.map((s, i) => (
@@ -61,6 +62,7 @@ export function SignMap({ className = "" }: { className?: string }) {
           </li>
         ))}
       </ol>
+     </div>
     </div>
   )
 }

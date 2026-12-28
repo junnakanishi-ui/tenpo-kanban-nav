@@ -11,6 +11,9 @@ import { jp } from "@/components/site/jp"
 
 export type Heading = { id: string; text: string; level: 2 | 3 }
 
+/** 本文に差し込める図（components/guide/article-figure.tsx） */
+export type FigureName = "map" | "look" | "anatomy" | "dresser"
+
 type Block =
   | { type: "h2"; id: string; text: string }
   | { type: "h3"; id: string; text: string }
@@ -22,8 +25,10 @@ type Block =
   | { type: "img"; alt: string; src: string; caption?: string }
   | { type: "cta" }
   | { type: "ec" }
+  | { type: "figure"; name: FigureName; slugs: string[]; night: boolean }
   | { type: "hr" }
 
+const FIGURE_RE = /^\[\[(map|look|anatomy|dresser)(?::([\w-]+(?:,[\w-]+)*))?(:night)?\]\]$/
 const IMG_RE = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/
 
 export function parseMarkdown(body: string): Block[] {
@@ -93,6 +98,12 @@ export function parseMarkdown(body: string): Block[] {
     if (line.trim() === "[[ec]]") {
       flushAll()
       blocks.push({ type: "ec" })
+      continue
+    }
+    const figure = line.trim().match(FIGURE_RE)
+    if (figure) {
+      flushAll()
+      blocks.push({ type: "figure", name: figure[1] as FigureName, slugs: figure[2]?.split(",") ?? [], night: Boolean(figure[3]) })
       continue
     }
     if (/^---+$/.test(line.trim())) {
@@ -212,10 +223,57 @@ export function renderInline(text: string, location = "article"): ReactNode[] {
   })
 }
 
+/**
+ * 記事の表。3列以上の表は、スマホでは1行ずつのまとまりにして縦に並べる（横にずらさなくても全部読める）。
+ */
+function ArticleTable({ header, rows, location }: { header: string[]; rows: string[][]; location: string }) {
+  const stack = header.length > 2
+  // 見出しが短い表は「見出し：中身」を横に、長い表は見出しの下に中身を置く
+  const side = header.slice(1).every((h) => h.replace(/\*\*/g, "").length <= 8)
+  return (
+    <div className="mt-6 overflow-hidden rounded-2xl ring-1 ring-border">
+      <table role="table" className={`w-full border-collapse text-base ${stack ? "max-md:block" : ""}`}>
+        <thead className={stack ? "max-md:sr-only" : ""}>
+          <tr role="row" className="bg-primary text-left text-primary-foreground">
+            {header.map((h, j) => (
+              <th key={j} role="columnheader" className="px-4 py-3 font-bold">
+                {renderInline(h, location)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup" className={stack ? "max-md:block" : ""}>
+          {rows.map((row, r) => (
+            <tr key={r} role="row" className={`${r % 2 === 0 ? "bg-card" : "bg-secondary/60"} ${stack ? "max-md:block max-md:px-4 max-md:py-4" : ""}`}>
+              {row.map((c, j) => (
+                <td
+                  key={j}
+                  role="cell"
+                  data-label={header[j]?.replace(/\*\*/g, "")}
+                  className={`align-top leading-[1.75] ${j === 0 ? "font-bold text-primary" : "text-foreground"} ${
+                    !stack
+                      ? `px-4 py-3 ${j === 0 ? "w-[34%] md:w-[30%]" : ""}`
+                      : j === 0
+                        ? "max-md:block max-md:pb-1 max-md:text-[17px] max-md:font-black md:px-4 md:py-3"
+                        : `${side ? "max-md:grid max-md:grid-cols-[7.75rem_minmax(0,1fr)] max-md:gap-2 max-md:pt-1" : "max-md:block max-md:pt-2 max-md:before:block"} max-md:before:text-[15px] max-md:before:font-bold max-md:before:leading-[1.87] max-md:before:text-accent max-md:before:content-[attr(data-label)] md:px-4 md:py-3`
+                  }`}
+                >
+                  <span>{renderInline(c, location)}</span>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 type RenderOptions = {
   location?: string
   renderCta?: () => ReactNode
   renderEc?: () => ReactNode
+  renderFigure?: (f: { name: FigureName; slugs: string[]; night: boolean }) => ReactNode
 }
 
 export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNode[] {
@@ -274,32 +332,7 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNod
           </ol>
         )
       case "table":
-        return (
-          <div key={i} className="mt-6 overflow-x-auto rounded-2xl ring-1 ring-border">
-            <table className="w-full min-w-[560px] border-collapse text-[15px] md:text-base">
-              <thead>
-                <tr className="bg-primary text-left text-primary-foreground">
-                  {b.header.map((h, j) => (
-                    <th key={j} className="px-4 py-3 font-bold">
-                      {renderInline(h, location)}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {b.rows.map((row, r) => (
-                  <tr key={r} className={r % 2 === 0 ? "bg-card" : "bg-muted/50"}>
-                    {row.map((c, j) => (
-                      <td key={j} className={`px-4 py-3 align-top leading-relaxed ${j === 0 ? "font-bold text-primary" : "text-foreground"}`}>
-                        {renderInline(c, location)}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )
+        return <ArticleTable key={i} header={b.header} rows={b.rows} location={location} />
       case "quote":
         return (
           <div key={i} className="mt-6 rounded-2xl border-l-4 border-accent bg-secondary p-5 leading-[1.85] text-primary md:p-6">
@@ -325,6 +358,8 @@ export function renderMarkdown(body: string, opts: RenderOptions = {}): ReactNod
         return <div key={i}>{opts.renderCta?.()}</div>
       case "ec":
         return <div key={i}>{opts.renderEc?.()}</div>
+      case "figure":
+        return <div key={i}>{opts.renderFigure?.(b)}</div>
       default:
         return null
     }

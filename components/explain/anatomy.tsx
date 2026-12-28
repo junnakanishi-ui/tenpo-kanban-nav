@@ -12,8 +12,8 @@ import type { Anatomy } from "@/data/sign-explain"
  */
 export function AnatomyFigure({ data, className = "" }: { data: Anatomy; className?: string }) {
   return (
-    <figure className={className}>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-12">
+    <figure className={`@container ${className}`.trim()}>
+      <div className="grid gap-6 @4xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] @4xl:items-center @4xl:gap-12">
         <div className="relative -mx-4 aspect-[4/3] overflow-hidden bg-muted sm:mx-0 sm:rounded-3xl">
           <Image
             src={data.image.src}
@@ -34,9 +34,9 @@ export function AnatomyFigure({ data, className = "" }: { data: Anatomy; classNa
           ))}
         </div>
         <figcaption>
-          <ol className="divide-y divide-border border-y border-border">
+          <ol className="border-b border-border @2xl:grid @2xl:grid-cols-2 @2xl:gap-x-8 @4xl:block">
             {data.points.map((p, i) => (
-              <li key={p.title} className="flex gap-4 py-4 md:py-5">
+              <li key={p.title} className="flex gap-4 border-t border-border py-4 md:py-5">
                 <span
                   aria-hidden="true"
                   className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-base font-black text-accent-foreground"
@@ -58,17 +58,19 @@ export function AnatomyFigure({ data, className = "" }: { data: Anatomy; classNa
   )
 }
 
-/** 仕様の早見表。スマホは縦に、PCは横一列に並べる */
+/** 仕様の早見表。せまい所では縦に、広い所では横一列に並べる */
 export function SpecStrip({ specs }: { specs: Anatomy["specs"] }) {
   return (
-    <dl className="grid divide-y divide-border rounded-2xl bg-card ring-1 ring-border md:auto-cols-fr md:grid-flow-col md:divide-x md:divide-y-0">
-      {specs.map((s) => (
-        <div key={s.label} className="flex items-baseline justify-between gap-4 px-5 py-3.5 md:block md:px-6 md:py-5">
-          <dt className="shrink-0 text-sm font-bold text-accent">{s.label}</dt>
-          <dd className="jp text-right text-base font-black leading-snug text-primary md:mt-1.5 md:text-left md:text-lg">{jp(s.value)}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className="@container">
+      <dl className="grid divide-y divide-border rounded-2xl bg-card ring-1 ring-border @3xl:auto-cols-fr @3xl:grid-flow-col @3xl:divide-x @3xl:divide-y-0">
+        {specs.map((s) => (
+          <div key={s.label} className="flex items-baseline justify-between gap-4 px-5 py-3.5 @3xl:block @3xl:py-5 @5xl:px-6">
+            <dt className="shrink-0 text-sm font-bold text-accent">{s.label}</dt>
+            <dd className="jp text-right text-base font-black leading-snug text-primary @3xl:mt-1.5 @3xl:text-left @5xl:text-lg">{jp(s.value)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   )
 }
 

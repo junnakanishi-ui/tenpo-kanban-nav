@@ -32,17 +32,19 @@ type Props = {
   /** 最初に選んでおく看板 */
   initial: string
   location: string
+  /** 夜の写真から見せる（光る看板の話をするとき） */
+  startNight?: boolean
 }
 
 /**
  * 看板の着せ替え。看板を選ぶと、同じお店の写真がその看板を付けた姿に変わる。
  * 右（スマホは下）に「どんな看板か・いくらか・いつ届くか」を、専門用語なしで出す。
  */
-export function SignDresser({ items, initial, location }: Props) {
+export function SignDresser({ items, initial, location, startNight = false }: Props) {
   const [current, setCurrent] = useState(initial)
-  const [night, setNight] = useState(false)
+  const [night, setNight] = useState(startNight)
   // 一度見た写真は残しておき、切り替えのときに白く抜けないようにする
-  const [seen, setSeen] = useState<string[]>([`${initial}-day`])
+  const [seen, setSeen] = useState<string[]>([`${initial}-${startNight ? "night" : "day"}`])
 
   const item = items.find((i) => i.slug === current) ?? items[0]
   const activeKey = `${item.slug}-${night ? "night" : "day"}`
@@ -60,9 +62,10 @@ export function SignDresser({ items, initial, location }: Props) {
   ])
 
   return (
-    <div className="grid gap-5 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-6">
+    <div className="@container">
+     <div className="grid gap-5 @4xl:grid-cols-12 @4xl:gap-x-10 @4xl:gap-y-6">
       {/* 写真 */}
-      <div className="lg:col-span-8">
+      <div className="@4xl:col-span-8">
         <div className="relative -mx-4 aspect-[4/3] overflow-hidden bg-primary sm:mx-0 sm:rounded-3xl">
           {shots
             .filter((s) => seen.includes(s.key))
@@ -103,7 +106,7 @@ export function SignDresser({ items, initial, location }: Props) {
       </div>
 
       {/* 看板を選ぶ */}
-      <div role="group" aria-label="看板を選ぶ" className="order-none flex flex-wrap gap-2 lg:order-last lg:col-span-12 lg:gap-2.5">
+      <div role="group" aria-label="看板を選ぶ" className="order-none flex flex-wrap gap-2 @4xl:order-last @4xl:col-span-12 @4xl:gap-2.5">
         {items.map((i) => (
           <button
             key={i.slug}
@@ -125,7 +128,7 @@ export function SignDresser({ items, initial, location }: Props) {
       </div>
 
       {/* 選んだ看板の説明 */}
-      <div aria-live="polite" className="flex flex-col lg:col-span-4">
+      <div aria-live="polite" className="flex flex-col @4xl:col-span-4">
         <h3 className="text-2xl font-black text-primary md:text-[1.75rem]">
           <Jp>{item.name}</Jp>
         </h3>
@@ -161,7 +164,7 @@ export function SignDresser({ items, initial, location }: Props) {
             )}
           </dl>
         )}
-        <div className="mt-6 flex flex-col gap-3 lg:mt-auto lg:pt-6">
+        <div className="mt-6 flex flex-col gap-3 @4xl:mt-auto @4xl:pt-6">
           <Link
             href={item.contactHref}
             data-loc={`dresser:${location}:${item.slug}`}
@@ -178,6 +181,7 @@ export function SignDresser({ items, initial, location }: Props) {
           )}
         </div>
       </div>
+     </div>
     </div>
   )
 }
