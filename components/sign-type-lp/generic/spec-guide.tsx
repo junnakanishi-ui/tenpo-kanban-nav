@@ -1,6 +1,6 @@
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { PhotoRows } from "@/components/sign-type-lp/blocks"
-import { SectionHeading } from "./section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
 
 export function LpSpecGuide({ lp }: { lp: SignTypeLP }) {
   if (!lp.specGuide) return null

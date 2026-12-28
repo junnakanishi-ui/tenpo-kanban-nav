@@ -1,6 +1,6 @@
 import { FlowSteps } from "@/components/site/flow-steps"
 import { visual } from "@/lib/visual"
-import { SectionHeading } from "./section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
 
 const STEPS = [
   {

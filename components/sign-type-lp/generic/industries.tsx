@@ -1,6 +1,6 @@
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { PhotoColumns } from "@/components/sign-type-lp/blocks"
-import { SectionHeading } from "./section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
 
 export function LpIndustries({ lp }: { lp: SignTypeLP }) {
   if (!lp.industries) return null

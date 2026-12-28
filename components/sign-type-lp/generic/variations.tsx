@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { Check } from "lucide-react"
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
-import { SectionHeading } from "./section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
 import { Jp } from "@/components/site/jp"
 
 export function LpVariations({ lp }: { lp: SignTypeLP }) {

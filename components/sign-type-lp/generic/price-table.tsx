@@ -1,5 +1,5 @@
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
-import { SectionHeading } from "./section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
 
 /**
  * 価格表。PCは表、スマホは1行ずつ「大きさ → 金額」の縦の並びにする

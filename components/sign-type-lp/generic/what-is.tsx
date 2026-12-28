@@ -1,6 +1,6 @@
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
 import { PhotoColumns } from "@/components/sign-type-lp/blocks"
-import { SectionHeading } from "./section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
 
 export function LpWhatIs({ lp }: { lp: SignTypeLP }) {
   const { title, lead, features, note } = lp.whatIs

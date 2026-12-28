@@ -1,6 +1,6 @@
 import Image from "next/image"
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
-import { SectionHeading } from "./section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
 import { Jp } from "@/components/site/jp"
 
 export function LpPriceExamples({ lp }: { lp: SignTypeLP }) {

@@ -1,5 +1,5 @@
 import type { SignTypeLP } from "@/data/sign-types/lp-types"
-import { SectionHeading } from "./section-heading"
+import { SectionHeading } from "@/components/site/section-heading"
 import { QuickEstimate } from "./quick-estimate"
 
 export function LpEstimateSection({ lp }: { lp: SignTypeLP }) {

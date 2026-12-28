@@ -13,7 +13,7 @@ import { REMOVAL_FEES } from "@/data/service-fees"
 import { pageMetadata } from "@/lib/seo"
 import { ROUTES, guidePath } from "@/lib/routes"
 import { visual } from "@/lib/visual"
-import { BeforeAfter } from "@/components/site/photo-card"
+import { BeforeAfter } from "@/components/site/before-after"
 import { Jp } from "@/components/site/jp"
 import { FlowSteps } from "@/components/site/flow-steps"
 
