@@ -12,7 +12,7 @@ import { jp } from "@/components/site/jp"
 export type Heading = { id: string; text: string; level: 2 | 3 }
 
 /** 本文に差し込める図（components/guide/article-figure.tsx） */
-export type FigureName = "map" | "look" | "anatomy" | "dresser"
+export type FigureName = "map" | "look" | "anatomy" | "dresser" | "colors" | "fonts"
 
 type Block =
   | { type: "h2"; id: string; text: string }
@@ -28,7 +28,7 @@ type Block =
   | { type: "figure"; name: FigureName; slugs: string[]; night: boolean }
   | { type: "hr" }
 
-const FIGURE_RE = /^\[\[(map|look|anatomy|dresser)(?::([\w-]+(?:,[\w-]+)*))?(:night)?\]\]$/
+const FIGURE_RE = /^\[\[(map|look|anatomy|dresser|colors|fonts)(?::([\w-]+(?:,[\w-]+)*))?(:night)?\]\]$/
 const IMG_RE = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/
 
 export function parseMarkdown(body: string): Block[] {
@@ -230,6 +230,8 @@ function ArticleTable({ header, rows, location }: { header: string[]; rows: stri
   const stack = header.length > 2
   // 見出しが短い表は「見出し：中身」を横に、長い表は見出しの下に中身を置く
   const side = header.slice(1).every((h) => h.replace(/\*\*/g, "").length <= 8)
+  // 1列目が「黄」「5cm」のように短いと何のことかわからないので、スマホでは見出しも一緒に出す
+  const named = stack && rows.every((r) => (r[0] ?? "").replace(/\*\*/g, "").length <= 6)
   return (
     <div className="mt-6 overflow-hidden rounded-2xl ring-1 ring-border">
       <table role="table" className={`w-full border-collapse text-base ${stack ? "max-md:block" : ""}`}>
@@ -254,7 +256,7 @@ function ArticleTable({ header, rows, location }: { header: string[]; rows: stri
                     !stack
                       ? `px-4 py-3 ${j === 0 ? "w-[34%] md:w-[30%]" : ""}`
                       : j === 0
-                        ? "max-md:block max-md:pb-1 max-md:text-[17px] max-md:font-black md:px-4 md:py-3"
+                        ? `max-md:block max-md:pb-1 max-md:text-[17px] max-md:font-black md:px-4 md:py-3 ${named ? "max-md:before:mr-3 max-md:before:text-[15px] max-md:before:font-bold max-md:before:text-foreground max-md:before:content-[attr(data-label)]" : ""}`
                         : `${side ? "max-md:grid max-md:grid-cols-[7.75rem_minmax(0,1fr)] max-md:gap-2 max-md:pt-1" : "max-md:block max-md:pt-2 max-md:before:block"} max-md:before:text-[15px] max-md:before:font-bold max-md:before:leading-[1.87] max-md:before:text-accent max-md:before:content-[attr(data-label)] md:px-4 md:py-3`
                   }`}
                 >

@@ -35,3 +35,6 @@ yarn-error.log*
 .vscode/
 .idea/
 .pnpm-store/
+
+# 公開のときに作る軽い画像（scripts/build-images.mjs）
+/public/img/

@@ -5,6 +5,8 @@ import { DayNight } from "@/components/explain/day-night"
 import { SignDresser } from "@/components/explain/sign-dresser"
 import { dresserItems } from "@/components/explain/dresser-items"
 import { SignMap } from "@/components/explain/sign-map"
+import { ColorSamples } from "@/components/guide/color-samples"
+import { FontSamples } from "@/components/guide/font-samples"
 import { getAnatomy, getDressSign } from "@/data/sign-explain"
 import { signTypePath } from "@/lib/routes"
 import type { FigureName } from "@/lib/markdown"
@@ -14,10 +16,14 @@ import type { FigureName } from "@/lib/markdown"
  * [[map]] … お店のどこに、いくらの看板が付くか
  * [[look:slug]] … 同じ店に付けた、昼と夜の見え方
  * [[anatomy:slug]] … 各部の名前と仕様
+ * [[colors]] … 背景の色×文字の色の見本
+ * [[fonts]] … 書体の見本（立体文字の写真）
  * [[dresser]] / [[dresser:slug,slug]] / [[dresser:slug,slug:night]] … 看板の着せ替え
  */
 export function ArticleFigure({ name, slugs, night, location }: { name: FigureName; slugs: string[]; night: boolean; location: string }) {
   if (name === "map") return <SignMap className="my-10" />
+  if (name === "colors") return <ColorSamples />
+  if (name === "fonts") return <FontSamples />
   if (name === "look") {
     return (
       <div className="mt-6">
