@@ -79,7 +79,7 @@ export function articleLd(input: {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: COMPANY_NAME,
-      logo: { "@type": "ImageObject", url: absUrl("/apple-icon.png") },
+      logo: { "@type": "ImageObject", url: absUrl("/icon-512.png") },
     },
   }
 }
@@ -93,7 +93,7 @@ export const ORGANIZATION_LD: LdObject = {
   name: COMPANY_NAME,
   alternateName: SITE_NAME,
   url: SITE_URL,
-  logo: absUrl("/apple-icon.png"),
+  logo: absUrl("/icon-512.png"),
   telephone: SITE_CONTACT.telDisplay,
   address: {
     "@type": "PostalAddress",
