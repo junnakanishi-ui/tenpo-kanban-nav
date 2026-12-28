@@ -35,6 +35,11 @@ const nextConfig = {
         source: `/${IMAGE_DIR}/:path*`,
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      {
+        // 書体はファイル名に中身のしるしが入っている（scripts/fonts/make.py）
+        source: "/fonts/:file(.*\\.woff2)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ]
   },
 }

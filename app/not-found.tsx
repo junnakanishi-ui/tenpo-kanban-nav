@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowRight } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
@@ -32,7 +32,7 @@ export default function NotFound() {
         <PageHero
           title={"ページが\n見つかりませんでした"}
           lead="場所が変わったか、なくなったページのようです。下から探すか、そのままご質問ください。"
-          image={{ src: DRESS_SET.day.src, alt: DRESS_SET.day.alt, priority: true }}
+          image={{ src: DRESS_SET.day.src, alt: DRESS_SET.day.alt }}
           primary={{ label: "看板について相談する", href: ROUTES.contact }}
           location="404-hero"
         />

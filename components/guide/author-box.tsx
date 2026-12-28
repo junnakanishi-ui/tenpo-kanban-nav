@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { COMPANY_NAME } from "@/data/company"
 import { ROUTES } from "@/lib/routes"
 import { visual } from "@/lib/visual"

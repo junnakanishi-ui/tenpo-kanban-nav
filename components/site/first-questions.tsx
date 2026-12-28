@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowRight, Plus } from "lucide-react"
 import { FIRST_QUESTIONS } from "@/data/first-questions"
 import { ROUTES } from "@/lib/routes"

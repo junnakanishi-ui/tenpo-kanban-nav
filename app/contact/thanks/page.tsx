@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowRight, Phone } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
@@ -36,7 +36,7 @@ export default function ContactThanksPage() {
           <div className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-16">
             <div className="overflow-hidden rounded-3xl bg-card ring-1 ring-border">
               <div className="relative aspect-[16/9] bg-muted">
-                <Image src={DRESS_SET.day.src} alt={DRESS_SET.day.alt} fill priority sizes="(min-width: 768px) 720px, 94vw" className="object-cover" />
+                <Image src={DRESS_SET.day.src} alt={DRESS_SET.day.alt} fill preload fetchPriority="high" sizes="(min-width: 768px) 720px, 94vw" className="object-cover" />
               </div>
               <div className="p-6 md:p-10">
                 <h1 id="thanks-heading" className="text-[1.625rem] font-black text-primary md:text-4xl">

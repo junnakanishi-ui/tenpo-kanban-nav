@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react"
 import { SITE_CONTACT } from "@/data/site-contact"
 import { signTypes } from "@/data/signTypes"

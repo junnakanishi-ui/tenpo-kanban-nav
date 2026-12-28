@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import type { GuideArticle } from "@/data/guides/types"
 import { getGuideCategory } from "@/data/guides/categories"
 import { guidePath } from "@/lib/routes"

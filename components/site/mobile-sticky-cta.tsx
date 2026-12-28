@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { usePathname } from "next/navigation"
 import { Mail, MessageCircle, Phone } from "lucide-react"
 import { SITE_CONTACT } from "@/data/site-contact"

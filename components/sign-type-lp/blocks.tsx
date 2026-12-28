@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import type { ReactNode } from "react"
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react"
 import { EcLink } from "@/components/guide/ec-link"

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/seo"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { SiteHeader } from "@/components/site/site-header"
 import { PageHero } from "@/components/site/page-hero"
 import { HeroCollage } from "@/components/site/hero-collage"

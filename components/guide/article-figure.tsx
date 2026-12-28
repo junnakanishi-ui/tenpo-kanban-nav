@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowRight } from "lucide-react"
 import { AnatomyFigure, SpecStrip } from "@/components/explain/anatomy"
 import { DayNight } from "@/components/explain/day-night"

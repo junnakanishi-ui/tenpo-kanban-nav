@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowRight } from "lucide-react"
 import { GuideCard } from "@/components/guide/guide-card"
 import { GUIDE_ARTICLES, GUIDE_CATEGORIES } from "@/data/guides"

@@ -15,7 +15,7 @@ export function HeroCollage({ main, subs }: { main: Shot; subs: [Shot, Shot] }) 
   return (
     <div className="grid grid-cols-2 gap-3 md:gap-4">
       <figure className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-3xl bg-muted shadow-xl shadow-primary/10">
-        <Image src={main.src} alt={main.alt} fill priority sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
+        <Image src={main.src} alt={main.alt} fill preload fetchPriority="high" sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
         {main.label && <Label>{main.label}</Label>}
       </figure>
       {subs.map((s) => (

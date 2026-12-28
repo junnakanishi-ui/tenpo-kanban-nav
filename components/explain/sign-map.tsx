@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowRight } from "lucide-react"
 import { DRESS_SET } from "@/data/sign-explain"
 import { SIGN_SPOTS, spotPrice } from "@/data/sign-map"

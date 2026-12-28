@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { usePathname } from "next/navigation"
 import { ChevronRight, Mail, Menu, MessageCircle, Phone, X } from "lucide-react"
 import { SITE_CONTACT } from "@/data/site-contact"

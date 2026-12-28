@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowRight, Check } from "lucide-react"
 import { visual, type VisualSlotId } from "@/lib/visual"
 import { ROUTES } from "@/lib/routes"

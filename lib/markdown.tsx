@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { EcLink } from "@/components/guide/ec-link"
 import { jp } from "@/components/site/jp"
 

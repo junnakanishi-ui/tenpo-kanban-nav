@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react"
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowDown, ArrowRight, Check, Minus, Plus } from "lucide-react"
 import { Jp, jp } from "@/components/site/jp"
 import { LineButton } from "@/components/site/line-button"

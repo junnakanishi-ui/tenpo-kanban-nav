@@ -48,7 +48,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-noto-sans-jp), 'Geist', system-ui, sans-serif;
+  /* 書体は app/fonts.css（scripts/fonts/make.py で作る Noto Sans JP）。届くまでは端末の日本語書体で出す */
+  --font-sans: 'Site Sans JP', 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic Medium', system-ui, sans-serif;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);

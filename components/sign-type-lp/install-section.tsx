@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowRight } from "lucide-react"
 import { INSTALLATION_FEES } from "@/data/installation-fees"
 import { DiyOrPro, type Choice } from "@/components/sign-type-lp/blocks"

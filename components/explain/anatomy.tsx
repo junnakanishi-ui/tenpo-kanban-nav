@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowRight } from "lucide-react"
 import { SectionHeading } from "@/components/site/section-heading"
 import { Jp, jp } from "@/components/site/jp"

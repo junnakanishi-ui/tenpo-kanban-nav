@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { notFound } from "next/navigation"
 import { CheckCircle2, Clock, RefreshCw } from "lucide-react"
 import { SiteHeader } from "@/components/site/site-header"
@@ -136,7 +136,7 @@ export default async function GuideArticlePage({ params }: { params: Promise<{ s
                 </div>
               </div>
               <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-muted shadow-xl shadow-primary/10 lg:col-span-5">
-                <Image src={a.hero.src} alt={a.hero.alt} fill priority sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
+                <Image src={a.hero.src} alt={a.hero.alt} fill preload fetchPriority="high" sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
               </div>
             </div>
           </div>

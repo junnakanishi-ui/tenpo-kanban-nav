@@ -1,18 +1,14 @@
 import type { Metadata } from "next"
-import { Noto_Sans_JP } from "next/font/google"
 import Script from "next/script"
+import { preload } from "react-dom"
 import { Analytics } from "@vercel/analytics/next"
 import { JsonLd, ORGANIZATION_LD, WEBSITE_LD } from "@/components/seo/json-ld"
 import { ClickTracker } from "@/components/analytics/click-tracker"
 import { MobileStickyCta } from "@/components/site/mobile-sticky-cta"
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo"
+import siteFont from "@/lib/site-font.json"
+import "./fonts.css"
 import "./globals.css"
-
-const notoSansJP = Noto_Sans_JP({
-  subsets: ["latin"],
-  variable: "--font-noto-sans-jp",
-  display: "swap",
-})
 
 const DEFAULT_TITLE = `${SITE_NAME} | ${SITE_TAGLINE}`
 const DEFAULT_DESCRIPTION =
@@ -62,8 +58,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // どのページでも必ず使う書体なので、先に取りに行く
+  preload(siteFont.first, { as: "font", type: "font/woff2", crossOrigin: "anonymous" })
   return (
-    <html lang="ja" className={`${notoSansJP.variable} bg-background`}>
+    <html lang="ja" className="bg-background" data-scroll-behavior="smooth">
       <body className="font-sans antialiased text-foreground pb-20 md:pb-0">
         <JsonLd data={[ORGANIZATION_LD, WEBSITE_LD]} />
         {children}

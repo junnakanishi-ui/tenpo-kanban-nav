@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react"
 import { Breadcrumbs } from "@/components/site/breadcrumbs"
 import { FitTitle, jp } from "@/components/site/jp"
@@ -24,7 +24,7 @@ export type PageHeroProps = {
   lead: ReactNode
   /** パンくず。トップページだけ省略する */
   breadcrumbs?: { label: string; href?: string }[]
-  image?: { src: string; alt: string; priority?: boolean }
+  image?: { src: string; alt: string }
   /** 写真1枚の代わりに置く要素（写真の組み合わせなど）。image より優先 */
   media?: ReactNode
   /** ボタンの下に並べる安心材料（短く・3つまで） */
@@ -81,7 +81,8 @@ export function PageHero({
         src={image.src}
         alt={image.alt}
         fill
-        priority={image.priority ?? true}
+        preload
+        fetchPriority="high"
         sizes="(min-width: 1024px) 600px, 100vw"
         className="object-cover"
       />

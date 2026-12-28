@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowRight, Check, RotateCcw } from "lucide-react"
 import { signTypes } from "@/data/signTypes"
 import { getPriceRow } from "@/data/price-guide"

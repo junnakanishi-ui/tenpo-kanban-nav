@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/site/link"
 import { ArrowRight } from "lucide-react"
 import type { GuideArticle, GuideServiceLink } from "@/data/guides/types"
 import { signTypes } from "@/data/signTypes"
