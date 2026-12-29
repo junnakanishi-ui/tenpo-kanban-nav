@@ -10,7 +10,7 @@ const ITEMS: { img: VisualSlotId; title: string; desc: string; href: string }[] 
   { img: "home-more-repair", title: "光らない・色あせた看板を直す", desc: "LEDへの交換、表の板やシートの張り替え。ほかの会社が付けた看板でも大丈夫です。", href: ROUTES.repair },
   { img: "home-more-removal", title: "古い看板を外して、処分する", desc: "閉店・移転・退去のときに。壁の穴の補修までまとめて頼めます。33,000円〜。", href: ROUTES.removal },
   { img: "home-more-inspection", title: "落ちないか、点検する", desc: "台風の前や、付けてから数年たったときに。写真つきの報告書をお渡しします。", href: ROUTES.inspection },
-  { img: "home-more-design", title: "デザインだけ頼む", desc: "文字だけなら5,500円〜。お店の写真に合わせて、仕上がりを見ながら決められます。", href: ROUTES.design },
+  { img: "home-more-design", title: "デザインだけ頼む", desc: "文字だけなら3,000円〜。お店の写真に合わせて、仕上がりを見ながら決められます。", href: ROUTES.design },
 ]
 
 /** 新しく作る以外の相談（修理・撤去・点検・デザイン） */

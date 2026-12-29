@@ -101,8 +101,7 @@ export function ContactChannels({
               <span className="jp mt-2 text-base font-medium leading-relaxed text-foreground">
                 {jp("すぐに聞きたい方はお電話で。")}
                 <wbr />
-                <span className="whitespace-nowrap">{SITE_CONTACT.hours.tel}</span>
-                {jp("に受け付けています。")}
+                {jp("平日の朝9時から受け付けています。")}
               </span>
             </TelLink>
           </li>

@@ -53,10 +53,10 @@ const ORGANIZATION_SCHEMA = {
   },
   address: {
     "@type": "PostalAddress",
-    postalCode: "454-0011",
+    postalCode: "464-0850",
     addressRegion: "愛知県",
     addressLocality: "名古屋市",
-    streetAddress: "中川区山王4-5-10 学宝社ビル3F",
+    streetAddress: "千種区今池4丁目1-4 グリーンクロスビル4F",
     addressCountry: "JP",
   },
   telephone: "052-265-7603",

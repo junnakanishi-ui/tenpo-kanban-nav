@@ -211,7 +211,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
         ],
       },
       designStep([
-        { id: "simple", label: "文字だけ", desc: "店名と業種など", price: 5500 },
+        { id: "simple", label: "文字だけ", desc: "店名と業種など", price: 3000 },
         { id: "logo", label: "ロゴ・イラスト入り", desc: "今あるロゴを使うときも", price: 13200 },
       ]),
     ],
@@ -219,7 +219,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
     install: {
       text: "取り付け費",
       note: "取り付けの金額は、1階の壁に付けるときの目安です。2階以上は高所作業車の費用（33,000〜66,000円）が、光るタイプは電源の工事費が別にかかります。",
-      price: 38500,
+      price: 33000,
     },
     notes: [
       "本体と、両面の印刷を含んだ金額です。送料は含みません。",
@@ -244,7 +244,7 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
     ],
     notes: [
       "角型の価格幅は光らないタイプからLEDまでの範囲です。",
-      "デザイン制作費（5,500円〜）・送料・取付施工費は別途です。",
+      "デザイン制作費（3,000円〜）・送料・取付施工費は別途です。",
       "当社通販サイトの販売価格をもとにした目安です。仕様により変動します。",
     ],
   },
@@ -257,8 +257,8 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
         title: "居酒屋／直径60cm LED丸型",
         spec: "1階路面店・壁面取付・ロゴ入りデザイン制作",
         production: "59,950円＋デザイン 13,200円",
-        install: "38,500円〜",
-        total: "約112,000円〜",
+        install: "33,000円〜",
+        total: "約106,000円〜",
         image: { src: `${IMG}/gallery-yakitori-night.jpg`, alt: "夜に光る焼き鳥店の丸い突き出し看板" },
         tags: ["1階", "LED", "施工込み"],
       },
@@ -267,8 +267,8 @@ export const PROJECTING_SIGN_LP: SignTypeLP = {
         title: "美容室／直径90cm LED丸型（人気No.1）",
         spec: "2階店舗・高所作業車使用・デザイン制作込み",
         production: "74,250円＋デザイン 13,200円",
-        install: "71,500円〜（高所作業車含む）",
-        total: "約159,000円〜",
+        install: "66,000円〜（高所作業車含む）",
+        total: "約153,000円〜",
         image: { src: `${IMG}/gallery-aube-hair.jpg`, alt: "美容室の丸型突き出し看板" },
         tags: ["2階", "LED", "施工込み"],
       },

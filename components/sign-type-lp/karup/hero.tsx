@@ -16,7 +16,7 @@ export function Hero() {
       image={KARUP_HERO.heroImage}
       facts={[
         { label: "価格目安（製作のみ）", value: price?.production ?? "39,160円〜（6文字・高さ20cm）" },
-        { label: "施工込みの目安", value: price?.withInstall ?? "約7.8万円〜" },
+        { label: "施工込みの目安", value: price?.withInstall ?? "約7.2万円〜" },
         { label: "納期目安", value: price?.leadTime ?? "10〜14営業日" },
       ]}
       primary={{ label: "30秒で概算価格を見る", href: "#simulator" }}

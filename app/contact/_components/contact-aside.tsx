@@ -54,7 +54,7 @@ export function ContactAside() {
           <Phone className="h-5 w-5 text-accent" aria-hidden="true" />
           {SITE_CONTACT.telDisplay}
         </TelLink>
-        <p className="mt-2 text-center text-[15px] text-foreground">電話は{SITE_CONTACT.hours.tel}</p>
+        <p className="mt-2 text-center text-[15px] text-foreground">電話受付は{SITE_CONTACT.hours.tel}</p>
       </div>
     </aside>
   )

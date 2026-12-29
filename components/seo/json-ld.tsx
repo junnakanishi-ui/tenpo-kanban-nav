@@ -99,8 +99,8 @@ export const ORGANIZATION_LD: LdObject = {
     "@type": "PostalAddress",
     postalCode: HQ.zip,
     addressRegion: "愛知県",
-    addressLocality: "名古屋市中川区",
-    streetAddress: "山王4-5-10 学宝社ビル3F",
+    addressLocality: "名古屋市千種区",
+    streetAddress: "今池4丁目1-4 グリーンクロスビル4F",
     addressCountry: "JP",
   },
   sameAs: [

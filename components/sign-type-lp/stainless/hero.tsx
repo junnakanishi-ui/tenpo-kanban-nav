@@ -18,7 +18,7 @@ export function Hero() {
       }}
       facts={[
         { label: "価格目安（製作のみ）", value: price?.production ?? "46,860円〜（6文字・高さ20cm）" },
-        { label: "施工込みの目安", value: price?.withInstall ?? "約8.5万円〜" },
+        { label: "施工込みの目安", value: price?.withInstall ?? "約8万円〜" },
         { label: "納期目安", value: price?.leadTime ?? "2〜3週間" },
       ]}
       primary={{ label: "30秒で概算価格を見る", href: "#simulator" }}

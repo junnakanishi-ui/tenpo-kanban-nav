@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import { SITE_CONTACT } from "@/data/site-contact"
 import { SiteHeader } from "@/components/site/site-header"
 import { SiteFooter } from "@/components/site/site-footer"
 import { PageHero } from "@/components/site/page-hero"
@@ -68,7 +67,7 @@ const FAQS: FaqItem[] = [
   {
     id: "reply",
     question: "返信はいつ届きますか？",
-    answer: `翌営業日までにお返しします。営業時間内（${SITE_CONTACT.hours.tel}）のLINEは当日中にお答えすることがほとんどです。`,
+    answer: `翌営業日までにお返しします。平日の日中にいただいたLINEは当日中にお答えすることがほとんどです。`,
   },
   {
     id: "not-decided",

@@ -37,7 +37,7 @@ const plans: {
   {
     img: "home-service-full",
     title: "取り付けまで任せる",
-    price: "プレート看板なら 約4.6万円〜",
+    price: "プレート看板なら 約4万円〜",
     desc: "場所の確認から、デザイン、製作、取り付けまで。古い看板を外すところから頼めます。",
     points: ["全国47都道府県で対応", "高い場所・電気工事も", "窓口はずっと1つ"],
     href: ROUTES.installation,

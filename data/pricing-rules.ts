@@ -2,8 +2,8 @@
 // 料金変更や表記変更はこのファイルだけを直す
 
 // ===== デザイン作成費 =====
-/** デザイン作成を依頼した場合の追加費用（税抜。税込5,500円〜＝文字とロゴを配置するだけのとき。data/installation-fees.ts の DESIGN_FEES と同じ金額） */
-export const DESIGN_FEE = 5000
+/** デザイン作成を依頼した場合の追加費用（税抜。消費税を足すと3,000円〜＝文字だけの簡単なもの。data/installation-fees.ts の DESIGN_FEES と同じ金額） */
+export const DESIGN_FEE = 2728
 
 /** デザイン選択肢の内部値（メール等に渡される値） */
 export type DesignChoiceValue = "入稿データあり" | "デザイン作成を依頼"
@@ -32,16 +32,16 @@ export const DESIGN_OPTIONS: DesignOption[] = [
     title: "デザイン作成を依頼",
     desc: "手書きメモ等から作成",
     cost: DESIGN_FEE,
-    badge: `+¥${DESIGN_FEE.toLocaleString()}〜`,
+    badge: "+3,000円〜",
   },
 ]
 
-// ===== 取り付け費（施工費＋諸経費。税抜） =====
+// ===== 取り付け費（税抜。職人1名につき税込33,000円。2026-12-29 依頼者に確認済み） =====
 // どのページでも同じ金額になるように、必ずここか data/installation-fees.ts を使う。
-/** 職人1名：施工費33,000円＋諸経費5,500円＝税込38,500円 */
-export const INSTALL_FEE_DEFAULT = 35000
-/** 職人2名：施工費66,000円＋諸経費5,500円＝税込71,500円 */
-export const INSTALL_FEE_TWO = 65000
+/** 職人1名：税込33,000円 */
+export const INSTALL_FEE_DEFAULT = 30000
+/** 職人2名：税込66,000円 */
+export const INSTALL_FEE_TWO = 60000
 
 // ===== 消費税 =====
 export const TAX_RATE = 1.1

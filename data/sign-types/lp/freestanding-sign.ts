@@ -198,7 +198,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
           { id: "field-2", label: "2本足の看板", value: "野立て看板 2本足 横180×縦90cm 片面", desc: "180×90cm・片面。道路ぞいに", price: 165000, figure: { form: "field", w: 1800, h: 900 } },
           { id: "field-3", label: "大型の3本足", value: "大型野立て看板 3本足 横270×縦280cm 片面", desc: "270×280cm・片面。遠くの車からも", price: 396000, installPrice: 55000, figure: { form: "field", w: 2700, h: 2800 } },
           { id: "tower", label: "塔のような箱型", value: "タワーサイン 箱型 横60×縦240cm 両面", desc: "60×240cm・両面。すっきりした見た目", price: 330000, figure: { form: "tower", w: 600, h: 2400 } },
-          { id: "base", label: "置くだけの看板", value: "置き型自立看板 横60×縦120cm 両面（基礎不要）", desc: "60×120cm・両面。穴を掘りません", price: 88000, installPrice: 38500, figure: { form: "base", w: 600, h: 1200 } },
+          { id: "base", label: "置くだけの看板", value: "置き型自立看板 横60×縦120cm 両面（基礎不要）", desc: "60×120cm・両面。穴を掘りません", price: 88000, installPrice: 33000, figure: { form: "base", w: 600, h: 1200 } },
           { id: "pole-small", label: "小さな1本足", value: "小型ポール看板 横30×縦60cm", desc: "30×60cm。標識のような形", price: 45210, installPrice: 55000, figure: { form: "post", w: 300, h: 600 } },
         ],
       },
@@ -240,7 +240,7 @@ export const FREESTANDING_SIGN_LP: SignTypeLP = {
     columns: ["種類・サイズ", "製作費（光らないタイプ）", "施工費（基礎込み）", "合計目安"],
     rows: [
       { label: "小型ポール看板 横30×縦60cm", values: ["45,210円〜", "55,000円〜", "約10万円〜"] },
-      { label: "置き型自立看板 横60×縦120cm 両面", values: ["88,000円〜", "38,500円〜（アンカー固定）", "約12.7万円〜"] },
+      { label: "置き型自立看板 横60×縦120cm 両面", values: ["88,000円〜", "33,000円〜（アンカー固定）", "約12.1万円〜"] },
       { label: "野立て看板 横180×縦90cm 2本足", values: ["165,000円〜", "110,000円〜", "約27.5万円〜"] },
       { label: "ポールサイン 横90×縦120cm 両面（高さ3m）", values: ["250,000円〜", "110,000円〜", "約36万円〜"], highlight: true },
       { label: "タワーサイン 横60×縦240cm 両面", values: ["330,000円〜", "110,000円〜", "約44万円〜"] },

@@ -229,7 +229,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         ],
       },
       designStep([
-        { id: "text", label: "文字中心", desc: "入れたい言葉と色を伝えるだけ", price: 5500 },
+        { id: "text", label: "文字中心", desc: "入れたい言葉と色を伝えるだけ", price: 3000 },
         { id: "photo", label: "写真・ロゴ入り", desc: "写真はお手持ちのもので", price: 8800 },
         { id: "original", label: "イラストから作る", desc: "キャラクターの制作も", price: 13200 },
       ]),
@@ -268,10 +268,10 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
         id: "ex1",
         title: "ラーメン店／「らーめん」「餃子」各3枚＋ポールセット",
         spec: "2デザイン×3枚（計6枚）＋ポール・注水台6本・文字デザイン",
-        production: "のぼり 約8,600円＋デザイン 5,500円",
+        production: "のぼり 約8,600円＋デザイン 3,000円",
         installLabel: "ポール・立て台",
         install: "8,646円（通販サイト）",
-        total: "約22,700円（送料別）",
+        total: "約20,200円（送料別）",
         image: { src: "/images/explain/scene/nobori-ramen.jpg", alt: "ラーメン店の前に並べたのぼり旗" },
         tags: ["2デザイン", "ポールセット"],
       },
@@ -436,7 +436,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
       { label: "設置工事", value: "不要（立て台に差すだけ）" },
       { label: "送料", value: "全国一律 1,870円" },
       { label: "ポール＋注水式立て台", value: "1,441円〜/本" },
-      { label: "デザイン制作", value: "5,500円〜" },
+      { label: "デザイン制作", value: "3,000円〜" },
     ],
   },
   faqs: [
@@ -468,7 +468,7 @@ export const ORIGINAL_NOBORI_LP: SignTypeLP = {
       id: "design",
       question: "デザインは任せられますか？文言も決まっていません。",
       answer:
-        "お任せください。業種と伝えたいこと（ランチを売りたい・新規客を増やしたい等）を教えていただければ、文言案を含めてデザインをご提案します。文字中心で5,500円〜、写真・ロゴ入りで8,800円〜です。",
+        "お任せください。業種と伝えたいこと（ランチを売りたい・新規客を増やしたい等）を教えていただければ、文言案を含めてデザインをご提案します。文字中心で3,000円〜、写真・ロゴ入りで8,800円〜です。",
     },
     {
       id: "both-sides",
